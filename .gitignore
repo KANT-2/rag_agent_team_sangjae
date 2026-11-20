@@ -1,0 +1,43 @@
+# ── 비밀값 ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ── 재배포 금지 자료: 원문 PDF·정제 결과·청크·색인 ──────────
+# 공식 URL·SHA-256·재현 절차로만 공유한다 (발제 주의사항)
+data/
+*.pdf
+chunks/
+*.chunks.jsonl
+index/
+indexes/
+*.faiss
+*.bm25
+*.pkl
+
+# ── 캐시 ───────────────────────────────────────────────
+cache/
+.cache/
+*.sqlite
+*.sqlite3
+*.db
+
+# ── Python ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ── 에디터·OS·로그 ─────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# 주의: runs/(평가 로그, chunk_id 위주)와 .rag-league/(Portal 소유권 증명)는 커밋 대상이다.
