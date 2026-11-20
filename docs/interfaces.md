@@ -91,6 +91,8 @@
 {"answer": "요청 처리 중 오류가 발생해 답변을 제공할 수 없습니다.", "evidence": [], "abstained": true, "retrieved_chunk_ids": []}
 ```
 
+서버는 Runner의 60초 제한 안에 응답을 보낼 수 있도록 내부 마감 시간(예: 요청 시작 후 50초)을 둔다. 이 시간이 지나면 HTTP 200으로 처리 시간 초과 안내와 빈 `evidence`, `abstained: true`, 빈 `retrieved_chunk_ids`를 반환하고, 실행 로그에는 `status: TIMEOUT`을 남겨 실패로 집계한다.
+
 ## 4. B·C → 평가 · 실행 로그
 
 | 파일 | 한 줄의 단위와 필드 |
