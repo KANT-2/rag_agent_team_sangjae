@@ -52,27 +52,73 @@
 
 ## 3. B → C · 생성과 API 응답
 
-`generate(question, products, chunks, model)`은 2절의 검색 결과를 받는다. 생성 단계에서는 답변에 사용한 청크 ID를 고르고, 응답 변환 코드는 해당 청크의 메타데이터에서 인용을 만든다. C의 `POST /agent/invoke`는 `question`과 `request_id`를 받아 아래 형식으로 반환한다.
+### Runner가 받는 공식 응답
+
+`POST /agent/invoke`는 `question`과 `request_id`를 받고, HTTP 200과 UTF-8 `application/json`으로 64KB 이하의 응답을 보낸다. 공식 필드의 정의와 채점 용도는 다음과 같다. [포털 공지 621번 §4~5 · API 규격 v1](https://unawarely-lubricatory-lanita.ngrok-free.dev/#/announcements/621)
+
+| 필드 | 공식 규격 |
+| --- | --- |
+| `answer`, `evidence` | 필수. 답변은 빈 문자열을 허용하지 않는다. 근거는 배열이며, 빈 배열도 유효하다. 채점에는 앞에서 최대 5개를 사용한다. |
+| `evidence[].document_id` | 근거 항목마다 필수. 공식 ID는 `MAN-INKJET-CVT830`, `MAN-LASER-CVL2508`이다. |
+| `evidence[].pdf_page` | 선택. PDF 파일 기준 1부터 세는 정수 또는 `null`. 생략하면 문서 일치만 인정되므로 팀 응답에는 확인한 페이지를 넣는다. |
+| `evidence[].title`, `section`, `url` | 선택. 표시용 문자열 또는 `null`. |
+| `abstained` | 선택. 기본값은 `false`다. 팀 응답에는 거부 여부를 명시한다. |
+| `retrieved_chunk_ids` | 선택. 검색 순서대로 최대 20개를 보내는 문자열 배열이다. 포털은 순위 산정과 별도로 진단용 Hit@5에 사용한다. |
+
+### 팀 내부 반환값
+
+`generate(question, products, chunks, model)`은 아래 네 필드를 C에 반환한다. API는 `response` 객체만 Runner에 보내고, C는 나머지를 실행 로그에 남긴다. 호출 예시의 모델명과 측정값은 설명용이다.
 
 ```json
 {
-  "answer": "네. MFC-L2805DW는 표준 용지(80 g/m²) 기준 최대 50매이므로 원본 48매를 한 번에 올릴 수 있습니다.",
-  "evidence": [{"document_id": "MAN-LASER-CVL2508", "pdf_page": 52}],
-  "abstained": false,
-  "retrieved_chunk_ids": ["MAN-LASER-CVL2508#p052#02"]
+  "response": {
+    "answer": "네. MFC-L2805DW는 표준 용지(80 g/m²) 기준 최대 50매이므로 원본 48매를 한 번에 올릴 수 있습니다.",
+    "evidence": [{"document_id": "MAN-LASER-CVL2508", "pdf_page": 52}],
+    "abstained": false,
+    "retrieved_chunk_ids": ["MAN-LASER-CVL2508#p052#02"]
+  },
+  "status": "OK",
+  "calls": [{"model": "fixture-model", "input_tokens": 120, "output_tokens": 32, "cost": null, "currency": null}],
+  "error": null
 }
 ```
 
-`evidence`에는 답변을 뒷받침하는 위치를 최대 5개 담는다. `retrieved_chunk_ids`에는 실제 검색 결과를 순서대로 최대 20개 담는다. 근거가 부족하면 `answer`에 안내 문장을 넣고 `evidence: []`, `abstained: true`를 반환한다. 검색 결과가 있어도 주장을 뒷받침하지 못하면 인용은 비울 수 있다.
+인용은 이번 요청에서 검색된 청크 중 답변의 모델과 주장을 지지하는 청크로 제한한다. 코드는 청크 메타데이터에서 인용을 만들고 `check_citations()`로 적용 모델을 확인한다. 같은 `(document_id, pdf_page)`는 한 번만 담고 최대 5개를 반환한다. 두 기종 중 한쪽만 근거가 있으면 해당 부분만 답하고 다른 기종의 근거를 찾지 못했다고 명시한다. 이때 `status`는 `OK`, `abstained`는 `false`다.
+
+근거 부족은 `NO_EVIDENCE`로 기록한다. 안내 문장과 빈 `evidence`, `abstained: true`를 보내며 검색이 정상적으로 끝났다면 실제 검색 ID를 보존한다. 처리 가능한 검색·생성 예외에는 아래 **외부 응답**을 HTTP 200으로 보내고, 원인과 실패 전까지의 후보·과금 호출은 내부 로그에 보존한다. 60초 안에 응답이 도착하지 않으면 Runner가 시간 초과로 처리한다. [팀 이슈 #23](https://github.com/KANT-2/rag_agent_team_sangjae/issues/23) · [포털 공지 §5·7](https://unawarely-lubricatory-lanita.ngrok-free.dev/#/announcements/621)
+
+```json
+{"answer": "요청 처리 중 오류가 발생해 답변을 제공할 수 없습니다.", "evidence": [], "abstained": true, "retrieved_chunk_ids": []}
+```
 
 ## 4. B·C → 평가 · 실행 로그
 
 | 파일 | 한 줄의 단위와 필드 |
 | --- | --- |
-| `runs/<run_id>.jsonl` | 질문 한 번의 시도 결과. `request_id`, `question`, `products`, `commit`, `config`, `response`(3절), `status`, `latency_ms`, `retry_count`, `calls`, `error` |
-| `runs/retrieval_<config>_<commit>.jsonl` | 같은 `request_id`의 검색 기록. `stage`(vector / bm25 / rrf / rerank), `candidates`(청크 ID·순위·점수 목록), `latency_ms`. 단계별로 한 줄을 남겨 재정렬 전후를 비교한다. |
+| `runs/<run_id>.jsonl` | 문항별 결과. `request_id`, `question_id`, `question`, `products`, `commit`, `config`, `response`, `status`, `latency_ms`, `retry_count`, `calls`, `error`, `cache_hit`, `rewrite` |
+| `runs/<run_id>.retrieval.jsonl` | 같은 실행의 검색 기록. 단계별로 `request_id`, 실제 적용한 `products` 필터, `stage`(vector / bm25 / rrf / rerank), `candidates`(청크 ID·순위·점수 목록), 해당 단계의 `latency_ms`를 남긴다. |
 
-`status`는 `OK`, `NO_EVIDENCE`, `RETRIEVAL_ERROR`, `GENERATION_ERROR`, `TIMEOUT` 중 하나다. `error`에는 실패 단계와 원인을 남긴다. `calls`는 재시도를 포함한 과금 호출 목록이며 각 항목에 모델, 입력·출력 토큰, 비용과 통화를 기록한다. 측정하지 못한 값은 `null`로 둔다. `config`로 검색 설정, 색인·프롬프트 버전, 생성 모델, 단가 기준을 추적할 수 있어야 한다.
+DEV 평가기는 호출 전에 `request_id`와 정답표의 `question_id`를 연결한다. 공식 Runner는 문항 번호를 보내지 않으므로 공식 요청의 `question_id`는 `null`이다. 두 로그는 실행별 파일명과 `request_id`로 연결한다. [포털 공지 §4](https://unawarely-lubricatory-lanita.ngrok-free.dev/#/announcements/621)
+
+| 내부 상태 | 응답·기록 규칙 |
+| --- | --- |
+| `OK` | `abstained: false`. 적어도 한 부분에 근거 있는 답을 제공했다. |
+| `NO_EVIDENCE` | `abstained: true`. 정답표와 대조해 올바른 거부와 부당 거부를 가른다. |
+| `RETRIEVAL_ERROR`, `GENERATION_ERROR`, `TIMEOUT` | 실패로 집계한다. 응답을 보낼 수 있으면 `abstained: true`이며, 시간 내 응답을 못 받은 평가기는 `response: null`과 실패 상태를 기록한다. |
+
+`error`는 정상 처리 시 `null`, 실패 시 단계와 원인을 담은 객체다. `calls`는 재시도를 포함해 실제 발생한 과금 호출을 누적한다. 미측정 비용·토큰은 `null`이다. `latency_ms`는 `total`, `retrieval`, `rerank`, `generation`을 밀리초로 기록한다. DEV의 P95에는 평가기가 잰 완료 응답의 `total`(재시도 포함 요청 시작~최종 응답)을 쓰고, 오류·시간 초과 건수는 별도 보고한다. 공식 P95는 Runner가 측정한다.
+
+`cache_hit`는 적중 시 `true`, 조회 후 미적중 시 `false`, 캐시를 사용하지 않은 경우 `null`이다. `rewrite`는 원질문과 변환 질의를 담은 `{"original": "…", "rewritten": "…"}` 또는 미적용 시 `null`이다. 다음은 `config` 필드 예시다.
+
+```json
+{
+  "mode": "hybrid", "k": 5, "candidate_limits": {"vector": 20, "bm25": 20, "rrf": 20},
+  "rrf_k": 60, "model": "fixture-model", "prompt_version": "fixture-v1",
+  "index_version": "fixture-v1", "price_as_of": null
+}
+```
+
+실제 유료 모델 실험은 `price_as_of`에 단가 기준일을 기록한다.
 
 ## 5. A·B → C · 공개 DEV 정답 근거
 
@@ -86,8 +132,11 @@
   "products": ["MFC-L2805DW"],
   "gold": [{"document_id": "MAN-LASER-CVL2508", "pdf_page": 52, "section": "ADF에 문서 적재"}],
   "key_facts": ["표준 용지 80 g/m²", "최대 50매", "48매 가능"],
+  "labeled_by": null,
   "checked_by": []
 }
 ```
 
-`type`은 `answerable` 또는 `no_evidence`다. 근거가 없는 유형의 `gold`는 빈 목록이다. 실제 검토자는 원문 확인 후 `checked_by`에 계정을 남긴다. 상재는 공개 질문 중 2~3문항을 교차 확인한다.
+`type`은 `answerable` 또는 `no_evidence`다. 근거가 없는 유형의 `gold`는 빈 목록이다. 실제 라벨링을 마치면 `labeled_by`에 최초 작성자의 계정을, `checked_by`에 원문을 교차 확인한 사람의 계정을 남긴다. 상재는 공개 질문 중 2~3문항을 교차 확인한다.
+
+**팀 DEV Hit@5**는 정답형 문항의 최종 검색 순위 앞 5개 청크 ID를 해당 색인 버전의 메타데이터로 조회해 계산한다. 그중 하나라도 정답 근거 목록의 `(document_id, pdf_page)` 한 쌍과 일치하면 1점이다. 검색 실패·누락은 0점이며 분모는 정답형 문항 전체다. 포털 공지 §5는 검색 ID의 순서·개수·진단 용도를 명시한다. 페이지 쌍 대조는 팀 DEV의 재현 가능한 판정 방식이다.
