@@ -1,0 +1,2 @@
+{"question_id": "example-adf", "question": "MFC-L2805DW에 표준 용지 원본 48매를 한 번에 올려도 되나요?", "type": "answerable", "products": ["MFC-L2805DW"], "gold": [{"document_id": "MAN-LASER-CVL2508", "pdf_page": 52, "section": "ADF에 문서 적재"}], "key_facts": ["표준 용지 80 g/m²", "최대 50매", "48매 가능"], "labeled_by": null, "checked_by": []}
+{"question_id": "example-no-evidence", "question": "MFC-L2805DW로 3D 프린팅을 할 수 있나요?", "type": "no_evidence", "products": ["MFC-L2805DW"], "gold": [], "key_facts": [], "labeled_by": null, "checked_by": []}

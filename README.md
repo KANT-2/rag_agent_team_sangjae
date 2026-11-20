@@ -40,7 +40,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 | 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | #23 |
 | 테스트 | `python -m pytest -q` | #23 |
 | 터널 | 아래 "외부에 공개하기" 참고 | #23 |
-| DEV 10문항 평가 | _작성 예정_ | #24 |
+| DEV 10문항 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "바꾼 것"` | #24 |
 | 화면 | _작성 예정_ | #27 |
 
 ### API (Runner가 호출)
@@ -55,6 +55,15 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 - 응답은 64KB 이하로 자르고, `evidence`는 5개, `retrieved_chunk_ids`는 20개까지 보냅니다.
 - 요청마다 `runs/<RUN_ID>.jsonl`에 한 줄을 남기고, 표준 출력에도 찍습니다.
 - 지금 `app/pipeline.py`는 연결 테스트용 임시 응답(`"연결 테스트용 응답입니다."`)만 돌려줍니다. 검색·생성이 준비되면 여기서 연결합니다.
+
+### DEV 평가 (`eval/run_eval.py`)
+
+- `eval/dev_gold.jsonl`의 문항을 `/agent/invoke`로 순서대로 호출합니다. 파일이 없으면 `eval/dev_gold.example.jsonl`(예시 2문항)로 실행합니다.
+- 문항당 60초(재시도 포함), 연결 실패·5xx만 1회 재시도합니다. 응답이 공식 규격(빈 answer, evidence 형식, 64KB 등)을 어기면 형식 오류로 기록합니다.
+- 결과: `runs/<run_id>.jsonl`(문항별 한 줄) + `experiments/score_log.md`에 요약 한 줄.
+- 기록되는 `status`는 평가기가 본 상태입니다(`abstained: true` → `NO_EVIDENCE`). 서버 내부 원인은 같은 `request_id`의 서버 로그로 확인합니다.
+- Hit@5·Answer·Evidence는 #26에서 붙입니다.
+- 8000번 포트를 다른 프로그램이 쓰고 있으면 서버를 `--port 8765` 등으로 띄우고 `--base-url`도 맞춥니다.
 
 ### 외부에 공개하기 (튜터님·Runner 연결)
 
