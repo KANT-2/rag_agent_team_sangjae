@@ -37,10 +37,43 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 
 | 무엇 | 명령 | 이슈 |
 |---|---|---|
-| 서버 | _작성 예정_ | #23 |
-| 터널 | _작성 예정_ | #23 |
+| 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | #23 |
+| 테스트 | `python -m pytest -q` | #23 |
+| 터널 | 아래 "외부에 공개하기" 참고 | #23 |
 | DEV 10문항 평가 | _작성 예정_ | #24 |
 | 화면 | _작성 예정_ | #27 |
+
+### API (Runner가 호출)
+
+| 경로 | 응답 |
+|---|---|
+| `GET /health` | `200 {"status":"ok"}` — LLM·DB를 호출하지 않음 |
+| `POST /agent/invoke` `{"question", "request_id"}` | `200 {"answer", "evidence", "abstained", ...}` — 형식은 `docs/interfaces.md` 3절 |
+
+- 어떤 실패(잘못된 요청, 검색·생성 오류)에도 **HTTP 200 + 거부 형식**으로 응답하고, 원인은 실행 로그에만 남깁니다.
+- 내부 마감 `DEADLINE_S`(기본 50초)를 넘기면 거부 응답을 보내고 로그에 `TIMEOUT`으로 남깁니다. Runner의 60초 제한보다 먼저 끊기 위해서입니다.
+- 응답은 64KB 이하로 자르고, `evidence`는 5개, `retrieved_chunk_ids`는 20개까지 보냅니다.
+- 요청마다 `runs/<RUN_ID>.jsonl`에 한 줄을 남기고, 표준 출력에도 찍습니다.
+- 지금 `app/pipeline.py`는 연결 테스트용 임시 응답(`"연결 테스트용 응답입니다."`)만 돌려줍니다. 검색·생성이 준비되면 여기서 연결합니다.
+
+### 외부에 공개하기 (튜터님·Runner 연결)
+
+서버를 켠 PC에서 HTTPS 터널을 엽니다. 둘 중 하나를 씁니다.
+
+```bash
+# Cloudflare 임시 터널 (계정 없이 사용 가능, 주소가 매번 바뀜)
+cloudflared tunnel --url http://localhost:8000
+
+# ngrok (계정 필요)
+ngrok http 8000
+```
+
+1. 터널이 알려 주는 `https://…` 주소를 **시크릿 창**에서 `https://…/health`로 열어 `{"status":"ok"}`가 바로 보이는지 확인합니다.
+2. 튜터님(또는 Portal)에는 **기본 주소만** 전달합니다. 끝에 `/health`, `/agent/invoke`를 붙이지 않습니다.
+3. 확인이 끝날 때까지 서버·터널을 켜 두고, 서버 로그에 요청이 찍혔는지 봅니다. PC 절전 모드를 끕니다.
+4. Vercel 계정을 받으면 Vercel 배포 주소로 바꿉니다. 배포 보호(Deployment Protection)가 켜져 있으면 `/health`에 로그인 화면이 뜨므로 꺼야 합니다.
+
+> Windows에서 `curl`로 한글 질문을 보내면 UTF-8이 아닌 인코딩으로 전송돼 오류 응답이 납니다. 직접 시험할 때는 Python(`httpx`)이나 Postman을 쓰세요.
 
 ## 재현 절차
 

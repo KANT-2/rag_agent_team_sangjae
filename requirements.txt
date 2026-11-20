@@ -5,7 +5,8 @@
 fastapi==0.165.0
 uvicorn==0.54.0
 httpx==0.28.1
-pydantic==2.14.4
+pydantic==2.14.2   # 2.14.4(pydantic-core 2.50.5)는 Windows 스마트 앱 컨트롤이 DLL을 차단함
+pytest==9.2.0
 python-dotenv==1.2.4
 
 # ── 데이터 (A): 확정되면 버전 고정해서 추가 ───────────────
