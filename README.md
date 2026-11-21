@@ -5,6 +5,8 @@ Brother 프린터·복합기 10개 모델의 기술지원 질문에, 한국어 �
 - 공식 평가는 Portal Runner가 이 저장소의 서버(`POST /agent/invoke`)를 터널 주소로 호출해 진행합니다.
 - 자료에 없는 질문에는 근거 부족을 알리고 거부합니다.
 
+검색 실험과 비교할 대회 채점 코드·팀별 실험 기록은 [Upstage 경진대회 참고자료](docs/upstage-competition-references.md)에 정리했습니다.
+
 > 🚧 작성 중입니다. 각 항목은 해당 이슈가 끝날 때 채웁니다.
 
 ## 팀
