@@ -3,7 +3,8 @@
 작성 2026-11-21 · 대상 기간: 토 11/21 ~ 월 11/23 (우섭 부재) · 관련 이슈 #25
 
 우섭이 없는 동안 희주님이 **서버·터널 실행, DEV 평가, 월요일 첫 공식 제출(#4)**을 이어받기 위한 문서예요.
-위에서부터 순서대로 따라 하면 돼요.
+일정상 같이 실행해 볼 시간이 없어서, **이 문서만 보고 혼자 따라 할 수 있게** 적었어요. 위에서부터 순서대로 하면 돼요.
+모든 절차는 우섭이 11/21 이 PC에서 실제로 해 보고 확인한 그대로예요.
 
 ---
 
@@ -27,7 +28,7 @@
 | #22 저장소 세팅 | ✅ 완료 | `.gitignore`, `requirements.txt`, README |
 | #23 서버 + 터널 | ✅ 완료 | `GET /health`, `POST /agent/invoke`. Cloudflare 임시 터널로 외부 주소에서 두 경로 모두 200 확인 |
 | #24 DEV 평가기 | ✅ 완료 | `eval/run_eval.py`, `runs/`, `experiments/score_log.md` |
-| #25 인수인계 | 🟡 이 문서 | 완료 기준: 희주님과 한 번 같이 실행 (10절 체크리스트) |
+| #25 인수인계 | 🟡 이 문서 | 같이 실행할 시간이 없어 **희주님이 10절 체크리스트를 혼자 확인하면 완료** |
 | #2 형식 합의 | 🟡 마무리 중 | 여러 페이지 표 채점 규칙(`role`, `page_span`)을 5절에 반영 후 상재님이 닫음 |
 
 - **서버는 아직 임시 응답만 줘요.** `/agent/invoke`는 항상 `{"answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": true}`를 돌려줘요.
@@ -187,16 +188,33 @@ Hit@5·Answer·Evidence 점수는 #26(우섭, 화요일)에서 붙여요.
 
 ---
 
-## 10. 같이 한 번 실행하기 (#25 완료 기준)
+## 10. 혼자 확인하기 체크리스트 (#25 완료 기준)
 
-우섭과 희주님이 함께 아래를 한 번 해 보고 체크해요.
+**월요일 제출 전에** 아래를 한 번 해 보고, 다 되면 #25에 "체크리스트 완료"라고 남기고 닫아 주세요.
+막히는 단계가 있으면 9절을 먼저 보고, 그래도 안 되면 #25에 어느 단계에서 어떤 메시지가 나왔는지 남겨 주세요.
 
-- [ ] 2절 준비 완료 (`pytest` 25 passed)
-- [ ] 3절 서버 켜기 → `localhost:8000/health` 200
-- [ ] 4절 터널 켜기 → 시크릿 창(가능하면 LTE)에서 `https://…/health` 200
-- [ ] 7절 `run_eval.py`를 터널 주소로 실행 → 형식 오류 0, `score_log.md`에 한 줄 추가
-- [ ] 6절 SHA 확인 명령(`git rev-parse HEAD`)과 태그 명령 연습
-- [ ] 끝나면 서버·터널 끄기 (Ctrl+C 두 번)
+| # | 할 일 | 이렇게 나오면 성공 |
+|---|---|---|
+| 1 | 2절 준비 | `python -m pytest -q` → `25 passed` |
+| 2 | 3절 서버 켜기 | 브라우저 `http://localhost:8000/health` → `{"status":"ok"}` |
+| 3 | 4절 터널 켜기 | 터미널에 `https://…trycloudflare.com` 주소가 나옴 |
+| 4 | 외부 확인 | 시크릿 창(가능하면 휴대폰 LTE)에서 `https://…/health` → `{"status":"ok"}` |
+| 5 | 서버 로그 확인 | 서버 창에 `"GET /health HTTP/1.1" 200 OK` 줄이 찍힘 |
+| 6 | 7절 DEV 평가 | `python eval/run_eval.py --base-url https://…trycloudflare.com --mode stub --note "인수인계 확인"` → 형식 오류 0, 상태는 전부 `NO_EVIDENCE` |
+| 7 | 기록 확인 | `experiments/score_log.md` 맨 아래에 방금 실행한 줄이 추가됨 |
+| 8 | 6절 연습 | `git rev-parse HEAD` → 40자리 SHA가 나옴 (태그 push는 실제 제출 때만) |
+| 9 | 정리 | 서버 창·터널 창에서 Ctrl+C로 끄기 |
+
+6번에서 실행 기록(`runs/…jsonl`, `score_log.md` 한 줄)이 생기면 커밋해도 되고, 연습이라 지워도 돼요.
+
+**우섭이 확인해 둔 실제 결과 (11/21, 참고용)**
+
+```
+GET  https://<터널주소>/health        → 200 {"status":"ok"}
+POST https://<터널주소>/agent/invoke  → 200 {"answer":"연결 테스트용 응답입니다.","evidence":[],"abstained":true}
+GET  https://<터널주소>/health/       → 404 (리다이렉트 없음, 정상)
+python eval/run_eval.py (로컬)        → NO_EVIDENCE 2건, 형식 오류 0
+```
 
 ---
 
