@@ -10,7 +10,8 @@ pytest==9.2.0
 python-dotenv==1.2.4
 
 # ── 데이터 (A): 확정되면 버전 고정해서 추가 ───────────────
-# pdfplumber==
+pdfplumber==0.11.11      # 파서 결정 docs/parser_decision.md (#8)
+pdfminer.six==20260107
 # kiwipiepy==
 # rank-bm25==
 
