@@ -1,0 +1,10 @@
+product_code,document_id,kr_faq_registered,faq_list_url,list_scope,list_count,viewed_at,viewed_by,method,faq_ids_recorded,body_used,body_used_reason,rewrite_rules_from_list,notes
+DCP-T530DW,MAN-INKJET-CVT830,no,,,0,2026-11-22,kixxuya,,no,no,한국 사이트에 FAQ 미등록 (Portal 데이터 공지),0,
+DCP-T730DW,MAN-INKJET-CVT830,yes,,인기,109,2026-11-22,kixxuya,브라우저 수동 열람(제목 목록),no,no,FAQ 본문의 Agent 자료 사용 범위가 공지상 불명확('브라우저로 열람해 참고하는 것만 허용') → 팀 결정으로 배제,1,DCP-T830DW 목록과 거의 같음. 영문 LCD 오류 이름(Cannot Scan/Print)과 용지함 감지 표현만 추가 반영
+DCP-T830DW,MAN-INKJET-CVT830,yes,https://support.brother.com/g/b/faqlist.aspx?c=kr&lang=ko&prod=dcpt830dw_all&tabid=2,인기,112,2026-11-22,kixxuya,브라우저 수동 열람(제목 목록),no,no,FAQ 본문의 Agent 자료 사용 범위가 공지상 불명확('브라우저로 열람해 참고하는 것만 허용') → 팀 결정으로 배제,6,'*' 표시(설명서 절과 같은 내용) 17개·Linux/Windows 드라이버 항목 다수. 증상형 제목 6개 표현 반영
+DCP-T835DW,MAN-INKJET-CVT830,no,,,0,2026-11-22,kixxuya,,no,no,한국 사이트에 FAQ 미등록 (Portal 데이터 공지),0,
+MFC-T930DW,MAN-INKJET-CVT830,yes,,인기,138,2026-11-22,kixxuya,브라우저 수동 열람(제목 목록),no,no,FAQ 본문의 Agent 자료 사용 범위가 공지상 불명확('브라우저로 열람해 참고하는 것만 허용') → 팀 결정으로 배제,4,잉크젯 공통 항목 + 팩스 항목(전화선 간섭/VoIP·다이얼 톤·팩스 발송 문제·Cover is Open 등). 팩스 증상 표현 4개 반영
+HL-L2464DW,MAN-LASER-CVL2508,no,,,0,2026-11-22,kixxuya,,no,no,한국 사이트에 FAQ 미등록 (Portal 데이터 공지),0,
+DCP-L2605DW,MAN-LASER-CVL2508,no,,,0,2026-11-22,kixxuya,,no,no,한국 사이트에 FAQ 미등록 (Portal 데이터 공지),0,
+DCP-L2640DW,MAN-LASER-CVL2508,no,,,0,2026-11-22,kixxuya,,no,no,한국 사이트에 FAQ 미등록 (Portal 데이터 공지),0,
+MFC-L2805DW,MAN-LASER-CVL2508,yes,https://support.brother.com/g/b/faqlist.aspx?c=kr&ftype3=1964&lang=ko&pfs=1&prod=mfcl2805dw_as,업데이트 날짜순 전체,10,2026-11-22,kixxuya,브라우저 수동 열람(제목 목록),no,no,FAQ 본문의 Agent 자료 사용 범위가 공지상 불명확('브라우저로 열람해 참고하는 것만 허용') → 팀 결정으로 배제,2,6개는 '*'(설명서 절 제목과 같음: 드럼·토너 교체·용지 걸림 4종). 나머지 4개는 LCD 오류 이름(양면 비활성화·스캔할 수 없음·인쇄할 수 없음·문서 걸림) → 설명서 오류 표 표기와 다른 2개 반영
