@@ -160,6 +160,51 @@ def split_body(lines: list[str], target: int = TARGET_CHARS, limit: int = MAX_CH
     return pieces
 
 
+# ── 절 안의 모델별 블록 (v4) ───────────────────────────────────
+# 한 절 안에서 모델마다 절차가 다르면 설명서는 모델 목록만 있는 줄을 블록 머리로 쓴다.
+#   >> DCP-T530DW/…/DCP-T735DW        ← 블록으로 가는 링크 (버림)
+#   DCP-T530DW/…/DCP-T735DW           ← 블록 머리
+#   1. …                              ← 이 모델들만의 절차
+# 괄호로 감싼 모델 줄 '(DCP-T530DW/…)'은 그림 설명이나 한 문단짜리 조건이라 블록 머리가 아니다
+# (뒤따르는 공통 절차까지 그 모델로 좁히면 다른 모델이 절차를 잃는다).
+_MODEL_ONLY = re.compile(r"^(?:(?:DCP|MFC|HL)-[LT]\d{3,4}[A-Z]*\s*/?\s*)+$")
+_BLOCK_NAV = re.compile(r"^>>\s*\(?(?:DCP|MFC|HL)-[LT]\d{3,4}")
+
+
+def split_model_blocks(lines: list[str], current: list[str] | None = None
+                       ) -> tuple[list[tuple[list[str] | None, list[str]]], list[str] | None]:
+    """본문 줄을 (블록 모델, 줄들)로 나눈다. 모델이 None이면 절 공통 내용.
+    current: 앞 페이지에서 이어지는 블록의 모델 (페이지가 바뀌어도 블록은 이어진다).
+    반환: (블록 목록, 마지막 블록의 모델)."""
+    out: list[tuple[list[str] | None, list[str]]] = []
+    models = current
+    buf: list[str] = []
+    i = 0
+    while i < len(lines):
+        ln = lines[i].strip()
+        if _BLOCK_NAV.match(ln):
+            i += 1
+            while ln.endswith("/") and i < len(lines) and _MODEL_ONLY.match(lines[i].strip()):
+                ln = lines[i].strip()
+                i += 1
+            continue
+        if _MODEL_ONLY.match(ln):
+            head = ln
+            while head.endswith("/") and i + 1 < len(lines) and _MODEL_ONLY.match(lines[i + 1].strip()):
+                i += 1
+                head += lines[i].strip()
+            if buf:
+                out.append((models, buf))
+            models, buf = MODEL_RE.findall(head), [head]
+            i += 1
+            continue
+        buf.append(lines[i])
+        i += 1
+    if buf:
+        out.append((models, buf))
+    return out, models
+
+
 _NAV_LINE = re.compile(r"^(?:• .+|관련 정보|관련 내용:?|KOR|버전 \d+)$")
 
 
