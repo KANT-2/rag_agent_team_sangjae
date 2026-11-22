@@ -136,7 +136,7 @@ def resolve_models(doc_id: str, breadcrumb: str, title: str | None,
 
 # ── 본문 나누기 ───────────────────────────────────────────────
 
-_BREAK_RE = re.compile(r"^(?:\d{1,2}\. |• |중요$|참고$|관련 정보$|관련 내용:?$|>> )")
+_BREAK_RE = re.compile(r"^(?:\d{1,2}\. |• |■ |중요$|참고$|관련 정보$|관련 내용:?$|>> )")
 
 
 def split_body(lines: list[str], target: int = TARGET_CHARS, limit: int = MAX_CHARS) -> list[str]:
@@ -228,7 +228,91 @@ def trailing_paren_models(value: str) -> list[tuple[list[str] | None, str]]:
     return [(MODEL_RE.findall(models), val.strip()) for val, models in parts]
 
 
+# ── 본문 표 (v3) ──────────────────────────────────────────────
+# extract_text()는 여러 열 표를 줄 단위로 섞는다 ("토너 카 토너 카트리지가 … 드럼 유니트 및").
+# 열이 2개 이상인 표는 행마다 "머리글: 값"으로 펼친다.
+
+_HANGUL = re.compile(r"[가-힣]")
+ROW_MARK = "■ "
+
+
+def _kiwi():
+    from app.bm25 import _kiwi as k  # 같은 Kiwi 인스턴스 재사용
+    return k()
+
+
+def _space_at_wrap(left: str, right: str) -> bool:
+    """줄이 바뀐 자리(한글|한글)에 띄어쓰기가 있었는지 Kiwi로 판단한다.
+    바뀐 자리 앞뒤 어절만 넣어 보고, 정확히 그 자리에 공백을 넣으면 띄운다 ('꺼낸|다음' → 띄움, '카|트리지' → 붙임)."""
+    lw, rw = left.split()[-1], right.split()[0]
+    spaced = _kiwi().space(lw + rw, reset_whitespace=False)
+    return spaced.startswith(lw + " ")
+
+
+def join_cell(cell: str | None) -> str:
+    """표 칸 안의 줄바꿈을 붙인다. 한글-한글 경계는 Kiwi로 띄어쓰기 여부를 정하고, 그 밖은 띄운다."""
+    if not cell:
+        return ""
+    parts = [p.strip() for p in cell.splitlines() if p.strip()]
+    out = ""
+    for p in parts:
+        if out and _HANGUL.match(out[-1]) and _HANGUL.match(p[0]):
+            out += (" " if _space_at_wrap(out, p) else "") + p
+        elif out:
+            out += " " + p
+        else:
+            out = p
+    return out
+
+
+def is_header_row(row: list[str]) -> bool:
+    cells = [c for c in row if c]
+    return len(cells) >= 2 and all(len(c) <= 30 for c in cells)
+
+
+def table_columns(rows: list[list[str | None]]) -> int:
+    return max((sum(1 for c in r if c and c.strip()) for r in rows), default=0)
+
+
+def render_table(rows: list[list[str | None]], carry_header: list[str] | None = None,
+                 carry_prev: list[str] | None = None) -> tuple[list[str], list[str] | None, list[str] | None]:
+    """표 행들을 '■ 머리글: 값 / 머리글: 값' 줄로 펼친다.
+
+    - 첫 행이 짧은 낱말들이면 머리글. 없으면 앞 페이지에서 이어진 표의 머리글(carry_header, 열 수가 같을 때).
+    - 앞쪽 빈 칸은 위 행 값을 물려받는다 (같은 오류 메시지의 원인이 여러 행, 설정 메뉴의 레벨 계층).
+    - 앞 페이지에서 이어진 표면(carry_prev) 그 마지막 행의 값도 물려받는다 (오류 메시지 이름 등).
+    반환: (줄 목록, 이 표의 머리글, 마지막 행)."""
+    cells = [[join_cell(c) for c in r] for r in rows if any(c and c.strip() for c in r)]
+    if not cells:
+        return [], carry_header, carry_prev
+    header = None
+    prev: list[str] | None = None
+    if is_header_row(cells[0]):
+        header, cells = cells[0], cells[1:]
+        if carry_header == header:
+            prev = carry_prev  # 머리글을 반복하며 다음 페이지로 이어진 같은 표
+    elif carry_header and len(carry_header) == len(cells[0]):
+        header = carry_header
+        prev = carry_prev
+    lines: list[str] = []
+    for r in cells:
+        r = list(r)
+        if prev is not None and len(prev) == len(r):
+            first = next((i for i, c in enumerate(r) if c), len(r))
+            for i in range(min(first, len(r) - 1)):
+                r[i] = prev[i]
+        prev = r
+        if header and len(header) == len(r):
+            parts = [f"{h}: {v}" if h else v for h, v in zip(header, r) if v]
+        else:
+            parts = [v for v in r if v]
+        if parts:
+            lines.append(ROW_MARK + " / ".join(parts))
+    return lines, header, prev
+
+
 def normalize_for_search(text: str) -> str:
     """검색용 표기 정규화. 원문 의미는 바꾸지 않는다."""
     text = re.sub(r"g/m2\b", "g/m²", text)
+    text = re.sub(r"(?<![A-Za-z0-9])uu (?=[가-힣])", "→ ", text)  # 'uu 관련 정보' = PDF 화살표 기호 (v3)
     return text

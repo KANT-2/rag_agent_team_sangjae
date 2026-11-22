@@ -24,12 +24,12 @@ sys.path.insert(0, str(ROOT))
 
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
-    parse_page, resolve_models, split_body, split_groups, trailing_paren_models,
+    parse_page, render_table, resolve_models, split_body, split_groups, table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v2"
+CHUNKER_VERSION = "chunker-v3"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -38,6 +38,30 @@ _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
 def load_sources() -> dict[str, dict]:
     with (ROOT / "sources" / "sources.csv").open(encoding="utf-8", newline="") as f:
         return {r["document_id"]: r for r in csv.DictReader(f)}
+
+
+def page_text(page, carry: dict) -> str:
+    """페이지 글자. 열이 2개 이상인 표는 extract_text() 대신 행 단위 '■ 머리글: 값' 줄로 바꿔 끼운다 (v3).
+    carry["header"]: 앞 페이지에서 이어지는 표의 머리글."""
+    text = page.extract_text() or ""
+    if text.startswith("Home >"):
+        carry.clear()  # 새 절의 첫 페이지 → 앞 절 표의 머리글·행을 물려받지 않음
+    tables = [t for t in page.find_tables() if table_columns(t.extract()) >= 2]
+    if not tables:
+        return text
+    boxes = [t.bbox for t in tables]
+
+    def outside(obj):
+        x = (obj["x0"] + obj["x1"]) / 2
+        y = (obj["top"] + obj["bottom"]) / 2
+        return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
+
+    events = [(ln["top"], [ln["text"]]) for ln in page.filter(outside).extract_text_lines()]
+    for t in tables:
+        lines, carry["header"], carry["prev"] = render_table(t.extract(), carry.get("header"), carry.get("prev"))
+        events.append((t.bbox[1], lines))
+    events.sort(key=lambda e: e[0])
+    return "\n".join(line for _, ls in events for line in ls)
 
 
 def header(doc_id: str, crumb: str, models: list[str]) -> str:
@@ -209,8 +233,9 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
     spec_crumbs: dict[int, str] = {}
     adf_models: list[str] = []
     with pdfplumber.open(RAW_DIR / src["file_name"]) as pdf:
+        carry: dict = {}
         for p, page in enumerate(pdf.pages, start=1):
-            head = parse_page(page.extract_text() or "")
+            head = parse_page(page_text(page, carry))
             if head.breadcrumb:
                 models, basis = resolve_models(doc_id, head.breadcrumb, head.title, head.related_raw, ancestors)
                 if head.related_raw is not None:
