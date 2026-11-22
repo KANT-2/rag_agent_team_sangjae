@@ -160,6 +160,15 @@ def split_body(lines: list[str], target: int = TARGET_CHARS, limit: int = MAX_CH
     return pieces
 
 
+_NAV_LINE = re.compile(r"^(?:• .+|관련 정보|관련 내용:?|KOR|버전 \d+)$")
+
+
+def is_navigation(piece: str) -> bool:
+    """하위 절 링크 목록·'관련 정보' 링크만 있는 조각 (v3.1). 내용이 없어 검색 잡음만 되므로 버린다."""
+    lines = [ln.strip() for ln in piece.splitlines() if ln.strip()]
+    return bool(lines) and all(_NAV_LINE.match(ln) for ln in lines) and sum(map(len, lines)) < 600
+
+
 # ── 사양표 ────────────────────────────────────────────────────
 
 _GROUP_RE = re.compile(r"^•\s*\(?((?:(?:DCP|MFC|HL)-[LT]\d{3,4}[A-Z]*/?\s*)+)\)?\s*(.*)$")
