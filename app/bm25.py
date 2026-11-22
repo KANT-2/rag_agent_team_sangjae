@@ -1,0 +1,104 @@
+"""Kiwi 형태소 + BM25 키워드 검색 (#12).
+
+- 질문과 청크를 **같은 tokenize()**로 나눈다.
+- 제품 코드는 Kiwi에 넣기 전에 떼어 내 `mfc-l2805dw` 한 토큰으로 보존한다
+  (Kiwi는 MFC / - / L / 2805 / DW로 쪼갬).
+- 모델 필터: products가 있으면 그 모델이 applicable_models에 든 청크만, 없으면 documents, 그것도 없으면 전체.
+  필터에 맞는 청크가 없으면 다른 모델로 넓히지 않고 빈 목록을 돌려준다.
+- 점수는 전체 청크로 계산한 뒤 필터를 적용해 상위 k개를 고른다 (필터가 top-k보다 먼저).
+
+    from app.bm25 import BM25Index
+    idx = BM25Index.load()                         # index/bm25.pkl
+    idx.search("ADF 몇 장", products=["MFC-L2805DW"], k=20)
+    # [{"chunk_id": "...", "rank": 1, "score": 12.3, "stage": "bm25"}, ...]
+"""
+
+from __future__ import annotations
+
+import json
+import pickle
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from rank_bm25 import BM25Okapi
+
+from app.products import normalize
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX_PATH = ROOT / "index" / "bm25.pkl"
+TOKENIZER_VERSION = "kiwi-bm25-v1"
+
+_CODE_RE = re.compile(r"(?<![A-Z0-9])(DCP|MFC|HL)\s*-?\s*([LT])\s*-?\s*(\d{3,4})\s*(DWXL|DW)?(?![A-Z0-9])")
+_KEEP_TAGS = {"NNG", "NNP", "NNB", "NR", "SN", "SL", "SH", "XR", "VV", "VA", "MAG"}
+_STOP = {"하", "있", "되", "않", "수", "것", "등", "및"}
+
+
+@lru_cache(maxsize=1)
+def _kiwi():
+    from kiwipiepy import Kiwi
+    return Kiwi()
+
+
+def tokenize(text: str) -> list[str]:
+    norm = normalize(text)
+    codes = []
+
+    def grab(m: re.Match) -> str:
+        prefix, letter, num, suffix = m.groups()
+        codes.append(f"{prefix}-{letter}{num}{suffix or 'DW'}".lower())
+        return " "
+
+    rest = _CODE_RE.sub(grab, norm)
+    toks = [t.form.lower() for t in _kiwi().tokenize(rest) if t.tag in _KEEP_TAGS]
+    return [t for t in toks if t not in _STOP] + codes
+
+
+class BM25Index:
+    def __init__(self, ids: list[str], models: list[list[str]], docs: list[str], corpus: list[list[str]],
+                 meta: dict | None = None):
+        self.ids, self.models, self.docs = ids, models, docs
+        self.meta = meta or {}
+        self.bm25 = BM25Okapi(corpus)
+
+    @classmethod
+    def build(cls, chunks: list[dict], meta: dict | None = None) -> "BM25Index":
+        return cls(
+            [c["chunk_id"] for c in chunks],
+            [c["applicable_models"] for c in chunks],
+            [c["document_id"] for c in chunks],
+            [tokenize(c["text"]) for c in chunks],
+            meta,
+        )
+
+    def save(self, path: Path = INDEX_PATH) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("wb") as f:
+            pickle.dump(self, f)
+        path.with_suffix(".meta.json").write_text(json.dumps(self.meta, ensure_ascii=False, indent=2),
+                                                  encoding="utf-8")
+
+    @classmethod
+    def load(cls, path: Path = INDEX_PATH) -> "BM25Index":
+        with path.open("rb") as f:
+            return pickle.load(f)
+
+    def allowed(self, products: list[str] | None = None, documents: list[str] | None = None) -> list[int]:
+        if products:
+            want = set(products)
+            return [i for i, ms in enumerate(self.models) if want & set(ms)]
+        if documents:
+            want = set(documents)
+            return [i for i, d in enumerate(self.docs) if d in want]
+        return list(range(len(self.ids)))
+
+    def search(self, query: str, products: list[str] | None = None, documents: list[str] | None = None,
+               k: int = 20) -> list[dict]:
+        toks = tokenize(query)
+        if not toks:
+            return []
+        scores = self.bm25.get_scores(toks)
+        cand = [i for i in self.allowed(products, documents) if scores[i] > 0]
+        cand.sort(key=lambda i: (-scores[i], i))
+        return [{"chunk_id": self.ids[i], "rank": r, "score": round(float(scores[i]), 4), "stage": "bm25"}
+                for r, i in enumerate(cand[:k], start=1)]
