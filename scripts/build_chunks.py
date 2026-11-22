@@ -29,7 +29,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v1"
+CHUNKER_VERSION = "chunker-v2"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -148,6 +148,7 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         label = " ".join(row["label"].split())
         label_models = MODEL_RE.findall(row["label"])
         label_clean = " ".join(MODEL_RE.sub("", row["label"]).replace("(", " ").replace(")", " ").replace("/", " ").split())
+        label_clean = " ".join(w for w in label_clean.split() if not set(w) <= {"*"})  # 치수 그림 표시 제거 (v2)
         sub = " ".join(row["sub"].split())
         crumb = row["crumb"]
         base = subsection_default(doc_id, row["subsection"])
@@ -163,7 +164,10 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
             if not models:
                 continue
             value = "\n".join(t for _, t in g["lines"])
-            marks = footnote_marks("\n".join([label_clean, sub, value]))
+            if not value.strip():
+                continue  # 병합 셀 때문에 값이 빈 행 (예: 컴퓨터 요구 사항 Windows Server) (v2)
+            marks = sorted(set(footnote_marks("\n".join([label_clean, sub]))
+                               + footnote_marks(value, in_label=False)))
             notes = []
             for n in marks:
                 cands = [d for d in footdefs if d["num"] == n and d["subsection"] == row["subsection"]
@@ -189,6 +193,7 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "content_type": "spec_row",
                 "footnote_ids": [d["num"] for d in notes],
                 "footnote_pages": sorted({d["page"] for d in notes}),
+                "unresolved_footnotes": [n for n in marks if n not in {d["num"] for d in notes}],
                 "text": header(doc_id, path, models) + "\n" + body,
             })
     return out
@@ -273,8 +278,17 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "related_models_raw": c["related_models_raw"],
             "footnote_ids": c["footnote_ids"],
             "footnote_pages": c["footnote_pages"],
+            "unresolved_footnotes": c.get("unresolved_footnotes", []),
+            # 본문에 따로 적힌 적용 모델 (v2): 절 안에서 모델별로 내용이 갈리는 표시. 생성 단계 참고용
+            "mentioned_models": _mentioned(c),
         })
     return final
+
+
+def _mentioned(c: dict) -> list[str]:
+    body = c["text"].split("\n", 2)[-1]  # 머리말 두 줄(경로·적용 모델) 제외
+    found = set(MODEL_RE.findall(body))
+    return [m for m in c["applicable_models"] if m in found]
 
 
 def _printed_offset(pdf, p: int) -> int:

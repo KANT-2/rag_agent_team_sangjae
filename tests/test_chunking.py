@@ -86,6 +86,25 @@ def test_footnote_marks_ignores_values():
     assert ck.footnote_marks("2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1") == [1]
     assert ck.footnote_marks("약 920 W") == []
     assert ck.footnote_marks("25 °C에서 약 470 W") == []
+    assert ck.footnote_marks("Windows Server 2016 (Windows Server 2019) Windows Server 2022") == []  # 연도
+
+
+def test_value_footnote_marks_do_not_eat_values():
+    # v2: 값 칸의 끝 숫자는 값일 수 있음
+    assert ck.footnote_marks("ITU-T 그룹 3", in_label=False) == []
+    assert ck.footnote_marks("최대 6", in_label=False) == []
+    assert ck.footnote_marks("Windows 10", in_label=False) == []
+    assert ck.footnote_marks("복사 3: 약 16W\n전원 Off 4 5: 약 0.15W", in_label=False) == [3, 4, 5]
+    assert ck.footnote_marks("4.5cm(1.8인치) TFT 컬러 LCD 1", in_label=False) == [1]
+
+
+def test_chapter_default_uses_title_keywords():
+    # v2: 스캔 장이 아니어도 제목이 스캔만 다루면 프린터 전용 모델 제외
+    m = ck.chapter_default(LASER, "Home > 모바일/웹 연결 > AirPrint > AirPrint(macOS)를 사용하여 스캔", None)
+    assert "HL-L2464DW" not in m and len(m) == 4
+    m = ck.chapter_default(LASER, "Home > 문제 해결 > 제품이 네트워크를 통해 인쇄, 스캔 또는 PC-FAX 수신 기능을 사용할 수 없습니다", None)
+    assert m == ck.TARGETS[LASER]  # 인쇄도 다루면 전체
+    assert ck.chapter_default(LASER, "Home > 모바일/웹 연결 > PC-FAX 수신", None) == ["MFC-L2805DW", "MFC-L2885DW"]
 
 
 def test_normalize_superscript():
