@@ -24,12 +24,13 @@ sys.path.insert(0, str(ROOT))
 
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
-    is_navigation, parse_page, render_table, resolve_models, split_body, split_groups, table_columns, trailing_paren_models,
+    is_navigation, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
+    table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v3.1"
+CHUNKER_VERSION = "chunker-v4"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -231,6 +232,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
     section = None
     spec_pages: list[int] = []
     spec_crumbs: dict[int, str] = {}
+    section_no = 0
     adf_models: list[str] = []
     with pdfplumber.open(RAW_DIR / src["file_name"]) as pdf:
         carry: dict = {}
@@ -242,8 +244,10 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                     ancestors[head.breadcrumb] = models
                     if "자동 문서 공급장치(ADF)에 문서를 넣" in (head.title or ""):
                         adf_models = models
+                section_no += 1
                 section = {"crumb": head.breadcrumb, "title": head.title, "models": models,
-                           "basis": basis, "related_raw": head.related_raw}
+                           "basis": basis, "related_raw": head.related_raw,
+                           "parent_id": f"{doc_id}#sec{section_no:04d}", "block": None}
             if section is None:
                 report["skip_before_first_section"] += 1
                 continue
@@ -258,20 +262,32 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                 spec_pages.append(p)
                 spec_crumbs[p] = section["crumb"]
                 continue
-            for piece in split_body(head.body_lines):
-                if is_navigation(piece):
-                    report["skip_navigation_pieces"] += 1  # 링크 목록뿐인 조각 (v3.1)
-                    continue
-                chunks.append({
-                    "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
-                    "applicable_models": section["models"],
-                    "applicability_basis": section["basis"],
-                    "label_confidence": "high" if section["basis"] == "section_model_list" else "medium",
-                    "related_models_raw": section["related_raw"],
-                    "title": section["title"], "section_path": section["crumb"],
-                    "content_type": "text", "footnote_ids": [], "footnote_pages": [],
-                    "text": header(doc_id, section["crumb"], section["models"]) + "\n\n" + piece,
-                })
+            # 절 안의 모델별 블록 (v4): 블록 머리(모델 목록만 있는 줄) 아래는 그 모델들만의 내용
+            blocks, section["block"] = split_model_blocks(head.body_lines, section["block"])
+            for block_models, lines in blocks:
+                if block_models is None:
+                    models, basis = section["models"], section["basis"]
+                else:
+                    models = [m for m in section["models"] if m in block_models]
+                    basis = "inline_model_block"
+                    if not models:
+                        report["skip_out_of_scope_blocks"] += 1  # 범위 밖 형제 모델만의 블록
+                        continue
+                for piece in split_body(lines):
+                    if is_navigation(piece):
+                        report["skip_navigation_pieces"] += 1  # 링크 목록뿐인 조각 (v3.1)
+                        continue
+                    chunks.append({
+                        "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
+                        "applicable_models": models,
+                        "applicability_basis": basis,
+                        "label_confidence": "high" if basis in ("section_model_list", "inline_model_block") else "medium",
+                        "related_models_raw": section["related_raw"],
+                        "title": section["title"], "section_path": section["crumb"],
+                        "parent_id": section["parent_id"],
+                        "content_type": "text", "footnote_ids": [], "footnote_pages": [],
+                        "text": header(doc_id, section["crumb"], models) + "\n\n" + piece,
+                    })
         if spec_pages:
             rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs)
             for c in spec_chunks(doc_id, rows, footdefs, adf_models):
@@ -300,6 +316,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "printed_page": c["printed_page"],
             "page_span": c["page_span"],
             "section_path": c["section_path"],
+            "parent_id": c.get("parent_id"),
             "content_type": c["content_type"],
             "applicability_basis": c["applicability_basis"],
             "label_confidence": c["label_confidence"],
@@ -317,11 +334,12 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
 def link_neighbors(chunks: list[dict]) -> None:
     """같은 절의 본문 청크를 페이지 순서로 잇는다 (v3.1).
     절차가 다음 페이지로 넘어갈 때 B가 이웃 청크를 함께 읽되, 인용 페이지는 각 청크의 pdf_page를 쓰도록."""
-    by_section: dict[str, list[dict]] = defaultdict(list)
+    by_section: dict[tuple, list[dict]] = defaultdict(list)
     for c in chunks:
         c["prev_chunk_id"] = c["next_chunk_id"] = None
         if c["content_type"] == "text":
-            by_section[c["section_path"]].append(c)
+            # 같은 절이라도 모델 블록이 다르면 잇지 않는다 (다른 모델 조건이 섞이지 않게, v4)
+            by_section[(c["parent_id"], tuple(c["applicable_models"]))].append(c)
     for seq in by_section.values():
         for a, b in zip(seq, seq[1:]):
             a["next_chunk_id"], b["prev_chunk_id"] = b["chunk_id"], a["chunk_id"]

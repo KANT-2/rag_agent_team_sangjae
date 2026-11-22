@@ -139,6 +139,34 @@ def test_render_error_table_rows_with_header_and_carry():
     assert lines3 == lines2
 
 
+def test_split_model_blocks():
+    lines = [
+        ">> DCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW",
+        ">> DCP-T830DW/DCP-T835DW",
+        "공통 안내 문장",
+        "DCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/",
+        "DCP-T735DW",
+        "1. 플러그를 뽑습니다.",
+        "DCP-T830DW/DCP-T835DW",
+        "1. 화면에서 [예]를 누릅니다.",
+    ]
+    blocks, last = ck.split_model_blocks(lines)
+    assert blocks[0] == (None, ["공통 안내 문장"])  # >> 링크 줄은 버림
+    assert blocks[1][0] == ["DCP-T530DW", "DCP-T535DW", "DCP-T536DW", "DCP-T730DW", "DCP-T735DW"]  # 두 줄 머리
+    assert blocks[1][1][1:] == ["1. 플러그를 뽑습니다."]
+    assert blocks[2] == (["DCP-T830DW", "DCP-T835DW"], ["DCP-T830DW/DCP-T835DW", "1. 화면에서 [예]를 누릅니다."])
+    assert last == ["DCP-T830DW", "DCP-T835DW"]
+    # 다음 페이지: 머리 없이 이어지면 앞 블록의 모델
+    blocks2, _ = ck.split_model_blocks(["2. 계속합니다."], last)
+    assert blocks2 == [(["DCP-T830DW", "DCP-T835DW"], ["2. 계속합니다."])]
+    # 모델이 문장 안에 있는 줄은 블록 머리가 아님
+    blocks3, _ = ck.split_model_blocks(["(DCP-T830DW/MFC-T930DW) 출력 용지함 커버를 닫습니다."])
+    assert blocks3[0][0] is None
+    # 괄호 친 모델 줄은 그림 설명·한 문단 조건 → 블록 머리가 아님
+    blocks4, _ = ck.split_model_blocks(["(DCP-T530DW/DCP-T730DW)", "9. 공통 단계"])
+    assert blocks4 == [(None, ["(DCP-T530DW/DCP-T730DW)", "9. 공통 단계"])]
+
+
 def test_is_navigation():
     assert ck.is_navigation("• 표기법\n• 상표\n• 저작권 및 라이센스")
     assert ck.is_navigation("관련 정보\n• Brother 제품 청소\n관련 내용:\n• 인쇄 품질 문제")
