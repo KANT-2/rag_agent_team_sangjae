@@ -36,11 +36,17 @@ def _git_commit() -> str | None:
 
 COMMIT = _git_commit()
 
+# 공식 평가 모델 (Portal 공지 "공식 평가 모델 사용 기준", API 규격 v2).
+# 다른 모델을 보고하면 사전 테스트 FAIL. 응답 usage.model / usage.embedding_model에 이 값을 보고한다.
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+OPENAI_EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
+
 # 파이프라인 구성. 검색·생성이 연결되면 B와 함께 채운다.
 PIPELINE_CONFIG = {
     "mode": os.getenv("PIPELINE_MODE", "stub"),
     "k": 5,
-    "model": os.getenv("LLM_MODEL") or None,
+    "model": OPENAI_MODEL,
+    "embedding_model": OPENAI_EMBEDDING_MODEL,
     "prompt_version": None,
     "index_version": None,
     "price_as_of": None,

@@ -34,7 +34,11 @@ def test_invoke_connection_test_response(client, tmp_path):
     r = client.post("/agent/invoke", json={"question": "MFC-L2805DW ADF 용량은?", "request_id": "r1"})
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("application/json")
-    assert r.json() == {"answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": True}
+    assert r.json() == {
+        "answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": True,
+        "usage": {"model": "gpt-6-luna", "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
+                  "embedding_model": "text-embedding-3-small"},
+    }
     rec = read_log(tmp_path)[0]
     assert rec["request_id"] == "r1" and rec["status"] == "NO_EVIDENCE"
     assert rec["latency_ms"]["total"] >= 0
