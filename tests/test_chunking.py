@@ -1,0 +1,92 @@
+from ingest import chunking as ck
+
+LASER = "MAN-LASER-CVL2508"
+INKJET = "MAN-INKJET-CVT830"
+
+
+def test_parse_page_wrapped_related_models_and_printed_page():
+    text = "\n".join([
+        "Home > 페이지 프린트 방식 > 문서 공급 > 자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "관련 모델: DCP-L2640DW/MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/",
+        "MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW",
+        "최대 50매",
+        "45",
+    ])
+    head = ck.parse_page(text)
+    assert head.title == "자동 문서 공급장치(ADF)에 문서를 넣습니다."
+    assert head.printed_page == 45
+    assert "MFC-L2920DW" in head.related_raw and len(head.related_raw) == 8
+    assert head.body_lines == ["최대 50매"]
+
+
+def test_parse_page_joins_wrapped_breadcrumb():
+    text = "\n".join([
+        "Home > 인쇄 > 용지함에 낱장 용지 또는 Photo 2L 용",
+        "지 넣기",
+        "용지함에 낱장 용지 또는 Photo 2L 용지 넣기",
+        "본문",
+    ])
+    head = ck.parse_page(text)
+    assert head.breadcrumb == "Home > 인쇄 > 용지함에 낱장 용지 또는 Photo 2L 용지 넣기"
+    assert head.title == "용지함에 낱장 용지 또는 Photo 2L 용지 넣기"
+
+
+def test_continuation_page_has_no_breadcrumb():
+    head = ck.parse_page("이어지는 본문\n46")
+    assert head.breadcrumb is None and head.body_lines == ["이어지는 본문"] and head.printed_page == 46
+
+
+def test_resolve_models_section_list_ancestor_and_chapter_default():
+    ancestors = {}
+    models, basis = ck.resolve_models(LASER, "Home > 스캔 > A", "A", ["MFC-L2805DW", "MFC-L2880DW"], ancestors)
+    assert (models, basis) == (["MFC-L2805DW"], "section_model_list")
+    ancestors["Home > 스캔 > A"] = models
+    assert ck.resolve_models(LASER, "Home > 스캔 > A > B", "B", None, ancestors) == (["MFC-L2805DW"], "ancestor_model_list")
+    # 줄 없는 레이저 복사 절: 프린터 전용 HL-L2464DW 제외
+    models, basis = ck.resolve_models(LASER, "Home > 복사 > 양면 복사", "양면 복사", None, {})
+    assert basis == "chapter_default" and "HL-L2464DW" not in models and len(models) == 4
+    # 팩스 장은 MFC만
+    assert ck.chapter_default(INKJET, "Home > 팩스 > 팩스 보내기", None) == ["MFC-T930DW"]
+    assert ck.chapter_default(INKJET, "Home > 문제 해결 > 수신 팩스 인쇄 (팩스 기능이 있는 모델의 경우)", None) == ["MFC-T930DW"]
+    assert ck.chapter_default(INKJET, "Home > 인쇄 > 사진 인쇄", None) == ck.TARGETS[INKJET]
+
+
+def test_split_body_respects_limits_and_boundaries():
+    lines = [f"{i}. 단계 설명 " + "가" * 80 for i in range(1, 40)]
+    pieces = ck.split_body(lines, target=300, limit=500)
+    assert len(pieces) > 1
+    assert all(len(p) <= 500 for p in pieces)
+    assert all(p.split("\n")[0][0].isdigit() for p in pieces)  # 번호 절차 앞에서 끊음
+    assert "\n".join(pieces).split("\n") == lines  # 글자를 잃지 않음
+
+
+def test_split_groups_laser_and_inkjet_styles():
+    laser = "• (HL-L2464DW/DCP-L2605DW/MFC-L2800DW/\nMFC-L2805DW/MFC-L2820DW)\n25 °C에서 약 480 W\n• (DCP-L2640DW/HL-L2480DW)"
+    groups = ck.split_groups(laser)
+    assert groups[0][0] == ["HL-L2464DW", "DCP-L2605DW", "MFC-L2800DW", "MFC-L2805DW", "MFC-L2820DW"]
+    assert groups[0][1] == "25 °C에서 약 480 W"
+    assert groups[1] == (["DCP-L2640DW", "HL-L2480DW"], "")  # 값이 다음 페이지로 넘어간 그룹
+
+    inkjet = "• DCP-T830DW/DCP-T835DW\n복사 3: 약 16W\n대기 4: 약 3.0W"
+    assert ck.split_groups(inkjet) == [(["DCP-T830DW", "DCP-T835DW"], "복사 3: 약 16W\n대기 4: 약 3.0W")]
+    assert ck.split_groups("약 920 W") == [(None, "약 920 W")]
+
+
+def test_trailing_paren_models():
+    v = "피에조, 70 노즐 x 3 포함 (DCP-T530DW/DCP-T535DW/\nDCP-T536DW)\n피에조, 210 노즐 x 3 포함 (DCP-T730DW/DCP-T830DW)"
+    out = ck.trailing_paren_models(v)
+    assert out[0] == (["DCP-T530DW", "DCP-T535DW", "DCP-T536DW"], "피에조, 70 노즐 x 3 포함")
+    assert out[1][0] == ["DCP-T730DW", "DCP-T830DW"]
+
+
+def test_footnote_marks_ignores_values():
+    assert ck.footnote_marks("인쇄 2") == [2]
+    assert ck.footnote_marks("복사 3: 약 16W\n전원 Off 4 5: 약 0.15W") == [3, 4, 5]
+    assert ck.footnote_marks("2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1") == [1]
+    assert ck.footnote_marks("약 920 W") == []
+    assert ck.footnote_marks("25 °C에서 약 470 W") == []
+
+
+def test_normalize_superscript():
+    assert ck.normalize_for_search("표준 80 g/m2 용지") == "표준 80 g/m² 용지"

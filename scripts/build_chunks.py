@@ -1,0 +1,336 @@
+"""공식 PDF 2개 → chunks.jsonl (청킹 v1, #10).
+
+    python scripts/fetch_sources.py --check
+    python scripts/build_chunks.py              # 약 2분, data/chunks/chunks.jsonl
+
+청크 형식은 docs/interfaces.md 1절. 결과는 PDF에서 나온 자료라 Git에 넣지 않는다.
+같은 PDF·같은 코드면 chunk_id와 내용이 항상 같게 나온다 (끝에 해시 출력).
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import pdfplumber
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from ingest.chunking import (  # noqa: E402
+    DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
+    parse_page, resolve_models, split_body, split_groups, trailing_paren_models,
+)
+
+RAW_DIR = ROOT / "data" / "raw"
+OUT_DIR = ROOT / "data" / "chunks"
+CHUNKER_VERSION = "chunker-v1"
+DATASET_VERSION = "BROTHER10-PUBLIC-v1"
+_FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
+_SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
+
+
+def load_sources() -> dict[str, dict]:
+    with (ROOT / "sources" / "sources.csv").open(encoding="utf-8", newline="") as f:
+        return {r["document_id"]: r for r in csv.DictReader(f)}
+
+
+def header(doc_id: str, crumb: str, models: list[str]) -> str:
+    path = crumb.removeprefix("Home > ")
+    return f"[{DOC_LABEL[doc_id]}] {path}\n적용 모델: {', '.join(models)}"
+
+
+# ── 사양표 ────────────────────────────────────────────────────
+
+def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict], list[dict]]:
+    """사양 장 페이지들의 표 행과 각주 정의를 페이지 순서대로 모은다.
+    페이지를 넘어 이어지는 행(값 칸 이어짐·값 없는 마지막 그룹)은 앞 행에 합친다."""
+    rows: list[dict] = []
+    footdefs: list[dict] = []
+    subsection = None
+    for p in pages:
+        page = pdf.pages[p - 1]
+        tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
+        boxes = [t.bbox for t in tables]
+
+        def outside(obj, boxes=boxes):
+            x = (obj["x0"] + obj["x1"]) / 2
+            y = (obj["top"] + obj["bottom"]) / 2
+            return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
+
+        free_lines = page.filter(outside).extract_text_lines()
+        events = [("line", ln["top"], ln["text"].strip()) for ln in free_lines]
+        events += [("table", t.bbox[1], t) for t in tables]
+        events.sort(key=lambda e: e[1])
+        first_row_on_page = True
+        last_was_footdef = False
+        for kind, _, obj in events:
+            if kind == "line":
+                text = obj
+                if _SUBSECTION_RE.match(text) and not text.startswith(">>"):
+                    subsection = text
+                    last_was_footdef = False
+                elif m := _FOOTDEF_RE.match(text):
+                    footdefs.append({"page": p, "num": int(m.group(1)), "text": m.group(2),
+                                     "subsection": subsection})
+                    last_was_footdef = True
+                elif last_was_footdef and not text.startswith((">>", "Home >")) and not text.isdigit():
+                    footdefs[-1]["text"] += " " + text  # 여러 줄 각주
+                continue
+            last_was_footdef = False
+            prev_label = None
+            for raw in obj.extract():
+                cells = [(c or "").strip() if c is not None else None for c in raw]
+                if not any(cells):
+                    continue
+                label = cells[0]
+                value = cells[-1] or ""
+                sub = (cells[1] or "") if len(cells) >= 3 else ""
+                if first_row_on_page and rows and _continues(rows[-1], label, sub):
+                    _merge_continuation(rows[-1], value, p)
+                    first_row_on_page = False
+                    prev_label = rows[-1]["label"]
+                    continue
+                first_row_on_page = False
+                if label is None:
+                    label = prev_label or (rows[-1]["label"] if rows else "")
+                prev_label = label
+                rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
+                             "groups": _groups_with_pages(value, p), "pages": {p}})
+    return rows, footdefs
+
+
+def _continues(prev: dict, label: str | None, sub: str) -> bool:
+    if label == "":
+        return True  # 항목 칸이 빈 행 = 앞 페이지 값 칸의 이어짐
+    last_group_empty = prev["groups"] and not prev["groups"][-1]["lines"]
+    return bool(last_group_empty and sub == "")
+
+
+def _groups_with_pages(value: str, page: int) -> list[dict]:
+    groups = split_groups(value)
+    if all(g is None for g, _ in groups):
+        groups = trailing_paren_models(value)
+    return [{"models": g, "lines": [(page, ln) for ln in v.splitlines() if ln.strip()], "pages": {page}}
+            for g, v in groups]
+
+
+def _merge_continuation(row: dict, value: str, page: int) -> None:
+    row["pages"].add(page)
+    more = _groups_with_pages(value, page)
+    if more and more[0]["models"] is None:
+        row["groups"][-1]["lines"] += more[0]["lines"]
+        row["groups"][-1]["pages"].add(page)
+        more = more[1:]
+    row["groups"] += more
+
+
+def subsection_default(doc_id: str, subsection: str | None) -> list[str]:
+    """사양 하위 표의 기능 기본값: 팩스=MFC, 복사·스캐너·문서 크기=프린터 전용 제외."""
+    targets = TARGETS[doc_id]
+    s = subsection or ""
+    if s.startswith("팩스"):
+        return [m for m in targets if m.startswith("MFC-")]
+    if s.startswith(("복사", "스캐너", "스캔", "문서 크기")):
+        return [m for m in targets if m not in PRINTER_ONLY]
+    return list(targets)
+
+
+def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models: list[str]) -> list[dict]:
+    targets = TARGETS[doc_id]
+    out = []
+    for row in rows:
+        label = " ".join(row["label"].split())
+        label_models = MODEL_RE.findall(row["label"])
+        label_clean = " ".join(MODEL_RE.sub("", row["label"]).replace("(", " ").replace(")", " ").replace("/", " ").split())
+        sub = " ".join(row["sub"].split())
+        crumb = row["crumb"]
+        base = subsection_default(doc_id, row["subsection"])
+        is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
+        if is_adf and adf_models:
+            base = [m for m in base if m in adf_models]
+        for g in row["groups"]:
+            models = list(base)
+            if g["models"]:
+                models = [m for m in models if m in g["models"]]
+            if label_models:
+                models = [m for m in models if m in label_models]
+            if not models:
+                continue
+            value = "\n".join(t for _, t in g["lines"])
+            marks = footnote_marks("\n".join([label_clean, sub, value]))
+            notes = []
+            for n in marks:
+                cands = [d for d in footdefs if d["num"] == n and d["subsection"] == row["subsection"]
+                         and d["page"] >= min(row["pages"])]
+                if cands:
+                    notes.append(cands[0])
+            value_page = g["lines"][0][0] if g["lines"] else min(g["pages"])
+            span = sorted(g["pages"] | {pg for pg, _ in g["lines"]})
+            body = f"항목: {label_clean}" + (f" / {sub}" if sub else "") + f"\n값: {value}"
+            for d in notes:
+                body += f"\n각주 {d['num']}: {d['text']}"
+            confidence = "low" if ("*" in value or len(notes) < len(marks)) else "high"
+            path = crumb + (f" > {row['subsection']}" if row["subsection"] else "")
+            out.append({
+                "pdf_page": value_page,
+                "page_span": [span[0], span[-1]] if len(span) > 1 else None,
+                "applicable_models": models,
+                "applicability_basis": ("spec_row_group" if (g["models"] or label_models)
+                                        else "spec_capability_rule" if base != targets else "spec_table"),
+                "label_confidence": confidence,
+                "title": f"{row['subsection'] or '사양'} > {label_clean}" + (f" > {sub}" if sub else ""),
+                "section_path": path,
+                "content_type": "spec_row",
+                "footnote_ids": [d["num"] for d in notes],
+                "footnote_pages": sorted({d["page"] for d in notes}),
+                "text": header(doc_id, path, models) + "\n" + body,
+            })
+    return out
+
+
+# ── 문서 전체 ─────────────────────────────────────────────────
+
+def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
+    chunks: list[dict] = []
+    ancestors: dict[str, list[str]] = {}
+    section = None
+    spec_pages: list[int] = []
+    spec_crumbs: dict[int, str] = {}
+    adf_models: list[str] = []
+    with pdfplumber.open(RAW_DIR / src["file_name"]) as pdf:
+        for p, page in enumerate(pdf.pages, start=1):
+            head = parse_page(page.extract_text() or "")
+            if head.breadcrumb:
+                models, basis = resolve_models(doc_id, head.breadcrumb, head.title, head.related_raw, ancestors)
+                if head.related_raw is not None:
+                    ancestors[head.breadcrumb] = models
+                    if "자동 문서 공급장치(ADF)에 문서를 넣" in (head.title or ""):
+                        adf_models = models
+                section = {"crumb": head.breadcrumb, "title": head.title, "models": models,
+                           "basis": basis, "related_raw": head.related_raw}
+            if section is None:
+                report["skip_before_first_section"] += 1
+                continue
+            chap = chapter_of(section["crumb"])
+            if chap in SKIP_CHAPTERS:
+                report["skip_toc_pages"] += 1
+                continue
+            if not section["models"]:
+                report["skip_out_of_scope_pages"] += 1
+                continue
+            if chap == "부록" and section["crumb"].endswith("사양"):
+                spec_pages.append(p)
+                spec_crumbs[p] = section["crumb"]
+                continue
+            for piece in split_body(head.body_lines):
+                chunks.append({
+                    "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
+                    "applicable_models": section["models"],
+                    "applicability_basis": section["basis"],
+                    "label_confidence": "high" if section["basis"] == "section_model_list" else "medium",
+                    "related_models_raw": section["related_raw"],
+                    "title": section["title"], "section_path": section["crumb"],
+                    "content_type": "text", "footnote_ids": [], "footnote_pages": [],
+                    "text": header(doc_id, section["crumb"], section["models"]) + "\n\n" + piece,
+                })
+        if spec_pages:
+            rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs)
+            for c in spec_chunks(doc_id, rows, footdefs, adf_models):
+                c["printed_page"] = c["pdf_page"] - (spec_pages[0] - _printed_offset(pdf, spec_pages[0]))
+                c["related_models_raw"] = None
+                chunks.append(c)
+
+    # chunk_id: 페이지 안 순서대로 번호. 같은 입력이면 항상 같은 번호.
+    chunks.sort(key=lambda c: (c["pdf_page"], c["content_type"] != "text"))
+    per_page: Counter = Counter()
+    final = []
+    for c in chunks:
+        per_page[c["pdf_page"]] += 1
+        final.append({
+            "chunk_id": f"{doc_id}#p{c['pdf_page']:03d}#{per_page[c['pdf_page']]:02d}",
+            "document_id": doc_id,
+            "pdf_page": c["pdf_page"],
+            "applicable_models": c["applicable_models"],
+            "text": normalize_for_search(c["text"]),
+            "title": c["title"],
+            "document_type": "manual",
+            "source_url": f"{src['source_url']}#page={c['pdf_page']}",
+            "version": f"{DATASET_VERSION}+{CHUNKER_VERSION}",
+            "collected_at": src["collected_at"],
+            # ── 선택 필드 ──
+            "printed_page": c["printed_page"],
+            "page_span": c["page_span"],
+            "section_path": c["section_path"],
+            "content_type": c["content_type"],
+            "applicability_basis": c["applicability_basis"],
+            "label_confidence": c["label_confidence"],
+            "related_models_raw": c["related_models_raw"],
+            "footnote_ids": c["footnote_ids"],
+            "footnote_pages": c["footnote_pages"],
+        })
+    return final
+
+
+def _printed_offset(pdf, p: int) -> int:
+    lines = [ln.strip() for ln in (pdf.pages[p - 1].extract_text() or "").splitlines() if ln.strip()]
+    return int(lines[-1]) if lines and lines[-1].isdigit() else p
+
+
+def validate(chunks: list[dict]) -> list[str]:
+    errors = []
+    ids = [c["chunk_id"] for c in chunks]
+    if len(ids) != len(set(ids)):
+        errors.append("chunk_id 중복")
+    for c in chunks:
+        if not c["text"].strip():
+            errors.append(f"{c['chunk_id']} 빈 text")
+        if not c["applicable_models"] or not set(c["applicable_models"]) <= set(TARGETS[c["document_id"]]):
+            errors.append(f"{c['chunk_id']} applicable_models 이상: {c['applicable_models']}")
+    return errors
+
+
+def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    sources = load_sources()
+    report: Counter = Counter()
+    chunks: list[dict] = []
+    for doc_id in TARGETS:
+        chunks += build_document(doc_id, sources[doc_id], report)
+    errors = validate(chunks)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out = OUT_DIR / "chunks.jsonl"
+    with out.open("w", encoding="utf-8", newline="\n") as f:
+        for c in chunks:
+            f.write(json.dumps(c, ensure_ascii=False) + "\n")
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()
+
+    by_doc = Counter(c["document_id"] for c in chunks)
+    by_type = Counter(c["content_type"] for c in chunks)
+    by_basis = Counter(c["applicability_basis"] for c in chunks)
+    by_conf = Counter(c["label_confidence"] for c in chunks)
+    per_model = defaultdict(int)
+    for c in chunks:
+        for m in c["applicable_models"]:
+            per_model[m] += 1
+    lens = sorted(len(c["text"]) for c in chunks)
+    summary = {
+        "chunks": len(chunks), "by_document": by_doc, "by_content_type": by_type,
+        "by_applicability_basis": by_basis, "by_label_confidence": by_conf,
+        "chunks_per_model": dict(per_model), "skipped_pages": dict(report),
+        "text_chars_p50_p95_max": [lens[len(lens) // 2], lens[int(len(lens) * 0.95)], lens[-1]],
+        "sha256": digest, "version": f"{DATASET_VERSION}+{CHUNKER_VERSION}", "errors": errors,
+    }
+    (OUT_DIR / "build_report.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
