@@ -20,6 +20,22 @@ def test_spacing_and_case_insensitive():
     assert "무선 네트워크" in rewrite("WiFi 설정").added
 
 
+def test_many_sheets_is_adf_only_with_document_context():
+    # 원본·스캔 문맥이 있으면 ADF
+    assert "ADF" in rewrite("서류를 여러 장 한꺼번에 스캔하고 싶어요").added
+    # 용지가 여러 장 같이 들어가는 건 급지 문제 → ADF가 아니라 베이스 패드·다중 급지
+    r = rewrite("DCP-T830DW에 용지가 여러 장이 한꺼번에 들어가요")
+    assert "ADF" not in r.added and {"베이스 패드", "다중 급지"} <= set(r.added)
+
+
+def test_faq_view_phrases():
+    assert "기본 암호" in rewrite("웹 관리 기본 비밀번호가 뭐예요?").added
+    assert "인쇄 작업 취소" in rewrite("인쇄 대기열에 걸린 거 지우고 싶어요").added
+    assert "프린트 헤드" in rewrite("파란색이 빈 상태로 나와요").added
+    assert rewrite("광택 용지에 인쇄하고 싶어요").added == []  # 급지 문맥이 없으면 안 붙임
+    assert "광택지" in rewrite("광택 용지가 안 들어가요").added
+
+
 def test_no_rule_means_no_change():
     r = rewrite("MFC-L2805DW의 피크 소비 전력은 얼마입니까?")
     assert r.added == [] and r.query == r.original and r.log() is None
