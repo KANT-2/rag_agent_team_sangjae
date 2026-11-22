@@ -86,6 +86,101 @@ SCHEDULE = [
 ]
 
 
+# A/B/C 검색 비교 (발제 필수). BM25 행은 계산, 나머지는 결과가 나오면 숫자를 채운다.
+RETRIEVAL = [
+    # (방식, 담당, 이슈, 연습 Hit@5, 확인용 Hit@5, 메모)
+    ("A Vector (text-embedding-3-small)", "상재", "#17", None, None, ""),
+    ("B Hybrid (BM25 + Vector, RRF)", "상재", "#18", None, None, "첫 운영 후보"),
+    ("C Re-rank", "상재", "#19", None, None, "공식 모델 범위 안에서"),
+]
+
+
+def gold_rows(path: str) -> list[dict]:
+    return [r for r in (json.loads(l) for l in (ROOT / path).open(encoding="utf-8") if l.strip())
+            if r["type"] == "answerable"]
+
+
+def chunk_quality_rows(chunks: list[dict]) -> list[dict]:
+    return [{
+        "chunk_id": c["chunk_id"],
+        "manual": "잉크젯" if c["document_id"] == "MAN-INKJET-CVT830" else "흑백 레이저",
+        "pdf_page": c["pdf_page"],
+        "title": c["title"],
+        "basis": BASIS_KO.get(c["applicability_basis"], c["applicability_basis"]),
+        "content_type": c.get("content_type", ""),
+        "chars": len(c["quote_text"]),
+        "models": len(c["applicable_models"]),
+        "unresolved_footnotes": len(c.get("unresolved_footnotes") or []),
+    } for c in chunks]
+
+
+def miss_rows(chunks: list[dict]) -> list[dict]:
+    from app.bm25 import BM25Index
+    from app.products import extract_products
+    from app.rewrite import rewrite
+    from eval.compare_chunk_versions import first_hit
+
+    idx = BM25Index.build(chunks)
+    meta = {c["chunk_id"]: c for c in chunks}
+    out = []
+    for set_name, path in (("연습", "eval/practice_gold.jsonl"), ("확인용", "eval/holdout_gold.jsonl")):
+        for r in gold_rows(path):
+            q = rewrite(r["question"]).query
+            m = extract_products(r["question"])
+            hits = idx.search(q, products=m.products or None, k=20)
+            rank = first_hit(hits, meta, r["gold"])
+            if rank and rank <= 5:
+                continue
+            gold = [g for g in r["gold"] if g.get("role", "value") == "value"]
+            gold_txt = ", ".join(f"{g['document_id'].split('-')[1]} p{g['pdf_page']}" for g in gold)
+            for h in hits[:5]:
+                c = meta[h["chunk_id"]]
+                lo, hi = c.get("page_span") or [c["pdf_page"], c["pdf_page"]]
+                out.append({"key": f"{r['question_id']}-{h['rank']}", "qid": r["question_id"], "set": set_name, "question": r["question"],
+                            "rewritten": q, "gold": gold_txt, "first_rank": rank,
+                            "rank": h["rank"], "chunk_id": c["chunk_id"], "pdf_page": c["pdf_page"],
+                            "title": c["title"], "basis": BASIS_KO.get(c["applicability_basis"], c["applicability_basis"]),
+                            "same_page": "정답 페이지" if any(g["document_id"] == c["document_id"] and lo <= g["pdf_page"] <= hi
+                                                         for g in gold) else ""})
+    return out
+
+
+def retrieval_rows(chunks: list[dict]) -> list[dict]:
+    p = evaluate(chunks, gold_rows("eval/practice_gold.jsonl"), use_rewrite=True)
+    h = evaluate(chunks, gold_rows("eval/holdout_gold.jsonl"), use_rewrite=True)
+    rows = [{"method": "BM25 + 리라이트 (현재 기준선)", "owner": "희주", "issue": "#15",
+             "practice_hit5": round(p["hit5"], 2), "holdout_hit5": round(h["hit5"], 2),
+             "status": "완료", "note": "Kiwi BM25, 모델 필터"}]
+    for name, owner, issue, ph, hh, note in RETRIEVAL:
+        rows.append({"method": name, "owner": owner, "issue": issue, "practice_hit5": ph, "holdout_hit5": hh,
+                     "status": "완료" if hh is not None else "대기", "note": note})
+    return rows
+
+
+def eval_run_rows() -> list[dict]:
+    rows = []
+    for f in sorted((ROOT / "runs").glob("*.jsonl")):
+        recs = [json.loads(l) for l in f.open(encoding="utf-8") if l.strip()]
+        if not recs:
+            continue
+        done = [r["latency_ms"]["total"] for r in recs if r["response"] is not None and r["error"] is None]
+        toks = [((r["response"] or {}).get("usage") or {}).get("total_tokens") for r in recs]
+        toks = [t for t in toks if isinstance(t, int)]
+        st = [r["status"] for r in recs]
+        pct = lambda v, q: sorted(v)[max(0, -(-q * len(v) // 100) - 1)] if v else None  # nearest-rank
+        rows.append({
+            "run_id": f.stem, "mode": recs[0]["config"].get("mode", ""),
+            "questions": recs[0]["config"].get("questions", ""),
+            "commit": (recs[0].get("commit") or "")[:7], "n": len(recs),
+            "ok": st.count("OK"), "abstained": st.count("NO_EVIDENCE"),
+            "failed": len(st) - st.count("OK") - st.count("NO_EVIDENCE"),
+            "format_errors": sum(1 for r in recs if (r["error"] or {}).get("stage") == "response_format"),
+            "p50_ms": pct(done, 50), "p95_ms": pct(done, 95),
+            "avg_tokens": round(sum(toks) / len(toks)) if toks else None,
+        })
+    return rows
+
+
 def write(name: str, rows: list[dict], extra_meta: list[dict] | None = None) -> None:
     meta = [{"label": "만든 시각", "value": NOW},
             {"label": "make_dashboard_data.py", "value": CODE, "type": "code", "lang": "python"}]
@@ -146,6 +241,12 @@ def main() -> int:
           + [{"area": "일정", "task": f"{d} {s}", "when": d, "owner": "팀", "status": "예정", "how": n, "why": "Portal 공지"}
              for d, s, n in SCHEDULE],
           [{"label": "출처", "value": "팀 계획·Portal 공지를 희주가 정리"}])
+    write("chunk_quality", chunk_quality_rows(chunks),
+          [{"label": "입력", "value": f"chunks.jsonl ({report['version']})"},
+           {"label": "글자 수", "value": "quote_text 길이 (검색용 머리말 제외)"}])
+    write("misses", miss_rows(chunks), [{"label": "판정", "value": "리라이트 후 상위 5위 안에 정답 페이지가 없는 질문의 상위 5개 결과"}])
+    write("retrieval", retrieval_rows(chunks), [{"label": "출처", "value": "BM25는 이 스크립트가 계산, 나머지는 팀원 결과를 받아 RETRIEVAL에 적음"}])
+    write("eval_runs", eval_run_rows(), [{"label": "입력", "value": "runs/*.jsonl (eval/run_eval.py 실행 로그)"}])
     print("wrote", sorted(p.name for p in OUT.glob("*.json")))
     return 0
 
