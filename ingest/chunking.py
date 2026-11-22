@@ -99,13 +99,23 @@ def chapter_of(breadcrumb: str) -> str:
 
 
 def chapter_default(doc_id: str, breadcrumb: str, title: str | None) -> list[str]:
+    """'관련 모델:' 줄이 없는 절의 기본값. 장(chapter)과 절 제목의 기능 키워드로 정한다 (v2)."""
     targets = TARGETS[doc_id]
+    mfc = [m for m in targets if m.startswith("MFC-")]
+    scanners = [m for m in targets if m not in PRINTER_ONLY]
     chap = chapter_of(breadcrumb)
     text = f"{breadcrumb} {title or ''}"
     if chap == "팩스" or "팩스 기능이 있는 모델" in text:
-        return [m for m in targets if m.startswith("MFC-")]
+        return mfc
     if chap in {"복사", "스캔"}:
-        return [m for m in targets if m not in PRINTER_ONLY]
+        return scanners
+    # 다른 장에 있어도 제목이 인쇄 없이 스캔·복사·팩스만 다루면 그 기능이 있는 모델만 (v2)
+    t = title or breadcrumb.split(" > ")[-1]
+    if "인쇄" not in t:
+        if re.search(r"팩스|PC-FAX", t) and not re.search(r"스캔|복사", t):
+            return mfc
+        if re.search(r"스캔|복사|ADF|자동 문서 공급", t):
+            return scanners
     return list(targets)
 
 
@@ -153,15 +163,32 @@ def split_body(lines: list[str], target: int = TARGET_CHARS, limit: int = MAX_CH
 # ── 사양표 ────────────────────────────────────────────────────
 
 _GROUP_RE = re.compile(r"^•\s*\(?((?:(?:DCP|MFC|HL)-[LT]\d{3,4}[A-Z]*/?\s*)+)\)?\s*(.*)$")
-_FOOTMARK_RE = re.compile(r"(?<=[^\s\d/(-])\s((?:\d{1,2}\s?)+)(?=:|$)")
+# 각주 번호는 한두 자리 숫자가 공백으로 떨어져 있다 ('4 5'). '2022' 같은 연도는 각주가 아님 (v2).
+_FOOTMARK_RE = re.compile(r"(?<=[^\s\d/(-])\s(\d{1,2}(?:\s\d{1,2})*)(?=:|$)")
 
 
-def footnote_marks(s: str) -> list[int]:
-    """'인쇄 2', '복사 3: 약 16W', '전원 Off 4 5: 약 0.15W', 'LCD 1' 같은 꼬리 각주 번호."""
+_VALUE_MARK_RE = re.compile(r"(\S+)\s(\d{1,2}(?:\s\d{1,2})*)(:|$)")
+_NOT_MARK_BEFORE = {"WINDOWS", "SERVER", "MACOS", "MAC", "OS", "IOS", "ANDROID", "GROUP", "ITU-T",
+                    "VER.", "VERSION", "EDITION", "X"}
+
+
+def footnote_marks(s: str, in_label: bool = True) -> list[int]:
+    """꼬리 각주 번호. 항목명('인쇄 2', '소비 전력 2')은 끝 숫자를 모두 각주로 본다.
+
+    값 칸(in_label=False)은 값 자체의 숫자('ITU-T 그룹 3', '최대 6', 'Windows 10')와 헷갈리므로
+    '복사 3: …'처럼 콜론 앞이거나 'LCD 1'처럼 영문 낱말 바로 뒤일 때만 각주로 본다 (v2)."""
     marks: list[int] = []
     for ln in s.splitlines():
-        for m in _FOOTMARK_RE.finditer(ln.strip()):
-            marks += [int(x) for x in m.group(1).split()]
+        ln = ln.strip()
+        if in_label:
+            for m in _FOOTMARK_RE.finditer(ln):
+                marks += [int(x) for x in m.group(1).split()]
+            continue
+        for m in _VALUE_MARK_RE.finditer(ln):
+            before, nums, colon = m.group(1), m.group(2), m.group(3)
+            latin = re.fullmatch(r"[A-Za-z][A-Za-z.\-]*", before) and before.upper() not in _NOT_MARK_BEFORE
+            if colon or latin:
+                marks += [int(x) for x in nums.split()]
     return sorted(set(marks))
 
 
