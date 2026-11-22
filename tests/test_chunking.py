@@ -139,6 +139,14 @@ def test_render_error_table_rows_with_header_and_carry():
     assert lines3 == lines2
 
 
+def test_is_navigation():
+    assert ck.is_navigation("• 표기법\n• 상표\n• 저작권 및 라이센스")
+    assert ck.is_navigation("관련 정보\n• Brother 제품 청소\n관련 내용:\n• 인쇄 품질 문제")
+    assert ck.is_navigation("KOR\n버전 0")
+    assert not ck.is_navigation("3. 양손으로 스캐너 커버를 천천히 닫습니다.\n관련 정보\n• 제품 소개")
+    assert not ck.is_navigation("• ADF는 다음 페이지를 담을 수 있고 각각 낱장으로 공급합니다.\n최대 50매")
+
+
 def test_render_table_without_header():
     lines, header, _ = ck.render_table([["경고", "경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]])
     assert header is None and lines == ["■ 경고 / 경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]

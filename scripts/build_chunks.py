@@ -24,12 +24,12 @@ sys.path.insert(0, str(ROOT))
 
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
-    parse_page, render_table, resolve_models, split_body, split_groups, table_columns, trailing_paren_models,
+    is_navigation, parse_page, render_table, resolve_models, split_body, split_groups, table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v3"
+CHUNKER_VERSION = "chunker-v3.1"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -259,6 +259,9 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                 spec_crumbs[p] = section["crumb"]
                 continue
             for piece in split_body(head.body_lines):
+                if is_navigation(piece):
+                    report["skip_navigation_pieces"] += 1  # 링크 목록뿐인 조각 (v3.1)
+                    continue
                 chunks.append({
                     "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
                     "applicable_models": section["models"],
@@ -307,7 +310,21 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             # 본문에 따로 적힌 적용 모델 (v2): 절 안에서 모델별로 내용이 갈리는 표시. 생성 단계 참고용
             "mentioned_models": _mentioned(c),
         })
+    link_neighbors(final)
     return final
+
+
+def link_neighbors(chunks: list[dict]) -> None:
+    """같은 절의 본문 청크를 페이지 순서로 잇는다 (v3.1).
+    절차가 다음 페이지로 넘어갈 때 B가 이웃 청크를 함께 읽되, 인용 페이지는 각 청크의 pdf_page를 쓰도록."""
+    by_section: dict[str, list[dict]] = defaultdict(list)
+    for c in chunks:
+        c["prev_chunk_id"] = c["next_chunk_id"] = None
+        if c["content_type"] == "text":
+            by_section[c["section_path"]].append(c)
+    for seq in by_section.values():
+        for a, b in zip(seq, seq[1:]):
+            a["next_chunk_id"], b["prev_chunk_id"] = b["chunk_id"], a["chunk_id"]
 
 
 def _mentioned(c: dict) -> list[str]:
