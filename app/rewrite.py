@@ -55,6 +55,9 @@ def rewrite(question: str) -> Rewrite:
         hits = [w for w in rule["when"] if _squash(w) in q]
         if not hits:
             continue
+        # "with"가 있으면 그 문맥 낱말도 하나 이상 있어야 한다 ('여러 장' + '원본/스캔' → ADF)
+        if rule.get("with") and not any(_squash(w) in q for w in rule["with"]):
+            continue
         out.matched += hits
         for term in rule["add"]:
             if term not in out.added and _squash(term) not in q:
