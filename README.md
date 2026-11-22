@@ -93,7 +93,23 @@ ngrok http 8000
 
 공식 URL로 PDF 받기 → SHA-256 확인 → `build_chunks` → `build_index` → 서버 실행 → `run_eval`
 
-세부 명령은 각 단계가 구현되면 채웁니다 (#30).
+데이터 단계(A)는 아래 명령으로 누구나 같은 결과를 만들 수 있어요. 같은 PDF·같은 커밋이면 `chunks.jsonl`의 sha256이 항상 같아요.
+
+```bash
+python scripts/fetch_sources.py        # PDF 2개 받기 + SHA-256 OK 2줄
+python scripts/build_chunks.py         # data/chunks/chunks.jsonl (+ build_report.json, sha256 출력)
+python scripts/build_bm25.py           # index/bm25.pkl
+python eval/compare_rewrite.py         # 리라이트 전후 BM25 Hit@5 (연습 질문셋)
+```
+
+검색·생성·서버 단계의 세부 명령은 각 단계가 구현되면 채웁니다 (#30).
+
+## 인용 기준 (페이지)
+
+- 응답의 `evidence.pdf_page`는 **PDF 파일 기준 1부터 세는 페이지**예요 (공식 규격). 설명서에 인쇄된 쪽번호가 아니에요.
+- 두 설명서 모두 차이가 일정해요: 잉크젯 `pdf_page = 인쇄 쪽 + 6`, 레이저 `pdf_page = 인쇄 쪽 + 7` (예: 레이저 ADF 절 = pdf 52 / 인쇄 45). 청크의 `printed_page`는 화면 표시용이에요.
+- 인용 페이지는 LLM이 쓰지 않고 **청크 메타데이터에서** 붙여요 (`app/citations.py`). 근거가 두 페이지에 걸친 표 행은 값이 있는 페이지가 `pdf_page`, 범위는 `page_span`.
+- 화면·답변에 원문을 보여 줄 때는 검색용 머리말이 없는 `quote_text`를 써요.
 
 ## 저장소에 올리지 않는 것
 

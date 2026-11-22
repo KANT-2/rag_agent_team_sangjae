@@ -24,13 +24,13 @@ sys.path.insert(0, str(ROOT))
 
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
-    is_navigation, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
+    is_header_row, is_navigation, join_cell, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
     table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4"
+CHUNKER_VERSION = "chunker-v4.1"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -41,12 +41,14 @@ def load_sources() -> dict[str, dict]:
         return {r["document_id"]: r for r in csv.DictReader(f)}
 
 
-def page_text(page, carry: dict) -> str:
+def page_text(page, carry: dict, p: int = 0) -> str:
     """페이지 글자. 열이 2개 이상인 표는 extract_text() 대신 행 단위 '■ 머리글: 값' 줄로 바꿔 끼운다 (v3).
-    carry["header"]: 앞 페이지에서 이어지는 표의 머리글."""
+    carry["header"]: 앞 페이지에서 이어지는 표의 머리글.
+    carry["line_table"]: 이 페이지에서 표 행 줄 → 표 ID (청크의 table_ids용, v4.1)."""
     text = page.extract_text() or ""
     if text.startswith("Home >"):
         carry.clear()  # 새 절의 첫 페이지 → 앞 절 표의 머리글·행을 물려받지 않음
+    carry["line_table"] = {}
     tables = [t for t in page.find_tables() if table_columns(t.extract()) >= 2]
     if not tables:
         return text
@@ -58,8 +60,17 @@ def page_text(page, carry: dict) -> str:
         return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
 
     events = [(ln["top"], [ln["text"]]) for ln in page.filter(outside).extract_text_lines()]
-    for t in tables:
-        lines, carry["header"], carry["prev"] = render_table(t.extract(), carry.get("header"), carry.get("prev"))
+    for k, t in enumerate(sorted(tables, key=lambda t: t.bbox[1]), start=1):
+        raw = t.extract()
+        first = next(([join_cell(c) for c in r] for r in raw if any(c and c.strip() for c in r)), [])
+        prev_header = carry.get("header")
+        continued = bool(prev_header) and bool(first) and (
+            first == prev_header or (not is_header_row(first) and len(first) == len(prev_header)))
+        table_id = carry["table_id"] if continued and carry.get("table_id") else f"p{p:03d}#t{k}"
+        carry["table_id"] = table_id
+        lines, carry["header"], carry["prev"] = render_table(raw, prev_header, carry.get("prev"))
+        for ln in lines:
+            carry["line_table"][ln] = table_id
         events.append((t.bbox[1], lines))
     events.sort(key=lambda e: e[0])
     return "\n".join(line for _, ls in events for line in ls)
@@ -220,6 +231,8 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "footnote_pages": sorted({d["page"] for d in notes}),
                 "unresolved_footnotes": [n for n in marks if n not in {d["num"] for d in notes}],
                 "text": header(doc_id, path, models) + "\n" + body,
+                "quote_text": body,
+                "table_ids": [f"{doc_id}#spec:{row['subsection'] or '사양'}"],
             })
     return out
 
@@ -237,7 +250,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
     with pdfplumber.open(RAW_DIR / src["file_name"]) as pdf:
         carry: dict = {}
         for p, page in enumerate(pdf.pages, start=1):
-            head = parse_page(page_text(page, carry))
+            head = parse_page(page_text(page, carry, p))
             if head.breadcrumb:
                 models, basis = resolve_models(doc_id, head.breadcrumb, head.title, head.related_raw, ancestors)
                 if head.related_raw is not None:
@@ -287,6 +300,9 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                         "parent_id": section["parent_id"],
                         "content_type": "text", "footnote_ids": [], "footnote_pages": [],
                         "text": header(doc_id, section["crumb"], models) + "\n\n" + piece,
+                        "quote_text": piece,
+                        "table_ids": sorted({f"{doc_id}#{carry['line_table'][ln]}"
+                                             for ln in piece.splitlines() if ln in carry.get("line_table", {})}),
                     })
         if spec_pages:
             rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs)
@@ -313,6 +329,9 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "version": f"{DATASET_VERSION}+{CHUNKER_VERSION}",
             "collected_at": src["collected_at"],
             # ── 선택 필드 ──
+            "file_sha256": src["sha256"],
+            "quote_text": normalize_for_search(c["quote_text"]),  # 머리말 없는 원문 (인용·화면 표시용, v4.1)
+            "table_ids": c["table_ids"],
             "printed_page": c["printed_page"],
             "page_span": c["page_span"],
             "section_path": c["section_path"],
