@@ -109,3 +109,37 @@ def test_chapter_default_uses_title_keywords():
 
 def test_normalize_superscript():
     assert ck.normalize_for_search("표준 80 g/m2 용지") == "표준 80 g/m² 용지"
+    assert ck.normalize_for_search("uu 관련 정보: 토너 교체") == "→ 관련 정보: 토너 교체"
+
+
+# ── v3: 본문 표 ──
+
+def test_join_cell_rejoins_wrapped_korean():
+    assert ck.join_cell("토너 카\n트리지를 다시 장착.") == "토너 카트리지를 다시 장착."  # 단어 중간
+    assert ck.join_cell("토너 카트리지를 꺼낸\n다음 드럼") == "토너 카트리지를 꺼낸 다음 드럼"  # 단어 경계
+    assert ck.join_cell("Brother 고객 서비스\n또는 지역") == "Brother 고객 서비스 또는 지역"
+    assert ck.join_cell(None) == ""
+
+
+def test_render_error_table_rows_with_header_and_carry():
+    rows = [
+        ["오류 메시지", "원인", "조치"],
+        ["[크기 오류 DX]", "드라이버 설정 용지 크기가\n양면에 맞지 않음", "중지/나가기를 누릅니다."],
+        ["", "용지함 용지 크기가 맞지 않음", "올바른 용지를 넣습니다."],  # 같은 오류의 두 번째 원인
+    ]
+    lines, header, last = ck.render_table(rows)
+    assert header == ["오류 메시지", "원인", "조치"]
+    assert lines[0] == "■ 오류 메시지: [크기 오류 DX] / 원인: 드라이버 설정 용지 크기가 양면에 맞지 않음 / 조치: 중지/나가기를 누릅니다."
+    assert lines[1].startswith("■ 오류 메시지: [크기 오류 DX] / 원인: 용지함")  # 앞 칸 물려받음
+    # 다음 페이지로 이어진 표: 머리글 없이 시작, 첫 칸이 비어 있음 → 앞 페이지 머리글·행을 물려받음
+    lines2, _, _ = ck.render_table([["", "", "잉크가 낮아도 스캔할 수 있습니다."]], header, last)
+    assert lines2 == ["■ 오류 메시지: [크기 오류 DX] / 원인: 용지함 용지 크기가 맞지 않음 / 조치: 잉크가 낮아도 스캔할 수 있습니다."]
+    # 머리글을 반복하며 이어진 경우도 같음
+    lines3, _, _ = ck.render_table([["오류 메시지", "원인", "조치"], ["", "", "잉크가 낮아도 스캔할 수 있습니다."]], header, last)
+    assert lines3 == lines2
+
+
+def test_render_table_without_header():
+    lines, header, _ = ck.render_table([["경고", "경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]])
+    assert header is None and lines == ["■ 경고 / 경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]
+    assert ck.table_columns([["a", None], [None, None]]) == 1
