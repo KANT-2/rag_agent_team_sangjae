@@ -93,6 +93,21 @@
 
 서버는 Runner의 60초 제한 안에 응답을 보낼 수 있도록 내부 마감 시간(예: 요청 시작 후 50초)을 둔다. 이 시간이 지나면 HTTP 200으로 처리 시간 초과 안내와 빈 `evidence`, `abstained: true`, 빈 `retrieved_chunk_ids`를 반환하고, 실행 로그에는 `status: TIMEOUT`을 남겨 실패로 집계한다.
 
+### usage (API 규격 v2, #41)
+
+서버(`app/main.py`)가 **모든 응답**(정상·거부·오류·시간 초과)에 `usage`를 붙인다. 11/24 09:00부터 없으면 사전 테스트 FAIL이다.
+
+```json
+"usage": {"model": "gpt-6-luna", "input_tokens": 1500, "output_tokens": 230, "total_tokens": 1730,
+          "embedding_model": "text-embedding-3-small"}
+```
+
+- B는 `generate()`의 `calls`에 이번 요청의 **실제 LLM 호출마다** `{"model", "kind", "input_tokens", "output_tokens"}`를 넣는다. 값은 OpenAI 응답의 `usage`를 그대로 쓴다(추정 금지). 서버가 리라이트·생성·LLM 재정렬 호출을 모두 합산하고, `kind: "embedding"` 호출은 합산에서 뺀다.
+- `response`에 `usage`를 직접 넣어도 된다. 서버는 `total_tokens`만 다시 계산한다.
+- 생성 중 예외가 나면 그 전까지 부른 호출을 예외의 `.calls` 속성으로 넘긴다. 서버가 그 토큰을 거부 응답의 `usage`에 넣는다.
+- LLM을 부르지 않은 응답(임시 응답, 요청 오류, 캐시 적중)은 토큰 0이다.
+- 모델 이름은 `.env`의 `OPENAI_MODEL`, `OPENAI_EMBEDDING_MODEL`(기본값이 공식 모델). 공식 모델이 아니면 서버 로그에 경고를 남긴다.
+
 ## 4. B·C → 평가 · 실행 로그
 
 | 파일 | 한 줄의 단위와 필드 |

@@ -53,7 +53,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 | 경로 | 응답 |
 |---|---|
 | `GET /health` | `200 {"status":"ok"}` — LLM·DB를 호출하지 않음 |
-| `POST /agent/invoke` `{"question", "request_id"}` | `200 {"answer", "evidence", "abstained", ...}` — 형식은 `docs/interfaces.md` 3절 |
+| `POST /agent/invoke` `{"question", "request_id"}` | `200 {"answer", "evidence", "abstained", "retrieved_chunk_ids", "usage"}` — 형식은 `docs/interfaces.md` 3절. `usage`는 모든 응답에 붙음 (#41) |
 
 - 어떤 실패(잘못된 요청, 검색·생성 오류)에도 **HTTP 200 + 거부 형식**으로 응답하고, 원인은 실행 로그에만 남깁니다.
 - 내부 마감 `DEADLINE_S`(기본 50초)를 넘기면 거부 응답을 보내고 로그에 `TIMEOUT`으로 남깁니다. Runner의 60초 제한보다 먼저 끊기 위해서입니다.

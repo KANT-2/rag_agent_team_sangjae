@@ -32,6 +32,51 @@ def refusal(answer_text: str) -> dict:
     return {"answer": answer_text, "evidence": [], "abstained": True, "retrieved_chunk_ids": []}
 
 
+def _nonneg_int(v) -> int | None:
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int) and v >= 0:
+        return v
+    return None
+
+
+def build_usage(response: dict, calls: list) -> tuple[dict, list[str]]:
+    """API 규격 v2 usage를 만든다 (#41). 모든 응답(거부·오류 포함)에 붙인다.
+
+    - 파이프라인이 response["usage"]를 주면 그 토큰 값을 쓰고 total만 다시 계산한다.
+    - 없으면 calls(이번 요청의 실제 LLM 호출 기록)의 input/output 토큰을 합산한다.
+    - LLM을 한 번도 부르지 않았으면(임시 응답, 요청 오류, 캐시 적중) 토큰은 0.
+    토큰은 실제 API usage 값만 쓴다. 이 함수는 추정하지 않는다.
+    """
+    warnings: list[str] = []
+    given = response.get("usage") if isinstance(response.get("usage"), dict) else None
+    gen_calls = [c for c in (calls or []) if isinstance(c, dict) and c.get("kind", "generation") != "embedding"]
+    if given is not None:
+        tin, tout = _nonneg_int(given.get("input_tokens")), _nonneg_int(given.get("output_tokens"))
+        if tin is None or tout is None:
+            warnings.append(f"파이프라인 usage 토큰 형식 오류: {given}")
+            tin, tout = tin or 0, tout or 0
+        model = given.get("model") or config.OPENAI_MODEL
+        emb = given.get("embedding_model") or config.OPENAI_EMBEDDING_MODEL
+    else:
+        tin = tout = 0
+        for c in gen_calls:
+            ci, co = _nonneg_int(c.get("input_tokens")), _nonneg_int(c.get("output_tokens"))
+            if ci is None or co is None:
+                warnings.append(f"calls 토큰 형식 오류: {c}")
+            tin += ci or 0
+            tout += co or 0
+        model = next((c["model"] for c in gen_calls if c.get("model")), config.OPENAI_MODEL)
+        emb = config.OPENAI_EMBEDDING_MODEL
+    if model != config.OPENAI_MODEL:
+        warnings.append(f"공식 생성 모델이 아님: {model}")
+    if emb != config.OPENAI_EMBEDDING_MODEL:
+        warnings.append(f"공식 임베딩 모델이 아님: {emb}")
+    usage = {"model": model, "input_tokens": tin, "output_tokens": tout, "total_tokens": tin + tout,
+             "embedding_model": emb}
+    return usage, warnings
+
+
 def fit_response(resp: dict) -> dict:
     """공식 규격에 맞게 정리한다: answer는 빈 문자열 금지, evidence 최대 5개,
     retrieved_chunk_ids 최대 20개, 본문 64KB 이하."""
@@ -104,18 +149,26 @@ async def invoke(request: Request) -> JSONResponse:
             error = result.get("error")
             stage_latency = result.get("latency_ms") or {}
         except asyncio.TimeoutError:
+            # 마감 전에 이미 부른 LLM 토큰은 알 수 없다 (스레드가 아직 돌고 있음) → 로그에 남긴다.
             status = "TIMEOUT"
             error = {"stage": "deadline", "type": "TimeoutError", "message": f">{config.DEADLINE_S}s"}
             response = refusal(TIMEOUT_ANSWER)
         except pipeline.RetrievalError as e:
             status = "RETRIEVAL_ERROR"
             error = {"stage": "retrieval", "type": type(e).__name__, "message": str(e)[:300]}
+            calls = getattr(e, "calls", None) or []
             response = refusal(ERROR_ANSWER)
         except Exception as e:  # 생성 단계 및 예상하지 못한 오류
             status = "GENERATION_ERROR"
             error = {"stage": "generation", "type": type(e).__name__, "message": str(e)[:300]}
+            # 실패 전까지 실제로 부른 LLM 호출이 있으면 예외의 .calls로 넘겨받아 합산한다.
+            calls = getattr(e, "calls", None) or []
             response = refusal(ERROR_ANSWER)
 
+    usage, usage_warnings = build_usage(response, calls)
+    response = {**response, "usage": usage}
+    for w in usage_warnings:
+        log.warning("usage %s", w)
     response = fit_response(response)
     total_ms = round((time.perf_counter() - started) * 1000, 1)
 
@@ -139,5 +192,6 @@ async def invoke(request: Request) -> JSONResponse:
         "error": error,
         "cache_hit": None,
         "rewrite": None,
+        "usage_warnings": usage_warnings or None,
     })
     return JSONResponse(status_code=200, content=response)

@@ -120,6 +120,32 @@ def check_response_format(body, size_bytes: int) -> list[str]:
         problems.append("retrieved_chunk_ids가 배열이 아니거나 20개 초과")
     if size_bytes > 64 * 1024:
         problems.append(f"응답 크기 {size_bytes}B > 64KB")
+    problems += check_usage(body.get("usage"))
+    return problems
+
+
+OFFICIAL_MODEL = "gpt-6-luna"
+OFFICIAL_EMBEDDING_MODEL = "text-embedding-3-small"
+
+
+def check_usage(usage) -> list[str]:
+    """API 규격 v2 usage (11/24 09:00부터 사전 테스트 필수, #41)."""
+    if not isinstance(usage, dict):
+        return ["usage 없음"]
+    problems = []
+    if usage.get("model") != OFFICIAL_MODEL:
+        problems.append(f"usage.model이 {OFFICIAL_MODEL}이 아님: {usage.get('model')!r}")
+    if usage.get("embedding_model") != OFFICIAL_EMBEDDING_MODEL:
+        problems.append(f"usage.embedding_model이 {OFFICIAL_EMBEDDING_MODEL}이 아님: {usage.get('embedding_model')!r}")
+    toks = {}
+    for k in ("input_tokens", "output_tokens", "total_tokens"):
+        v = usage.get(k)
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+            problems.append(f"usage.{k}가 0 이상 정수가 아님: {v!r}")
+        else:
+            toks[k] = v
+    if len(toks) == 3 and toks["total_tokens"] != toks["input_tokens"] + toks["output_tokens"]:
+        problems.append("usage.total_tokens ≠ input_tokens + output_tokens")
     return problems
 
 
