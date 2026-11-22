@@ -27,7 +27,7 @@ from app.products import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = ROOT / "index" / "bm25.pkl"
-TOKENIZER_VERSION = "kiwi-bm25-v1"
+TOKENIZER_VERSION = "kiwi-bm25-v2"  # v2: 절 제목 토큰을 한 번 더 넣어 제목 가중 (#15)
 
 _CODE_RE = re.compile(r"(?<![A-Z0-9])(DCP|MFC|HL)\s*-?\s*([LT])\s*-?\s*(\d{3,4})\s*(DWXL|DW)?(?![A-Z0-9])")
 _KEEP_TAGS = {"NNG", "NNP", "NNB", "NR", "SN", "SL", "SH", "XR", "VV", "VA", "MAG"}
@@ -67,7 +67,9 @@ class BM25Index:
             [c["chunk_id"] for c in chunks],
             [c["applicable_models"] for c in chunks],
             [c["document_id"] for c in chunks],
-            [tokenize(c["text"]) for c in chunks],
+            # 제목은 그 청크가 무엇에 관한지 가장 잘 말해 준다. 본문(머리말에 경로 포함) + 제목 한 번 더.
+            # 연습 질문셋에서 ADF·토너 교체 질문이 2위 → 1위, 나머지 순위 하락 없음 (#15)
+            [tokenize(c["text"]) + tokenize(c.get("title") or "") for c in chunks],
             meta,
         )
 
