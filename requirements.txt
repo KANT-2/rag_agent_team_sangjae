@@ -17,10 +17,8 @@ kiwipiepy_model==0.25.0
 rank-bm25==0.2.2
 numpy==2.5.5
 
-# ── 검색·생성 (B): 확정되면 버전 고정해서 추가 ────────────
-# psycopg[binary]==
-# pgvector==
-# FlagEmbedding==
+# ── 검색·생성 (B) ────────────────────────────────────
+psycopg[binary]==3.2.13
 
 # ── 화면 (C, D3): 확정되면 버전 고정해서 추가 ─────────────
 # streamlit==

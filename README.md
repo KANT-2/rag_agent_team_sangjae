@@ -35,6 +35,20 @@ pip install -r requirements.txt
 cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 ```
 
+### 공식 임베딩 벡터 색인 (#16)
+
+프로젝트의 `.env`에 `OPENAI_API_KEY`를 설정한다. 색인과 질문 검색 모두 `text-embedding-3-small`에 `dimensions=1024`를 지정해 기존 pgvector 열과 차원을 맞춘다.
+
+1. 로컬 pgvector 또는 Supabase Postgres의 연결 문자열을 `.env`의 `DATABASE_URL`에 넣는다. Supabase에서는 프로젝트의 **Connect**에서 Direct 또는 Session pooler 주소를 확인하고 `sslmode=require`를 사용한다.
+2. 저장소 루트에서 아래 명령을 실행한다. 입력은 [인터페이스 1절](docs/interfaces.md)의 UTF-8 JSONL이며 `--index-version`은 실행 로그의 `config.index_version`과 맞춘다.
+
+```bash
+python -m scripts.index_chunks init
+python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.1-openai-1024
+```
+
+`rag.embeddings`는 모델명·리비전·본문으로 만든 키마다 정규화된 1024차원 벡터를 저장한다. 같은 본문은 재실행하거나 새 색인 버전을 만들 때도 재사용한다. `rag.chunks`에는 원래 청크 전체와 모델 필터용 `applicable_models` GIN 인덱스가 있다. 같은 색인 버전·청크 ID는 갱신하고, 입력에 없는 기존 청크는 유지한다. 청크 삭제를 반영한 전체 색인은 새 버전명으로 적재한다. 검색은 버전과 모델을 먼저 제한하고 코사인 거리로 정확 검색한다.
+
 ## 실행
 
 | 무엇 | 명령 | 이슈 |
