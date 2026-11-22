@@ -12,8 +12,10 @@ python-dotenv==1.2.4
 # ── 데이터 (A): 확정되면 버전 고정해서 추가 ───────────────
 pdfplumber==0.11.11      # 파서 결정 docs/parser_decision.md (#8)
 pdfminer.six==20260107
-# kiwipiepy==
-# rank-bm25==
+kiwipiepy==0.25.1        # 한국어 형태소 (BM25 토큰화, #12)
+kiwipiepy_model==0.25.0
+rank-bm25==0.2.2
+numpy==2.5.5
 
 # ── 검색·생성 (B): 확정되면 버전 고정해서 추가 ────────────
 # psycopg[binary]==

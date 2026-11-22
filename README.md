@@ -41,6 +41,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 |---|---|---|
 | 원본 PDF 받기·해시 확인 | `python scripts/fetch_sources.py` (출처는 `sources/sources.csv`) | #6 |
 | 청크 만들기 | `python scripts/build_chunks.py` → `data/chunks/chunks.jsonl` (규칙: `docs/chunking_v1.md`) | #10 |
+| BM25 색인 | `python scripts/build_bm25.py` → `index/bm25.pkl` (`app/bm25.py`의 `BM25Index.search`) | #12 |
 | 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | #23 |
 | 테스트 | `python -m pytest -q` | #23 |
 | 터널 | 아래 "외부에 공개하기" 참고 | #23 |
