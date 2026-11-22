@@ -39,6 +39,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 
 | 무엇 | 명령 | 이슈 |
 |---|---|---|
+| 원본 PDF 받기·해시 확인 | `python scripts/fetch_sources.py` (출처는 `sources/sources.csv`) | #6 |
 | 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | #23 |
 | 테스트 | `python -m pytest -q` | #23 |
 | 터널 | 아래 "외부에 공개하기" 참고 | #23 |
