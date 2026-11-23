@@ -108,9 +108,22 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # 9단계는 본문 첫머리 'MFC-T930DW / MFC-T935DW 모델만 이 단계를 따르십시오'
     assert ink["9. 펌웨어 업데이트 알림 설정"]["applicable_models"] == ["MFC-T930DW"]
     # 6쪽: 맨 아래 쪽 번호를 빼야 두 단이 나뉜다 — 12단계 포트 안내·기본 암호가 12단계에, 13단계에 안 섞임
-    twelve = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 )"]["quote_text"]
-    assert "기본 암호" in twelve and "제품 측면에서 올바른 포" in twelve and "제품 안쪽에 보" in twelve
-    assert "포트" not in ink["13. 수동 무선 설정"]["quote_text"]
+    side = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T530DW / DCP-T730DW"]
+    inside = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T830DW / DCP-T835DW / MFC-T930DW"]
+    assert "제품 측면에서 올바른 포" in side["quote_text"] and "제품 안쪽" not in side["quote_text"]
+    assert "제품 안쪽에 보" in inside["quote_text"] and "측면" not in inside["quote_text"]
+    assert "기본 암호" in side["quote_text"] and "기본 암호" in inside["quote_text"]  # 공통 문장은 양쪽에
+    assert all("포트" not in c["quote_text"] for t, c in ink.items() if t.startswith("13."))
+    # 모델별 상자는 그 모델 청크로만 (DCP 절차가 MFC 청크에 안 섞임), 다음 쪽으로 이어진 상자도
+    mfc8 = ink["8. 날짜 및 시간 설정 (계속) — MFC-T930DW"]
+    assert mfc8["applicable_models"] == ["MFC-T930DW"] and "MFC-T930DW" not in ink["8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW"]["applicable_models"]
+    dcp13 = ink["13. 수동 무선 설정 (계속) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW"]["quote_text"]
+    mfc13 = ink["13. 수동 무선 설정 (계속) — MFC-T930DW"]["quote_text"]
+    assert "Find Network" in dcp13 and "Wi-Fi 네트워크 찾기" not in dcp13
+    assert "Wi-Fi 네트워크 찾기" in mfc13 and "Find Network" not in mfc13
+    assert "Connected" in dcp13 and "Connected" in mfc13  # 상자 뒤 공통 문장
+    # ▼ 뒤 공통 단계(품질 점검 시트 1~4)는 두 그룹 모두에
+    assert all("약 절반" in c["quote_text"] for t, c in ink.items() if t.startswith("10."))
     # 본문 속 단계 번호 '⑥ 단계로 이동합니다'
     assert "6 단계로 이동합니다" in ink["5. 설정 방법 선택"]["quote_text"]
     # 레이저: 나란히 놓인 5|6단계 — 5단계 본문(메뉴 경로)이 6단계(전화선)로 넘어가지 않는다

@@ -101,8 +101,13 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     markers = [w for w in ws if _marker(w, doc_id)]
     unused = list(markers)
     items = []
+    if "INKJET" in doc_id:
+        ws = ws + _arrows(page)
     for block in xy_cut([w for w in ws if w not in markers]):
         for row in _lines(block):
+            if row[0]["text"] == ARROW:
+                items.append(("break", ARROW, 0.0, row[0]))
+                continue
             text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             size = max(w["size"] for w in row)
@@ -119,7 +124,20 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
                 items.append(("line", text, size, row[0]))
     if "LASER" in doc_id and markers:
         items = _regroup_by_area(items, markers)
-    return [(it[0], it[1], it[2], it[3]["top"]) for it in items]
+    return [(it[0], it[1], it[2], it[3]["top"], it[3]["x0"]) for it in items]
+
+
+ARROW = "▼"
+
+
+def _arrows(page) -> list[dict]:
+    """잉크젯 단 가운데의 회색 ▼(14×9pt 그림). 모델별 상자 다음 공통 단계로 넘어가는 경계라 가짜 단어로 넣는다."""
+    out = []
+    for o in page.curves + page.rects:
+        if 12 <= o["width"] <= 16 and 7 <= o["height"] <= 11 and o.get("non_stroking_color") in (0.75, (0.75,)):
+            out.append({"text": ARROW, "x0": o["x0"], "x1": o["x1"], "top": o["top"], "bottom": o["bottom"],
+                        "size": 0.0, "fontname": "arrow"})
+    return out
 
 
 def _regroup_by_area(items: list[tuple], markers: list[dict]) -> list[tuple]:
@@ -167,7 +185,10 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
         if cur["lines"] or cur["step"]:
             sections.append(cur)
             cur = dict(cur, page=pno, lines=[], cont=True, need_title=False)
-        for kind, text, size, top in page_items(page, doc_id):
+        for kind, text, size, top, x0 in page_items(page, doc_id):
+            if kind == "break":
+                cur["lines"].append({"kind": "break"})
+                continue
             if kind == "step":
                 sections.append(cur)
                 cur = {"step": text, "title": "", "page": pno, "lines": [], "need_title": True, "ttop": None}
@@ -179,27 +200,97 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
                 continue
             cur["need_title"] = False
             if size >= 13.5 and not cur["lines"] and cur["step"] is None and cur["page"] == 1 and text != "빠른 설정 가이드":
-                cur["lines"].append(f"[{text}]")
+                cur["lines"].append({"kind": "line", "text": f"[{text}]", "size": size, "x0": x0})
                 continue
-            cur["lines"].append(text)
+            cur["lines"].append({"kind": "line", "text": text, "size": size, "x0": x0})
     sections.append(cur)
 
     out = []
+    carry, prev_step = None, None
     for s in sections:
-        if not s["lines"] and not (s["step"] and s["title"] and not s.get("cont")):
+        texts = [ln["text"] for ln in s["lines"] if ln["kind"] == "line"]
+        if not texts and not (s["step"] and s["title"] and not s.get("cont")):
+            prev_step = s["step"]
             continue  # 그림만 있는 단계도 제목은 남긴다 (예: 레이저 3. 전원 코드를 연결하고 …)
         step = f"{s['step']}. " if s["step"] else ""
         title = step + (s["title"] or "표지") + (" (계속)" if s.get("cont") else "")
-        body_lines = s["lines"]
-        pieces, buf = [], []
-        for ln in body_lines:
-            if buf and sum(len(x) + 1 for x in buf) + len(ln) > MAX_CHARS:
-                pieces.append(buf)
-                buf = []
-            buf.append(ln)
-        pieces.append(buf)
-        for piece in pieces:
-            body = "\n".join(piece)
-            models = _models(s["title"], body, targets)
-            out.append({"pdf_page": s["page"], "title": title, "body": body, "models": models})
+        models = _models(s["title"], "\n".join(texts), targets)
+        grouping = s["step"] is not None and not any("→" in t for t in texts)
+        start = carry if (grouping and s.get("cont") and s["step"] == prev_step) else None
+        tagged, groups, carry = _assign_groups(s["lines"], start) if grouping else ([(None, t) for t in texts], [], None)
+        prev_step = s["step"]
+        variants = []  # (적용 모델, 줄 목록, 제목 꼬리)
+        covered: set[str] = set()
+        for g in groups:
+            g_models = [m for m in models if m in g["codes"]]
+            if g_models and any(gid == g["id"] for gid, _ in tagged):
+                covered.update(g_models)
+                variants.append((g_models, [t for gid, t in tagged if gid in (None, g["id"])], g_models))
+        rest = [m for m in models if m not in covered]
+        common = [t for gid, t in tagged if gid is None]
+        if rest and (common or not variants):
+            variants.append((rest, common, rest if variants else None))
+        for v_models, lines, tail in variants:
+            v_title = title + (f" — {' / '.join(tail)}" if tail else "")
+            pieces, buf = [], []
+            for ln in lines:
+                if buf and sum(len(x) + 1 for x in buf) + len(ln) > MAX_CHARS:
+                    pieces.append(buf)
+                    buf = []
+                buf.append(ln)
+            pieces.append(buf)
+            for piece in pieces:
+                out.append({"pdf_page": s["page"], "title": v_title, "body": "\n".join(piece), "models": v_models})
     return out
+
+
+GROUP_LINE = re.compile(r"^(?:(?:DCP|MFC|HL)-[A-Z0-9]+\s*/?\s*)+$")
+
+
+def _assign_groups(lines: list[dict], carry: dict | None):
+    """잉크젯 단계 안의 모델별 상자('DCP-T530DW / … ' 머리줄 + 들여 쓴 절차)를 나눈다.
+    상자는 다음 머리줄, ▼, 큰 글자 줄, 머리줄보다 왼쪽으로 나온 줄(공통 문장)에서 끝난다.
+    머리줄 바로 아래가 상자 왼쪽 끝에서 시작하면 '참고' 한 문장짜리 상자라 문장이 끝나면 닫는다.
+    반환: [(그룹 번호 또는 None, 줄)], 그룹 목록, 다음 쪽으로 이어지는 열린 그룹."""
+    groups: list[dict] = []
+    cur = None
+    if carry:
+        cur = dict(carry, id=0, hx=None, n=0)  # 다음 쪽은 단 위치가 달라 첫 줄 위치를 기준으로 다시 잡는다
+        groups.append(cur)
+    tagged: list[tuple[int | None, str]] = []
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln["kind"] == "break":
+            cur = None
+            i += 1
+            continue
+        if GROUP_LINE.match(ln["text"]):
+            head, j = [ln["text"]], i + 1
+            while j < len(lines) and lines[j]["kind"] == "line" and GROUP_LINE.match(lines[j]["text"]):
+                head.append(lines[j]["text"])
+                j += 1
+            cur = {"id": len(groups), "codes": MODEL_RE.findall(" ".join(head)), "hx": ln["x0"], "n": 0, "note": False}
+            groups.append(cur)
+            tagged += [(cur["id"], h) for h in head]
+            i = j
+            continue
+        if cur is not None and cur["hx"] is None:
+            cur["hx"] = ln["x0"]
+        if cur is not None:
+            if ln["size"] >= 13.5:
+                cur = None
+            elif ln["x0"] < cur["hx"] - 10:
+                if cur["n"] == 0:
+                    cur["note"] = True
+                elif not cur["note"]:
+                    cur = None
+        if cur is not None:
+            tagged.append((cur["id"], ln["text"]))
+            cur["n"] += 1
+            if cur["note"] and re.search(r"[다오]\s?\.$", ln["text"]):
+                cur = None
+        else:
+            tagged.append((None, ln["text"]))
+        i += 1
+    return tagged, groups, (cur if cur is not None and not cur["note"] else None)
