@@ -107,7 +107,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
     parts = (structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=timeout)["parts"] if remaining or not products else [])
-    if verify_specs:
+    if verify_specs and not (scope and scope.get("procedure")):
         parts = review_specs(parts, context, question, model, calls=calls,
                              timeout=timeout - (monotonic() - started))
     for part in parts:
