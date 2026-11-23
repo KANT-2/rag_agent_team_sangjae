@@ -86,3 +86,26 @@ def test_scope_split_preserves_shared_modifiers_and_procedure_guard():
     # 서로 다른 모델에 각각 물은 조건은 기존 비교 검색에서 다룬다.
     q = "A 모델의 보관 온도는? 그리고 B 모델의 작동 습도는?"
     assert requested_rows(q, single_model=False) == requested_rows(q.replace("? 그리고", "와"), single_model=False)
+
+
+def test_paper_capacity_never_substitutes_another_device_and_accepts_named_prose():
+    plain = row("base", "인쇄 용지 사양 > 용지 입력 > 용지함 / 최대 용지 용량")
+    manual = row("slot", "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량")
+    q = "수동 공급 슬롯에 일반 용지를 몇 장 넣나요?"
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain], [], seconds_left=0)
+    assert scope["context_limit"] == 0 and result == [plain]
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain, manual], [], seconds_left=0)
+    assert result[0] == manual and scope["source_rows"][0]["ids"] == ["slot"]
+    prose = dict(manual, content_type="text", title="수동 급지 슬롯 사용", quote_text="최대 한 장만 넣습니다.")
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain, prose], [], seconds_left=0)
+    assert result[0] == prose and scope["context_limit"] > 0
+
+
+def test_independent_counts_are_selected_before_duplicate_rows():
+    memory = row("memory", "팩스 사양 > 메모리 전송")
+    shortcuts = row("shortcuts", "팩스 사양 > 바로 가기")
+    q = "바로 가기는 최대 몇 개이고 메모리 전송은 몇 페이지인가요?"
+    result, _ = retrieval.complete_scope(q, ["TEST"], [row(str(i), "팩스 사양 > 그룹") for i in range(9)]
+                                         + [memory, shortcuts], [], seconds_left=0)
+    assert {c["chunk_id"] for c in result[:2]} == {"memory", "shortcuts"}
+    assert not requested_rows("그룹당 번호를 최대 몇 개 등록할 수 있나요?")

@@ -46,9 +46,19 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                          "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
     elif scope:
         inputs["conditions_to_check"] = scope["conditions"]
+        if scope.get("source_rows"):
+            refs = {c["chunk_id"]: i for i, c in enumerate(context, 1)}
+            inputs["device_capacity_sources"] = [
+                {"model": row["model"], "device": row["field"],
+                 "refs": [refs[cid] for cid in row["ids"] if cid in refs]}
+                for row in scope["source_rows"]]
+            instructions += ("\n장치 용량은 device_capacity_sources에서 해당 모델과 장치에 연결된 원문으로 확인한다. "
+                             "빈 목록이면 그 장치의 용량은 근거 부족으로 남긴다. 다른 장치의 값으로 대체하거나 "
+                             "미지원으로 단정하지 않는다.")
         instructions += ("\n포괄적 사양 질문은 근거가 있는 측정 항목과 모드별 값을 단위와 함께 정리한다. "
                          "특정 조건 질문은 그 조건에 집중하고 비교는 같은 지표와 단위끼리 차이를 답한다. "
                          "검토할 조건 목록은 검색 힌트다. 각 값과 모델 적용 범위를 원문에서 확인하고, "
+                         "물은 항목별로 무엇을 세는지 확인하고 각각의 근거를 인용한다. 각주 번호는 장치명과 구분한다. "
                          "조건이 불명확하거나 같은 조건의 값이 충돌하면 그대로 밝힌다.")
     parts = structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                 calls=calls, timeout=timeout)["parts"]

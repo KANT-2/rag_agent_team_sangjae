@@ -2,6 +2,36 @@
 import re
 
 
+# 장치별로 같은 '최대 용지 용량' 행이 반복된다. 장치 열까지 일치시킨다.
+PAPER_SOURCES = {
+    "다용도 용지함": r"다용도(?:용지)?함|mp트레이",
+    "수동 급지 슬롯": r"수동(?:급지|공급)(?:슬롯|구)?",
+    "표준 용지함": r"(?:표준|기본|일반)용지함",
+    "자동 문서 공급장치": r"자동문서공급(?:장치|기)|자동급지장치|adf",
+}
+
+
+def _capacity_rows(q):
+    rows = []
+    if re.search(r"용량|몇(?:장|매)|최대.{0,8}(?:장|매)|매수|적재량", q) and not re.search(r"분당|ppm|ipm", q):
+        fields = {"다용도 용지함": "용지입력>다용도용지함", "수동 급지 슬롯": "용지입력>수동급지슬롯",
+                  "표준 용지함": "용지입력>용지함", "자동 문서 공급장치": "일반사양>자동문서공급장치"}
+        for name, alias in PAPER_SOURCES.items():
+            original_stack = (name == "자동 문서 공급장치" and not rows and re.search(r"원고|원본", q)
+                              and re.search(r"급지|연속|한번에|동시에", q))
+            if re.search(alias, q) or original_stack:
+                pattern = fields[name]
+                if name != "자동 문서 공급장치":
+                    pattern += ".*/최대용지용량"
+                rows.append((name, pattern))
+    if re.search(r"몇|최대|용량|개수|저장.{0,6}(?:수량|한도)", q):
+        # 그룹 수와 그룹당 구성원 수는 별도 값이다. 후자는 절차 본문에서 찾는다.
+        for field in ("주소록", "바로가기", "그룹", "동보전송", "메모리전송"):
+            if field in q and not (field == "그룹" and re.search("그룹당|그룹마다|그룹에.{0,10}(?:번호|구성원)", q)):
+                rows.append((field, "팩스사양>" + field + "$"))
+    return rows
+
+
 def requested_rows(question, *, single_model=True):
     if single_model:
         # 문장 경계에서만 나눈다. '저소음 모드의 전력 및 소음'처럼 조건을 공유하는 구는 함께 읽는다.
@@ -18,6 +48,14 @@ def _clause_rows(question):
     q = re.sub(r"\s+", "", question.lower())
     if re.search("교체|고장|걸림|오류|설치|하는방법|연결방법|설정방법|줄이는방법|왜|이상한소리|갑자기|어떻게|바꾸|하려면", q):
         return []
+    capacities = _capacity_rows(q)
+    topics = _topic_rows(q)
+    if any(label in PAPER_SOURCES for label, _ in capacities):
+        topics = [row for row in topics if row[0] != "최대용지용량"]
+    return list(dict.fromkeys(topics + capacities))
+
+
+def _topic_rows(q):
     quiet = bool(re.search("저소음|조용|정숙", q))
     compare = bool(re.search("차이|비교|줄어|줄었|줄죠|줄어드|줄어들|조용해|감소|낮아|달라", q))
     if re.search("전력|전기를|전기소비", q):

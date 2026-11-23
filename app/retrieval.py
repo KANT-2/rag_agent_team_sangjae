@@ -13,7 +13,7 @@ from app import config
 from app.bm25 import BM25Index
 from app.embeddings import MODEL, REVISION, embed_texts
 from app.rerank import rerank
-from app.scope import requested_rows
+from app.scope import PAPER_SOURCES, requested_rows
 
 _bm25 = lru_cache(maxsize=1)(BM25Index.load)
 
@@ -73,9 +73,25 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
 
     selected = {}
     remaining_matches = {}
+    source_rows = []
     absent = []
     for n in needs:
         found = covered(pool, n)
+        product, label, _ = n
+        if label in PAPER_SOURCES:
+            if not found:
+                # 사양표에 행이 없으면 장치와 매수가 함께 나오는 해당 모델 원문만 후보로 쓴다.
+                for c in pool:
+                    if product not in c["applicable_models"] or c.get("content_type") != "text":
+                        continue
+                    text = re.sub(r"[^\S\n]+", "", (c.get("quote_text") or c.get("text") or "").lower())
+                    title = re.sub(r"\s+", "", c.get("title", "").lower())
+                    quantity = r"(?:\d+|한)(?:매|장)|지원하지|사용할수없"
+                    if (re.search(PAPER_SOURCES[label], title) and re.search(quantity, text)
+                            or any(re.search(PAPER_SOURCES[label], line) and re.search(quantity, line)
+                                   for line in text.splitlines())):
+                        found.append(c)
+            source_rows.append({"model": product, "field": label, "ids": [c["chunk_id"] for c in found]})
         if not found:
             absent.append(f"{n[0]} {n[1]}")
             continue
@@ -95,12 +111,14 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                    "items": [n[1] for n in needs], "missing_before": len(missing),
                    "added": len(extra), "unresolved": absent, "fallback": fallback,
                    "latency_ms": round((monotonic() - started) * 1000, 1)})
-    if not selected:
+    if not selected and not source_rows:
         return chunks, None
     # 기존 후보도 유지해 복합 질문의 다른 사실·조건을 설명할 수 있게 한다.
     limit = min(config.MAX_RETRIEVED_IDS, max(5, len(selected)))
+    if not selected and len(source_rows) == len(needs):
+        limit = 0
     return list(ordered.values())[:config.MAX_RETRIEVED_IDS], {
-        "conditions": [label for label, _ in facets], "context_limit": limit}
+        "conditions": [label for label, _ in facets], "context_limit": limit, "source_rows": source_rows}
 
 
 def ranked(scores, limit):
