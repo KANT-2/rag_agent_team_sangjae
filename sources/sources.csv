@@ -1,3 +1,5 @@
 document_id,file_name,source_url,sha256,pages,cover_version,copyright,dataset_version,collected_at
 MAN-INKJET-CVT830,MAN-INKJET-CVT830.pdf,https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf,8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287,466,KOR 버전 0,© 2024 Brother Industries,BROTHER10-PUBLIC-v1,2026-11-20T17:47:17+09:00
 MAN-LASER-CVL2508,MAN-LASER-CVL2508.pdf,https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf,b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280,633,KOR 버전 0,© 2023 Brother Industries,BROTHER10-PUBLIC-v1,2026-11-20T17:47:18+09:00
+QSG-INKJET-CVT830,QSG-INKJET-CVT830.pdf,https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf,9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10,7,,Brother Industries,BROTHER10-PUBLIC-v2,2026-11-23T19:00:00+09:00
+QSG-LASER-CVL2480,QSG-LASER-CVL2480.pdf,https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf,46ae3f930e39901434c11ebaf7dd18d31102f2bff567b783cf2aa074eb1ee43b,2,,Brother Industries,BROTHER10-PUBLIC-v2,2026-11-23T19:00:00+09:00

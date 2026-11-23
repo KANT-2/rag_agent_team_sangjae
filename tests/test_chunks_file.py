@@ -94,3 +94,21 @@ def test_v47_icons_not_listed_and_label_footnotes(chunks):
     # ③ 항목명 '다용도 용지함 2 (…)'의 각주 2 연결
     mp_spec = [c for c in by_page[("MAN-INKJET-CVT830", 459)] if "다용도 용지함 2" in c["quote_text"] and "최대 용지 용량" in c["quote_text"]]
     assert mp_spec and "각주 2:" in mp_spec[0]["quote_text"] and "각주 3:" in mp_spec[0]["quote_text"]
+
+
+def test_v48_quick_setup_guides_are_step_chunks(chunks):
+    # v4.8 (Day-2 BROTHER10-PUBLIC-v2): 빠른 설정 가이드 2종을 단계별로. 기존 설명서 청크는 그대로
+    qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
+    assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
+    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1528
+    titles = {c["title"]: c for c in qsg}
+    # 잉크젯: 단계 표시(a~m)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
+    assert "c. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)" in titles
+    assert titles["c. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)"]["applicable_models"] == ["MFC-T930DW"]
+    assert "기본 암호" in titles["l. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 )"]["quote_text"]
+    # 레이저: 나란히 놓인 5|6단계 — 5단계 본문(메뉴 경로)이 6단계(전화선)로 넘어가지 않는다
+    five = titles["5. 언어를 선택합니다 (필요한 경우)"]["quote_text"]
+    six = titles["6. 전화선 연결 (MFC 모델의 경우)"]
+    assert "메뉴 (Menu)" in five and "메뉴" not in six["quote_text"]
+    assert six["applicable_models"] == ["MFC-L2805DW", "MFC-L2885DW"]
+    assert all(c["document_type"] == "quick_setup_guide" for c in qsg)
