@@ -67,7 +67,7 @@ def test_every_added_term_exists_in_manual_chunks():
 def test_general_v3_spec_terms():
     # v3: 사양·인터페이스·환경 질문의 흔한 사용자 표현 (특정 문항 답 아님)
     assert "중량" in rewrite("HL-L2464DW 무게는 얼마예요?").added
-    assert "프린터 유형" in rewrite("이 프린터는 어떤 방식이에요?").added
+    assert "프린터 유형" in rewrite("이건 무슨 프린터예요?").added  # #79 규칙에 합침
     assert "유선 LAN" in rewrite("랜선으로 연결할 수 있나요?").added
     assert "유선 LAN" not in rewrite("무선이랑 유선 둘 다 되나요?").added  # without: 무선
     assert "온도" in rewrite("보관할 때 몇 도까지 괜찮아요?").added
