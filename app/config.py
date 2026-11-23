@@ -42,6 +42,7 @@ OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 OPENAI_EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
 
 # 파이프라인 구성. 검색·생성이 연결되면 B와 함께 채운다.
+INDEX_VERSION = os.getenv("INDEX_VERSION", "v4.1-openai-1024")
 PIPELINE_CONFIG = {
     "mode": os.getenv("PIPELINE_MODE", "stub"),
     "k": 5,
