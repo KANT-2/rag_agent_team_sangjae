@@ -44,14 +44,18 @@ VERSIONS = [
     ("v3", "0dcdaa5", 1448, "fe491e47", 0.95, 0.77, 0.75, 0.62, "본문 여러 열 표를 행 단위로"),
     ("v3.1", "1ebc633", 1279, "fa7ad8ca", 0.95, 0.77, 0.75, 0.67, "링크 목록 조각 제거, 이웃 연결"),
     ("v4", "f3ac055", 1512, "5739b56c", 1.00, 0.78, 0.83, 0.69, "절 안 모델별 블록 분리"),
+    ("v4.2", "33abe1b", 1513, "685b26c7", 1.00, 0.78, 0.83, 0.69, "표 안 각주 번호 → 각주 내용 (H01 거부 수정)"),
 ]
+CURRENT = "v4.2"
 
 CHECKS = [
     # (구분, 할 일, 언제, 담당, 상태, 확인 방법, 왜)
     ("제출", "사전 테스트 다시 실행 (09:00 이후)", "11/23 제출 전", "제출자", "대기",
      "Portal [사전 테스트] 9개 항목 PASS", "09:00 이전 PASS는 만료"),
-    ("제출", "검색·생성 파이프라인 main 반영", "11/23 제출 전", "상재", "대기",
-     "app/pipeline.py가 거부 대신 실제 답", "11/23은 첫 제출만 점수 반영"),
+    ("제출", "검색·생성 파이프라인 main 반영", "11/23 제출 전", "상재", "완료",
+     "PR #58~#61 머지 (Hybrid + gpt-6-luna)", "11/23은 첫 제출만 점수 반영"),
+    ("제출", "청크 v4.2로 재색인 (pgvector·BM25)", "11/23 제출 전", "상재", "대기",
+     "INDEX_VERSION=v4.2-openai-1024, 확인용 14문항 재실행에서 H01 답변", "첫 제출을 v4.2로 내기로 함"),
     ("제출", "11/24 09:00 usage 필수 검증", "11/24 09:00", "제출자", "준비됨",
      "사전 테스트 Token usage PASS (#41로 구현됨)", "없으면 사전 테스트 FAIL"),
     ("평가", "공개 DEV 10문항 받기 → 정답 근거 표(#3)", "받는 대로", "희주·상재", "대기",
@@ -60,8 +64,10 @@ CHECKS = [
      "python eval/compare_rewrite.py --gold eval/dev_gold.jsonl", "확인용 0.83과 비교, 규칙 고치기 전에"),
     ("평가", "답변 정확도로 청크 v1 vs v4 비교", "파이프라인 붙은 뒤", "희주·우섭", "대기",
      "같은 질문으로 Answer·Evidence 비교", "Hit@5가 못 보는 모델 블록 분리 효과"),
-    ("평가", "A/B/C 검색 비교 (Vector·Hybrid·Rerank)", "11/24", "상재", "대기",
-     "같은 청크·질문·생성 모델로 Hit@5·순위 로그", "발제 필수 비교"),
+    ("평가", "A/B/C 검색 비교 (Vector·Hybrid·Rerank)", "11/24", "상재", "진행 중",
+     "A·B 확인용 Hit@5 완료 (PR #59·#60), C Re-rank 남음", "발제 필수 비교"),
+    ("제출", "OpenAI 호출 실패 시 1회 재시도", "빠를수록", "상재", "대기",
+     "429·5xx에서 마감 안 재시도", "한 번 실패하면 그 문항은 거부로 점수 손실"),
     ("평가", "캐시·리라이트 4조합 (#28)", "11/25", "우섭", "대기",
      "빈 캐시에서 시작, 적중/미적중 분리", "도전 실습"),
     ("평가", "생성 모델 비교 허용 여부 Q&A (#21)", "빠를수록", "상재", "대기",
@@ -89,8 +95,8 @@ SCHEDULE = [
 # A/B/C 검색 비교 (발제 필수). BM25 행은 계산, 나머지는 결과가 나오면 숫자를 채운다.
 RETRIEVAL = [
     # (방식, 담당, 이슈, 연습 Hit@5, 확인용 Hit@5, 메모)
-    ("A Vector (text-embedding-3-small)", "상재", "#17", None, None, ""),
-    ("B Hybrid (BM25 + Vector, RRF)", "상재", "#18", None, None, "첫 운영 후보"),
+    ("A Vector (text-embedding-3-small)", "상재", "#17", None, 0.75, "확인용 9/12, 청크 v4.1 (PR #60 같은 실행)"),
+    ("B Hybrid (BM25 + Vector, RRF)", "상재", "#18", None, 1.00, "확인용 12/12, 청크 v4.1 · 운영 구성"),
     ("C Re-rank", "상재", "#19", None, None, "공식 모델 범위 안에서"),
 ]
 
@@ -148,7 +154,7 @@ def miss_rows(chunks: list[dict]) -> list[dict]:
 def retrieval_rows(chunks: list[dict]) -> list[dict]:
     p = evaluate(chunks, gold_rows("eval/practice_gold.jsonl"), use_rewrite=True)
     h = evaluate(chunks, gold_rows("eval/holdout_gold.jsonl"), use_rewrite=True)
-    rows = [{"method": "BM25 + 리라이트 (현재 기준선)", "owner": "희주", "issue": "#15",
+    rows = [{"method": f"BM25 + 리라이트 (청크 {CURRENT})", "owner": "희주", "issue": "#15",
              "practice_hit5": round(p["hit5"], 2), "holdout_hit5": round(h["hit5"], 2),
              "status": "완료", "note": "Kiwi BM25, 모델 필터"}]
     for name, owner, issue, ph, hh, note in RETRIEVAL:
@@ -161,9 +167,10 @@ def eval_run_rows() -> list[dict]:
     rows = []
     for f in sorted((ROOT / "runs").glob("*.jsonl")):
         recs = [json.loads(l) for l in f.open(encoding="utf-8") if l.strip()]
-        if not recs:
-            continue
-        done = [r["latency_ms"]["total"] for r in recs if r["response"] is not None and r["error"] is None]
+        if not recs or "status" not in recs[0] or "latency_ms" not in recs[0]:
+            continue  # 검색 단계 로그(*.retrieval.jsonl 등)는 실행 기록이 아님
+        done = [r["latency_ms"].get("total") for r in recs if r.get("response") is not None and r.get("error") is None]
+        done = [d for d in done if isinstance(d, (int, float))]
         toks = [((r["response"] or {}).get("usage") or {}).get("total_tokens") for r in recs]
         toks = [t for t in toks if isinstance(t, int)]
         st = [r["status"] for r in recs]
@@ -171,10 +178,10 @@ def eval_run_rows() -> list[dict]:
         rows.append({
             "run_id": f.stem, "mode": recs[0]["config"].get("mode", ""),
             "questions": recs[0]["config"].get("questions", ""),
-            "commit": (recs[0].get("commit") or "")[:7], "n": len(recs),
+            "commit": (recs[0].get("commit") or "")[:7], "index_version": (recs[0].get("config") or {}).get("index_version") or "", "n": len(recs),
             "ok": st.count("OK"), "abstained": st.count("NO_EVIDENCE"),
             "failed": len(st) - st.count("OK") - st.count("NO_EVIDENCE"),
-            "format_errors": sum(1 for r in recs if (r["error"] or {}).get("stage") == "response_format"),
+            "format_errors": sum(1 for r in recs if (r.get("error") or {}).get("stage") == "response_format"),
             "p50_ms": pct(done, 50), "p95_ms": pct(done, 95),
             "avg_tokens": round(sum(toks) / len(toks)) if toks else None,
         })
