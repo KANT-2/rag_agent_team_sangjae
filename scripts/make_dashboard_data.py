@@ -45,9 +45,18 @@ VERSIONS = [
     ("v3", "0dcdaa5", 1448, "fe491e47", 0.95, 0.77, 0.75, 0.62, "본문 여러 열 표를 행 단위로"),
     ("v3.1", "1ebc633", 1279, "fa7ad8ca", 0.95, 0.77, 0.75, 0.67, "링크 목록 조각 제거, 이웃 연결"),
     ("v4", "f3ac055", 1512, "5739b56c", 1.00, 0.78, 0.83, 0.69, "절 안 모델별 블록 분리"),
-    ("v4.2", "33abe1b", 1513, "685b26c7", 1.00, 0.78, 0.83, 0.69, "표 안 각주 번호 → 각주 내용 (H01 거부 수정)"),
+    ("v4.2", "33abe1b", 1513, "685b26c7", 1.00, 0.78, 0.83, 0.69, "표 안 각주 번호 → 각주 내용"),
+    ("v4.3", "3c8f93f", 1527, "48c64298", 1.00, 0.78, 0.92, 0.71,
+     "표 행 첫 칸의 모델 목록으로 행 라벨. 확인용 0.92는 H01을 보고 만든 리라이트 규칙(#64) 포함"),
 ]
-CURRENT = "v4.2"
+CURRENT = "v4.3"
+
+# 내 PC 로컬 서버로 돌린 실행 (클라이언트 로그에는 색인 버전이 없어 여기 적는다)
+RUN_INDEX = {
+    "local-holdout-v42": "v4.2-openai-1024", "local-practice-v42": "v4.2-openai-1024",
+    "local-holdout-v43": "v4.3-openai-1024", "local-practice-v43": "v4.3-openai-1024",
+    "local-holdout-v43-main": "v4.3-openai-1024 + #64", "local-practice-v43-main": "v4.3-openai-1024 + #64",
+}
 
 CHECKS = [
     # (구분, 할 일, 언제, 담당, 상태, 확인 방법, 왜)
@@ -55,8 +64,10 @@ CHECKS = [
      "Portal [사전 테스트] 9개 항목 PASS", "09:00 이전 PASS는 만료"),
     ("제출", "검색·생성 파이프라인 main 반영", "11/23 제출 전", "상재", "완료",
      "PR #58~#61 머지 (Hybrid + gpt-6-luna)", "11/23은 첫 제출만 점수 반영"),
-    ("제출", "청크 v4.2로 재색인 (pgvector·BM25)", "11/23 제출 전", "상재", "대기",
-     "INDEX_VERSION=v4.2-openai-1024, 확인용 14문항 재실행에서 H01 답변", "첫 제출을 v4.2로 내기로 함"),
+    ("제출", "청크 v4.3으로 재색인 (pgvector·BM25)", "11/23 제출 전", "상재", "완료",
+     "상재님 PC 확인용 14문항: 근거 맞음 11, 정상 거부 2, 근거 다름 1 (H01 답변)", "희주 로컬 결과와 같음"),
+    ("평가", "청크 단위 평가 추가", "DEV 받은 뒤", "희주", "대기",
+     "정답 행 청크가 생성 상위 5개에 들었는지", "페이지 단위 Hit@5는 '맞는 페이지·틀린 행'을 못 잡음 (H01)"),
     ("제출", "11/24 09:00 usage 필수 검증", "11/24 09:00", "제출자", "준비됨",
      "사전 테스트 Token usage PASS (#41로 구현됨)", "없으면 사전 테스트 FAIL"),
     ("평가", "공개 DEV 10문항 받기 → 정답 근거 표(#3)", "받는 대로", "희주·상재", "대기",
@@ -165,11 +176,25 @@ def retrieval_rows(chunks: list[dict]) -> list[dict]:
 
 
 def eval_run_rows() -> list[dict]:
+    golds = {r["question_id"]: r for path in ("eval/practice_gold.jsonl", "eval/holdout_gold.jsonl")
+             for r in (json.loads(l) for l in (ROOT / path).open(encoding="utf-8") if l.strip())}
     rows = []
     for f in sorted((ROOT / "runs").glob("*.jsonl")):
         recs = [json.loads(l) for l in f.open(encoding="utf-8") if l.strip()]
         if not recs or "status" not in recs[0] or "latency_ms" not in recs[0]:
             continue  # 검색 단계 로그(*.retrieval.jsonl 등)는 실행 기록이 아님
+        for r in recs:  # 상재님 실행 로그는 request_id에 문항 번호(H01…)를 넣었다
+            if r.get("question_id") is None and r.get("request_id") in golds:
+                r["question_id"] = r["request_id"]
+        if recs[0].get("question_id") is None:
+            continue  # 서버 쪽 로그 (같은 요청을 평가기 로그가 이미 기록)
+        ans = [r for r in recs if golds.get(r["question_id"], {}).get("type") == "answerable"]
+        refuse = [r for r in recs if r["question_id"] in golds and golds[r["question_id"]]["type"] != "answerable"]
+
+        def ev_ok(r):
+            gp = {(g["document_id"], g["pdf_page"]) for g in golds[r["question_id"]]["gold"] if g.get("role", "value") == "value"}
+            resp = r.get("response") or {}
+            return not resp.get("abstained") and bool(gp & {(e.get("document_id"), e.get("pdf_page")) for e in resp.get("evidence", [])})
         done = [r["latency_ms"].get("total") for r in recs if r.get("response") is not None and r.get("error") is None]
         done = [d for d in done if isinstance(d, (int, float))]
         toks = [((r["response"] or {}).get("usage") or {}).get("total_tokens") for r in recs]
@@ -179,7 +204,11 @@ def eval_run_rows() -> list[dict]:
         rows.append({
             "run_id": f.stem, "mode": recs[0]["config"].get("mode", ""),
             "questions": recs[0]["config"].get("questions", ""),
-            "commit": (recs[0].get("commit") or "")[:7], "index_version": (recs[0].get("config") or {}).get("index_version") or "", "n": len(recs),
+            "commit": (recs[0].get("commit") or "")[:7],
+            "index_version": RUN_INDEX.get(f.stem) or (recs[0].get("config") or {}).get("index_version") or "",
+            "n": len(recs),
+            "evidence_ok": f"{sum(ev_ok(r) for r in ans)}/{len(ans)}" if ans else "",
+            "refusal_ok": f"{sum(1 for r in refuse if (r.get('response') or {}).get('abstained'))}/{len(refuse)}" if refuse else "",
             "ok": st.count("OK"), "abstained": st.count("NO_EVIDENCE"),
             "failed": len(st) - st.count("OK") - st.count("NO_EVIDENCE"),
             "format_errors": sum(1 for r in recs if (r.get("error") or {}).get("stage") == "response_format"),
