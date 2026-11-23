@@ -87,3 +87,22 @@ def test_standby_is_not_sleep():
     # v3.1: 설명서에서 대기(약 43 W)와 절전(약 4.1 W)은 다른 상태
     assert "절전 모드" not in rewrite("대기 모드에서 첫 장 인쇄 시간은?").added
     assert "절전 모드" in rewrite("잠자기 들어가면 전력은?").added
+
+
+def test_v32_platform_colors_and_symptoms():
+    # 휴대폰: 플랫폼별 (아이폰에 Mopria, 갤럭시에 AirPrint를 붙이지 않음)
+    assert "AirPrint" in rewrite("아이폰으로 인쇄하려면?").added and "Mopria" not in rewrite("아이폰으로 인쇄하려면?").added
+    assert "Mopria" in rewrite("갤럭시 폰으로 인쇄").added and "AirPrint" not in rewrite("갤럭시 폰으로 인쇄").added
+    # 색 이름: 설명서는 청색·적색
+    assert "청색" in rewrite("파란색이 잘 안 나와요").added
+    assert "적색" in rewrite("빨간색이 흐려요").added
+    # 급지 불량에 '용지 걸림'을 붙이지 않음, 포괄 소음은 음향 파워까지
+    assert "용지 걸림" not in rewrite("종이가 안 들어가요").added
+    assert "음향 파워" in rewrite("이 프린터 소음은 어느 정도예요?").added
+    assert "빈 페이지가 인쇄" in rewrite("백지만 나와요").added
+
+
+def test_color_missing_symptom():
+    r = rewrite("DCP-T830DW에서 파란색이 잘 안 나와요")
+    assert {"청색", "인쇄 품질", "프린트 헤드"} <= set(r.added)
+    assert "프린트 헤드" not in rewrite("종이가 안 나와요").added  # 색 증상이 아님
