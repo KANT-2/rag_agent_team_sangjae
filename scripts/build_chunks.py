@@ -180,6 +180,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     footdefs: list[dict] = []
     subsection = None
     sub_scope: list[str] | None = None
+    free: dict | None = None  # 표가 아닌 항목 목록 (v4.8)
     for p in pages:
         page = pdf.pages[p - 1]
         tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
@@ -191,14 +192,37 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
             return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
 
         free_lines = page.filter(outside).extract_text_lines()
-        events = [("line", ln["top"], ln["text"].strip()) for ln in free_lines]
+        # 줄마다 가장 큰 글자 크기도 둔다: 각주(8pt)를 이어 붙일 때 아래 제목(12.5pt)·본문(10pt)까지 가져가지 않게
+        events = [("line", ln["top"], (ln["text"].strip(), max((c["size"] for c in ln["chars"]), default=0), ln["x0"]))
+                  for ln in free_lines]
         events += [("table", t.bbox[1], t) for t in tables]
         events.sort(key=lambda e: e[1])
         first_row_on_page = True
         last_was_footdef = False
         for kind, _, obj in events:
             if kind == "line":
-                text = obj
+                text, size, x0 = obj
+                # v4.8: 표가 아닌 '항목 / 들여 쓴 값' 목록 (레이저 628쪽 '지원되는 프로토콜 및 보안 기능' — 12.5pt 제목,
+                # 항목 x≈53, 값 x≈65). 지금까지 어느 청크에도 없었다(각주에 우연히 붙었을 뿐).
+                if size >= 12 and not _SUBSECTION_RE.match(text) and not _FOOTDEF_RE.match(text):
+                    _flush_free(free, rows, crumbs)
+                    free = {"heading": text, "items": [], "label_x": None, "page": p}
+                    last_was_footdef = False
+                    continue
+                if free is not None and not _SUBSECTION_RE.match(text):
+                    if text.isdigit():
+                        continue  # 쪽 번호
+                    if free["label_x"] is None and not free["items"] and text.endswith("."):
+                        continue  # 제목 아래 안내 문장 ('… 모델에 따라 다릅니다.')
+                    if free["label_x"] is None or x0 <= free["label_x"] + 4:
+                        free["label_x"] = free["label_x"] or x0
+                        free["items"].append({"label": text, "value": [], "page": p})
+                    else:
+                        free["items"][-1]["value"].append(text)
+                    continue
+                if free is not None:
+                    _flush_free(free, rows, crumbs)
+                    free = None
                 if _SUBSECTION_RE.match(text) and not text.startswith(">>"):
                     subsection = text
                     sub_scope = None
@@ -207,12 +231,19 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     sub_scope = MODEL_RE.findall(m.group(1))  # 'USB 플래시 드라이브 사양 / 이 기능은 MFC-T930DW/…에 사용' (v4.6)
                 elif m := _FOOTDEF_RE.match(text):
                     footdefs.append({"page": p, "num": int(m.group(1)), "text": m.group(2),
-                                     "subsection": subsection})
+                                     "subsection": subsection, "size": size})
                     last_was_footdef = True
+                elif last_was_footdef and size > footdefs[-1]["size"] + 0.5:
+                    # v4.8: 각주보다 큰 글자 줄(다음 절 제목·본문)에서 각주가 끝난다
+                    # (레이저 628쪽 각주 3 뒤 '지원되는 프로토콜 및 보안 기능' 12.5pt가 각주에 붙던 문제)
+                    last_was_footdef = False
                 elif last_was_footdef and not text.startswith((">>", "Home >")) and not text.isdigit():
                     footdefs[-1]["text"] += " " + text  # 여러 줄 각주
                 continue
             last_was_footdef = False
+            if free is not None:
+                _flush_free(free, rows, crumbs)
+                free = None
             prev_label = None
             prev_mids: list[str] = []
             for raw in obj.extract():
@@ -242,8 +273,24 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                 prev_label = label
                 rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
                              "groups": _groups_with_pages(value, p), "pages": {p}, "scope": sub_scope, "raw": value})
+    _flush_free(free, rows, crumbs)
     _join_split_model_lists(rows)
     return rows, footdefs
+
+
+def _flush_free(free: dict | None, rows: list[dict], crumbs: dict[int, str]) -> None:
+    """표가 아닌 '항목 / 값' 목록을 사양 행으로 (v4.8). 값이 없는 목록(제목만)은 버린다."""
+    if not free:
+        return
+    for it in free["items"]:
+        value = "\n".join(it["value"])
+        if not value.strip():
+            continue
+        p = it["page"]
+        rows.append({"label": it["label"], "sub": "", "subsection": free["heading"], "crumb": crumbs[p],
+                     "groups": _groups_with_pages(value, p), "pages": {p}, "scope": None, "raw": value,
+                     "free_list": True})
+    free["items"] = []
 
 
 def _join_split_model_lists(rows: list[dict]) -> None:
@@ -414,7 +461,17 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "text": header(doc_id, path, models) + "\n" + body,
                 "quote_text": body,
                 "table_ids": [f"{doc_id}#spec:{row['subsection'] or '사양'}"],
+                "_wired": bool(row.get("free_list") and re.search(r"Ethernet|이더넷|\(유선\)", row["label"])),
             })
+    # v4.8: 표가 아닌 목록의 유선 항목(Ethernet, 네트워크 보안(유선))은 같은 설명서 '인터페이스 사양 > LAN' 행의
+    # 적용 범위를 따른다 (레이저: HL-L2464DW는 유선 LAN 미지원).
+    lan = next((c for c in out if c["title"].endswith("> LAN") and c["title"].startswith("인터페이스")), None)
+    for c in out:
+        if c.pop("_wired") and lan:
+            c["applicable_models"] = list(lan["applicable_models"])
+            c["not_applicable_models"] = list(lan["not_applicable_models"])
+            c["applicability_basis"] = "spec_row_group"
+            c["text"] = header(doc_id, c["section_path"], c["applicable_models"]) + "\n" + c["quote_text"]
     return out
 
 
