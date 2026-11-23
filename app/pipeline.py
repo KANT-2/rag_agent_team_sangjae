@@ -30,13 +30,16 @@ def answer(question: str, request_id: str) -> dict:
         chunks = []
         if match.products or not match.out_of_scope:
             chunks = retrieve(rewritten.query, match.products, mode, config.MAX_RETRIEVED_IDS,
-                              calls=calls, stages=stages)
+                              calls=calls, stages=stages, original_question=question)
     except Exception as exc:
         error = RetrievalError(str(exc))
         error.calls, error.info = calls, info
         raise error from exc
     retrieved = monotonic()
     info["latency_ms"]["retrieval"] = round((retrieved - started) * 1000, 1)
+    if stages and stages[-1]["stage"] == "rerank":
+        info["latency_ms"]["rerank"] = stages[-1]["latency_ms"]
+        info["latency_ms"]["retrieval"] -= stages[-1]["latency_ms"]
     try:
         remaining = config.DEADLINE_S - (retrieved - started)
         if remaining <= 0:

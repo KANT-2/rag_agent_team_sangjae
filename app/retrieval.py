@@ -5,11 +5,13 @@ from collections import Counter
 from functools import lru_cache
 from time import monotonic
 
+import httpx
 import psycopg
 
 from app import config
 from app.bm25 import BM25Index
 from app.embeddings import MODEL, REVISION, embed_texts
+from app.rerank import rerank
 
 _bm25 = lru_cache(maxsize=1)(BM25Index.load)
 
@@ -19,18 +21,19 @@ def ranked(scores, limit):
     return [{"chunk_id": cid, "rank": i, "score": scores[cid]} for i, cid in enumerate(ids, 1)]
 
 
-def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None):
-    if mode not in ("vector", "hybrid"):
+def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None, original_question=None):
+    if mode not in ("vector", "hybrid", "rerank"):
         raise ValueError(f"지원하지 않는 검색 방식: {mode}")
     pools = products or [None]
     stages = stages if stages is not None else []
     scores = Counter()
+    start_search = monotonic()
 
     def record(stage, candidates, started):
         stages.append({"stage": stage, "products": products, "candidates": candidates,
                        "latency_ms": round((monotonic() - started) * 1000, 1)})
 
-    if mode == "hybrid":
+    if mode in ("hybrid", "rerank"):
         started = monotonic()
         bm25 = {}
         index = _bm25()
@@ -63,13 +66,14 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             WHERE c.index_version=%s AND e.model_name=%s AND e.model_revision=%s LIMIT 1
         """, (config.INDEX_VERSION, MODEL, REVISION)).fetchone():
             raise ValueError("선택한 버전의 벡터 색인이 없습니다")
-        if mode == "hybrid":
+        if mode in ("hybrid", "rerank"):
             started = monotonic()
             for hit in lexical + candidates:
                 scores[hit["chunk_id"]] += 1 / (config.PIPELINE_CONFIG["rrf_k"] + hit["rank"])
             candidates = ranked(scores, 20)
             record("rrf", candidates, started)
-        candidates = candidates[:k]
+        if mode != "rerank":
+            candidates = candidates[:k]
         rows = db.execute("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND c.chunk_id=ANY(%s) AND e.model_name=%s AND e.model_revision=%s
@@ -77,4 +81,20 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         payloads = dict(rows.fetchall())
         if len(payloads) != len(candidates):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")
-    return [{**payloads[h["chunk_id"]], **h} for h in candidates]
+    chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
+    if mode == "rerank" and len(chunks) > 1 and k > 0:
+        started = monotonic()
+        # 답변 생성 시간을 남기고, 선택 단계 실패 시 이미 확보한 RRF 순위를 쓴다.
+        timeout = min(10, config.DEADLINE_S - (started - start_search) - 15)
+        fallback = None
+        if timeout > 0:
+            try:
+                chunks = rerank(original_question or question, products, chunks, calls=calls, timeout=timeout)
+            except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
+                fallback = type(exc).__name__
+        else:
+            fallback = "deadline"
+        record("rerank", [{key: c[key] for key in ("chunk_id", "rank", "score")} for c in chunks], started)
+        if fallback:
+            stages[-1]["fallback"] = fallback
+    return chunks[:k] if mode == "rerank" else chunks

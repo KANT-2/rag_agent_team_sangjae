@@ -32,7 +32,7 @@ def test_partial_comparison_rejects_wrong_model_or_unknown_reference(monkeypatch
 
 
 def test_generation_failure_keeps_retrieval_trace_and_spent_usage(monkeypatch):
-    def retrieve(query, products, mode, k, *, calls, stages):
+    def retrieve(query, products, mode, k, *, calls, stages, original_question):
         calls.append({"kind": "embedding", "input_tokens": 9})
         stages.append({"stage": "rrf", "candidates": [{"chunk_id": "a", "rank": 1}]})
         return [{"chunk_id": "a"}]

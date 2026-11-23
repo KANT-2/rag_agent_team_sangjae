@@ -74,6 +74,7 @@ python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.
 - 응답은 64KB 이하로 자르고, `evidence`는 5개, `retrieved_chunk_ids`는 20개까지 보냅니다.
 - 요청마다 `runs/<RUN_ID>.jsonl`에 한 줄을 남기고, 표준 출력에도 찍습니다.
 - 기본 모드는 `hybrid`입니다. 서버를 시작하기 전 같은 청크 파일로 위의 pgvector 색인과 `python scripts/build_bm25.py`를 준비합니다. 서버는 모델 필터와 리라이트를 적용하고, BM25·벡터 검색 결과를 RRF로 합친 뒤 상위 5개 청크로 답변을 생성합니다. 별도 색인 버전은 `INDEX_VERSION`으로 선택합니다. 연결 점검용 고정 응답은 `PIPELINE_MODE=stub`으로 실행할 수 있습니다.
+- `PIPELINE_MODE=rerank`로 서버를 시작하면 공식 모델 `gpt-6-luna`가 원질문과 RRF 후보 최대 20개를 읽고 근거 5개를 먼저 배치합니다. 나머지는 RRF 순서를 유지합니다. `runs/<run_id>.retrieval.jsonl`의 `rrf`와 `rerank` 단계에서 순위를 비교할 수 있습니다. 재정렬 점수는 최종 순위의 역수입니다. 재정렬 호출 실패·잘못된 후보 번호·시간 부족 시 RRF 순위로 생성하고 재정렬 로그에 `fallback`을 남깁니다. 모델이 보고한 재정렬 토큰도 응답의 `usage`에 합산합니다.
 
 ### DEV 평가 (`eval/run_eval.py`)
 
