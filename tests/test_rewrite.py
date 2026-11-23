@@ -106,3 +106,22 @@ def test_color_missing_symptom():
     r = rewrite("DCP-T830DW에서 파란색이 잘 안 나와요")
     assert {"청색", "인쇄 품질", "프린트 헤드"} <= set(r.added)
     assert "프린트 헤드" not in rewrite("종이가 안 나와요").added  # 색 증상이 아님
+
+
+def test_v48_quick_setup_guide_terms():
+    # Day-2 빠른 설정 가이드: 처음 잉크 채우기는 '다시 채우기'가 아니다
+    first = rewrite("DCP-T830DW 처음 설치할 때 잉크는 어떻게 채우나요?").added
+    assert "기본 제공 잉크" in first and "다시 채우기" not in first
+    assert "다시 채우기" not in rewrite("동봉된 잉크를 잉크 탱크에 처음 넣는 법").added
+    assert "다시 채우기" in rewrite("DCP-T830DW 잉크 보충은 어떻게 하나요?").added
+    # 와이파이 비밀번호 = 네트워크 키, 제품 기본 암호 아님
+    wifi = rewrite("MFC-T930DW 와이파이 비밀번호는 어디에 입력하나요?").added
+    assert "네트워크 키" in wifi and "기본 암호" not in wifi
+    assert "기본 암호" in rewrite("HL-L2464DW 관리자 비밀번호가 뭐예요?").added
+    # 처음 설치(토너·드럼)는 교체가 아님, 드라이버 설치는 가이드 규칙에 안 걸림
+    toner = rewrite("DCP-L2605DW 토너 처음 장착 방법").added
+    assert "주황색 부품" in toner and "교체" not in toner
+    assert "빠른 설정 가이드" not in rewrite("드라이버 설치 방법 알려줘").added
+    assert "사용 언어" in rewrite("MFC-L2885DW 화면을 한국어로 바꾸려면?").added
+    assert "LINE" in rewrite("MFC-T930DW 전화선은 어디에 꽂나요?").added
+    assert "펌웨어 업데이트 알림" in rewrite("MFC-T930DW 업데이트 알림 끄는 법").added
