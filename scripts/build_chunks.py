@@ -374,7 +374,8 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
             # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
             # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
             # v4.8: 닫는 괄호 뒤도 ('• 최대 600 x 600 dpi(ADF에서) 1' → 627쪽 각주 1 'ADF 모델만 해당', 상재님 확인)
-            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣)]\s(\d{1,2})$", ln.strip()))]
+            # v4.8: 영문 대문자 뒤도 ('10Base-T/100Base-TX 3' → 627쪽 각주 3 '카테고리 5(이상)', 자체 50문항 QS43)
+            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣)A-Z]\s(\d{1,2})$", ln.strip()))]
             # 항목명의 '장치명 + 번호 + (모델 목록)'('다용도 용지함 2 (DCP-T830DW/…)', 'ADF 길이 1 (…)')도 같은 조건으로 (v4.7)
             for part in [label_clean, *sub_parts]:
                 loose += [m.group(1) for m in re.finditer(r"[가-힣A-Za-z]\s(\d{1,2})\s\(", part)]

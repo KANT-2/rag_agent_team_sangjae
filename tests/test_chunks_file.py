@@ -148,3 +148,9 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     assert "[Wi-Fi 네트워크 찾기]" in eight_touch and "[WLAN(Wi-Fi)]" not in eight_touch
     assert "[WLAN(Wi-Fi)]" in eight_lcd and "SSID" in eight_lcd and "SSID" in eight_touch  # 공통 문장은 양쪽
     assert all(c["document_type"] == "quick_setup_guide" for c in qsg)
+
+
+def test_v48_footnote_after_uppercase_value(chunks):
+    # '10Base-T/100Base-TX 3' — 영문 대문자 뒤 각주 번호도 연결 (레이저 627쪽 각주 3, 자체 50문항 QS43)
+    lan = [c for c in chunks if c["chunk_id"] == "MAN-LASER-CVL2508#p627#13"]
+    assert lan and "각주 3: 스트레이트 쓰루 카테고리 5(이상)" in lan[0]["quote_text"]

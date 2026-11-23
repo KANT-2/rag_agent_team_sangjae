@@ -64,3 +64,14 @@ def test_registry():
     assert len(all_targets()) == 10
     assert document_of("DCP-T530DW") == "MAN-INKJET-CVT830"
     assert document_of("MFC-L2885DW") == "MAN-LASER-CVL2508"
+
+
+def test_bare_model_numbers_from_users():
+    # 불친절한 사용자 질문: 모델 번호만 ('2805 종이 얼마나', '530 잉크 청소') — 사전의 모델 하나와만 맞을 때
+    assert P("530 처음 잉크 청소 얼마나 걸림") == ["DCP-T530DW"]
+    assert P("펌웨어 알림 설정 그거 930만 하는거임?") == ["MFC-T930DW"]
+    assert P("2805랑 2885 차이") == ["MFC-L2805DW", "MFC-L2885DW"]
+    assert extract_products("2880 모델").out_of_scope == ["MFC-L2880DW"]
+    # 단위·수치는 모델이 아님
+    for q in ("최대 2600매", "600 x 600 dpi", "2024년 모델", "1200 dpi", "2805장", "A4 297mm"):
+        assert P(q) == [] and extract_products(q).out_of_scope == [], q

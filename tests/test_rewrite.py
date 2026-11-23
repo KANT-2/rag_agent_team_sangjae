@@ -129,3 +129,12 @@ def test_v48_quick_setup_guide_terms():
     assert "구성품" in rewrite("MFC-T930DW 상자에 전화선 코드가 없으면 어떻게 하나요?").added
     assert "수동 무선 설정" in rewrite("MFC-L2805DW 와이파이를 수동으로 설정하는 메뉴 경로는?").added
     assert "수동 무선 설정" not in rewrite("수동 급지 슬롯으로 무선 인쇄").added
+    # 불친절한 사용자 말투 (자체 50문항 QS)
+    assert "수동 무선 설정" in rewrite("L2885 터치화면 와파 수동 뭐 누름").added
+    assert "기본 암호" in rewrite("L2605 기본비번 어디").added
+    assert "기본 암호" not in rewrite("와파 비번 몰라요").added
+    assert "다시 삽입" in rewrite("T730 잉크가 안 들어가는데요").added
+    assert "포트 위치" in rewrite("T830 랜선 꽂는데 어딨음").added
+    assert "카테고리 5(이상)" in rewrite("L2805 랜선 카테고리 몇").added
+    assert "연결이 안 됩니까" in rewrite("L2805 유선 usb 연결 안됨").added
+    assert "제품의 제어판에서 설정" in rewrite("T530 앱 말고 프린터에서 바로 설정하는 메뉴 뭐임").added

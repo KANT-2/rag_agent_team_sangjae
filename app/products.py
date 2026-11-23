@@ -26,6 +26,11 @@ _CODE_RE = re.compile(
     r"(?<![A-Z0-9])(?:(DCP|MFC|HL)\s*-?\s*)?([LT])\s*-?\s*(\d{3,4})\s*(DWXL|DW|D)?(?![A-Z0-9])"
 )
 _BARE_RE = re.compile(r"(?<![A-Z0-9-])(\d{3,4})\s*(DWXL|DW)(?![A-Z0-9])")
+# 사용자가 모델 번호만 쓰는 경우 ('2805 종이 얼마나', '530 잉크 청소'). 앞뒤가 숫자·소수점·단위면 제외
+# ('2805장', '600 dpi', '297mm', '1200 x 1200'). 번호가 사전의 모델 하나와만 맞을 때만 인정한다.
+_NUM_ONLY_RE = re.compile(
+    r"(?<![A-Z0-9.,/:×X-])(\d{3,4})(?!\s*(?:[0-9.,/:%×X°℃]|매|장|DPI|ML|MM|CM|KG|G|W|V|원|분|초|페이지|번|개|자|년|월|일|시간|시|도|권|부|회|줄|명))"
+)
 
 
 @dataclass
@@ -78,6 +83,13 @@ def extract_products(question: str) -> ProductMatch:
         cands = reg["by_number"].get(num + ("XL" if suffix == "DWXL" else ""), [])
         if len(cands) == 1:
             found.append((m.start(), m.group(0).strip(), cands[0]))
+            taken.append(m.span())
+    for m in _NUM_ONLY_RE.finditer(text):
+        if any(a <= m.start() < b for a, b in taken):
+            continue
+        cands = reg["by_number"].get(m.group(1), [])
+        if len(cands) == 1:
+            found.append((m.start(), m.group(1), cands[0]))
     found.sort()
     out = ProductMatch()
     for _, raw, code in found:
