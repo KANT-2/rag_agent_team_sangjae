@@ -1,7 +1,9 @@
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
 import re
+from time import monotonic
 from app.citations import check_citations
 from app.model_response import structured_response
+from app.spec_review import review_specs
 
 NO_EVIDENCE = "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다."
 PROMPT = """Brother 설명서에 근거해 원래 질문에 한국어로 간결하게 답한다.
@@ -30,7 +32,8 @@ FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
                      "required": ["parts"], "additionalProperties": False}}
 
 
-def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None):
+def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
+    started = monotonic()
     if model != "gpt-6-luna":
         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
     calls = calls if calls is not None else []
@@ -104,6 +107,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
     parts = (structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=timeout)["parts"] if remaining or not products else [])
+    if verify_specs:
+        parts = review_specs(parts, context, question, model, calls=calls,
+                             timeout=timeout - (monotonic() - started))
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
         if product not in (remaining or [""]) or not answer or not refs:

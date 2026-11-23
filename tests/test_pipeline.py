@@ -37,7 +37,8 @@ def test_generation_failure_keeps_retrieval_trace_and_spent_usage(monkeypatch):
         stages.append({"stage": "rrf", "candidates": [{"chunk_id": "a", "rank": 1}]})
         return [{"chunk_id": "a"}]
 
-    def generate(question, products, chunks, model, *, calls, timeout):
+    def generate(question, products, chunks, model, *, calls, timeout, scope, verify_specs):
+        assert verify_specs
         calls.append({"kind": "generation", "output_tokens": 3})
         raise ValueError("invalid model output")
 
