@@ -15,10 +15,10 @@ def test_procedure_with_numbers_does_not_enter_spec_review(monkeypatch):
 
 
 @pytest.mark.parametrize("decision, spans, expected", [
-    ("quote", [(1, "12 cm 초과"), (2, "12 cm 이상")], "“12 cm 초과” (PDF 7쪽)\n“12 cm 이상” (PDF 9쪽)"),
-    ("keep", [(1, "12 cm 초과")], "12 cm 초과"),
-    ("quote", [(1, "12 mm 초과")], None),
-    ("quote", [(1, "12 cm 초과"), (3, "12 cm 미만")], None),
+    ("quote", [(1, 1), (2, 1)], "“12 cm 초과” (PDF 7쪽)\n“12 cm 이상” (PDF 9쪽)"),
+    ("keep", [(1, 1)], "12 cm 초과"),
+    ("quote", [(1, 9)], None),
+    ("quote", [(1, 1), (3, 1)], None),
     ("abstain", [], None),
 ])
 def test_reviewed_answer_and_citations(monkeypatch, decision, spans, expected):
@@ -31,7 +31,7 @@ def test_reviewed_answer_and_citations(monkeypatch, decision, spans, expected):
     def review(model, instructions, inputs, schema, *, kind, calls, timeout):
         assert len(inputs["excerpts"]) == 3 and inputs["drafts"][0]["refs"] == [1]
         return {"reviews": [{"index": 0, "decision": decision,
-                             "spans": [{"ref": r, "quote": q} for r, q in spans]}]}
+                             "spans": [{"ref": r, "line": line} for r, line in spans]}]}
 
     monkeypatch.setattr(spec_review, "structured_response", review)
     out = generation.generate("치수 제한은?", ["A"], chunks, "gpt-6-luna", verify_specs=True)["response"]
