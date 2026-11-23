@@ -74,3 +74,23 @@ def test_v46_spec_scope_footnote_and_split_rows(chunks):
     # ③ 'USB 플래시 드라이브 사양 / 이 기능은 MFC-T930DW/…' → MFC-T930DW만, ④ 각주 2(파일 시스템) 연결
     usb = [c for c in ink if c["pdf_page"] == 461 and "USB 플래시 드라이브 2" in c["quote_text"]]
     assert usb and usb[0]["applicable_models"] == ["MFC-T930DW"] and "exFAT" in usb[0]["quote_text"]
+
+
+def test_v47_icons_not_listed_and_label_footnotes(chunks):
+    by_page = {}
+    for c in chunks:
+        by_page.setdefault((c["document_id"], c["pdf_page"]), []).append(c)
+    # ② 버튼 아이콘 이름 복원: 레이저 p41 '2. [홈]를 누릅니다.'
+    p41 = " ".join(c["quote_text"] for c in by_page[("MAN-LASER-CVL2508", 41)])
+    assert "[홈]를 누릅니다" in p41
+    # ① 목록에 없는 모델: 유선 LAN 행에 HL-L2464DW, 다용도 용지함 행에 T530·T730
+    lan = [c for c in by_page[("MAN-LASER-CVL2508", 627)] if c["quote_text"].startswith("항목: LAN\n")]
+    assert lan and lan[0]["not_applicable_models"] == ["HL-L2464DW"]
+    mp = [c for c in by_page[("MAN-INKJET-CVT830", 61)] if c["quote_text"].startswith("■ 다용도 용지함")]
+    assert mp and set(mp[0]["not_applicable_models"]) == {"DCP-T530DW", "DCP-T730DW"}
+    # 메뉴 경로 표(레벨·옵션 행)에는 붙이지 않음 (다른 메뉴 위치에 같은 설정이 있을 수 있음)
+    assert not any(c["not_applicable_models"] for c in chunks if c["quote_text"].startswith(("■ 레벨", "■ 옵션")))
+    assert all(not (set(c["not_applicable_models"]) & set(c["applicable_models"])) for c in chunks)
+    # ③ 항목명 '다용도 용지함 2 (…)'의 각주 2 연결
+    mp_spec = [c for c in by_page[("MAN-INKJET-CVT830", 459)] if "다용도 용지함 2" in c["quote_text"] and "최대 용지 용량" in c["quote_text"]]
+    assert mp_spec and "각주 2:" in mp_spec[0]["quote_text"] and "각주 3:" in mp_spec[0]["quote_text"]
