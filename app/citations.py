@@ -47,7 +47,7 @@ def evidence_item(chunk: dict) -> dict:
 
 def check_citations(products: list[str] | None, cited: list[dict],
                     retrieved_ids: list[str] | set[str] | None = None,
-                    max_evidence: int = MAX_EVIDENCE) -> CitationCheck:
+                    max_evidence: int = MAX_EVIDENCE, *, exclusions=()) -> CitationCheck:
     """products: 질문의 대상 모델(extract_products().products). cited: 인용하려는 청크(우선순위 순).
     retrieved_ids: 이번 요청에서 검색된 chunk_id. None이면 검사하지 않음."""
     products = list(products or [])
@@ -64,7 +64,8 @@ def check_citations(products: list[str] | None, cited: list[dict],
             out.dropped.append({"chunk_id": cid, "reason": "not_retrieved"})
             continue
         models = set(c.get("applicable_models") or [])
-        hit = [p for p in products if p in models]
+        hit = [p for p in products if p in models or
+               ((p, cid) in exclusions and p in (c.get("not_applicable_models") or []))]
         if products and not hit:
             out.dropped.append({"chunk_id": cid, "reason": "model_mismatch"})
             continue

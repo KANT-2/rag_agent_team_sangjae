@@ -219,3 +219,17 @@ def test_leading_paren_models_laser_noise():
     assert "DCP-L2640DW" in g[1][0] and g[1][1] == "LpAm = 49 dB (A)"
     assert leading_paren_models("10Base-T (기본)") == []
     assert leading_paren_models("값 (DCP-L2640DW)") == []
+
+
+def test_interface_exclusion_requires_all_source_models_to_be_parsed():
+    from scripts.build_chunks import spec_chunks
+
+    model = "DCP-L2640DW"
+    group = {"models": [model], "lines": [(1, "100Base-TX")], "pages": {1}}
+    row = {"label": "LAN", "sub": "", "crumb": "사양", "subsection": "인터페이스 사양",
+           "groups": [group], "pages": {1}, "raw": f"({model})\n100Base-TX"}
+    def excluded(r):
+        return spec_chunks("MAN-LASER-CVL2508", [r], [], [])[0].get("not_applicable_models", [])
+    assert "HL-L2464DW" in excluded(row) and model not in excluded(row)
+    assert not excluded(dict(row, raw=f"({model}/HL-L2464DW)\n100Base-TX"))
+    assert not excluded(dict(row, groups=[group, group]))

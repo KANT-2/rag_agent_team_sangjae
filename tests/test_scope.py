@@ -35,10 +35,11 @@ def test_queries_only_missing_conditions_and_keeps_model_filter(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "unused")
     monkeypatch.setattr(retrieval.psycopg, "connect", connect)
     stages = []
-    chunks, _ = retrieval.complete_scope("저소음 모드에서 얼마나 조용해져?", ["TEST"],
-                                         [regular, other], stages, seconds_left=40)
+    chunks, scope = retrieval.complete_scope("저소음 모드에서 얼마나 조용해져?", ["TEST"],
+                                             [regular, other], stages, seconds_left=40)
     assert chunks[:2] == [regular, quiet]
     assert stages[0]["added"] == 1 and not stages[0]["unresolved"]
+    assert scope["row_conditions"] == {"ordinary": ["음압 일반 인쇄"], "quiet": ["음압 저소음 인쇄"]}
 
 
 def test_broad_question_and_procedure_and_deadline():
@@ -48,6 +49,15 @@ def test_broad_question_and_procedure_and_deadline():
     base = [row("manual", "일반 설명")]
     chunks, scope = retrieval.complete_scope("온도는?", ["TEST"], base, stages, seconds_left=3)
     assert chunks == base and scope is None and stages[0]["fallback"] == "deadline"
+
+
+def test_scan_resolution_keeps_function_and_question_boundaries():
+    target = requested_rows("스캐너 해상도는?")
+    assert target == [("스캔해상도", "스캐너사양>.*해상도")]
+    assert requested_rows("원고를 스캔할 때의 최대 해상도는?") == target
+    assert requested_rows("ADF에서 몇 dpi로 스캔 가능한가요?") == target
+    assert not requested_rows("스캔 후 출력 해상도는?")
+    assert not requested_rows("스캔이 되나요? 복사 해상도는?")
 
 
 def test_single_power_row_with_multiple_modes_needs_no_lookup():
@@ -86,3 +96,77 @@ def test_scope_split_preserves_shared_modifiers_and_procedure_guard():
     # 서로 다른 모델에 각각 물은 조건은 기존 비교 검색에서 다룬다.
     q = "A 모델의 보관 온도는? 그리고 B 모델의 작동 습도는?"
     assert requested_rows(q, single_model=False) == requested_rows(q.replace("? 그리고", "와"), single_model=False)
+
+
+def test_paper_capacity_never_substitutes_another_device_and_accepts_named_prose():
+    plain = row("base", "인쇄 용지 사양 > 용지 입력 > 용지함 / 최대 용지 용량")
+    manual = row("slot", "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량")
+    q = "수동 공급 슬롯에 일반 용지를 몇 장 넣나요?"
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain], [], seconds_left=0)
+    assert scope["context_limit"] == 0 and result == [plain]
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain, manual], [], seconds_left=0)
+    assert result[0] == manual and scope["source_rows"][0]["ids"] == ["slot"]
+    prose = dict(manual, content_type="text", title="수동 급지 슬롯 사용", quote_text="최대 한 장만 넣습니다.")
+    result, scope = retrieval.complete_scope(q, ["TEST"], [plain, prose], [], seconds_left=0)
+    assert result[0] == prose and scope["context_limit"] > 0
+
+
+def test_independent_counts_are_selected_before_duplicate_rows():
+    memory = row("memory", "팩스 사양 > 메모리 전송")
+    shortcuts = row("shortcuts", "팩스 사양 > 바로 가기")
+    q = "바로 가기는 최대 몇 개이고 메모리 전송은 몇 페이지인가요?"
+    result, _ = retrieval.complete_scope(q, ["TEST"], [row(str(i), "팩스 사양 > 그룹") for i in range(9)]
+                                         + [memory, shortcuts], [], seconds_left=0)
+    assert {c["chunk_id"] for c in result[:2]} == {"memory", "shortcuts"}
+    assert not requested_rows("그룹당 번호를 최대 몇 개 등록할 수 있나요?")
+
+
+def test_excluded_device_uses_only_its_model_list_and_verified_alternative(monkeypatch):
+    from app import generation
+
+    proof = dict(row("mp", "인쇄 용지 사양 > 용지 입력 > 다용도 용지함 / 최대 용지 용량", "B"),
+                 not_applicable_models=["A"], document_id="manual", pdf_page=8, quote_text="값: 최대 80매")
+    alternative = dict(row("slot", "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량", "A"),
+                       document_id="manual", pdf_page=9, quote_text="값: 최대 1매")
+    class DB:
+        def execute(self, sql, params=None):
+            return [(proof,)] if params else []
+    @contextmanager
+    def connect(*args, **kwargs):
+        yield DB()
+    monkeypatch.setenv("DATABASE_URL", "unused")
+    monkeypatch.setattr(retrieval.psycopg, "connect", connect)
+    monkeypatch.setattr(generation, "structured_response", lambda *a, **kw: (_ for _ in ()).throw(AssertionError()))
+    q = "다용도 용지함에 일반 용지가 최대 몇 매 들어가나요?"
+    prose = dict(alternative, chunk_id="jam", content_type="text", title="다용도 용지함 오류 안내",
+                 quote_text="걸린 용지를 한 장씩 빼냅니다.")
+    chunks, plan = retrieval.complete_scope(q, ["A"], [prose, alternative], [], seconds_left=30)
+    result = generation.generate(q, ["A"], chunks, "gpt-6-luna", scope=plan)["response"]
+    assert not result["abstained"] and "1매" in result["answer"] and "80매" not in result["answer"]
+    assert [e["pdf_page"] for e in result["evidence"]] == [8, 9]
+    positive = dict(proof, chunk_id="another", applicable_models=["A"], not_applicable_models=[])
+    _, plan = retrieval.complete_scope(q, ["A"], [positive, proof], [], seconds_left=30)
+    assert not plan["exclusions"]
+    _, plan = retrieval.complete_scope(q, ["A"], [alternative, proof], [], seconds_left=2)
+    assert not plan["exclusions"]
+
+
+def test_auxiliary_devices_prefer_the_matching_model_and_full_table_conditions():
+    a = row("slot", "", "A")
+    b = row("tray", "", "B")
+    def table(c, field):
+        return dict(c, content_type="text", applicability_basis="table_row_models",
+                    quote_text=f"■ {field} (모델) / 용지 종류: 일반 용지 / 매수: 10")
+    extra = [table(a, "수동 급지 슬롯"), table(b, "다용도 용지함")]
+    q = "두 모델에서 기본 용지함 외에 보조 급지 장치는 각각 몇 매까지 들어가나요?"
+    chunks, plan = retrieval.complete_scope(q, ["A", "B"], extra, [], seconds_left=0)
+    assert plan["conditions"] == ["보조 급지 장치"]
+    assert [r["ids"] for r in plan["source_rows"]] == [["slot"], ["tray"]]
+
+
+def test_pc_fax_direction_is_matched_to_the_feature_cell():
+    record = dict(row("feature", "", "A"), content_type="text", applicability_basis="table_row_models",
+                  quote_text="■ 운영 체제: PC Fax 수신 (A) / Windows: 예 / macOS: 아니요")
+    assert requested_rows("PC 팩스를 받을 수 있나요?") == [("PC 팩스 수신", "^pc팩스수신$")]
+    assert retrieval._body_table_matches(record, "^pc팩스수신$")
+    assert not retrieval._body_table_matches(record, "^pc팩스송신$")
