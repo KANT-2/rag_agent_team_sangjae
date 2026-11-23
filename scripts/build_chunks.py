@@ -30,7 +30,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.1"
+CHUNKER_VERSION = "chunker-v4.2"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -39,6 +39,71 @@ _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
 def load_sources() -> dict[str, dict]:
     with (ROOT / "sources" / "sources.csv").open(encoding="utf-8", newline="") as f:
         return {r["document_id"]: r for r in csv.DictReader(f)}
+
+
+_FOOTDEF_RE = re.compile(r"^(\d{1,2})\s+(\S.*)$")
+
+
+def superscript_marks(page, boxes) -> list[dict]:
+    """표 안의 위첨자 숫자(각주 번호)를 찾는다. 그 표의 본문 글자보다 확연히 작은(0.9배 미만) 숫자와
+    바로 앞 작은 공백. 반환: [{"num", "x", "y", "chars"}] (v4.2)."""
+    marks: list[dict] = []
+    for b in boxes:
+        inside = [c for c in page.chars if b[0] <= (c["x0"] + c["x1"]) / 2 <= b[2] and b[1] <= (c["top"] + c["bottom"]) / 2 <= b[3]]
+        sizes = Counter(round(c["size"], 1) for c in inside if c["text"].strip())
+        if not sizes:
+            continue
+        body = sizes.most_common(1)[0][0]
+        small = [c for c in inside if c["size"] < body * 0.9 and (c["text"].isdigit() or not c["text"].strip())]
+        small.sort(key=lambda c: (round(c["top"]), c["x0"]))
+        run: list[dict] = []
+        for c in small + [None]:
+            if c is not None and run and abs(c["top"] - run[-1]["top"]) < 1 and c["x0"] - run[-1]["x1"] < 1.5:
+                run.append(c)
+                continue
+            digits = "".join(ch["text"] for ch in run if ch["text"].isdigit())
+            if 0 < len(digits) <= 2:  # 각주 번호는 한두 자리. 테스트 인쇄 무늬 '123456789' 같은 작은 숫자는 제외
+                d = [ch for ch in run if ch["text"].isdigit()]
+                marks.append({"num": int(digits), "x": (d[0]["x0"] + d[-1]["x1"]) / 2,
+                              "y": (d[0]["top"] + d[0]["bottom"]) / 2, "chars": run})
+            run = [c] if c is not None else []
+    return marks
+
+
+def footnote_defs(page, boxes) -> dict[int, str]:
+    """표 밖 '1 일반 용지 사용 시 80gsm.' 같은 각주 정의 줄. 번호가 작은 글씨인 줄만 본다 (v4.2)."""
+    def outside(obj):
+        x = (obj["x0"] + obj["x1"]) / 2
+        y = (obj["top"] + obj["bottom"]) / 2
+        return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
+    sizes = Counter(round(c["size"], 1) for c in page.chars if c["text"].strip())
+    body = sizes.most_common(1)[0][0] if sizes else 0
+    defs: dict[int, str] = {}
+    for ln in page.filter(outside).extract_text_lines():
+        m = _FOOTDEF_RE.match(ln["text"].strip())
+        first = next((c for c in ln["chars"] if c["text"].strip()), None)
+        if m and first is not None and first["size"] < body * 0.9:
+            defs.setdefault(int(m.group(1)), m.group(2).strip())
+    return defs
+
+
+def attach_footnotes(table, raw: list[list[str | None]], marks: list[dict], defs: dict[int, str]) -> None:
+    """각주 번호가 있던 칸 끝에 ' (※ 각주 내용)'을 붙인다. 정의가 없으면 ' (※N)' (v4.2)."""
+    for m in marks:
+        for i, row in enumerate(table.rows):
+            for j, cell in enumerate(row.cells):
+                if cell and cell[0] <= m["x"] <= cell[2] and cell[1] <= m["y"] <= cell[3] and raw[i][j]:
+                    nums = [m["num"]]
+                    if m["num"] not in defs and m["num"] >= 10 and all(int(d) in defs for d in str(m["num"])):
+                        nums = [int(d) for d in str(m["num"])]  # 붙어 있는 각주 두 개 ('¹²' → 1, 2)
+                    for n in nums:
+                        note = f" (※ {defs[n]})" if n in defs else f" (※{n})"
+                        if note not in raw[i][j]:
+                            raw[i][j] += note
+    for row in raw:  # 번호를 지운 자리의 ' ,' ('광택지 2,' → '광택지 ,') 정리
+        for j, v in enumerate(row):
+            if v:
+                row[j] = re.sub(r"[ \t]+,", ",", v)
 
 
 def page_text(page, carry: dict, p: int = 0) -> str:
@@ -53,6 +118,14 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     if not tables:
         return text
     boxes = [t.bbox for t in tables]
+    # 표 칸 안 위첨자 각주 번호 ('150¹' → 추출하면 '150 1'): 지우고 칸 끝에 각주 내용을 붙인다 (v4.2)
+    sups = superscript_marks(page, boxes)
+    if sups:
+        sup_ids = {id(c) for m in sups for c in m["chars"]}
+        page = page.filter(lambda o: id(o) not in sup_ids)
+        tables = [t for t in page.find_tables() if table_columns(t.extract()) >= 2]
+        boxes = [t.bbox for t in tables]
+        defs = footnote_defs(page, boxes)
 
     def outside(obj):
         x = (obj["x0"] + obj["x1"]) / 2
@@ -62,6 +135,8 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     events = [(ln["top"], [ln["text"]]) for ln in page.filter(outside).extract_text_lines()]
     for k, t in enumerate(sorted(tables, key=lambda t: t.bbox[1]), start=1):
         raw = t.extract()
+        if sups:
+            attach_footnotes(t, raw, sups, defs)
         first = next(([join_cell(c) for c in r] for r in raw if any(c and c.strip() for c in r)), [])
         prev_header = carry.get("header")
         continued = bool(prev_header) and bool(first) and (
