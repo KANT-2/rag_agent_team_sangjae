@@ -25,12 +25,13 @@ sys.path.insert(0, str(ROOT))
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
     is_header_row, is_navigation, join_cell, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
+    split_row_models,
     table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.2"
+CHUNKER_VERSION = "chunker-v4.3"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -361,24 +362,34 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                     if not models:
                         report["skip_out_of_scope_blocks"] += 1  # 범위 밖 형제 모델만의 블록
                         continue
-                for piece in split_body(lines):
-                    if is_navigation(piece):
-                        report["skip_navigation_pieces"] += 1  # 링크 목록뿐인 조각 (v3.1)
-                        continue
-                    chunks.append({
-                        "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
-                        "applicable_models": models,
-                        "applicability_basis": basis,
-                        "label_confidence": "high" if basis in ("section_model_list", "inline_model_block") else "medium",
-                        "related_models_raw": section["related_raw"],
-                        "title": section["title"], "section_path": section["crumb"],
-                        "parent_id": section["parent_id"],
-                        "content_type": "text", "footnote_ids": [], "footnote_pages": [],
-                        "text": header(doc_id, section["crumb"], models) + "\n\n" + piece,
-                        "quote_text": piece,
-                        "table_ids": sorted({f"{doc_id}#{carry['line_table'][ln]}"
-                                             for ln in piece.splitlines() if ln in carry.get("line_table", {})}),
-                    })
+                # 표 행 첫 칸의 괄호 모델 목록 (v4.3): 그 행은 그 모델들만의 내용
+                for row_ms, sub in split_row_models(lines):
+                    piece_models, piece_basis = models, basis
+                    if row_ms is not None:
+                        piece_models = [m for m in models if m in row_ms]
+                        piece_basis = "table_row_models"
+                        if not piece_models:
+                            report["skip_out_of_scope_rows"] += 1  # 범위 밖 형제 모델만의 행
+                            continue
+                    for piece in split_body(sub):
+                        if is_navigation(piece):
+                            report["skip_navigation_pieces"] += 1  # 링크 목록뿐인 조각 (v3.1)
+                            continue
+                        chunks.append({
+                            "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
+                            "applicable_models": piece_models,
+                            "applicability_basis": piece_basis,
+                            "label_confidence": "high" if piece_basis in (
+                                "section_model_list", "inline_model_block", "table_row_models") else "medium",
+                            "related_models_raw": section["related_raw"],
+                            "title": section["title"], "section_path": section["crumb"],
+                            "parent_id": section["parent_id"],
+                            "content_type": "text", "footnote_ids": [], "footnote_pages": [],
+                            "text": header(doc_id, section["crumb"], piece_models) + "\n\n" + piece,
+                            "quote_text": piece,
+                            "table_ids": sorted({f"{doc_id}#{carry['line_table'][ln]}"
+                                                 for ln in piece.splitlines() if ln in carry.get("line_table", {})}),
+                        })
         if spec_pages:
             rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs)
             for c in spec_chunks(doc_id, rows, footdefs, adf_models):
