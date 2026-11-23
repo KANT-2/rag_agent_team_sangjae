@@ -57,3 +57,32 @@ def test_single_power_row_with_multiple_modes_needs_no_lookup():
     _, plan = retrieval.complete_scope("복사 소비 전력은?", ["TEST"], [combined], stages, seconds_left=0)
     assert plan["conditions"] == ["복사"]
     assert stages[0]["missing_before"] == 0
+
+
+def test_distinct_spec_questions_keep_their_own_conditions():
+    question = "작동 습도는 어느 범위인가요? 그리고 보관 온도는 몇 도인가요?"
+    pool = [row("temperature", "일반 사양 > 온도 > 보관"),
+            row("humidity", "일반 사양 > 습도 > 작동"),
+            row("unasked", "일반 사양 > 온도 > 작동")]
+    stages = []
+    chunks, plan = retrieval.complete_scope(question, ["TEST"], pool, stages, seconds_left=0)
+    assert [c["chunk_id"] for c in chunks[:2]] == ["humidity", "temperature"]
+    assert stages[0]["missing_before"] == 0
+    assert len(plan["conditions"]) == 2
+
+
+def test_repeated_matches_leave_room_for_another_model():
+    pool = [row(str(i), "일반 사양 > 온도 > 보관", "A") for i in range(7)]
+    other = row("other", "일반 사양 > 온도 > 보관", "B")
+    chunks, _ = retrieval.complete_scope("보관 온도는?", ["A", "B"], pool + [other], [], seconds_left=0)
+    assert chunks[:2] == [pool[0], other]
+    assert chunks[2:] == pool[1:]
+
+
+def test_scope_split_preserves_shared_modifiers_and_procedure_guard():
+    assert requested_rows("저소음 모드의 소비 전력은?") == requested_rows("저소음 모드의 소비 전력은")
+    assert requested_rows("보관 온도 그리고 습도는?") == requested_rows("보관 온도와 습도는?")
+    assert requested_rows("소비전력은? 그리고 용지를 어떻게 교체하나요?") == []
+    # 서로 다른 모델에 각각 물은 조건은 기존 비교 검색에서 다룬다.
+    q = "A 모델의 보관 온도는? 그리고 B 모델의 작동 습도는?"
+    assert requested_rows(q, single_model=False) == requested_rows(q.replace("? 그리고", "와"), single_model=False)

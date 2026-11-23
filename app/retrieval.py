@@ -20,7 +20,7 @@ _bm25 = lru_cache(maxsize=1)(BM25Index.load)
 
 def complete_scope(question, products, chunks, stages, *, seconds_left):
     """기존 후보 전체를 먼저 확인하고, 부족한 모델·조건의 표 행만 한 번 조회한다."""
-    facets = requested_rows(question) if products else []
+    facets = requested_rows(question, single_model=len(products) == 1) if products else []
     if not facets:
         return chunks, None
     started = monotonic()
@@ -72,13 +72,19 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
         fallback = "deadline"
 
     selected = {}
+    remaining_matches = {}
     absent = []
     for n in needs:
         found = covered(pool, n)
         if not found:
             absent.append(f"{n[0]} {n[1]}")
+            continue
+        # 같은 행이 여러 조건을 충족할 때는 한 번만 쓴다. 나머지 행은 각 조건의 대표 근거 뒤에 둔다.
+        if not any(c["chunk_id"] in selected for c in found):
+            selected[found[0]["chunk_id"]] = found[0]
         for c in found:
-            selected.setdefault(c["chunk_id"], c)
+            remaining_matches.setdefault(c["chunk_id"], c)
+    selected.update(remaining_matches)
     ordered = {**selected}
     for c in chunks:
         ordered.setdefault(c["chunk_id"], c)
