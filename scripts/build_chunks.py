@@ -578,7 +578,9 @@ def build_qsg(doc_id: str, src: dict) -> list[dict]:
             "section_path": f"빠른 설정 가이드 > {c['title']}",
             "parent_id": f"{doc_id}#step-{c['title'].split('.')[0] if '.' in c['title'][:3] else '0'}",
             "content_type": "text",
-            "applicability_basis": "qsg_step_title" if len(c["models"]) < len(QSG_TARGETS[doc_id]) else "qsg_document",
+            # 모델별 상자(제목 ' — 모델')면 qsg_model_box, 단계 제목·본문 첫머리로 좁혔으면 qsg_step_title
+            "applicability_basis": ("qsg_model_box" if " — " in c["title"] else
+                                    "qsg_step_title" if len(c["models"]) < len(QSG_TARGETS[doc_id]) else "qsg_document"),
             "label_confidence": "medium",
             "related_models_raw": None,
             "footnote_ids": [],

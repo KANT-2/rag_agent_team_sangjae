@@ -108,7 +108,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
             if row[0]["text"] == ARROW:
                 items.append(("break", ARROW, 0.0, row[0]))
                 continue
-            text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").strip()
+            text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").replace("\x84", "■").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             size = max(w["size"] for w in row)
             if size >= 13.5:
@@ -200,9 +200,9 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
                 continue
             cur["need_title"] = False
             if size >= 13.5 and not cur["lines"] and cur["step"] is None and cur["page"] == 1 and text != "빠른 설정 가이드":
-                cur["lines"].append({"kind": "line", "text": f"[{text}]", "size": size, "x0": x0})
+                cur["lines"].append({"kind": "line", "text": f"[{text}]", "size": size, "x0": x0, "top": top})
                 continue
-            cur["lines"].append({"kind": "line", "text": text, "size": size, "x0": x0})
+            cur["lines"].append({"kind": "line", "text": text, "size": size, "x0": x0, "top": top})
     sections.append(cur)
 
     out = []
@@ -245,6 +245,10 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
 
 
 GROUP_LINE = re.compile(r"^(?:(?:DCP|MFC|HL)-[A-Z0-9]+\s*/?\s*)+$")
+# 레이저 5·8단계는 모델 코드 대신 화면 종류로 나뉜다. 설명서 p560 'LCD에서 언어 변경'과 같은 묶음:
+# LCD = HL-L2464DW·DCP-L2605DW·DCP-L2640DW·MFC-L2805DW, 터치스크린 = MFC-L2885DW.
+UI_LINE = re.compile(r"^■?\s*(LCD|터치스크린) 모델의 경우:$")
+UI_MODELS = {"LCD": ["HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW"], "터치스크린": ["MFC-L2885DW"]}
 
 
 def _assign_groups(lines: list[dict], carry: dict | None):
@@ -258,9 +262,11 @@ def _assign_groups(lines: list[dict], carry: dict | None):
         cur = dict(carry, id=0, hx=None, n=0)  # 다음 쪽은 단 위치가 달라 첫 줄 위치를 기준으로 다시 잡는다
         groups.append(cur)
     tagged: list[tuple[int | None, str]] = []
-    i = 0
+    i, prev_top = 0, 0.0
     while i < len(lines):
         ln = lines[i]
+        if i > 0 and lines[i - 1]["kind"] == "line":
+            prev_top = lines[i - 1]["top"]
         if ln["kind"] == "break":
             cur = None
             i += 1
@@ -275,10 +281,18 @@ def _assign_groups(lines: list[dict], carry: dict | None):
             tagged += [(cur["id"], h) for h in head]
             i = j
             continue
+        ui = UI_LINE.match(ln["text"])
+        if ui:
+            cur = {"id": len(groups), "codes": UI_MODELS[ui.group(1)], "hx": ln["x0"], "n": 0, "note": False}
+            groups.append(cur)
+            tagged.append((cur["id"], ln["text"]))
+            i += 1
+            continue
         if cur is not None and cur["hx"] is None:
             cur["hx"] = ln["x0"]
         if cur is not None:
-            if ln["size"] >= 13.5:
+            # 큰 글자, 또는 오른쪽 다른 단으로 넘어감 (위로 올라간 줄 — 아이콘 때문에 같은 줄이 갈라진 경우와 구별)
+            if ln["size"] >= 13.5 or (ln["x0"] > cur["hx"] + 100 and ln["top"] < prev_top - 5):
                 cur = None
             elif ln["x0"] < cur["hx"] - 10:
                 if cur["n"] == 0:

@@ -127,10 +127,20 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # 본문 속 단계 번호 '⑥ 단계로 이동합니다'
     assert "6 단계로 이동합니다" in ink["5. 설정 방법 선택"]["quote_text"]
     # 레이저: 나란히 놓인 5|6단계 — 5단계 본문(메뉴 경로)이 6단계(전화선)로 넘어가지 않는다
-    five = titles["5. 언어를 선택합니다 (필요한 경우)"]["quote_text"]
+    lcd = "HL-L2464DW / DCP-L2605DW / DCP-L2640DW / MFC-L2805DW"
+    five_lcd = titles[f"5. 언어를 선택합니다 (필요한 경우) — {lcd}"]
+    five_touch = titles["5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW"]
+    five = five_lcd["quote_text"] + five_touch["quote_text"]
+    # LCD / 터치스크린 상자도 모델별로 (설명서 p560 묶음과 같음): 메뉴 버튼은 LCD 쪽에만
+    assert "메뉴 (Menu)" in five_lcd["quote_text"] and "메뉴 (Menu)" not in five_touch["quote_text"]
+    assert "[모든 설정] >" in five_touch["quote_text"] and five_touch["applicable_models"] == ["MFC-L2885DW"]
+    assert five_lcd["applicability_basis"] == "qsg_model_box"
     six = titles["6. 전화선 연결 (MFC 모델의 경우)"]
     assert "메뉴 (Menu)" in five and "메뉴" not in six["quote_text"]
     assert six["applicable_models"] == ["MFC-L2805DW", "MFC-L2885DW"]
     # 메뉴 괄호(CourierNew)가 몇 pt 아래에 찍혀도 같은 줄로: [설정] > [모든 설정] > …
-    assert "[모든 설정] >" in five and "[Wi-Fi 네트워크 찾기]" in titles["8. 수동 무선 설정 (무선 모델)"]["quote_text"]
+    eight_touch = titles["8. 수동 무선 설정 (무선 모델) — MFC-L2885DW"]["quote_text"]
+    eight_lcd = titles[f"8. 수동 무선 설정 (무선 모델) — {lcd}"]["quote_text"]
+    assert "[Wi-Fi 네트워크 찾기]" in eight_touch and "[WLAN(Wi-Fi)]" not in eight_touch
+    assert "[WLAN(Wi-Fi)]" in eight_lcd and "SSID" in eight_lcd and "SSID" in eight_touch  # 공통 문장은 양쪽
     assert all(c["document_type"] == "quick_setup_guide" for c in qsg)
