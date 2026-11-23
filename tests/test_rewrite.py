@@ -62,3 +62,22 @@ def test_every_added_term_exists_in_manual_chunks():
     text = "\n".join(json.loads(l)["text"] for l in CHUNKS.open(encoding="utf-8"))
     missing = {t for r in rules() for t in r["add"] if t not in text}
     assert missing == set()
+
+
+def test_general_v3_spec_terms():
+    # v3: 사양·인터페이스·환경 질문의 흔한 사용자 표현 (특정 문항 답 아님)
+    assert "중량" in rewrite("HL-L2464DW 무게는 얼마예요?").added
+    assert "프린터 유형" in rewrite("이 프린터는 어떤 방식이에요?").added
+    assert "유선 LAN" in rewrite("랜선으로 연결할 수 있나요?").added
+    assert "유선 LAN" not in rewrite("무선이랑 유선 둘 다 되나요?").added  # without: 무선
+    assert "온도" in rewrite("보관할 때 몇 도까지 괜찮아요?").added
+    assert "인쇄 속도" in rewrite("분당 몇 장 뽑혀요?").added
+    assert "너비" in rewrite("스캔 폭이 얼마예요?").added
+
+
+def test_low_noise_mode_is_not_noise_level():
+    # '저소음 모드' 소비 전력 질문에 '음압'(소리 크기)을 붙이지 않는다
+    r = rewrite("MFC-L2805DW에서 저소음 모드로 인쇄할 때 소비 전력은?")
+    assert "음압" not in r.added and "저소음 모드" not in r.added  # 이미 질문에 있음
+    assert "음압" in rewrite("인쇄할 때 소음이 몇 dB예요?").added
+    assert "인터페이스" not in rewrite("네트워크 구성 리포트 출력 방법").added
