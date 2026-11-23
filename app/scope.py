@@ -2,7 +2,19 @@
 import re
 
 
-def requested_rows(question):
+def requested_rows(question, *, single_model=True):
+    if single_model:
+        # 문장 경계에서만 나눈다. '저소음 모드의 전력 및 소음'처럼 조건을 공유하는 구는 함께 읽는다.
+        boundary = r"(?:[?？!！]+|(?<=[가-힣])\.(?=\s|$))\s*(?:그리고\s+)?|(?<=[요까])\s+그리고\s+"
+        clauses = [s for s in re.split(boundary, question.strip()) if s.strip()]
+        if len(clauses) > 1:
+            groups = [_clause_rows(s) for s in clauses]
+            if all(groups):
+                return list(dict.fromkeys(row for group in groups for row in group))
+    return _clause_rows(question)
+
+
+def _clause_rows(question):
     q = re.sub(r"\s+", "", question.lower())
     if re.search("교체|고장|걸림|오류|설치|하는방법|연결방법|설정방법|줄이는방법|왜|이상한소리|갑자기|어떻게|바꾸|하려면", q):
         return []
