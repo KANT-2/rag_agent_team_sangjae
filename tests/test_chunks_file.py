@@ -101,14 +101,23 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
     assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
     assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1528
-    titles = {c["title"]: c for c in qsg}
-    # 잉크젯: 단계 표시(a~m)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
-    assert "c. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)" in titles
-    assert titles["c. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)"]["applicable_models"] == ["MFC-T930DW"]
-    assert "기본 암호" in titles["l. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 )"]["quote_text"]
+    ink = {c["title"]: c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
+    titles = {c["title"]: c for c in qsg if c["document_id"] == "QSG-LASER-CVL2480"}
+    # 잉크젯: 단계 표시(BrotherNum a~m = 화면의 1~13)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
+    assert ink["3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)"]["applicable_models"] == ["MFC-T930DW"]
+    # 9단계는 본문 첫머리 'MFC-T930DW / MFC-T935DW 모델만 이 단계를 따르십시오'
+    assert ink["9. 펌웨어 업데이트 알림 설정"]["applicable_models"] == ["MFC-T930DW"]
+    # 6쪽: 맨 아래 쪽 번호를 빼야 두 단이 나뉜다 — 12단계 포트 안내·기본 암호가 12단계에, 13단계에 안 섞임
+    twelve = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 )"]["quote_text"]
+    assert "기본 암호" in twelve and "제품 측면에서 올바른 포" in twelve and "제품 안쪽에 보" in twelve
+    assert "포트" not in ink["13. 수동 무선 설정"]["quote_text"]
+    # 본문 속 단계 번호 '⑥ 단계로 이동합니다'
+    assert "6 단계로 이동합니다" in ink["5. 설정 방법 선택"]["quote_text"]
     # 레이저: 나란히 놓인 5|6단계 — 5단계 본문(메뉴 경로)이 6단계(전화선)로 넘어가지 않는다
     five = titles["5. 언어를 선택합니다 (필요한 경우)"]["quote_text"]
     six = titles["6. 전화선 연결 (MFC 모델의 경우)"]
     assert "메뉴 (Menu)" in five and "메뉴" not in six["quote_text"]
     assert six["applicable_models"] == ["MFC-L2805DW", "MFC-L2885DW"]
+    # 메뉴 괄호(CourierNew)가 몇 pt 아래에 찍혀도 같은 줄로: [설정] > [모든 설정] > …
+    assert "[모든 설정] >" in five and "[Wi-Fi 네트워크 찾기]" in titles["8. 수동 무선 설정 (무선 모델)"]["quote_text"]
     assert all(c["document_type"] == "quick_setup_guide" for c in qsg)

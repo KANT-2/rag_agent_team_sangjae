@@ -3,7 +3,7 @@
 설명서와 달리 QSG는 목차·제목 구조가 없는 포스터형 그림 설명서다. 단이 2~4개로 나뉘어
 `extract_text()`로 뽑으면 왼쪽·오른쪽 단 줄이 섞인다. 그래서
 1. 단어를 XY-cut(세로 빈틈 먼저, 없으면 가로 빈틈)으로 나눠 읽는 순서를 되살리고
-2. 단계 표시(잉크젯 a~m: BrotherNum 글꼴 원 문자, 레이저 1~8: 24pt 숫자)를 청크 경계로 쓴다.
+2. 단계 표시(잉크젯: BrotherNum 글꼴 a~m = 화면의 ①~⑬, 레이저 1~8: 24pt 숫자)를 청크 경계로 쓴다.
 청크 하나 = 한 단계의 한 쪽 부분. 다음 쪽으로 넘어간 단계는 '(계속)'을 붙여 따로 청크로 만든다.
 """
 
@@ -60,25 +60,51 @@ def xy_cut(ws: list[dict]) -> list[list[dict]]:
     return [ws]
 
 
+def _floating(w: dict) -> bool:
+    """기준선이 본문과 몇 pt 어긋나는 단어 — 본문 줄에 붙여야 한다.
+    잉크젯 본문 속 단계 번호(BrotherNum 작은 글자 '⑥ 단계로 이동'), 레이저 메뉴 괄호(CourierNew '[' ']')."""
+    f = w.get("fontname", "")
+    return "BrotherNum" in f or ("CourierNew" in f and w["text"].startswith("[") != w["text"].endswith("]"))
+
+
 def _lines(block: list[dict]) -> list[list[dict]]:
     rows: list[list[dict]] = []
-    for w in sorted(block, key=lambda w: (round(w["top"]), w["x0"])):
+    for w in sorted((w for w in block if not _floating(w)), key=lambda w: (round(w["top"]), w["x0"])):
         if rows and abs(rows[-1][0]["top"] - w["top"]) < 2.5:
             rows[-1].append(w)
         else:
             rows.append([w])
+    for w in (w for w in block if _floating(w)):
+        near = min(rows, key=lambda r: abs(r[0]["top"] - w["top"]), default=None)
+        if near is not None and abs(near[0]["top"] - w["top"]) < 6:
+            near.append(w)
+        else:
+            rows.append([w])
+    rows.sort(key=lambda r: min(w["top"] for w in r))
     return [sorted(r, key=lambda w: w["x0"]) for r in rows]
+
+
+def step_no(letter: str) -> str:
+    """잉크젯 단계 표시는 BrotherNum 글꼴의 a~m이 화면에 ①~⑬으로 찍힌다."""
+    return str(ord(letter) - 96) if re.fullmatch(r"[a-m]", letter) else letter
+
+
+def _word_text(w: dict) -> str:
+    return step_no(w["text"]) if "BrotherNum" in w.get("fontname", "") else w["text"]
 
 
 def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     """(종류, 글자, 글자 크기) 목록을 읽는 순서로. 종류: 'step'(단계 표시) | 'line'."""
     ws = page.extract_words(extra_attrs=["size", "fontname"])
+    # 맨 아래 쪽 번호는 두 단 사이 빈틈에 놓여 단 나누기를 막는다 (잉크젯 6쪽: 12·13단계 본문이 섞였음)
+    ws = [w for w in ws if not (w["top"] > page.height - 40 and re.fullmatch(r"\d{1,2}", w["text"]))]
     markers = [w for w in ws if _marker(w, doc_id)]
     unused = list(markers)
     items = []
     for block in xy_cut([w for w in ws if w not in markers]):
         for row in _lines(block):
-            text = " ".join(w["text"] for w in row).replace("(cid:171)", "→").strip()
+            text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").strip()
+            text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             size = max(w["size"] for w in row)
             if size >= 13.5:
                 # 단계 표시는 제목 첫 줄 왼쪽(같은 높이)에 있다. 잉크젯은 표시가 제목보다 몇 pt 아래라
@@ -88,12 +114,12 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
                           and x0 - m["x1"] < 40), None)
                 if m:
                     unused.remove(m)
-                    items.append(("step", m["text"], m["size"], m))
+                    items.append(("step", step_no(m["text"]), m["size"], m))
             if text and not NOISE.match(text):
                 items.append(("line", text, size, row[0]))
     if "LASER" in doc_id and markers:
         items = _regroup_by_area(items, markers)
-    return [it[:3] for it in items]
+    return [(it[0], it[1], it[2], it[3]["top"]) for it in items]
 
 
 def _regroup_by_area(items: list[tuple], markers: list[dict]) -> list[tuple]:
@@ -124,6 +150,12 @@ def _models(title: str, body: str, targets: list[str]) -> list[str]:
         return named
     if re.search(r"MFC 모델", title):
         return [m for m in targets if m.startswith("MFC")]
+    # 본문 첫머리 'MFC-T930DW / MFC-T935DW 모델만 이 단계를 따르십시오' (잉크젯 9단계)
+    only = re.match(r"((?:[A-Z]{2,3}-[A-Z0-9]+\s*/?\s*)+)모델만", body.replace("\n", " "))
+    if only:
+        named = [m for m in targets if m in MODEL_RE.findall(only.group(1))]
+        if named:
+            return named
     return list(targets)
 
 
@@ -135,13 +167,15 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
         if cur["lines"] or cur["step"]:
             sections.append(cur)
             cur = dict(cur, page=pno, lines=[], cont=True, need_title=False)
-        for kind, text, size in page_items(page, doc_id):
+        for kind, text, size, top in page_items(page, doc_id):
             if kind == "step":
                 sections.append(cur)
-                cur = {"step": text, "title": "", "page": pno, "lines": [], "need_title": True}
+                cur = {"step": text, "title": "", "page": pno, "lines": [], "need_title": True, "ttop": None}
                 continue
-            if cur["need_title"] and size >= 13.5:
+            # 제목은 바로 이어지는 큰 글자 줄까지만 ('설정 방법 선택' 아래 상자 제목 '간편 설정'은 본문)
+            if cur["need_title"] and size >= 13.5 and (cur["ttop"] is None or top - cur["ttop"] < 28):
                 cur["title"] = (cur["title"] + " " + text).strip()
+                cur["ttop"] = top
                 continue
             cur["need_title"] = False
             if size >= 13.5 and not cur["lines"] and cur["step"] is None and cur["page"] == 1 and text != "빠른 설정 가이드":
