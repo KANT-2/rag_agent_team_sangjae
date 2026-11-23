@@ -1,4 +1,4 @@
-"""공식 PDF 2개 → chunks.jsonl (청킹 v1, #10).
+"""공식 PDF 4개(설명서 2 + 빠른 설정 가이드 2) → chunks.jsonl (청킹 v1, #10 · QSG는 v4.8).
 
     python scripts/fetch_sources.py --check
     python scripts/build_chunks.py              # 약 2분, data/chunks/chunks.jsonl
@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ingest.icons import annotate_lines, icon_marks  # noqa: E402
+from ingest.qsg import QSG_LABEL, QSG_TARGETS, qsg_chunks  # noqa: E402
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
     is_header_row, is_navigation, join_cell, leading_paren_models, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
@@ -32,8 +33,8 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.7"
-DATASET_VERSION = "BROTHER10-PUBLIC-v1"
+CHUNKER_VERSION = "chunker-v4.8"
+DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
 _SCOPE_RE = re.compile(r"이 기능은\s*(.+?)에서?\s*사용할 수 있습니다")
@@ -372,7 +373,9 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                                + footnote_marks(value, in_label=False)))
             # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
             # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
-            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣]\s(\d{1,2})$", ln.strip()))]
+            # v4.8: 닫는 괄호 뒤도 ('• 최대 600 x 600 dpi(ADF에서) 1' → 627쪽 각주 1 'ADF 모델만 해당', 상재님 확인)
+            # v4.8: 영문 대문자 뒤도 ('10Base-T/100Base-TX 3' → 627쪽 각주 3 '카테고리 5(이상)', 자체 50문항 QS43)
+            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣)A-Z]\s(\d{1,2})$", ln.strip()))]
             # 항목명의 '장치명 + 번호 + (모델 목록)'('다용도 용지함 2 (DCP-T830DW/…)', 'ADF 길이 1 (…)')도 같은 조건으로 (v4.7)
             for part in [label_clean, *sub_parts]:
                 loose += [m.group(1) for m in re.finditer(r"[가-힣A-Za-z]\s(\d{1,2})\s\(", part)]
@@ -548,6 +551,52 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
     return final
 
 
+def build_qsg(doc_id: str, src: dict) -> list[dict]:
+    """빠른 설정 가이드 → 단계별 청크 (v4.8, ingest/qsg.py). 설명서와 같은 필드를 채운다."""
+    with pdfplumber.open(RAW_DIR / src["file_name"]) as pdf:
+        pieces = qsg_chunks(doc_id, pdf)
+    final, per_page = [], Counter()
+    for c in pieces:
+        per_page[c["pdf_page"]] += 1
+        quote = c["title"] + ("\n" + c["body"] if c["body"] else "")
+        text = f"[{QSG_LABEL[doc_id]}] {c['title']}\n적용 모델: {', '.join(c['models'])}\n{quote}"
+        final.append({
+            "chunk_id": f"{doc_id}#p{c['pdf_page']:03d}#{per_page[c['pdf_page']]:02d}",
+            "document_id": doc_id,
+            "pdf_page": c["pdf_page"],
+            "applicable_models": c["models"],
+            "text": normalize_for_search(text),
+            "title": c["title"],
+            "document_type": "quick_setup_guide",
+            "source_url": f"{src['source_url']}#page={c['pdf_page']}",
+            "version": f"{DATASET_VERSION}+{CHUNKER_VERSION}",
+            "collected_at": src["collected_at"],
+            "file_sha256": src["sha256"],
+            "quote_text": normalize_for_search(quote),
+            "table_ids": [],
+            "printed_page": c["pdf_page"],
+            "page_span": None,
+            "section_path": f"빠른 설정 가이드 > {c['title']}",
+            "parent_id": f"{doc_id}#step-{c['title'].split('.')[0] if '.' in c['title'][:3] else '0'}",
+            "content_type": "text",
+            # 모델별 상자(제목 ' — 모델')면 qsg_model_box, 단계 제목·본문 첫머리로 좁혔으면 qsg_step_title
+            "applicability_basis": ("qsg_model_box" if " — " in c["title"] else
+                                    "qsg_step_title" if len(c["models"]) < len(QSG_TARGETS[doc_id]) else "qsg_document"),
+            "label_confidence": "medium",
+            "related_models_raw": None,
+            "footnote_ids": [],
+            "footnote_pages": [],
+            "unresolved_footnotes": [],
+            # 단계 전체가 일부 모델 전용(전화선·펌웨어 알림)이면 나머지 대상 모델은 '해당 없음' 근거.
+            # 모델별 상자는 다른 모델에 자기 상자가 있으므로 표시하지 않는다.
+            "not_applicable_models": ([m for m in QSG_TARGETS[doc_id] if m not in c["models"]]
+                                      if " — " not in c["title"] else []),
+            "mentioned_models": _mentioned({"text": text, "applicable_models": c["models"]}),
+        })
+    link_neighbors(final)
+    return final
+
+
 def link_neighbors(chunks: list[dict]) -> None:
     """같은 절의 본문 청크를 페이지 순서로 잇는다 (v3.1).
     절차가 다음 페이지로 넘어갈 때 B가 이웃 청크를 함께 읽되, 인용 페이지는 각 청크의 pdf_page를 쓰도록."""
@@ -581,7 +630,7 @@ def validate(chunks: list[dict]) -> list[str]:
     for c in chunks:
         if not c["text"].strip():
             errors.append(f"{c['chunk_id']} 빈 text")
-        if not c["applicable_models"] or not set(c["applicable_models"]) <= set(TARGETS[c["document_id"]]):
+        if not c["applicable_models"] or not set(c["applicable_models"]) <= set({**TARGETS, **QSG_TARGETS}[c["document_id"]]):
             errors.append(f"{c['chunk_id']} applicable_models 이상: {c['applicable_models']}")
     return errors
 
@@ -594,6 +643,8 @@ def main() -> int:
     chunks: list[dict] = []
     for doc_id in TARGETS:
         chunks += build_document(doc_id, sources[doc_id], report)
+    for doc_id in QSG_TARGETS:
+        chunks += build_qsg(doc_id, sources[doc_id])
     errors = validate(chunks)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / "chunks.jsonl"

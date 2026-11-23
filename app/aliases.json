@@ -1,5 +1,5 @@
 {
-  "_comment": "제품 코드 사전 (#11). targets = 과제 대상 10종, siblings = 같은 설명서에 나오는 범위 밖 형제 모델. 별칭 표기는 app/products.py가 규칙으로 만든다 (하이픈·공백 생략, 접두어 DCP/MFC/HL 생략, 접미사 DW 생략, 전각·대시 변형).",
+  "_comment": "제품 코드 사전 (#11). targets = 과제 대상 10종, siblings = 같은 설명서에 나오는 범위 밖 형제 모델 (레이저는 Day-2 빠른 설정 가이드 표지에만 있는 5종 포함, DCP-L2600D는 접미사 D). 별칭 표기는 app/products.py가 규칙으로 만든다 (하이픈·공백 생략, 접두어 DCP/MFC/HL 생략, 접미사 DW 생략, 전각·대시 변형).",
   "documents": {
     "MAN-INKJET-CVT830": {
       "label": "잉크젯",
@@ -9,7 +9,8 @@
     "MAN-LASER-CVL2508": {
       "label": "흑백 레이저",
       "targets": ["HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"],
-      "siblings": ["HL-L2480DW", "DCP-L2680DW", "MFC-L2800DW", "MFC-L2820DW", "MFC-L2880DW", "MFC-L2880DWXL", "MFC-L2920DW"]
+      "siblings": ["HL-L2480DW", "DCP-L2680DW", "MFC-L2800DW", "MFC-L2820DW", "MFC-L2880DW", "MFC-L2880DWXL", "MFC-L2920DW",
+                   "DCP-L2600D", "DCP-L2625DW", "MFC-L2806DW", "MFC-L2861DW", "MFC-L2886DW"]
     }
   }
 }

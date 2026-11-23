@@ -94,3 +94,63 @@ def test_v47_icons_not_listed_and_label_footnotes(chunks):
     # ③ 항목명 '다용도 용지함 2 (…)'의 각주 2 연결
     mp_spec = [c for c in by_page[("MAN-INKJET-CVT830", 459)] if "다용도 용지함 2" in c["quote_text"] and "최대 용지 용량" in c["quote_text"]]
     assert mp_spec and "각주 2:" in mp_spec[0]["quote_text"] and "각주 3:" in mp_spec[0]["quote_text"]
+
+
+def test_v48_quick_setup_guides_are_step_chunks(chunks):
+    # v4.8 (Day-2 BROTHER10-PUBLIC-v2): 빠른 설정 가이드 2종을 단계별로. 기존 설명서 청크는 그대로
+    qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
+    assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
+    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1528
+    ink = {c["title"]: c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
+    titles = {c["title"]: c for c in qsg if c["document_id"] == "QSG-LASER-CVL2480"}
+    # 잉크젯: 단계 표시(BrotherNum a~m = 화면의 1~13)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
+    assert ink["3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)"]["applicable_models"] == ["MFC-T930DW"]
+    # 9단계는 본문 첫머리 'MFC-T930DW / MFC-T935DW 모델만 이 단계를 따르십시오'
+    assert ink["9. 펌웨어 업데이트 알림 설정"]["applicable_models"] == ["MFC-T930DW"]
+    # 6쪽: 맨 아래 쪽 번호를 빼야 두 단이 나뉜다 — 12단계 포트 안내·기본 암호가 12단계에, 13단계에 안 섞임
+    side = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T530DW / DCP-T730DW"]
+    inside = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T830DW / DCP-T835DW / MFC-T930DW"]
+    assert "제품 측면에서 올바른 포" in side["quote_text"] and "제품 안쪽" not in side["quote_text"]
+    assert "제품 안쪽에 보" in inside["quote_text"] and "측면" not in inside["quote_text"]
+    assert "기본 암호" in side["quote_text"] and "기본 암호" in inside["quote_text"]  # 공통 문장은 양쪽에
+    assert all("포트" not in c["quote_text"] for t, c in ink.items() if t.startswith("13."))
+    # 모델별 상자는 그 모델 청크로만 (DCP 절차가 MFC 청크에 안 섞임), 다음 쪽으로 이어진 상자도
+    mfc8 = ink["8. 날짜 및 시간 설정 (계속) — MFC-T930DW"]
+    assert mfc8["applicable_models"] == ["MFC-T930DW"] and "MFC-T930DW" not in ink["8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW"]["applicable_models"]
+    dcp13 = ink["13. 수동 무선 설정 (계속) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW"]["quote_text"]
+    mfc13 = ink["13. 수동 무선 설정 (계속) — MFC-T930DW"]["quote_text"]
+    assert "Find Network" in dcp13 and "Wi-Fi 네트워크 찾기" not in dcp13
+    assert "Wi-Fi 네트워크 찾기" in mfc13 and "Find Network" not in mfc13
+    assert "Connected" in dcp13 and "Connected" in mfc13  # 상자 뒤 공통 문장
+    # ▼ 뒤 공통 단계(품질 점검 시트 1~4)는 두 그룹 모두에
+    assert all("약 절반" in c["quote_text"] for t, c in ink.items() if t.startswith("10."))
+    # 본문 속 단계 번호 '⑥ 단계로 이동합니다'
+    assert "6 단계로 이동합니다" in ink["5. 설정 방법 선택"]["quote_text"]
+    # 레이저: 나란히 놓인 5|6단계 — 5단계 본문(메뉴 경로)이 6단계(전화선)로 넘어가지 않는다
+    lcd = "HL-L2464DW / DCP-L2605DW / DCP-L2640DW / MFC-L2805DW"
+    five_lcd = titles[f"5. 언어를 선택합니다 (필요한 경우) — {lcd}"]
+    five_touch = titles["5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW"]
+    five = five_lcd["quote_text"] + five_touch["quote_text"]
+    # LCD / 터치스크린 상자도 모델별로 (설명서 p560 묶음과 같음): 메뉴 버튼은 LCD 쪽에만
+    assert "메뉴 (Menu)" in five_lcd["quote_text"] and "메뉴 (Menu)" not in five_touch["quote_text"]
+    assert "[모든 설정] >" in five_touch["quote_text"] and five_touch["applicable_models"] == ["MFC-L2885DW"]
+    assert five_lcd["applicability_basis"] == "qsg_model_box"
+    # 단계 전체가 일부 모델 전용이면 나머지 대상 모델은 '해당 없음' (모델별 상자는 표시 안 함)
+    assert ink["9. 펌웨어 업데이트 알림 설정"]["not_applicable_models"] == ["DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW"]
+    assert titles["6. 전화선 연결 (MFC 모델의 경우)"]["not_applicable_models"] == ["HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW"]
+    assert five_lcd["not_applicable_models"] == []
+    six = titles["6. 전화선 연결 (MFC 모델의 경우)"]
+    assert "메뉴 (Menu)" in five and "메뉴" not in six["quote_text"]
+    assert six["applicable_models"] == ["MFC-L2805DW", "MFC-L2885DW"]
+    # 메뉴 괄호(CourierNew)가 몇 pt 아래에 찍혀도 같은 줄로: [설정] > [모든 설정] > …
+    eight_touch = titles["8. 수동 무선 설정 (무선 모델) — MFC-L2885DW"]["quote_text"]
+    eight_lcd = titles[f"8. 수동 무선 설정 (무선 모델) — {lcd}"]["quote_text"]
+    assert "[Wi-Fi 네트워크 찾기]" in eight_touch and "[WLAN(Wi-Fi)]" not in eight_touch
+    assert "[WLAN(Wi-Fi)]" in eight_lcd and "SSID" in eight_lcd and "SSID" in eight_touch  # 공통 문장은 양쪽
+    assert all(c["document_type"] == "quick_setup_guide" for c in qsg)
+
+
+def test_v48_footnote_after_uppercase_value(chunks):
+    # '10Base-T/100Base-TX 3' — 영문 대문자 뒤 각주 번호도 연결 (레이저 627쪽 각주 3, 자체 50문항 QS43)
+    lan = [c for c in chunks if c["chunk_id"] == "MAN-LASER-CVL2508#p627#13"]
+    assert lan and "각주 3: 스트레이트 쓰루 카테고리 5(이상)" in lan[0]["quote_text"]

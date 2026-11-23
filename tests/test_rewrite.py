@@ -106,3 +106,45 @@ def test_color_missing_symptom():
     r = rewrite("DCP-T830DW에서 파란색이 잘 안 나와요")
     assert {"청색", "인쇄 품질", "프린트 헤드"} <= set(r.added)
     assert "프린트 헤드" not in rewrite("종이가 안 나와요").added  # 색 증상이 아님
+
+
+def test_v48_quick_setup_guide_terms():
+    # Day-2 빠른 설정 가이드: 처음 잉크 채우기는 '다시 채우기'가 아니다
+    first = rewrite("DCP-T830DW 처음 설치할 때 잉크는 어떻게 채우나요?").added
+    assert "기본 제공 잉크" in first and "다시 채우기" not in first
+    assert "다시 채우기" not in rewrite("동봉된 잉크를 잉크 탱크에 처음 넣는 법").added
+    assert "다시 채우기" in rewrite("DCP-T830DW 잉크 보충은 어떻게 하나요?").added
+    # 와이파이 비밀번호 = 네트워크 키, 제품 기본 암호 아님
+    wifi = rewrite("MFC-T930DW 와이파이 비밀번호는 어디에 입력하나요?").added
+    assert "네트워크 키" in wifi and "기본 암호" not in wifi
+    assert "기본 암호" in rewrite("HL-L2464DW 관리자 비밀번호가 뭐예요?").added
+    # 처음 설치(토너·드럼)는 교체가 아님, 드라이버 설치는 가이드 규칙에 안 걸림
+    toner = rewrite("DCP-L2605DW 토너 처음 장착 방법").added
+    assert "주황색 부품" in toner and "교체" not in toner
+    assert "빠른 설정 가이드" not in rewrite("드라이버 설치 방법 알려줘").added
+    assert "사용 언어" in rewrite("MFC-L2885DW 화면을 한국어로 바꾸려면?").added
+    assert "LINE" in rewrite("MFC-T930DW 전화선은 어디에 꽂나요?").added
+    assert "펌웨어 업데이트 알림" in rewrite("MFC-T930DW 업데이트 알림 끄는 법").added
+    # 떨어진 표현 (자체 50문항 QG27·QG36)
+    assert "구성품" in rewrite("MFC-T930DW 상자에 전화선 코드가 없으면 어떻게 하나요?").added
+    assert "수동 무선 설정" in rewrite("MFC-L2805DW 와이파이를 수동으로 설정하는 메뉴 경로는?").added
+    assert "수동 무선 설정" not in rewrite("수동 급지 슬롯으로 무선 인쇄").added
+    # 불친절한 사용자 말투 (자체 50문항 QS)
+    assert "수동 무선 설정" in rewrite("L2885 터치화면 와파 수동 뭐 누름").added
+    assert "기본 암호" in rewrite("L2605 기본비번 어디").added
+    assert "기본 암호" not in rewrite("와파 비번 몰라요").added
+    assert "다시 삽입" in rewrite("T730 잉크가 안 들어가는데요").added
+    assert "포트 위치" in rewrite("T830 랜선 꽂는데 어딨음").added
+    assert "카테고리 5(이상)" in rewrite("L2805 랜선 카테고리 몇").added
+    assert "연결이 안 됩니까" in rewrite("L2805 유선 usb 연결 안됨").added
+    assert "제품의 제어판에서 설정" in rewrite("T530 앱 말고 프린터에서 바로 설정하는 메뉴 뭐임").added
+    # 증상형·짜증형 (자체 50문항 QV)
+    assert "초기 잉크 시스템 청소" in rewrite("아까부터 계속 청소중이라고만 떠요 고장난거 아님? T530").added
+    assert "인쇄 품질 확인 시트" in rewrite("줄 그어진 종이 나왔는데 화면에서 뭘 고르라는거임 T830").added
+    assert "이 표시를 초과하지" in rewrite("종이를 어디까지 채워야 되는지 모르겠어요 2805").added
+    assert "사용 언어" in rewrite("화면 글씨가 영어라 하나도 못 읽겠어요 L2640").added
+    assert "사용 언어" not in rewrite("와이파이 버튼 눌렀더니 영어만 잔뜩 나와요 뭐 골라요 T530").added
+    assert "텍스트를 입력하는 방법" in rewrite("와이파이 비번에 느낌표 들어가는데 그건 어떻게 쳐요 L2640").added
+    assert "support.brother.com/downloads" in rewrite("프로그램 깔라고 하는데 어디서 받는지 안 나와 있어요 L2464").added
+    assert "2m 이하" in rewrite("usb 케이블 몇 미터까지 돼요").added
+    assert "별도로 코드를 구입" in rewrite("박스에 전화선이 없던데 빠뜨린거 아니에요? T930").added

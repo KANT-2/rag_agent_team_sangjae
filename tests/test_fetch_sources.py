@@ -3,14 +3,19 @@ import hashlib
 from scripts import fetch_sources as fs
 
 
-def test_sources_csv_lists_both_official_documents():
+def test_sources_csv_lists_all_official_documents():
+    # BROTHER10-PUBLIC-v2 (Day-2 공지): 설명서 2 + 빠른 설정 가이드 2
     rows = fs.load_sources()
-    assert [r["document_id"] for r in rows] == ["MAN-INKJET-CVT830", "MAN-LASER-CVL2508"]
+    assert [r["document_id"] for r in rows] == ["MAN-INKJET-CVT830", "MAN-LASER-CVL2508",
+                                                "QSG-INKJET-CVT830", "QSG-LASER-CVL2480"]
     assert {r["sha256"] for r in rows} == {
         "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
         "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+        "9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10",
+        "46ae3f930e39901434c11ebaf7dd18d31102f2bff567b783cf2aa074eb1ee43b",
     }
-    assert all(r["source_url"].startswith("https://support.brother.com/") for r in rows)
+    assert all(r["source_url"].startswith(("https://support.brother.com/", "https://download.brother.com/"))
+               for r in rows)
 
 
 def test_faq_availability_covers_all_targets_and_matches_rules():
