@@ -11,7 +11,10 @@ PROMPT = """Brother 설명서에 근거해 원래 질문에 한국어로 간결�
 근거가 없는 경우 parts는 빈 배열이다. 질문 모델이 있으면 근거가 있는 모델마다
 별도의 part를 만들고 model에 그 모델만 쓴다. 모델 지정이 없으면 model은 빈 문자열이다.
 각 part의 answer에는 질문에 답하는 값과 조건 또는 절차만 쓰고, refs에는 해당 답을
-직접 지지하는 발췌문의 번호만 넣는다. 비교 질문에서는 각 모델의 근거를 독립적으로 확인한다."""
+직접 지지하는 발췌문의 번호만 넣는다. 비교 질문에서는 각 모델의 근거를 독립적으로 확인한다.
+발췌문의 not_models는 설명서가 그 항목의 적용 모델 목록에서 뺀 모델이다. 질문 모델이 not_models에
+있으면 그 항목(기능·사양)은 그 모델에 해당하지 않는다는 근거이므로, 설명서의 적용 모델 목록에 없어
+해당하지 않는다고 답하고 그 발췌문 번호를 refs에 넣는다."""
 
 PART = {"type": "object", "properties": {
     "model": {"type": "string"}, "answer": {"type": "string"},
@@ -29,10 +32,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35):
     ids = [c["chunk_id"] for c in chunks]
     response = {"answer": NO_EVIDENCE, "abstained": True, "evidence": [], "retrieved_chunk_ids": ids}
     result = {"response": response, "status": "NO_EVIDENCE", "calls": calls, "error": None}
-    context = chunks[:5]
+    context = chunks[:8]  # 5 → 8: 정답 청크가 6~8위인 문항(H01·DEV-01)을 생성 단계에 넣기
     if not context:
         return result
-    excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
+    excerpts = [{"ref": i, "models": c["applicable_models"], "not_models": c.get("not_applicable_models") or [],
+                 "title": c.get("title"),
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     parts = structured_response(model, PROMPT, {"question": question, "models": products,
                                 "excerpts": excerpts}, FORMAT, kind="generation",
@@ -45,7 +49,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35):
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
         sources = [context[i-1] for i in refs]
-        if product and any(product not in c["applicable_models"] for c in sources):
+        if product and any(product not in c["applicable_models"]
+                           and product not in (c.get("not_applicable_models") or []) for c in sources):
             continue
         answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
         cited.extend(sources)

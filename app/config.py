@@ -47,7 +47,7 @@ PIPELINE_CONFIG = {
     "k": 5,
     "model": OPENAI_MODEL,
     "embedding_model": OPENAI_EMBEDDING_MODEL,
-    "prompt_version": "grounded-parts-v1",
+    "prompt_version": "grounded-parts-v2-notlisted",
     "index_version": INDEX_VERSION,
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,

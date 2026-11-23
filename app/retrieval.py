@@ -55,9 +55,10 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 SELECT c.chunk_id, 1 - (e.embedding <=> %s::vector) AS similarity
                 FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
                 WHERE c.index_version=%s AND e.model_name=%s AND e.model_revision=%s
-                  AND (%s::text IS NULL OR c.applicable_models @> ARRAY[%s]::text[])
+                  AND (%s::text IS NULL OR c.applicable_models @> ARRAY[%s]::text[]
+                       OR c.payload->'not_applicable_models' ? %s)
                 ORDER BY similarity DESC, c.chunk_id LIMIT 20
-            """, (vector, config.INDEX_VERSION, MODEL, REVISION, product, product))
+            """, (vector, config.INDEX_VERSION, MODEL, REVISION, product, product, product))
             dense.update(rows.fetchall())
         candidates = ranked(dense, 20)
         record("vector", candidates, started)
