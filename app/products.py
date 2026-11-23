@@ -23,7 +23,7 @@ _DASHES = dict.fromkeys(map(ord, "‐‑‒–—―−﹣－_"), "-")
 
 # 접두어(선택) + 시리즈 문자 + 숫자 3~4자리 + 접미사(선택). 앞뒤가 영문·숫자에 붙어 있으면 제외.
 _CODE_RE = re.compile(
-    r"(?<![A-Z0-9])(?:(DCP|MFC|HL)\s*-?\s*)?([LT])\s*-?\s*(\d{3,4})\s*(DWXL|DW)?(?![A-Z0-9])"
+    r"(?<![A-Z0-9])(?:(DCP|MFC|HL)\s*-?\s*)?([LT])\s*-?\s*(\d{3,4})\s*(DWXL|DW|D)?(?![A-Z0-9])"
 )
 _BARE_RE = re.compile(r"(?<![A-Z0-9-])(\d{3,4})\s*(DWXL|DW)(?![A-Z0-9])")
 
@@ -46,7 +46,7 @@ def registry() -> dict:
     for doc_id, d in data["documents"].items():
         for code in d["targets"] + d["siblings"]:
             doc_of[code] = doc_id
-            m = re.fullmatch(r"(DCP|MFC|HL)-([LT])(\d{3,4})(DWXL|DW)", code)
+            m = re.fullmatch(r"(DCP|MFC|HL)-([LT])(\d{3,4})(DWXL|DW|D)", code)
             letter, num, suffix = m.group(2), m.group(3), m.group(4)
             by_key[f"{letter}{num}{'XL' if suffix == 'DWXL' else ''}"] = code
             by_number.setdefault(num + ("XL" if suffix == "DWXL" else ""), []).append(code)
