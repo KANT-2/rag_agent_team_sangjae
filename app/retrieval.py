@@ -25,6 +25,13 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
         return chunks, None
     started = monotonic()
     needs = [(p, label, pattern) for label, pattern in facets for p in products]
+    # '최대 용지 용량' 같은 포괄 조건은 하나의 장치로 단정할 수 없다.
+    exclusion_fields = {"유선 LAN", "무선 LAN", "다용도 용지함", "수동 급지 슬롯"}
+
+    def excluded(row, product, label, pattern):
+        return (label in exclusion_fields and product in (row.get("not_applicable_models") or [])
+                and row.get("content_type") == "spec_row"
+                and re.search(pattern, re.sub(r"\s+", "", row.get("title", "").lower())))
 
     def matches(row, product, pattern):
         title = re.sub(r"\s+", "", row.get("title", "").lower())
@@ -56,7 +63,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                     SELECT c.payload FROM rag.chunks c
                     WHERE c.index_version=%s AND c.payload->>'content_type'='spec_row'
                       AND EXISTS (SELECT 1 FROM unnest(%s::text[], %s::text[]) AS f(product, pat)
-                                  WHERE c.applicable_models @> ARRAY[f.product]
+                                  WHERE (c.applicable_models @> ARRAY[f.product]
+                                         OR c.payload->'not_applicable_models' ? f.product)
                                     AND (regexp_replace(lower(c.payload->>'title'), '\\s+', '', 'g') ~ f.pat
                                          OR (f.pat LIKE '소비전력%%' AND
                                              regexp_replace(c.payload->>'title', '\\s+', '', 'g') ~ '^일반사양>소비전력[0-9]*$')))
@@ -64,7 +72,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                 """, (config.INDEX_VERSION, [n[0] for n in missing], [n[2] for n in missing]))
                 existing = {c["chunk_id"] for c in chunks}
                 extra = [c for (c,) in rows if c["chunk_id"] not in existing
-                         and any(matches(c, p, pat) for p, _, pat in missing)]
+                         and any(matches(c, p, pat) or excluded(c, p, label, pat) for p, label, pat in missing)]
             pool.extend(extra)
         except psycopg.Error as exc:
             fallback = type(exc).__name__
@@ -74,12 +82,18 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
     selected = {}
     remaining_matches = {}
     source_rows = []
+    exclusions = []
     absent = []
     for n in needs:
         found = covered(pool, n)
         product, label, _ = n
+        # 양성 사양 행을 DB까지 조회했을 때만 명시 목록을 쓴다. 공통 오류 안내의
+        # 장치명·숫자가 이 목록보다 우선하면 모델별 장치 지원 여부를 잃는다.
+        proof = None
+        if not found and fallback is None:
+            proof = next((c for c in pool if excluded(c, *n)), None)
         if label in PAPER_SOURCES:
-            if not found:
+            if not found and not proof:
                 # 사양표에 행이 없으면 장치와 매수가 함께 나오는 해당 모델 원문만 후보로 쓴다.
                 for c in pool:
                     if product not in c["applicable_models"] or c.get("content_type") != "text":
@@ -93,6 +107,22 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                         found.append(c)
             source_rows.append({"model": product, "field": label, "ids": [c["chunk_id"] for c in found]})
         if not found:
+            if proof:
+                selected[proof["chunk_id"]] = proof
+                entry = {"model": product, "field": label, "id": proof["chunk_id"]}
+                if label in {"수동 급지 슬롯", "다용도 용지함"}:
+                    for c in pool:
+                        title = re.sub(r"\s+", "", c.get("title", ""))
+                        other = "수동 급지 슬롯" if label == "다용도 용지함" else "다용도 용지함"
+                        value = re.search(r"^값: ([^\n]+)", c.get("quote_text", ""), re.M)
+                        if ("용지입력>" + other.replace(" ", "") in title and "/최대용지용량" in title and value
+                                and not c.get("footnote_ids") and not c.get("unresolved_footnotes")
+                                and product in c["applicable_models"] and c.get("content_type") == "spec_row"):
+                            entry["alternative"] = {"id": c["chunk_id"], "field": other, "value": value[1]}
+                            selected[c["chunk_id"]] = c
+                            break
+                exclusions.append(entry)
+                continue
             absent.append(f"{n[0]} {n[1]}")
             continue
         # 같은 행이 여러 조건을 충족할 때는 한 번만 쓴다. 나머지 행은 각 조건의 대표 근거 뒤에 둔다.
@@ -118,7 +148,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
     if not selected and len(source_rows) == len(needs):
         limit = 0
     return list(ordered.values())[:config.MAX_RETRIEVED_IDS], {
-        "conditions": [label for label, _ in facets], "context_limit": limit, "source_rows": source_rows}
+        "conditions": [label for label, _ in facets], "context_limit": limit, "source_rows": source_rows,
+        "exclusions": exclusions}
 
 
 def ranked(scores, limit):

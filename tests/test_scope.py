@@ -109,3 +109,33 @@ def test_independent_counts_are_selected_before_duplicate_rows():
                                          + [memory, shortcuts], [], seconds_left=0)
     assert {c["chunk_id"] for c in result[:2]} == {"memory", "shortcuts"}
     assert not requested_rows("그룹당 번호를 최대 몇 개 등록할 수 있나요?")
+
+
+def test_excluded_device_uses_only_its_model_list_and_verified_alternative(monkeypatch):
+    from app import generation
+
+    proof = dict(row("mp", "인쇄 용지 사양 > 용지 입력 > 다용도 용지함 / 최대 용지 용량", "B"),
+                 not_applicable_models=["A"], document_id="manual", pdf_page=8, quote_text="값: 최대 80매")
+    alternative = dict(row("slot", "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량", "A"),
+                       document_id="manual", pdf_page=9, quote_text="값: 최대 1매")
+    class DB:
+        def execute(self, sql, params=None):
+            return [(proof,)] if params else []
+    @contextmanager
+    def connect(*args, **kwargs):
+        yield DB()
+    monkeypatch.setenv("DATABASE_URL", "unused")
+    monkeypatch.setattr(retrieval.psycopg, "connect", connect)
+    monkeypatch.setattr(generation, "structured_response", lambda *a, **kw: (_ for _ in ()).throw(AssertionError()))
+    q = "다용도 용지함에 일반 용지가 최대 몇 매 들어가나요?"
+    prose = dict(alternative, chunk_id="jam", content_type="text", title="다용도 용지함 오류 안내",
+                 quote_text="걸린 용지를 한 장씩 빼냅니다.")
+    chunks, plan = retrieval.complete_scope(q, ["A"], [prose, alternative], [], seconds_left=30)
+    result = generation.generate(q, ["A"], chunks, "gpt-6-luna", scope=plan)["response"]
+    assert not result["abstained"] and "1매" in result["answer"] and "80매" not in result["answer"]
+    assert [e["pdf_page"] for e in result["evidence"]] == [8, 9]
+    positive = dict(proof, chunk_id="another", applicable_models=["A"], not_applicable_models=[])
+    _, plan = retrieval.complete_scope(q, ["A"], [positive, proof], [], seconds_left=30)
+    assert not plan["exclusions"]
+    _, plan = retrieval.complete_scope(q, ["A"], [alternative, proof], [], seconds_left=2)
+    assert not plan["exclusions"]

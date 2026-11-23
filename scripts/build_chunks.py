@@ -234,7 +234,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     label = prev_label or (rows[-1]["label"] if rows else "")
                 prev_label = label
                 rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
-                             "groups": _groups_with_pages(value, p), "pages": {p}, "scope": sub_scope})
+                             "groups": _groups_with_pages(value, p), "raw_value": value, "pages": {p}, "scope": sub_scope})
     _join_split_model_lists(rows)
     return rows, footdefs
 
@@ -332,6 +332,18 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
         if is_adf and adf_models:
             base = [m for m in base if m in adf_models]
+        # 부품/인터페이스 자체를 제한하는 완전한 괄호 목록만 사용한다.
+        # 값 칸이 여러 모델 그룹으로 나뉘면 기능 유무가 아닌 모델별 값일 수 있다.
+        names = "\n".join((row["label"], row["sub"], row.get("raw_value", "")))
+        lists = re.findall(r"\(([^()]*)\)", names)
+        enumerations = [s for s in lists if MODEL_RE.search(s)]
+        device_row = ((row["subsection"] == "인터페이스 사양" and label_clean in {"LAN", "무선 LAN"})
+                      or (row["subsection"] == "인쇄 용지 사양" and "최대 용지 용량" in sub
+                          and any(name in sub for name in ("수동 급지 슬롯", "다용도 용지함"))))
+        explicit = (device_row and len(enumerations) == 1 and
+                    re.fullmatch(rf"\s*{MODEL_RE.pattern}(?:\s*/\s*{MODEL_RE.pattern})*\s*", enumerations[0])
+                    and set(MODEL_RE.findall(names)) == set(MODEL_RE.findall(enumerations[0]))
+                    and len(row["groups"]) == 1)
         for g in row["groups"]:
             models = list(base)
             if g["models"]:
@@ -370,6 +382,8 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "pdf_page": value_page,
                 "page_span": [span[0], span[-1]] if len(span) > 1 else None,
                 "applicable_models": models,
+                **({"not_applicable_models": [m for m in base if m not in models]}
+                   if explicit and set(base) != set(models) else {}),
                 "applicability_basis": ("spec_row_group" if (g["models"] or label_models)
                                         else "spec_capability_rule" if base != targets else "spec_table"),
                 "label_confidence": confidence,
@@ -481,6 +495,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "document_id": doc_id,
             "pdf_page": c["pdf_page"],
             "applicable_models": c["applicable_models"],
+            **({"not_applicable_models": c["not_applicable_models"]} if c.get("not_applicable_models") else {}),
             "text": normalize_for_search(c["text"]),
             "title": c["title"],
             "document_type": "manual",
