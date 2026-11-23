@@ -24,7 +24,7 @@ def test_rerank_before_top_k_preserves_candidates_and_usage(monkeypatch, refs, e
 
     class Database:
         def execute(self, sql, params=None):
-            self.rows = (chunks.items() if "c.payload" in sql
+            self.rows = (chunks.items() if "SELECT c.chunk_id, c.payload" in sql
                          else [(h["chunk_id"], h["score"]) for h in hits])
             return self
 
