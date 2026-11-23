@@ -100,7 +100,7 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.8 (Day-2 BROTHER10-PUBLIC-v2): 빠른 설정 가이드 2종을 단계별로. 기존 설명서 청크는 그대로
     qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
     assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
-    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1528
+    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1537  # 1528 + 레이저 628쪽 프로토콜·보안 목록 9 (v4.8)
     ink = {c["title"]: c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
     titles = {c["title"]: c for c in qsg if c["document_id"] == "QSG-LASER-CVL2480"}
     # 잉크젯: 단계 표시(BrotherNum a~m = 화면의 1~13)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
@@ -154,3 +154,19 @@ def test_v48_footnote_after_uppercase_value(chunks):
     # '10Base-T/100Base-TX 3' — 영문 대문자 뒤 각주 번호도 연결 (레이저 627쪽 각주 3, 자체 50문항 QS43)
     lan = [c for c in chunks if c["chunk_id"] == "MAN-LASER-CVL2508#p627#13"]
     assert lan and "각주 3: 스트레이트 쓰루 카테고리 5(이상)" in lan[0]["quote_text"]
+    # 쪽의 마지막 각주는 각주보다 큰 글자 줄(다음 절 제목·본문)에서 끝난다
+    assert "지원되는 프로토콜" not in lan[0]["quote_text"] and len(lan[0]["quote_text"]) < 120
+    ink = [c for c in chunks if c["chunk_id"] == "MAN-INKJET-CVT830#p464#03"]
+    assert ink and ink[0]["quote_text"].endswith("ISO/IEC 24711에 근거하지 않습니다.")
+
+
+def test_v48_free_text_protocol_list(chunks):
+    # 레이저 628쪽 '지원되는 프로토콜 및 보안 기능'은 표가 아닌 '항목 / 들여 쓴 값' 목록 — 항목별 사양 청크로
+    p628 = {c["title"].split(" > ")[-1]: c for c in chunks
+            if c["document_id"] == "MAN-LASER-CVL2508" and c["title"].startswith("지원되는 프로토콜 및 보안 기능")}
+    assert {"Ethernet 이더넷", "무선 LAN 2.4GHz", "무선 LAN 5GHz", "무선 네트워크 보안", "무선 인증"} <= set(p628)
+    assert "WPA3-SAE" in p628["무선 네트워크 보안"]["quote_text"]
+    # 유선 항목은 설명서 LAN 행처럼 HL-L2464DW 제외
+    assert p628["Ethernet 이더넷"]["not_applicable_models"] == ["HL-L2464DW"]
+    assert "HL-L2464DW" in p628["무선 네트워크 보안"]["applicable_models"]
+
