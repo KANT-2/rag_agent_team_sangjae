@@ -9,6 +9,7 @@ PAPER_SOURCES = {
     "표준 용지함": r"(?:표준|기본|일반)용지함",
     "자동 문서 공급장치": r"자동문서공급(?:장치|기)|자동급지장치|adf",
 }
+AUXILIARY_PAPER = "보조 급지 장치"
 
 
 def _capacity_rows(q):
@@ -16,9 +17,13 @@ def _capacity_rows(q):
     if re.search(r"용량|몇(?:장|매)|최대.{0,8}(?:장|매)|매수|적재량", q) and not re.search(r"분당|ppm|ipm", q):
         fields = {"다용도 용지함": "용지입력>다용도용지함", "수동 급지 슬롯": "용지입력>수동급지슬롯",
                   "표준 용지함": "용지입력>용지함", "자동 문서 공급장치": "일반사양>자동문서공급장치"}
+        if re.search(r"보조(?:용지함|급지)|추가(?:용지함|급지)", q):
+            rows.append((AUXILIARY_PAPER, "용지입력>(수동급지슬롯|다용도용지함).*/최대용지용량"))
         for name, alias in PAPER_SOURCES.items():
             original_stack = (name == "자동 문서 공급장치" and not rows and re.search(r"원고|원본", q)
                               and re.search(r"급지|연속|한번에|동시에", q))
+            if name == "표준 용지함" and rows and re.search(alias + r"(?:외|이외|말고|제외)", q):
+                continue
             if re.search(alias, q) or original_stack:
                 pattern = fields[name]
                 if name != "자동 문서 공급장치":
@@ -50,12 +55,18 @@ def _clause_rows(question):
         return []
     capacities = _capacity_rows(q)
     topics = _topic_rows(q)
-    if any(label in PAPER_SOURCES for label, _ in capacities):
+    if any(label in PAPER_SOURCES or label == AUXILIARY_PAPER for label, _ in capacities):
         topics = [row for row in topics if row[0] != "최대용지용량"]
     return list(dict.fromkeys(topics + capacities))
 
 
 def _topic_rows(q):
+    if re.search(r"pc(?:팩스|fax)", q):
+        directions = [d for d, terms in (("송신", r"송신|전송|보내"), ("수신", r"수신|받"))
+                      if re.search(terms, q)]
+        return [("PC 팩스 " + d, "^pc팩스" + d + "$") for d in directions]
+    if "nfc" in q:
+        return [("NFC", "^인터페이스사양>nfc$")]
     quiet = bool(re.search("저소음|조용|정숙", q))
     compare = bool(re.search("차이|비교|줄어|줄었|줄죠|줄어드|줄어들|조용해|감소|낮아|달라", q))
     if re.search("전력|전기를|전기소비", q):

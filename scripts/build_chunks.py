@@ -22,6 +22,7 @@ import pdfplumber
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from ingest.icons import annotate_lines, icon_marks  # noqa: E402
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
     is_header_row, is_navigation, join_cell, leading_paren_models, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
@@ -31,7 +32,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.6"
+CHUNKER_VERSION = "chunker-v4.7"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -113,6 +114,10 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     carry["header"]: 앞 페이지에서 이어지는 표의 머리글.
     carry["line_table"]: 이 페이지에서 표 행 줄 → 표 ID (청크의 table_ids용, v4.1)."""
     text = page.extract_text() or ""
+    # 버튼 아이콘 이름 복원 (v4.7): '7. 를 누릅니다.' → '7. [홈]를 누릅니다.' (ingest/icons.py)
+    marks = icon_marks(page)
+    if marks:
+        text = chr(10).join(annotate_lines(page.extract_text_lines(), marks))
     if text.startswith("Home >"):
         carry.clear()  # 새 절의 첫 페이지 → 앞 절 표의 머리글·행을 물려받지 않음
     carry["line_table"] = {}
@@ -140,7 +145,8 @@ def page_text(page, carry: dict, p: int = 0) -> str:
         used = {m["num"] for m in sups} | {int(d) for m in sups if m["num"] >= 10 for d in str(m["num"])}
         free = [ln for ln in free if not ((m := _FOOTDEF_RE.match(ln["text"].strip()))
                                          and int(m.group(1)) in used and int(m.group(1)) in defs)]
-    events = [(ln["top"], [ln["text"]]) for ln in free]
+    free_texts = annotate_lines(free, marks) if marks else [ln["text"] for ln in free]
+    events = [(ln["top"], [tx]) for ln, tx in zip(free, free_texts)]
     for k, t in enumerate(sorted(tables, key=lambda t: t.bbox[1]), start=1):
         raw = t.extract()
         if sups:
@@ -234,7 +240,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     label = prev_label or (rows[-1]["label"] if rows else "")
                 prev_label = label
                 rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
-                             "groups": _groups_with_pages(value, p), "raw_value": value, "pages": {p}, "scope": sub_scope})
+                             "groups": _groups_with_pages(value, p), "pages": {p}, "scope": sub_scope, "raw": value})
     _join_split_model_lists(rows)
     return rows, footdefs
 
@@ -289,6 +295,7 @@ def _groups_with_pages(value: str, page: int) -> list[dict]:
 
 def _merge_continuation(row: dict, value: str, page: int) -> None:
     row["pages"].add(page)
+    row["raw"] = row.get("raw", "") + chr(10) + value  # 원문 값 칸 (목록에 없는 모델 검사용, v4.7)
     more = _groups_with_pages(value, page)
     if more and more[0]["models"] is None:
         row["groups"][-1]["lines"] += more[0]["lines"]
@@ -332,18 +339,24 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
         if is_adf and adf_models:
             base = [m for m in base if m in adf_models]
-        # 부품/인터페이스 자체를 제한하는 완전한 괄호 목록만 사용한다.
-        # 값 칸이 여러 모델 그룹으로 나뉘면 기능 유무가 아닌 모델별 값일 수 있다.
-        names = "\n".join((row["label"], row["sub"], row.get("raw_value", "")))
-        lists = re.findall(r"\(([^()]*)\)", names)
-        enumerations = [s for s in lists if MODEL_RE.search(s)]
-        device_row = ((row["subsection"] == "인터페이스 사양" and label_clean in {"LAN", "무선 LAN"})
-                      or (row["subsection"] == "인쇄 용지 사양" and "최대 용지 용량" in sub
-                          and any(name in sub for name in ("수동 급지 슬롯", "다용도 용지함"))))
-        explicit = (device_row and len(enumerations) == 1 and
-                    re.fullmatch(rf"\s*{MODEL_RE.pattern}(?:\s*/\s*{MODEL_RE.pattern})*\s*", enumerations[0])
-                    and set(MODEL_RE.findall(names)) == set(MODEL_RE.findall(enumerations[0]))
-                    and len(row["groups"]) == 1)
+        # 이 행의 어느 그룹에도 들지 않는 대상 모델 = 설명서 적용 모델 목록에서 빠진 모델 (v4.7, PR #74에서 옮김).
+        # 'LAN (DCP-L2605DW/…/MFC-L2805DW/…)'에 HL-L2464DW가 없으면 HL-L2464DW는 유선 LAN 미지원 (DEV-06 유형).
+        # 보수적으로: 모델 목록이 하나뿐인 행, 항목명이 있고, 원문 행에 적힌 대상 모델을 모두 읽은 경우만.
+        covered: set[str] = set()
+        valued = [g for g in row["groups"] if any(t.strip() for _, t in g["lines"])]
+        raw_text = row["label"] + chr(10) + row["sub"] + chr(10) + row.get("raw", "")
+        explicit = (bool(label_clean) and len(valued) == 1
+                    and (bool(label_models) or bool(valued[0]["models"])))
+        for g in valued:
+            ms = list(base)
+            if g["models"]:
+                ms = [m for m in ms if m in g["models"]]
+            if label_models:
+                ms = [m for m in ms if m in label_models]
+            covered |= set(ms)
+        if not {m for m in MODEL_RE.findall(raw_text) if m in targets} <= covered:
+            explicit = False  # 원문에 적힌 대상 모델을 다 읽지 못함 = 파싱이 불완전
+        not_listed = [m for m in base if m not in covered] if explicit else []
         for g in row["groups"]:
             models = list(base)
             if g["models"]:
@@ -359,12 +372,15 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                                + footnote_marks(value, in_label=False)))
             # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
             # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
-            for ln in value.splitlines():
-                m = re.search(r"[가-힣]\s(\d{1,2})$", ln.strip())
-                if m and int(m.group(1)) not in marks and any(
-                        d["num"] == int(m.group(1)) and d["subsection"] == row["subsection"]
-                        and d["page"] >= min(row["pages"]) for d in footdefs):
-                    marks = sorted(set(marks) | {int(m.group(1))})
+            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣]\s(\d{1,2})$", ln.strip()))]
+            # 항목명의 '장치명 + 번호 + (모델 목록)'('다용도 용지함 2 (DCP-T830DW/…)', 'ADF 길이 1 (…)')도 같은 조건으로 (v4.7)
+            for part in [label_clean, *sub_parts]:
+                loose += [m.group(1) for m in re.finditer(r"[가-힣A-Za-z]\s(\d{1,2})\s\(", part)]
+            for n_txt in loose:
+                n = int(n_txt)
+                if n not in marks and any(d["num"] == n and d["subsection"] == row["subsection"]
+                                          and d["page"] >= min(row["pages"]) for d in footdefs):
+                    marks = sorted(set(marks) | {n})
             notes = []
             for n in marks:
                 cands = [d for d in footdefs if d["num"] == n and d["subsection"] == row["subsection"]
@@ -382,8 +398,6 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "pdf_page": value_page,
                 "page_span": [span[0], span[-1]] if len(span) > 1 else None,
                 "applicable_models": models,
-                **({"not_applicable_models": [m for m in base if m not in models]}
-                   if explicit and set(base) != set(models) else {}),
                 "applicability_basis": ("spec_row_group" if (g["models"] or label_models)
                                         else "spec_capability_rule" if base != targets else "spec_table"),
                 "label_confidence": confidence,
@@ -393,6 +407,7 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "footnote_ids": [d["num"] for d in notes],
                 "footnote_pages": sorted({d["page"] for d in notes}),
                 "unresolved_footnotes": [n for n in marks if n not in {d["num"] for d in notes}],
+                "not_applicable_models": not_listed,
                 "text": header(doc_id, path, models) + "\n" + body,
                 "quote_text": body,
                 "table_ids": [f"{doc_id}#spec:{row['subsection'] or '사양'}"],
@@ -451,9 +466,16 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                         continue
                 # 표 행 첫 칸의 괄호 모델 목록 (v4.3): 그 행은 그 모델들만의 내용
                 for row_ms, sub in split_row_models(lines):
-                    piece_models, piece_basis = models, basis
+                    piece_models, piece_basis, piece_not = models, basis, []
                     if row_ms is not None:
                         piece_models = [m for m in models if m in row_ms]
+                        # 표 첫 칸 모델 목록에 없는 같은 절의 대상 모델 → 이 행(장치·메뉴)이 없음 (v4.7)
+                        # 예: p61 '다용도 용지함 (DCP-T830DW/…)' 행 → DCP-T530DW·DCP-T730DW에는 다용도 용지함 없음
+                        # 메뉴 경로 표('■ 레벨 1: [Paper Type] (T530/…)', '■ 옵션: …')는 제외: 다른 모델은 같은 설정이
+                        # 다른 메뉴 위치에 있을 수 있어(T830의 용지 종류는 [Tray Setting] 아래) '없음'이 틀린 답이 된다
+                        first = sub[0].strip() if sub else ""
+                        if not re.match(r"■\s*(레벨|옵션)", first):
+                            piece_not = [m for m in models if m not in row_ms]
                         piece_basis = "table_row_models"
                         if not piece_models:
                             report["skip_out_of_scope_rows"] += 1  # 범위 밖 형제 모델만의 행
@@ -465,6 +487,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                         chunks.append({
                             "pdf_page": p, "page_span": None, "printed_page": head.printed_page,
                             "applicable_models": piece_models,
+                            "not_applicable_models": piece_not,
                             "applicability_basis": piece_basis,
                             "label_confidence": "high" if piece_basis in (
                                 "section_model_list", "inline_model_block", "table_row_models") else "medium",
@@ -495,7 +518,6 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "document_id": doc_id,
             "pdf_page": c["pdf_page"],
             "applicable_models": c["applicable_models"],
-            **({"not_applicable_models": c["not_applicable_models"]} if c.get("not_applicable_models") else {}),
             "text": normalize_for_search(c["text"]),
             "title": c["title"],
             "document_type": "manual",
@@ -517,6 +539,8 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "footnote_ids": c["footnote_ids"],
             "footnote_pages": c["footnote_pages"],
             "unresolved_footnotes": c.get("unresolved_footnotes", []),
+            # 설명서 적용 모델 목록에서 빠진 대상 모델 → '해당 없음·미지원' 근거 후보 (v4.7). 검색·인용 사용은 B 쪽에서
+            "not_applicable_models": c.get("not_applicable_models", []),
             # 본문에 따로 적힌 적용 모델 (v2): 절 안에서 모델별로 내용이 갈리는 표시. 생성 단계 참고용
             "mentioned_models": _mentioned(c),
         })

@@ -139,3 +139,24 @@ def test_excluded_device_uses_only_its_model_list_and_verified_alternative(monke
     assert not plan["exclusions"]
     _, plan = retrieval.complete_scope(q, ["A"], [alternative, proof], [], seconds_left=2)
     assert not plan["exclusions"]
+
+
+def test_auxiliary_devices_prefer_the_matching_model_and_full_table_conditions():
+    a = row("slot", "", "A")
+    b = row("tray", "", "B")
+    def table(c, field):
+        return dict(c, content_type="text", applicability_basis="table_row_models",
+                    quote_text=f"■ {field} (모델) / 용지 종류: 일반 용지 / 매수: 10")
+    extra = [table(a, "수동 급지 슬롯"), table(b, "다용도 용지함")]
+    q = "두 모델에서 기본 용지함 외에 보조 급지 장치는 각각 몇 매까지 들어가나요?"
+    chunks, plan = retrieval.complete_scope(q, ["A", "B"], extra, [], seconds_left=0)
+    assert plan["conditions"] == ["보조 급지 장치"]
+    assert [r["ids"] for r in plan["source_rows"]] == [["slot"], ["tray"]]
+
+
+def test_pc_fax_direction_is_matched_to_the_feature_cell():
+    record = dict(row("feature", "", "A"), content_type="text", applicability_basis="table_row_models",
+                  quote_text="■ 운영 체제: PC Fax 수신 (A) / Windows: 예 / macOS: 아니요")
+    assert requested_rows("PC 팩스를 받을 수 있나요?") == [("PC 팩스 수신", "^pc팩스수신$")]
+    assert retrieval._body_table_matches(record, "^pc팩스수신$")
+    assert not retrieval._body_table_matches(record, "^pc팩스송신$")

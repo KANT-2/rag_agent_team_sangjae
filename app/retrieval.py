@@ -13,9 +13,31 @@ from app import config
 from app.bm25 import BM25Index
 from app.embeddings import MODEL, REVISION, embed_texts
 from app.rerank import rerank
-from app.scope import PAPER_SOURCES, requested_rows
+from app.scope import AUXILIARY_PAPER, PAPER_SOURCES, requested_rows
 
 _bm25 = lru_cache(maxsize=1)(BM25Index.load)
+
+def _capacity_table_title(row):
+    """본문 표 첫 열의 장치명과 매수 열로 사양표와 같은 항목을 식별한다."""
+    if row.get("applicability_basis") != "table_row_models" or row.get("content_type") != "text":
+        return ""
+    first = (row.get("quote_text") or "").partition("\n")[0]
+    match = re.match(r"■\s*(수동 급지 슬롯|다용도 용지함)\s*\(", first)
+    if match and "/ 매수:" in first:
+        return "용지입력>" + match[1].replace(" ", "") + "/최대용지용량"
+    return ""
+
+def _body_table_matches(row, pattern):
+    if re.search(pattern, _capacity_table_title(row)):
+        return True
+    if (row.get("content_type") == "text" and row.get("applicability_basis") == "table_row_models"
+            and pattern.startswith("^pc팩스")):
+        for line in (row.get("quote_text") or "").splitlines():
+            cell = line.partition("(")[0].lower().replace("fax", "팩스")
+            key = re.sub(r"\s+", "", cell).removeprefix("■운영체제:")
+            if re.search(pattern, key):
+                return True
+    return False
 
 
 def complete_scope(question, products, chunks, stages, *, seconds_left):
@@ -26,17 +48,20 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
     started = monotonic()
     needs = [(p, label, pattern) for label, pattern in facets for p in products]
     # '최대 용지 용량' 같은 포괄 조건은 하나의 장치로 단정할 수 없다.
-    exclusion_fields = {"유선 LAN", "무선 LAN", "다용도 용지함", "수동 급지 슬롯"}
+    exclusion_fields = {"유선 LAN", "무선 LAN", "다용도 용지함", "수동 급지 슬롯", "PC 팩스 송신", "PC 팩스 수신", "NFC"}
 
     def excluded(row, product, label, pattern):
         return (label in exclusion_fields and product in (row.get("not_applicable_models") or [])
-                and row.get("content_type") == "spec_row"
-                and re.search(pattern, re.sub(r"\s+", "", row.get("title", "").lower())))
+                and (_body_table_matches(row, pattern) or
+                     (row.get("content_type") == "spec_row" and
+                      re.search(pattern, re.sub(r"\s+", "", row.get("title", "").lower())))))
 
     def matches(row, product, pattern):
         title = re.sub(r"\s+", "", row.get("title", "").lower())
-        if row.get("content_type") != "spec_row" or product not in row["applicable_models"]:
+        if product not in row["applicable_models"]:
             return False
+        if row.get("content_type") != "spec_row":
+            return _body_table_matches(row, pattern)
         if re.search(pattern, title):
             return True
         # 잉크젯 표는 모드가 별도 청크 대신 '값: 복사 3: 약 16W' 같은 행으로 묶여 있다.
@@ -55,24 +80,30 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
     missing = [n for n in needs if not covered(pool, n)]
     fallback = None
     extra = []
-    if missing and seconds_left >= 8:
+    lookup = [n for n in needs if n in missing or
+              (n[1] in (AUXILIARY_PAPER, "수동 급지 슬롯", "다용도 용지함") and
+               not any(_capacity_table_title(c) for c in covered(pool, n)))]
+    if lookup and seconds_left >= 8:
         try:
             with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
                 db.execute("SET LOCAL statement_timeout = '1500ms'")
                 rows = db.execute("""
                     SELECT c.payload FROM rag.chunks c
-                    WHERE c.index_version=%s AND c.payload->>'content_type'='spec_row'
+                    WHERE c.index_version=%s
                       AND EXISTS (SELECT 1 FROM unnest(%s::text[], %s::text[]) AS f(product, pat)
                                   WHERE (c.applicable_models @> ARRAY[f.product]
                                          OR c.payload->'not_applicable_models' ? f.product)
-                                    AND (regexp_replace(lower(c.payload->>'title'), '\\s+', '', 'g') ~ f.pat
+                                    AND ((c.payload->>'applicability_basis'='table_row_models'
+                                          AND (f.pat LIKE '용지입력>%%' OR f.pat LIKE '^pc팩스%%'))
+                                         OR (c.payload->>'content_type'='spec_row' AND
+                                         (regexp_replace(lower(c.payload->>'title'), '\\s+', '', 'g') ~ f.pat
                                          OR (f.pat LIKE '소비전력%%' AND
-                                             regexp_replace(c.payload->>'title', '\\s+', '', 'g') ~ '^일반사양>소비전력[0-9]*$')))
+                                             regexp_replace(c.payload->>'title', '\\s+', '', 'g') ~ '^일반사양>소비전력[0-9]*$')))))
                     ORDER BY c.chunk_id
-                """, (config.INDEX_VERSION, [n[0] for n in missing], [n[2] for n in missing]))
+                """, (config.INDEX_VERSION, [n[0] for n in lookup], [n[2] for n in lookup]))
                 existing = {c["chunk_id"] for c in chunks}
                 extra = [c for (c,) in rows if c["chunk_id"] not in existing
-                         and any(matches(c, p, pat) or excluded(c, p, label, pat) for p, label, pat in missing)]
+                         and any(matches(c, p, pat) or excluded(c, p, label, pat) for p, label, pat in lookup)]
             pool.extend(extra)
         except psycopg.Error as exc:
             fallback = type(exc).__name__
@@ -86,14 +117,16 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
     absent = []
     for n in needs:
         found = covered(pool, n)
+        if n[1] in (AUXILIARY_PAPER, "수동 급지 슬롯", "다용도 용지함"):
+            found.sort(key=lambda c: (not bool(_capacity_table_title(c)), c["chunk_id"]))
         product, label, _ = n
         # 양성 사양 행을 DB까지 조회했을 때만 명시 목록을 쓴다. 공통 오류 안내의
         # 장치명·숫자가 이 목록보다 우선하면 모델별 장치 지원 여부를 잃는다.
         proof = None
         if not found and fallback is None:
             proof = next((c for c in pool if excluded(c, *n)), None)
-        if label in PAPER_SOURCES:
-            if not found and not proof:
+        if label in PAPER_SOURCES or label == AUXILIARY_PAPER:
+            if not found and not proof and label in PAPER_SOURCES:
                 # 사양표에 행이 없으면 장치와 매수가 함께 나오는 해당 모델 원문만 후보로 쓴다.
                 for c in pool:
                     if product not in c["applicable_models"] or c.get("content_type") != "text":
