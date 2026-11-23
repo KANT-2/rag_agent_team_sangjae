@@ -28,6 +28,12 @@ def test_many_sheets_is_adf_only_with_document_context():
     assert "ADF" not in r.added and {"베이스 패드", "다중 급지"} <= set(r.added)
 
 
+def test_tray_capacity_terms_require_a_tray_and_a_quantity_question():
+    assert {"용지함 용량", "매수"} <= set(rewrite("다용도 용지함에 광택지는 최대 몇 매 들어가요?").added)
+    assert "매수" not in rewrite("ADF에 원본을 몇 장까지 넣을 수 있나요?").added
+    assert "매수" not in rewrite("용지함에서 용지가 두 장씩 들어가요").added
+
+
 def test_faq_view_phrases():
     assert "기본 암호" in rewrite("웹 관리 기본 비밀번호가 뭐예요?").added
     assert "인쇄 작업 취소" in rewrite("인쇄 대기열에 걸린 거 지우고 싶어요").added
