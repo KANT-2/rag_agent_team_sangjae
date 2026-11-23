@@ -23,7 +23,8 @@ def ok(answer="약 920 W", **extra):
     return resp
 
 
-def test_stub_and_bad_request_have_zero_usage(client):
+def test_stub_and_bad_request_have_zero_usage(client, monkeypatch):
+    monkeypatch.setitem(config.PIPELINE_CONFIG, "mode", "stub")
     assert client.post("/agent/invoke", json=Q).json()["usage"] == ZERO
     r = client.post("/agent/invoke", json={"request_id": "x"})  # question 없음
     assert r.status_code == 200 and r.json()["usage"] == ZERO

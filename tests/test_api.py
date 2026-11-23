@@ -30,7 +30,8 @@ def test_health_trailing_slash_no_redirect(client):
     assert r.status_code not in (301, 302, 307, 308)
 
 
-def test_invoke_connection_test_response(client, tmp_path):
+def test_invoke_connection_test_response(client, tmp_path, monkeypatch):
+    monkeypatch.setitem(config.PIPELINE_CONFIG, "mode", "stub")
     r = client.post("/agent/invoke", json={"question": "MFC-L2805DW ADF 용량은?", "request_id": "r1"})
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("application/json")
