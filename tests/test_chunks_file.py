@@ -51,3 +51,13 @@ def test_table_footnote_marks_become_notes(chunks):
     by_id = {c["chunk_id"]: c for c in chunks}
     assert "매수: 150 (※ 일반 용지 사용 시 80gsm.)" in by_id["MAN-INKJET-CVT830#p061#01"]["quote_text"]
     assert "매수: 150 1" not in by_id["MAN-INKJET-CVT830#p061#01"]["quote_text"]
+
+
+def test_spec_rows_keep_all_middle_cells(chunks):
+    # v4.4: 소음 레벨 | 음압 | 인쇄·대기 | 값 — 가운데 칸을 모두 남기고, 인쇄 음압 행(48/49 dB)이 빠지지 않는다 (P09)
+    p624 = [c for c in chunks if c["document_id"] == "MAN-LASER-CVL2508" and c["pdf_page"] == 624]
+    print49 = [c for c in p624 if "LpAm = 49 dB" in c["quote_text"]]
+    assert print49 and "음압" in print49[0]["quote_text"] and "/ 인쇄\n" in print49[0]["quote_text"]
+    assert "DCP-L2640DW" in print49[0]["applicable_models"] and "HL-L2464DW" not in print49[0]["applicable_models"]
+    standby = [c for c in p624 if "LpAm = 30 dB" in c["quote_text"]]
+    assert standby and "/ 대기\n" in standby[0]["quote_text"]

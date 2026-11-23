@@ -205,3 +205,15 @@ def test_table_row_labels_in_chunk_file():
     rows = {c["chunk_id"]: c for c in (json.loads(l) for l in p.open(encoding="utf-8"))}
     multi = [c for c in rows.values() if c["quote_text"].startswith("■ 다용도 용지함 (DCP-T830DW")]
     assert multi and all("DCP-T530DW" not in c["applicable_models"] for c in multi)
+
+
+def test_leading_paren_models_laser_noise():
+    # v4.4: 레이저 사양 '(모델 목록)\n값' 표기
+    from ingest.chunking import leading_paren_models
+    v = ("(HL-L2464DW/DCP-L2605DW)\nLpAm = 48 dB (A)\n(DCP-L2640DW/HL-L2480DW/DCP-L2680DW/\n"
+         "MFC-L2800DW/MFC-L2805DW)\nLpAm = 49 dB (A)")
+    g = leading_paren_models(v)
+    assert g[0] == (["HL-L2464DW", "DCP-L2605DW"], "LpAm = 48 dB (A)")
+    assert "DCP-L2640DW" in g[1][0] and g[1][1] == "LpAm = 49 dB (A)"
+    assert leading_paren_models("10Base-T (기본)") == []
+    assert leading_paren_models("값 (DCP-L2640DW)") == []

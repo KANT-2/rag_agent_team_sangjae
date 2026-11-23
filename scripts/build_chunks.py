@@ -24,14 +24,14 @@ sys.path.insert(0, str(ROOT))
 
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
-    is_header_row, is_navigation, join_cell, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
+    is_header_row, is_navigation, join_cell, leading_paren_models, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
     split_row_models,
     table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.3"
+CHUNKER_VERSION = "chunker-v4.4"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -133,7 +133,13 @@ def page_text(page, carry: dict, p: int = 0) -> str:
         y = (obj["top"] + obj["bottom"]) / 2
         return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
 
-    events = [(ln["top"], [ln["text"]]) for ln in page.filter(outside).extract_text_lines()]
+    free = page.filter(outside).extract_text_lines()
+    if sups:
+        # 표 칸에 붙인 각주의 정의 줄은 본문에서 뺀다 (v4.4). 남기면 각주만 모인 조각이 검색 상위를 차지한다 (H01)
+        used = {m["num"] for m in sups} | {int(d) for m in sups if m["num"] >= 10 for d in str(m["num"])}
+        free = [ln for ln in free if not ((m := _FOOTDEF_RE.match(ln["text"].strip()))
+                                         and int(m.group(1)) in used and int(m.group(1)) in defs)]
+    events = [(ln["top"], [ln["text"]]) for ln in free]
     for k, t in enumerate(sorted(tables, key=lambda t: t.bbox[1]), start=1):
         raw = t.extract()
         if sups:
@@ -196,13 +202,23 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                 continue
             last_was_footdef = False
             prev_label = None
+            prev_mids: list[str] = []
             for raw in obj.extract():
                 cells = [(c or "").strip() if c is not None else None for c in raw]
                 if not any(cells):
                     continue
                 label = cells[0]
                 value = cells[-1] or ""
-                sub = (cells[1] or "") if len(cells) >= 3 else ""
+                # 가운데 칸이 여러 개일 수 있다 (소음 레벨 | 음압 | 인쇄·대기 | 값, v4.4).
+                # 병합 셀(None)은 같은 항목 안에서 위 행의 값을 물려받는다.
+                mids = []
+                for i, c in enumerate(cells[1:-1]):
+                    if c is None and label is None and i < len(prev_mids):
+                        mids.append(prev_mids[i])
+                    else:
+                        mids.append(" ".join((c or "").split()))
+                prev_mids = mids
+                sub = "\n".join(m for m in mids if m)
                 if first_row_on_page and rows and _continues(rows[-1], label, sub):
                     _merge_continuation(rows[-1], value, p)
                     first_row_on_page = False
@@ -227,7 +243,7 @@ def _continues(prev: dict, label: str | None, sub: str) -> bool:
 def _groups_with_pages(value: str, page: int) -> list[dict]:
     groups = split_groups(value)
     if all(g is None for g, _ in groups):
-        groups = trailing_paren_models(value)
+        groups = leading_paren_models(value) or trailing_paren_models(value)
     return [{"models": g, "lines": [(page, ln) for ln in v.splitlines() if ln.strip()], "pages": {page}}
             for g, v in groups]
 
@@ -261,7 +277,15 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         label_models = MODEL_RE.findall(row["label"])
         label_clean = " ".join(MODEL_RE.sub("", row["label"]).replace("(", " ").replace(")", " ").replace("/", " ").split())
         label_clean = " ".join(w for w in label_clean.split() if not set(w) <= {"*"})  # 치수 그림 표시 제거 (v2)
-        sub = " ".join(row["sub"].split())
+        sub_parts = [" ".join(s.split()) for s in row["sub"].split("\n") if s.strip()]
+        sub = " / ".join(sub_parts)
+        # 가운데 칸의 닫힌 괄호 모델 목록 '다용도 용지함 (DCP-T830DW/…/MFC-T935DW)' → 그 모델만 (v4.4).
+        # 행이 나뉘며 잘린 목록 '(DCP-T530DW/ DCP-T535DW/'는 범위가 불확실하므로 쓰지 않는다.
+        for part in sub_parts:
+            m = re.search(r"\(([^()]*(?:DCP|MFC|HL)-[LT]\d{3,4}[^()]*)\)", part)
+            if m:
+                label_models = label_models + MODEL_RE.findall(m.group(1)) if not label_models else \
+                    [x for x in label_models if x in MODEL_RE.findall(m.group(1))]
         crumb = row["crumb"]
         base = subsection_default(doc_id, row["subsection"])
         is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
@@ -278,7 +302,7 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
             value = "\n".join(t for _, t in g["lines"])
             if not value.strip():
                 continue  # 병합 셀 때문에 값이 빈 행 (예: 컴퓨터 요구 사항 Windows Server) (v2)
-            marks = sorted(set(footnote_marks("\n".join([label_clean, sub]))
+            marks = sorted(set(footnote_marks("\n".join([label_clean, *sub_parts]))
                                + footnote_marks(value, in_label=False)))
             notes = []
             for n in marks:

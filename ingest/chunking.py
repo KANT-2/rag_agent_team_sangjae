@@ -307,6 +307,36 @@ def split_groups(value: str) -> list[tuple[list[str] | None, str]]:
     return [(g, "\n".join(v)) for g, v in groups]
 
 
+_PAREN_HEAD = re.compile(r"^\((?:DCP|MFC|HL)-[LT]\d{3,4}")
+
+
+def leading_paren_models(value: str) -> list[tuple[list[str] | None, str]]:
+    """레이저식 '(A/B/\\nC)\\n값' 표기: 괄호 모델 목록 줄 아래가 그 모델들의 값 (v4.4).
+    예: '(HL-L2464DW/DCP-L2605DW)\\nLpAm = 48 dB (A)\\n(DCP-L2640DW/…)\\nLpAm = 49 dB (A)'.
+    이 표기가 아니면 빈 목록."""
+    lines = [ln.strip() for ln in value.splitlines() if ln.strip()]
+    if not lines or not _PAREN_HEAD.match(lines[0]):
+        return []
+    out: list[tuple[list[str] | None, str]] = []
+    i = 0
+    while i < len(lines):
+        if not _PAREN_HEAD.match(lines[i]):
+            return []  # 괄호 머리 없이 시작하는 값 → 이 표기가 아님
+        head = lines[i]
+        while ")" not in head and i + 1 < len(lines):
+            i += 1
+            head += lines[i]
+        i += 1
+        vals = []
+        while i < len(lines) and not _PAREN_HEAD.match(lines[i]):
+            vals.append(lines[i])
+            i += 1
+        if not vals:
+            return []
+        out.append((MODEL_RE.findall(head), "\n".join(vals)))
+    return out
+
+
 def trailing_paren_models(value: str) -> list[tuple[list[str] | None, str]]:
     """잉크젯식 '값 (A/B/\\nC)' 표기: 줄마다 값 뒤 괄호 안 모델 목록."""
     text = " ".join(ln.strip() for ln in value.splitlines())
