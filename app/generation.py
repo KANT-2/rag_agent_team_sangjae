@@ -22,20 +22,27 @@ FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
                      "required": ["parts"], "additionalProperties": False}}
 
 
-def generate(question, products, chunks, model, *, calls=None, timeout=35):
+def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None):
     if model != "gpt-6-luna":
         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
     calls = calls if calls is not None else []
     ids = [c["chunk_id"] for c in chunks]
     response = {"answer": NO_EVIDENCE, "abstained": True, "evidence": [], "retrieved_chunk_ids": ids}
     result = {"response": response, "status": "NO_EVIDENCE", "calls": calls, "error": None}
-    context = chunks[:5]
+    context = chunks[:scope["context_limit"] if scope else 5]
     if not context:
         return result
     excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
-    parts = structured_response(model, PROMPT, {"question": question, "models": products,
-                                "excerpts": excerpts}, FORMAT, kind="generation",
+    inputs = {"question": question, "models": products, "excerpts": excerpts}
+    instructions = PROMPT
+    if scope:
+        inputs["conditions_to_check"] = scope["conditions"]
+        instructions += ("\n포괄적 사양 질문은 근거가 있는 측정 항목과 모드별 값을 단위와 함께 정리한다. "
+                         "특정 조건 질문은 그 조건에 집중하고 비교는 같은 지표와 단위끼리 차이를 답한다. "
+                         "검토할 조건 목록은 검색 힌트다. 각 값과 모델 적용 범위를 원문에서 확인하고, "
+                         "조건이 불명확하거나 같은 조건의 값이 충돌하면 그대로 밝힌다.")
+    parts = structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                 calls=calls, timeout=timeout)["parts"]
     answers, cited, supported = [], [], set()
     for part in parts:
