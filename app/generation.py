@@ -1,10 +1,6 @@
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
-import json
-import os
-
-import httpx
-
 from app.citations import check_citations
+from app.model_response import structured_response
 
 NO_EVIDENCE = "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다."
 PROMPT = """Brother 설명서에 근거해 원래 질문에 한국어로 간결하게 답한다.
@@ -38,22 +34,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35):
         return result
     excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
-    r = httpx.post("https://api.openai.com/v1/responses",
-                   headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
-                   json={"model": model, "store": False, "instructions": PROMPT,
-                         "input": json.dumps({"question": question, "models": products,
-                                              "excerpts": excerpts}, ensure_ascii=False),
-                         "text": {"format": FORMAT}}, timeout=timeout)
-    r.raise_for_status()
-    body = r.json()
-    usage = body["usage"]
-    calls.append({"kind": "generation", "model": model, "input_tokens": usage["input_tokens"],
-                  "output_tokens": usage["output_tokens"]})
-    if body["status"] != "completed":
-        raise ValueError("생성 응답이 완료되지 않았습니다")
-    text = "".join(part["text"] for msg in body["output"] if msg["type"] == "message"
-                   for part in msg["content"] if part["type"] == "output_text")
-    parts = json.loads(text)["parts"]
+    parts = structured_response(model, PROMPT, {"question": question, "models": products,
+                                "excerpts": excerpts}, FORMAT, kind="generation",
+                                calls=calls, timeout=timeout)["parts"]
     answers, cited, supported = [], [], set()
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
