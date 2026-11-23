@@ -65,7 +65,9 @@ class BM25Index:
     def build(cls, chunks: list[dict], meta: dict | None = None) -> "BM25Index":
         return cls(
             [c["chunk_id"] for c in chunks],
-            [c["applicable_models"] for c in chunks],
+            # 모델 필터: 적용 모델 + 적용 모델 목록에서 빠진 모델 (v4.5). 빠진 모델 질문에서도
+            # 'LAN (…목록…)' 청크가 검색돼 '해당 없음' 근거가 된다 (DEV-06).
+            [c["applicable_models"] + c.get("not_applicable_models", []) for c in chunks],
             [c["document_id"] for c in chunks],
             # 제목은 그 청크가 무엇에 관한지 가장 잘 말해 준다. 본문(머리말에 경로 포함) + 제목 한 번 더.
             # 연습 질문셋에서 ADF·토너 교체 질문이 2위 → 1위, 나머지 순위 하락 없음 (#15)

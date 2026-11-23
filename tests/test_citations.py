@@ -55,3 +55,15 @@ def test_two_model_question_reports_coverage():
 def test_no_products_keeps_everything():
     r = check_citations([], [ADF, PEAK])
     assert len(r.evidence) == 2 and r.dropped == [] and r.uncovered == []
+
+
+def test_not_listed_model_is_negative_evidence():
+    # v4.5: 'LAN (…/MFC-L2805DW/…)' 목록에 없는 HL-L2464DW → 같은 청크가 '해당 없음' 근거 (DEV-06)
+    lan = {"chunk_id": "MAN-LASER-CVL2508#p627#13", "document_id": "MAN-LASER-CVL2508", "pdf_page": 627,
+           "applicable_models": ["DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"],
+           "not_applicable_models": ["HL-L2464DW"]}
+    r = check_citations(["HL-L2464DW", "MFC-L2805DW"], [lan], retrieved_ids=[lan["chunk_id"]])
+    assert r.uncovered == [] and r.negative == {"HL-L2464DW": [lan["chunk_id"]]}
+    assert r.evidence[0]["pdf_page"] == 627
+    other = {**lan, "chunk_id": "x", "not_applicable_models": []}
+    assert check_citations(["HL-L2464DW"], [other]).cross_model == ["x"]

@@ -31,7 +31,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.4"
+CHUNKER_VERSION = "chunker-v4.5"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -229,7 +229,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     label = prev_label or (rows[-1]["label"] if rows else "")
                 prev_label = label
                 rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
-                             "groups": _groups_with_pages(value, p), "pages": {p}})
+                             "groups": _groups_with_pages(value, p), "pages": {p}, "raw": value})
     return rows, footdefs
 
 
@@ -250,6 +250,7 @@ def _groups_with_pages(value: str, page: int) -> list[dict]:
 
 def _merge_continuation(row: dict, value: str, page: int) -> None:
     row["pages"].add(page)
+    row["raw"] = row.get("raw", "") + "\n" + value  # 원문 값 칸 (빠진 모델 검사용, v4.5)
     more = _groups_with_pages(value, page)
     if more and more[0]["models"] is None:
         row["groups"][-1]["lines"] += more[0]["lines"]
@@ -291,6 +292,28 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
         if is_adf and adf_models:
             base = [m for m in base if m in adf_models]
+        # 이 행의 어느 그룹에도 들지 않는 대상 모델 = 설명서 적용 모델 목록에서 빠진 모델 (v4.5).
+        # 'LAN (DCP-L2605DW/…/MFC-L2805DW/…)'에 HL-L2464DW가 없으면 HL-L2464DW는 유선 LAN 미지원 (DEV-06 유형).
+        # 다른 그룹이 그 모델의 값을 주는 행(중량 등)은 빠진 모델이 없다.
+        covered: set[str] = set()
+        valued = [g for g in row["groups"] if any(t.strip() for _, t in g["lines"])]
+        raw_text = row["label"] + "\n" + row["sub"] + "\n" + row.get("raw", "")
+        # 보수적으로: 모델 목록이 하나뿐인 행, 항목명이 있고, 원문 행에 적힌 대상 모델을 모두 읽은 경우만.
+        # (표가 깨져 그룹 하나를 놓친 행 — 잉크젯 크기 p457, 해상도 p461 — 에 '해당 없음'을 붙이지 않기 위해)
+        explicit = (bool(label_clean) and len(valued) == 1
+                    and (bool(label_models) or bool(valued[0]["models"])))
+        for g in row["groups"]:
+            ms = list(base)
+            if g["models"]:
+                ms = [m for m in ms if m in g["models"]]
+            if label_models:
+                ms = [m for m in ms if m in label_models]
+            if any(t.strip() for _, t in g["lines"]):
+                covered |= set(ms)
+        mentioned = {m for m in MODEL_RE.findall(raw_text) if m in targets}
+        if not mentioned <= covered:
+            explicit = False  # 원문에 적힌 대상 모델을 다 읽지 못함 = 파싱이 불완전
+        not_listed = [m for m in base if m not in covered] if explicit else []
         for g in row["groups"]:
             models = list(base)
             if g["models"]:
@@ -330,7 +353,10 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 "footnote_ids": [d["num"] for d in notes],
                 "footnote_pages": sorted({d["page"] for d in notes}),
                 "unresolved_footnotes": [n for n in marks if n not in {d["num"] for d in notes}],
-                "text": header(doc_id, path, models) + "\n" + body,
+                "not_applicable_models": not_listed,
+                # 검색용 본문에만 덧붙인다 (인용 원문 quote_text는 그대로, v4.5)
+                "text": header(doc_id, path, models) + "\n" + body + (
+                    f"\n적용 모델 목록에 없는 모델: {', '.join(not_listed)} (이 항목 해당 없음)" if not_listed else ""),
                 "quote_text": body,
                 "table_ids": [f"{doc_id}#spec:{row['subsection'] or '사양'}"],
             })
@@ -453,6 +479,8 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
             "footnote_ids": c["footnote_ids"],
             "footnote_pages": c["footnote_pages"],
             "unresolved_footnotes": c.get("unresolved_footnotes", []),
+            # 설명서 적용 모델 목록에서 빠진 대상 모델 → '해당 없음/미지원' 근거로 쓸 수 있음 (v4.5, DEV-06)
+            "not_applicable_models": c.get("not_applicable_models", []),
             # 본문에 따로 적힌 적용 모델 (v2): 절 안에서 모델별로 내용이 갈리는 표시. 생성 단계 참고용
             "mentioned_models": _mentioned(c),
         })

@@ -61,3 +61,16 @@ def test_spec_rows_keep_all_middle_cells(chunks):
     assert "DCP-L2640DW" in print49[0]["applicable_models"] and "HL-L2464DW" not in print49[0]["applicable_models"]
     standby = [c for c in p624 if "LpAm = 30 dB" in c["quote_text"]]
     assert standby and "/ 대기\n" in standby[0]["quote_text"]
+
+
+def test_not_listed_models_only_from_single_explicit_list(chunks):
+    # v4.5: LAN 목록에 없는 HL-L2464DW만 '목록에 없음'. 표가 깨진 행(잉크젯 크기 p457·해상도 p461)에는 붙이지 않는다
+    by_id = {c["chunk_id"]: c for c in chunks}
+    lan = [c for c in chunks if c["document_id"] == "MAN-LASER-CVL2508" and c["pdf_page"] == 627
+           and c["quote_text"].startswith("항목: LAN\n")]
+    assert lan and lan[0]["not_applicable_models"] == ["HL-L2464DW"]
+    assert "HL-L2464DW" in lan[0]["text"] and "HL-L2464DW" not in lan[0]["quote_text"]
+    for c in chunks:
+        if c["document_id"] == "MAN-INKJET-CVT830" and c["pdf_page"] in (457, 461):
+            assert not c.get("not_applicable_models")
+    assert all(not (set(c.get("not_applicable_models") or []) & set(c["applicable_models"])) for c in chunks)

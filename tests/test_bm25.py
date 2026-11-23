@@ -38,3 +38,14 @@ def test_check_same_ids():
     chunks = _chunks()
     assert check_same_ids([c["chunk_id"] for c in chunks], chunks) == []
     assert check_same_ids(["L#p052#01"], chunks)
+
+
+def test_model_filter_includes_not_listed_models():
+    # v4.5: 목록에서 빠진 모델로 걸러도 그 청크가 나온다 ('해당 없음' 근거)
+    chunks = [{"chunk_id": "lan", "document_id": "D", "applicable_models": ["MFC-L2805DW"],
+               "not_applicable_models": ["HL-L2464DW"], "text": "LAN 10Base-T 유선", "title": "LAN"},
+              {"chunk_id": "wifi", "document_id": "D", "applicable_models": ["HL-L2464DW"], "text": "무선 LAN", "title": "무선"}]
+    chunks += [{"chunk_id": f"f{i}", "document_id": "D", "applicable_models": ["HL-L2464DW"],
+                "text": f"토너 교체 절차 {i}", "title": "토너"} for i in range(6)]  # IDF가 0이 되지 않게
+    idx = BM25Index.build(chunks)
+    assert "lan" in [h["chunk_id"] for h in idx.search("유선 LAN", products=["HL-L2464DW"])]
