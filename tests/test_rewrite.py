@@ -125,3 +125,7 @@ def test_v48_quick_setup_guide_terms():
     assert "사용 언어" in rewrite("MFC-L2885DW 화면을 한국어로 바꾸려면?").added
     assert "LINE" in rewrite("MFC-T930DW 전화선은 어디에 꽂나요?").added
     assert "펌웨어 업데이트 알림" in rewrite("MFC-T930DW 업데이트 알림 끄는 법").added
+    # 떨어진 표현 (자체 50문항 QG27·QG36)
+    assert "구성품" in rewrite("MFC-T930DW 상자에 전화선 코드가 없으면 어떻게 하나요?").added
+    assert "수동 무선 설정" in rewrite("MFC-L2805DW 와이파이를 수동으로 설정하는 메뉴 경로는?").added
+    assert "수동 무선 설정" not in rewrite("수동 급지 슬롯으로 무선 인쇄").added

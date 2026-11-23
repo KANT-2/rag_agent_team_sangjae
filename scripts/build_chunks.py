@@ -586,7 +586,10 @@ def build_qsg(doc_id: str, src: dict) -> list[dict]:
             "footnote_ids": [],
             "footnote_pages": [],
             "unresolved_footnotes": [],
-            "not_applicable_models": [],
+            # 단계 전체가 일부 모델 전용(전화선·펌웨어 알림)이면 나머지 대상 모델은 '해당 없음' 근거.
+            # 모델별 상자는 다른 모델에 자기 상자가 있으므로 표시하지 않는다.
+            "not_applicable_models": ([m for m in QSG_TARGETS[doc_id] if m not in c["models"]]
+                                      if " — " not in c["title"] else []),
             "mentioned_models": _mentioned({"text": text, "applicable_models": c["models"]}),
         })
     link_neighbors(final)

@@ -135,6 +135,10 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     assert "메뉴 (Menu)" in five_lcd["quote_text"] and "메뉴 (Menu)" not in five_touch["quote_text"]
     assert "[모든 설정] >" in five_touch["quote_text"] and five_touch["applicable_models"] == ["MFC-L2885DW"]
     assert five_lcd["applicability_basis"] == "qsg_model_box"
+    # 단계 전체가 일부 모델 전용이면 나머지 대상 모델은 '해당 없음' (모델별 상자는 표시 안 함)
+    assert ink["9. 펌웨어 업데이트 알림 설정"]["not_applicable_models"] == ["DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW"]
+    assert titles["6. 전화선 연결 (MFC 모델의 경우)"]["not_applicable_models"] == ["HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW"]
+    assert five_lcd["not_applicable_models"] == []
     six = titles["6. 전화선 연결 (MFC 모델의 경우)"]
     assert "메뉴 (Menu)" in five and "메뉴" not in six["quote_text"]
     assert six["applicable_models"] == ["MFC-L2805DW", "MFC-L2885DW"]
