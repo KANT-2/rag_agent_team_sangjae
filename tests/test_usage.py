@@ -7,7 +7,7 @@ from eval.run_eval import check_usage
 
 Q = {"question": "MFC-L2805DW 피크 소비 전력?", "request_id": "r1"}
 ZERO = {"model": "gpt-6-luna", "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
-        "embedding_model": "text-embedding-3-small"}
+        "embedding_model": "text-embedding-3-small", "cache_hit": False}
 
 
 @pytest.fixture()
@@ -39,7 +39,7 @@ def test_usage_summed_from_all_llm_calls(client, monkeypatch):
     monkeypatch.setattr(pipeline, "answer", lambda q, rid: {"response": ok(), "status": "OK", "calls": calls})
     u = client.post("/agent/invoke", json=Q).json()["usage"]
     assert u == {"model": "gpt-6-luna", "input_tokens": 1500, "output_tokens": 230, "total_tokens": 1730,
-                 "embedding_model": "text-embedding-3-small"}  # 공지 12절 예시와 같은 합산, 임베딩 토큰 제외
+                 "embedding_model": "text-embedding-3-small", "cache_hit": False}  # 공지 12절 예시와 같은 합산, 임베딩 토큰 제외
 
 
 def test_pipeline_usage_is_kept_and_total_recomputed(client, monkeypatch):
@@ -76,3 +76,18 @@ def test_check_usage_matches_preflight_rules():
     assert check_usage({**ZERO, "input_tokens": -1})
     assert check_usage({**ZERO, "input_tokens": 1.5})
     assert check_usage({**ZERO, "input_tokens": 3, "output_tokens": 2, "total_tokens": 4})
+
+
+def test_cache_hit_is_boolean_and_follows_pipeline(client, monkeypatch):
+    # 11/24 09:00부터 usage.cache_hit 불리언 필수 (공지 #621)
+    monkeypatch.setattr(pipeline, "answer", lambda q, rid: {"response": ok(), "status": "OK", "calls": [], "cache_hit": True})
+    u = client.post("/agent/invoke", json=Q).json()["usage"]
+    assert u["cache_hit"] is True and check_usage(u) == []
+    monkeypatch.setattr(pipeline, "answer", lambda q, rid: {"response": ok(), "status": "OK", "calls": []})
+    assert client.post("/agent/invoke", json=Q).json()["usage"]["cache_hit"] is False
+
+
+def test_check_usage_requires_cache_hit():
+    u = {k: v for k, v in ZERO.items() if k != "cache_hit"}
+    assert any("cache_hit" in p for p in check_usage(u))
+    assert any("cache_hit" in p for p in check_usage({**u, "cache_hit": None}))

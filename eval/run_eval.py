@@ -144,6 +144,8 @@ def check_usage(usage) -> list[str]:
             problems.append(f"usage.{k}가 0 이상 정수가 아님: {v!r}")
         else:
             toks[k] = v
+    if not isinstance(usage.get("cache_hit"), bool):
+        problems.append(f"usage.cache_hit가 불리언이 아님: {usage.get('cache_hit')!r} (11/24 09:00부터 필수)")
     if len(toks) == 3 and toks["total_tokens"] != toks["input_tokens"] + toks["output_tokens"]:
         problems.append("usage.total_tokens ≠ input_tokens + output_tokens")
     return problems

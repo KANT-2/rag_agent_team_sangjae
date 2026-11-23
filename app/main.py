@@ -40,8 +40,10 @@ def _nonneg_int(v) -> int | None:
     return None
 
 
-def build_usage(response: dict, calls: list) -> tuple[dict, list[str]]:
+def build_usage(response: dict, calls: list, cache_hit: bool = False) -> tuple[dict, list[str]]:
     """API 규격 v2 usage를 만든다 (#41). 모든 응답(거부·오류 포함)에 붙인다.
+
+    - cache_hit: 11/24 09:00부터 필수 불리언 (공지 #621). 캐시가 없거나 미적중이면 False.
 
     - 파이프라인이 response["usage"]를 주면 그 토큰 값을 쓰고 total만 다시 계산한다.
     - 없으면 calls(이번 요청의 실제 LLM 호출 기록)의 input/output 토큰을 합산한다.
@@ -73,7 +75,7 @@ def build_usage(response: dict, calls: list) -> tuple[dict, list[str]]:
     if emb != config.OPENAI_EMBEDDING_MODEL:
         warnings.append(f"공식 임베딩 모델이 아님: {emb}")
     usage = {"model": model, "input_tokens": tin, "output_tokens": tout, "total_tokens": tin + tout,
-             "embedding_model": emb}
+             "embedding_model": emb, "cache_hit": cache_hit is True}
     return usage, warnings
 
 
@@ -167,7 +169,8 @@ async def invoke(request: Request) -> JSONResponse:
             info = getattr(e, "info", {})
             response = refusal(ERROR_ANSWER)
 
-    usage, usage_warnings = build_usage(response, calls)
+    # 캐시(#28)가 붙으면 pipeline 결과에 cache_hit=True/False를 넣는다. 없으면 False.
+    usage, usage_warnings = build_usage(response, calls, cache_hit=info.get("cache_hit") is True)
     response = {**response, "usage": usage}
     for w in usage_warnings:
         log.warning("usage %s", w)
@@ -195,7 +198,7 @@ async def invoke(request: Request) -> JSONResponse:
         "retry_count": 0,
         "calls": calls,
         "error": error,
-        "cache_hit": None,
+        "cache_hit": info.get("cache_hit"),  # 캐시 미사용이면 None (interfaces.md 4절)
         "rewrite": info.get("rewrite"),
         "usage_warnings": usage_warnings or None,
     })

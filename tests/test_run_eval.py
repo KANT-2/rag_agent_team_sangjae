@@ -12,7 +12,7 @@ run_eval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(run_eval)
 
 USAGE = {"model": "gpt-6-luna", "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
-         "embedding_model": "text-embedding-3-small"}  # API 규격 v2 (#41)
+         "embedding_model": "text-embedding-3-small", "cache_hit": False}  # API 규격 v2 (#41)
 OK_BODY = {"answer": "50매까지 가능합니다.", "evidence": [{"document_id": "MAN-LASER-CVL2508", "pdf_page": 52}],
            "abstained": False, "retrieved_chunk_ids": ["MAN-LASER-CVL2508#p052#02"], "usage": USAGE}
 REFUSAL = {"answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": True, "usage": USAGE}
