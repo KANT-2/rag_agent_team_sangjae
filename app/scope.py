@@ -2,6 +2,41 @@
 import re
 
 
+# 장치별로 같은 '최대 용지 용량' 행이 반복된다. 장치 열까지 일치시킨다.
+PAPER_SOURCES = {
+    "다용도 용지함": r"다용도(?:용지)?함|mp트레이",
+    "수동 급지 슬롯": r"수동(?:급지|공급)(?:슬롯|구)?",
+    "표준 용지함": r"(?:표준|기본|일반)용지함",
+    "자동 문서 공급장치": r"자동문서공급(?:장치|기)|자동급지장치|adf",
+}
+AUXILIARY_PAPER = "보조 급지 장치"
+
+
+def _capacity_rows(q):
+    rows = []
+    if re.search(r"용량|몇(?:장|매)|최대.{0,8}(?:장|매)|매수|적재량", q) and not re.search(r"분당|ppm|ipm", q):
+        fields = {"다용도 용지함": "용지입력>다용도용지함", "수동 급지 슬롯": "용지입력>수동급지슬롯",
+                  "표준 용지함": "용지입력>용지함", "자동 문서 공급장치": "일반사양>자동문서공급장치"}
+        if re.search(r"보조(?:용지함|급지)|추가(?:용지함|급지)", q):
+            rows.append((AUXILIARY_PAPER, "용지입력>(수동급지슬롯|다용도용지함).*/최대용지용량"))
+        for name, alias in PAPER_SOURCES.items():
+            original_stack = (name == "자동 문서 공급장치" and not rows and re.search(r"원고|원본", q)
+                              and re.search(r"급지|연속|한번에|동시에", q))
+            if name == "표준 용지함" and rows and re.search(alias + r"(?:외|이외|말고|제외)", q):
+                continue
+            if re.search(alias, q) or original_stack:
+                pattern = fields[name]
+                if name != "자동 문서 공급장치":
+                    pattern += ".*/최대용지용량"
+                rows.append((name, pattern))
+    if re.search(r"몇|최대|용량|개수|저장.{0,6}(?:수량|한도)", q):
+        # 그룹 수와 그룹당 구성원 수는 별도 값이다. 후자는 절차 본문에서 찾는다.
+        for field in ("주소록", "바로가기", "그룹", "동보전송", "메모리전송"):
+            if field in q and not (field == "그룹" and re.search("그룹당|그룹마다|그룹에.{0,10}(?:번호|구성원)", q)):
+                rows.append((field, "팩스사양>" + field + "$"))
+    return rows
+
+
 def requested_rows(question, *, single_model=True):
     if single_model:
         # 문장 경계에서만 나눈다. '저소음 모드의 전력 및 소음'처럼 조건을 공유하는 구는 함께 읽는다.
@@ -18,6 +53,20 @@ def _clause_rows(question):
     q = re.sub(r"\s+", "", question.lower())
     if re.search("교체|고장|걸림|오류|설치|하는방법|연결방법|설정방법|줄이는방법|왜|이상한소리|갑자기|어떻게|바꾸|하려면", q):
         return []
+    capacities = _capacity_rows(q)
+    topics = _topic_rows(q)
+    if any(label in PAPER_SOURCES or label == AUXILIARY_PAPER for label, _ in capacities):
+        topics = [row for row in topics if row[0] != "최대용지용량"]
+    return list(dict.fromkeys(topics + capacities))
+
+
+def _topic_rows(q):
+    if re.search(r"pc(?:팩스|fax)", q):
+        directions = [d for d, terms in (("송신", r"송신|전송|보내"), ("수신", r"수신|받"))
+                      if re.search(terms, q)]
+        return [("PC 팩스 " + d, "^pc팩스" + d + "$") for d in directions]
+    if "nfc" in q:
+        return [("NFC", "^인터페이스사양>nfc$")]
     quiet = bool(re.search("저소음|조용|정숙", q))
     compare = bool(re.search("차이|비교|줄어|줄었|줄죠|줄어드|줄어들|조용해|감소|낮아|달라", q))
     if re.search("전력|전기를|전기소비", q):
@@ -72,10 +121,14 @@ def _clause_rows(question):
         chosen = [v for v in platforms if re.search(v[2], q)] or platforms
         return [(name, "컴퓨터요구사항사양>" + pat) for name, pat, _ in chosen]
     # 한 행에 여러 조건이 실린 표는 원문의 값과 각주를 함께 생성기에 전달한다.
+    # '스캔할 때의 해상도', '몇 dpi로 스캔'도 같은 사양이다. 다른 기능·문장 경계는 넘지 않는다.
+    for clause in re.split(r"[?？!.;]", q):
+        if re.search("스캔|스캐너", clause) and re.search("해상도|dpi", clause):
+            if not re.search("인쇄|출력|복사|팩스", clause) or re.search("(스캔|스캐너)해상도", clause):
+                return [("스캔해상도", "스캐너사양>.*해상도")]
     topics = (
         ("방식의프린터|프린터방식|인쇄방식|출력방식|프린터(유형|종류)", "일반사양>(프린터유형|인쇄방법)$", ()),
         ("인쇄속도|출력속도", "인쇄속도", ("단면", "양면")),
-        ("스캔해상도|스캐너해상도", "스캐너사양>.*해상도", ()),
         ("온도|습도", "일반사양>" + ("온도" if "온도" in q else "습도"), ("작동", "보관")),
         ("팩스.*너비|팩스.*폭", "팩스사양>", ("스캔너비", "인쇄너비")),
         ("용지함.*용량|용지.*최대몇장|용지함.*몇장", "용지입력.*", ("최대용지용량",)),

@@ -52,7 +52,7 @@ def answer(question: str, request_id: str) -> dict:
         if remaining <= 0:
             raise TimeoutError("검색 후 생성 대기 시간이 초과됐습니다")
         result = generate(question, match.products, chunks, config.OPENAI_MODEL,
-                          calls=calls, timeout=min(remaining, 35), **({"scope": scope} if scope else {}))
+                          calls=calls, timeout=min(remaining, 35), scope=scope, verify_specs=mode == "hybrid")
         if match.products and match.out_of_scope and result["status"] == "OK":
             result["response"]["answer"] += "\n" + ", ".join(match.out_of_scope) + "은 지원 대상 모델 범위 밖입니다."
     except Exception as exc:
