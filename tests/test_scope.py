@@ -50,6 +50,15 @@ def test_broad_question_and_procedure_and_deadline():
     assert chunks == base and scope is None and stages[0]["fallback"] == "deadline"
 
 
+def test_scan_resolution_keeps_function_and_question_boundaries():
+    target = requested_rows("스캐너 해상도는?")
+    assert target == [("스캔해상도", "스캐너사양>.*해상도")]
+    assert requested_rows("원고를 스캔할 때의 최대 해상도는?") == target
+    assert requested_rows("ADF에서 몇 dpi로 스캔 가능한가요?") == target
+    assert not requested_rows("스캔 후 출력 해상도는?")
+    assert not requested_rows("스캔이 되나요? 복사 해상도는?")
+
+
 def test_single_power_row_with_multiple_modes_needs_no_lookup():
     combined = row("power", "일반 사양 > 소비 전력 2")
     combined["quote_text"] = "항목: 소비 전력 2\n값: 복사 3: 약 16W\n대기 4: 약 3W"
