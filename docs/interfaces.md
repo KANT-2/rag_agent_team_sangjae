@@ -99,8 +99,10 @@
 
 ```json
 "usage": {"model": "gpt-6-luna", "input_tokens": 1500, "output_tokens": 230, "total_tokens": 1730,
-          "embedding_model": "text-embedding-3-small"}
+          "embedding_model": "text-embedding-3-small", "cache_hit": false}
 ```
+
+- `cache_hit`(불리언)는 11/24 09:00부터 필수예요(Day-2 공지, 공지 #621). 캐시를 쓰지 않거나 미적중이면 `false`. 캐시(#28)가 붙으면 `pipeline.answer()` 결과에 `"cache_hit": true/false`를 넣으면 서버가 그대로 옮긴다. 실행 로그의 `cache_hit`은 캐시 미사용 시 `null`로 남긴다.
 
 - B는 `generate()`의 `calls`에 이번 요청의 **실제 LLM 호출마다** `{"model", "kind", "input_tokens", "output_tokens"}`를 넣는다. 값은 OpenAI 응답의 `usage`를 그대로 쓴다(추정 금지). 서버가 리라이트·생성·LLM 재정렬 호출을 모두 합산하고, `kind: "embedding"` 호출은 합산에서 뺀다.
 - `response`에 `usage`를 직접 넣어도 된다. 서버는 `total_tokens`만 다시 계산한다.
