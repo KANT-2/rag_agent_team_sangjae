@@ -1,0 +1,75 @@
+"""사양 질문에서 필요한 조건을 고른다. 반환값은 정답이 아니라 설명서 표의 행 제목 패턴이다."""
+import re
+
+
+def requested_rows(question):
+    q = re.sub(r"\s+", "", question.lower())
+    if re.search("교체|고장|걸림|오류|설치|하는방법|연결방법|설정방법|줄이는방법|왜|이상한소리|갑자기|어떻게|바꾸|하려면", q):
+        return []
+    quiet = bool(re.search("저소음|조용|정숙", q))
+    compare = bool(re.search("차이|비교|줄어|줄었|줄죠|줄어드|줄어들|조용해|감소|낮아|달라", q))
+    if re.search("전력|전기를|전기소비", q):
+        topic = "소비전력"
+        modes = ["피크", "인쇄", "복사", "대기", "절전", "최대절전", "전원off"]
+        explicit = [m for m in modes if m in q and not (m == "절전" and "최대절전" in q)]
+        modes = explicit or modes
+        rows = []
+        for mode in modes:
+            if mode in ("인쇄", "복사"):
+                if not quiet or compare:
+                    rows.append((mode, topic + ".*>" + mode + "[0-9]*$"))
+                if quiet or not explicit:
+                    rows.append((mode + " 저소음", topic + ".*>" + mode + ".*저소음"))
+            else:
+                rows.append((mode, topic + ".*>" + mode + "[0-9]*$"))
+        return rows
+    if re.search("소음|음압|음향파워|조용|시끄|데시벨", q):
+        if re.search("켜는|끄는|전환|설정|활성|해제|방법|고장|소리나", q):
+            return []
+        pressure = bool(re.search("음압|데시벨|db", q))
+        power = bool(re.search("음향파워|음향출력", q))
+        metrics = [m for m, wanted in (("음압", pressure or not power), ("음향파워", power or not pressure)) if wanted]
+        if compare and quiet and not power:
+            metrics = ["음압"]
+        modes = []
+        if ("대기" not in q or "인쇄" in q or compare) and (not quiet or compare or "일반" in q):
+            modes.append(("일반 인쇄", "인쇄[0-9]*$"))
+        if quiet or not any(w in q for w in ("일반", "표준", "대기")):
+            modes.append(("저소음 인쇄", "인쇄.*저소음"))
+        if "대기" in q or not any(w in q for w in ("인쇄", "출력", "저소음", "조용", "정숙", "일반", "표준")):
+            modes.append(("대기", "대기[0-9]*$"))
+        return [(m + " " + label, "소음레벨.*" + m + "[0-9]*/" + pattern)
+                for m in metrics for label, pattern in modes]
+
+    if re.search("유선lan|이더넷|무선lan|네트워크|wi-?fi|와이파이", q) and not re.search("휴대폰|연결하고|비밀번호|안돼", q):
+        wired = bool(re.search("유선|이더넷", q))
+        wireless = bool(re.search("무선|wi-?fi|와이파이", q))
+        return [(name, "인터페이스사양>" + pat + "[0-9]*$") for name, pat, wanted in
+                (("유선 LAN", "lan", wired or not wireless), ("무선 LAN", "무선lan", wireless or not wired)) if wanted]
+    if re.search("양면", q) and not re.search("용지|메시지|비활성|속도", q):
+        functions = {"인쇄": "프린터사양>자동양면인쇄", "복사": "복사사양>자동양면복사",
+                     "스캔": "스캐너사양>자동양면스캔", "팩스": "팩스사양>.*양면"}
+        selected = [m for m in functions if m in q] or list(functions)
+        rows = [(m, functions[m]) for m in selected]
+        if "인쇄" in selected:
+            rows.append(("양면 인쇄 용지", "자동양면인쇄.*용지(크기|종류|유형)"))
+        return rows
+    if re.search("운영체제|windows|macos|리눅스|윈도우|맥os|크롬os", q):
+        platforms = (("Windows", "windows", "windows|윈도우"), ("macOS", "mac", "mac|맥"),
+                     ("Chrome OS", "chromeos", "chrome|크롬"), ("Linux", "linux", "linux|리눅스"))
+        chosen = [v for v in platforms if re.search(v[2], q)] or platforms
+        return [(name, "컴퓨터요구사항사양>" + pat) for name, pat, _ in chosen]
+    # 한 행에 여러 조건이 실린 표는 원문의 값과 각주를 함께 생성기에 전달한다.
+    topics = (
+        ("방식의프린터|프린터방식|인쇄방식|출력방식|프린터(유형|종류)", "일반사양>(프린터유형|인쇄방법)$", ()),
+        ("인쇄속도|출력속도", "인쇄속도", ("단면", "양면")),
+        ("스캔해상도|스캐너해상도", "스캐너사양>.*해상도", ()),
+        ("온도|습도", "일반사양>" + ("온도" if "온도" in q else "습도"), ("작동", "보관")),
+        ("팩스.*너비|팩스.*폭", "팩스사양>", ("스캔너비", "인쇄너비")),
+        ("용지함.*용량|용지.*최대몇장|용지함.*몇장", "용지입력.*", ("최대용지용량",)),
+    )
+    for trigger, topic, conditions in topics:
+        if re.search(trigger, q):
+            selected = [c for c in conditions if c in q] or conditions
+            return [(c, topic + ".*" + c) for c in selected] or [(trigger.split("|")[0], topic)]
+    return []

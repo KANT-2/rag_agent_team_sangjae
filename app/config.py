@@ -51,5 +51,6 @@ PIPELINE_CONFIG = {
     "index_version": INDEX_VERSION,
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,
+    "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
     "price_as_of": None,
 }

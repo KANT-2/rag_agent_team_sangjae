@@ -1,6 +1,7 @@
 """모델별 후보를 모아 BM25와 pgvector 순위를 결합한다."""
 import json
 import os
+import re
 from collections import Counter
 from functools import lru_cache
 from time import monotonic
@@ -12,8 +13,88 @@ from app import config
 from app.bm25 import BM25Index
 from app.embeddings import MODEL, REVISION, embed_texts
 from app.rerank import rerank
+from app.scope import requested_rows
 
 _bm25 = lru_cache(maxsize=1)(BM25Index.load)
+
+
+def complete_scope(question, products, chunks, stages, *, seconds_left):
+    """기존 후보 전체를 먼저 확인하고, 부족한 모델·조건의 표 행만 한 번 조회한다."""
+    facets = requested_rows(question) if products else []
+    if not facets:
+        return chunks, None
+    started = monotonic()
+    needs = [(p, label, pattern) for label, pattern in facets for p in products]
+
+    def matches(row, product, pattern):
+        title = re.sub(r"\s+", "", row.get("title", "").lower())
+        if row.get("content_type") != "spec_row" or product not in row["applicable_models"]:
+            return False
+        if re.search(pattern, title):
+            return True
+        # 잉크젯 표는 모드가 별도 청크 대신 '값: 복사 3: 약 16W' 같은 행으로 묶여 있다.
+        if pattern.startswith("소비전력") and re.fullmatch("일반사양>소비전력[0-9]*", title):
+            for line in (row.get("quote_text") or "").lower().splitlines():
+                mode = re.match(r"(?:값:\s*)?([^:]+?)\s*:\s*(?:약\s*)?[0-9]", line.strip())
+                if mode and re.search(pattern, "소비전력>" + re.sub(r"\s+", "", mode[1])):
+                    return True
+        return False
+
+    def covered(pool, need):
+        product, _, pattern = need
+        return [c for c in pool if matches(c, product, pattern)]
+
+    pool = list(chunks)
+    missing = [n for n in needs if not covered(pool, n)]
+    fallback = None
+    extra = []
+    if missing and seconds_left >= 8:
+        try:
+            with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
+                db.execute("SET LOCAL statement_timeout = '1500ms'")
+                rows = db.execute("""
+                    SELECT c.payload FROM rag.chunks c
+                    WHERE c.index_version=%s AND c.payload->>'content_type'='spec_row'
+                      AND EXISTS (SELECT 1 FROM unnest(%s::text[], %s::text[]) AS f(product, pat)
+                                  WHERE c.applicable_models @> ARRAY[f.product]
+                                    AND (regexp_replace(lower(c.payload->>'title'), '\\s+', '', 'g') ~ f.pat
+                                         OR (f.pat LIKE '소비전력%%' AND
+                                             regexp_replace(c.payload->>'title', '\\s+', '', 'g') ~ '^일반사양>소비전력[0-9]*$')))
+                    ORDER BY c.chunk_id
+                """, (config.INDEX_VERSION, [n[0] for n in missing], [n[2] for n in missing]))
+                existing = {c["chunk_id"] for c in chunks}
+                extra = [c for (c,) in rows if c["chunk_id"] not in existing
+                         and any(matches(c, p, pat) for p, _, pat in missing)]
+            pool.extend(extra)
+        except psycopg.Error as exc:
+            fallback = type(exc).__name__
+    elif missing:
+        fallback = "deadline"
+
+    selected = {}
+    absent = []
+    for n in needs:
+        found = covered(pool, n)
+        if not found:
+            absent.append(f"{n[0]} {n[1]}")
+        for c in found:
+            selected.setdefault(c["chunk_id"], c)
+    ordered = {**selected}
+    for c in chunks:
+        ordered.setdefault(c["chunk_id"], c)
+    stages.append({"stage": "scope", "products": products,
+                   "candidates": [{"chunk_id": cid, "rank": i, "score": sum(
+                       bool(matches(c, p, pat)) for p, _, pat in needs)}
+                       for i, (cid, c) in enumerate(selected.items(), 1)],
+                   "items": [n[1] for n in needs], "missing_before": len(missing),
+                   "added": len(extra), "unresolved": absent, "fallback": fallback,
+                   "latency_ms": round((monotonic() - started) * 1000, 1)})
+    if not selected:
+        return chunks, None
+    # 기존 후보도 유지해 복합 질문의 다른 사실·조건을 설명할 수 있게 한다.
+    limit = min(config.MAX_RETRIEVED_IDS, max(5, len(selected)))
+    return list(ordered.values())[:config.MAX_RETRIEVED_IDS], {
+        "conditions": [label for label, _ in facets], "context_limit": limit}
 
 
 def ranked(scores, limit):

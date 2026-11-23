@@ -4,7 +4,8 @@ from time import monotonic
 from app import config
 from app.generation import generate
 from app.products import extract_products
-from app.retrieval import retrieve
+from app.procedures import procedure_context
+from app.retrieval import complete_scope, retrieve
 from app.rewrite import rewrite
 
 
@@ -28,9 +29,15 @@ def answer(question: str, request_id: str) -> dict:
     info = {"products": match.products, "rewrite": rewritten.log(), "stages": stages, "latency_ms": {}}
     try:
         chunks = []
+        scope = None
         if match.products or not match.out_of_scope:
             chunks = retrieve(rewritten.query, match.products, mode, config.MAX_RETRIEVED_IDS,
                               calls=calls, stages=stages, original_question=question)
+            if mode == "hybrid" and config.PIPELINE_CONFIG["scope_completion"]:
+                remaining = config.DEADLINE_S - (monotonic() - started)
+                procedure = procedure_context(rewritten.query, match.products, chunks, stages, remaining)
+                chunks, scope = procedure or complete_scope(question, match.products, chunks, stages,
+                                                           seconds_left=remaining)
     except Exception as exc:
         error = RetrievalError(str(exc))
         error.calls, error.info = calls, info
@@ -45,7 +52,7 @@ def answer(question: str, request_id: str) -> dict:
         if remaining <= 0:
             raise TimeoutError("검색 후 생성 대기 시간이 초과됐습니다")
         result = generate(question, match.products, chunks, config.OPENAI_MODEL,
-                          calls=calls, timeout=min(remaining, 35))
+                          calls=calls, timeout=min(remaining, 35), **({"scope": scope} if scope else {}))
         if match.products and match.out_of_scope and result["status"] == "OK":
             result["response"]["answer"] += "\n" + ", ".join(match.out_of_scope) + "은 지원 대상 모델 범위 밖입니다."
     except Exception as exc:
