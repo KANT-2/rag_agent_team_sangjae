@@ -138,3 +138,13 @@ def test_v48_quick_setup_guide_terms():
     assert "카테고리 5(이상)" in rewrite("L2805 랜선 카테고리 몇").added
     assert "연결이 안 됩니까" in rewrite("L2805 유선 usb 연결 안됨").added
     assert "제품의 제어판에서 설정" in rewrite("T530 앱 말고 프린터에서 바로 설정하는 메뉴 뭐임").added
+    # 증상형·짜증형 (자체 50문항 QV)
+    assert "초기 잉크 시스템 청소" in rewrite("아까부터 계속 청소중이라고만 떠요 고장난거 아님? T530").added
+    assert "인쇄 품질 확인 시트" in rewrite("줄 그어진 종이 나왔는데 화면에서 뭘 고르라는거임 T830").added
+    assert "이 표시를 초과하지" in rewrite("종이를 어디까지 채워야 되는지 모르겠어요 2805").added
+    assert "사용 언어" in rewrite("화면 글씨가 영어라 하나도 못 읽겠어요 L2640").added
+    assert "사용 언어" not in rewrite("와이파이 버튼 눌렀더니 영어만 잔뜩 나와요 뭐 골라요 T530").added
+    assert "텍스트를 입력하는 방법" in rewrite("와이파이 비번에 느낌표 들어가는데 그건 어떻게 쳐요 L2640").added
+    assert "support.brother.com/downloads" in rewrite("프로그램 깔라고 하는데 어디서 받는지 안 나와 있어요 L2464").added
+    assert "2m 이하" in rewrite("usb 케이블 몇 미터까지 돼요").added
+    assert "별도로 코드를 구입" in rewrite("박스에 전화선이 없던데 빠뜨린거 아니에요? T930").added
