@@ -25,3 +25,5 @@
 | P19 | C | 1 | 444쪽의 주요 조치는 정확하다. 추가 인용한 451쪽에서 전원을 몇 분간 분리하는 조건은 팩스를 전송한 뒤에도 오류가 계속되는 경우다. 응답에서는 오류 코드 뒤의 숫자를 조건으로 안내했다. |
 
 원문은 Brother [잉크젯 설명서](https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf)와 [흑백 레이저 설명서](https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf)의 PDF 페이지 번호를 기준으로 확인했다.
+
+기존 응답의 판정은 [102건의 답변·근거 검토](abc_semantic_review_v43.md)에서, 두 임베딩 차원으로 다시 생성한 응답은 [204건의 재실험 결과](abc_dimension_rerun_v43.md)에서 확인할 수 있다.
