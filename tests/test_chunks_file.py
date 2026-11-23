@@ -44,3 +44,10 @@ def test_neighbors_stay_in_same_model_block(chunks):
         if n:
             assert by_id[n]["parent_id"] == c["parent_id"]
             assert by_id[n]["applicable_models"] == c["applicable_models"]
+
+
+def test_table_footnote_marks_become_notes(chunks):
+    # v4.2: 표 칸의 위첨자 각주 번호('150¹')를 값에서 떼고 각주 내용을 붙인다 (H01 용지함 용량)
+    by_id = {c["chunk_id"]: c for c in chunks}
+    assert "매수: 150 (※ 일반 용지 사용 시 80gsm.)" in by_id["MAN-INKJET-CVT830#p061#01"]["quote_text"]
+    assert "매수: 150 1" not in by_id["MAN-INKJET-CVT830#p061#01"]["quote_text"]
