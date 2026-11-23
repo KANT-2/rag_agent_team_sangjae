@@ -35,8 +35,8 @@ def test_queries_only_missing_conditions_and_keeps_model_filter(monkeypatch):
     monkeypatch.setenv("DATABASE_URL", "unused")
     monkeypatch.setattr(retrieval.psycopg, "connect", connect)
     stages = []
-    chunks, _ = retrieval.complete_scope("저소음 모드에서 얼마나 조용해져?", ["TEST"],
-                                         [regular, other], stages, seconds_left=40)
+    chunks, scope = retrieval.complete_scope("저소음 모드에서 얼마나 조용해져?", ["TEST"],
+                                             [regular, other], stages, seconds_left=40)
     assert chunks[:2] == [regular, quiet]
     assert stages[0]["added"] == 1 and not stages[0]["unresolved"]
     assert scope["row_conditions"] == {"ordinary": ["음압 일반 인쇄"], "quiet": ["음압 저소음 인쇄"]}
