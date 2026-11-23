@@ -17,7 +17,15 @@ TARGETS: dict[str, list[str]] = {
     "MAN-LASER-CVL2508": ["HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"],
 }
 DOC_LABEL = {"MAN-INKJET-CVT830": "잉크젯 설명서", "MAN-LASER-CVL2508": "흑백 레이저 설명서"}
-PRINTER_ONLY = {"HL-L2464DW"}  # 스캐너·복사·팩스가 없는 대상 모델
+# v4.6: 대상 모델은 모두 스캐너·복사가 있다. HL-L2464DW도 제어판(레이저 p18~19)이 DCP-L2605DW·DCP-L2640DW와
+# 같고(복사 모드·스캔 버튼·신분증 복사), 스캔 장의 '관련 모델' 줄 없는 절(= 공통)이 23쪽이다.
+# 이전 가정('HL은 프린터 전용')으로 레이저 청크 69개에서 HL이 빠져 있었다.
+PRINTER_ONLY: set[str] = set()
+# ADF가 있는 모델: 'ADF에 문서를 넣' 절의 관련 모델 (잉크젯 p64, 레이저 p52). ADF 절·항목은 이 모델만.
+ADF_MODELS = {
+    "MAN-INKJET-CVT830": ["DCP-T730DW", "DCP-T830DW", "DCP-T835DW", "MFC-T930DW"],
+    "MAN-LASER-CVL2508": ["DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"],
+}
 
 MODEL_RE = re.compile(r"(?:DCP|MFC|HL)-[LT]\d{3,4}[A-Z]*")
 SKIP_CHAPTERS = {"목차"}
@@ -107,14 +115,17 @@ def chapter_default(doc_id: str, breadcrumb: str, title: str | None) -> list[str
     text = f"{breadcrumb} {title or ''}"
     if chap == "팩스" or "팩스 기능이 있는 모델" in text:
         return mfc
+    t = title or breadcrumb.split(" > ")[-1]
+    # v4.6: 절 제목이 ADF를 다루면 ADF가 있는 모델만 (복사·스캔 장 안이어도 장 기본값보다 먼저)
+    if "인쇄" not in t and re.search(r"ADF|자동 문서 공급", t):
+        return list(ADF_MODELS.get(doc_id, scanners))
     if chap in {"복사", "스캔"}:
         return scanners
     # 다른 장에 있어도 제목이 인쇄 없이 스캔·복사·팩스만 다루면 그 기능이 있는 모델만 (v2)
-    t = title or breadcrumb.split(" > ")[-1]
     if "인쇄" not in t:
         if re.search(r"팩스|PC-FAX", t) and not re.search(r"스캔|복사", t):
             return mfc
-        if re.search(r"스캔|복사|ADF|자동 문서 공급", t):
+        if re.search(r"스캔|복사", t):
             return scanners
     return list(targets)
 

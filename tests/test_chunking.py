@@ -43,9 +43,9 @@ def test_resolve_models_section_list_ancestor_and_chapter_default():
     assert (models, basis) == (["MFC-L2805DW"], "section_model_list")
     ancestors["Home > 스캔 > A"] = models
     assert ck.resolve_models(LASER, "Home > 스캔 > A > B", "B", None, ancestors) == (["MFC-L2805DW"], "ancestor_model_list")
-    # 줄 없는 레이저 복사 절: 프린터 전용 HL-L2464DW 제외
+    # 줄 없는 레이저 복사 절: v4.6부터 HL-L2464DW 포함 (HL도 스캐너·복사 있음, 레이저 p18~19 제어판)
     models, basis = ck.resolve_models(LASER, "Home > 복사 > 양면 복사", "양면 복사", None, {})
-    assert basis == "chapter_default" and "HL-L2464DW" not in models and len(models) == 4
+    assert basis == "chapter_default" and models == ck.TARGETS[LASER]
     # 팩스 장은 MFC만
     assert ck.chapter_default(INKJET, "Home > 팩스 > 팩스 보내기", None) == ["MFC-T930DW"]
     assert ck.chapter_default(INKJET, "Home > 문제 해결 > 수신 팩스 인쇄 (팩스 기능이 있는 모델의 경우)", None) == ["MFC-T930DW"]
@@ -99,9 +99,11 @@ def test_value_footnote_marks_do_not_eat_values():
 
 
 def test_chapter_default_uses_title_keywords():
-    # v2: 스캔 장이 아니어도 제목이 스캔만 다루면 프린터 전용 모델 제외
+    # v4.6: 스캔 제목도 HL 포함, ADF 제목은 ADF가 있는 모델만 (DCP-L2605DW·HL-L2464DW 제외, 레이저 p52)
     m = ck.chapter_default(LASER, "Home > 모바일/웹 연결 > AirPrint > AirPrint(macOS)를 사용하여 스캔", None)
-    assert "HL-L2464DW" not in m and len(m) == 4
+    assert m == ck.TARGETS[LASER]
+    assert ck.chapter_default(LASER, "Home > 스캔 > ADF에서 양면 스캔", None) == ["DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"]
+    assert ck.chapter_default(INKJET, "Home > 복사 > ADF로 복사", None) == ["DCP-T730DW", "DCP-T830DW", "DCP-T835DW", "MFC-T930DW"]
     m = ck.chapter_default(LASER, "Home > 문제 해결 > 제품이 네트워크를 통해 인쇄, 스캔 또는 PC-FAX 수신 기능을 사용할 수 없습니다", None)
     assert m == ck.TARGETS[LASER]  # 인쇄도 다루면 전체
     assert ck.chapter_default(LASER, "Home > 모바일/웹 연결 > PC-FAX 수신", None) == ["MFC-L2805DW", "MFC-L2885DW"]

@@ -81,3 +81,9 @@ def test_low_noise_mode_is_not_noise_level():
     assert "음압" not in r.added and "저소음 모드" not in r.added  # 이미 질문에 있음
     assert "음압" in rewrite("인쇄할 때 소음이 몇 dB예요?").added
     assert "인터페이스" not in rewrite("네트워크 구성 리포트 출력 방법").added
+
+
+def test_standby_is_not_sleep():
+    # v3.1: 설명서에서 대기(약 43 W)와 절전(약 4.1 W)은 다른 상태
+    assert "절전 모드" not in rewrite("대기 모드에서 첫 장 인쇄 시간은?").added
+    assert "절전 모드" in rewrite("잠자기 들어가면 전력은?").added

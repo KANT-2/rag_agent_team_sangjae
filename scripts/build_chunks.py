@@ -31,10 +31,11 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.4"
+CHUNKER_VERSION = "chunker-v4.6"
 DATASET_VERSION = "BROTHER10-PUBLIC-v1"
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
+_SCOPE_RE = re.compile(r"이 기능은\s*(.+?)에서?\s*사용할 수 있습니다")
 
 
 def load_sources() -> dict[str, dict]:
@@ -171,6 +172,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     rows: list[dict] = []
     footdefs: list[dict] = []
     subsection = None
+    sub_scope: list[str] | None = None
     for p in pages:
         page = pdf.pages[p - 1]
         tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
@@ -192,7 +194,10 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                 text = obj
                 if _SUBSECTION_RE.match(text) and not text.startswith(">>"):
                     subsection = text
+                    sub_scope = None
                     last_was_footdef = False
+                elif (m := _SCOPE_RE.search(text)) and MODEL_RE.search(m.group(1)):
+                    sub_scope = MODEL_RE.findall(m.group(1))  # 'USB 플래시 드라이브 사양 / 이 기능은 MFC-T930DW/…에 사용' (v4.6)
                 elif m := _FOOTDEF_RE.match(text):
                     footdefs.append({"page": p, "num": int(m.group(1)), "text": m.group(2),
                                      "subsection": subsection})
@@ -229,8 +234,42 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     label = prev_label or (rows[-1]["label"] if rows else "")
                 prev_label = label
                 rows.append({"label": label, "sub": sub, "subsection": subsection, "crumb": crumbs[p],
-                             "groups": _groups_with_pages(value, p), "pages": {p}})
+                             "groups": _groups_with_pages(value, p), "pages": {p}, "scope": sub_scope})
+    _join_split_model_lists(rows)
     return rows, footdefs
+
+
+def _join_split_model_lists(rows: list[dict]) -> None:
+    """가운데 칸의 괄호 모델 목록이 페이지에서 잘린 경우 이어 붙인다 (v4.6).
+    p459 '수동 급지 슬롯 (DCP-T530DW/ DCP-T535DW/ DCP-T536DW/' + p460 'DCP-T730DW/ DCP-T735DW)'
+    → 두 쪽의 행 모두 '수동 급지 슬롯 (DCP-T530DW/ … DCP-T735DW)'. 이걸 못 하면 p460의 '최대 1매'가
+    어느 장치 값인지 잃고 모든 모델에 붙는다 (다용도 용지함 질문에 '1매' 오답)."""
+    nl = chr(10)  # row["sub"]는 가운데 칸들을 줄바꿈으로 이은 것
+
+    def split(sub: str) -> list[str]:
+        return sub.split(nl) if sub else []
+
+    for i, row in enumerate(rows):
+        parts = split(row["sub"])
+        for j, part in enumerate(parts):
+            if not (MODEL_RE.match(part) and part.count(")") > part.count("(")):
+                continue  # 목록의 뒷부분 조각이 아님
+            k, open_part = i - 1, None
+            while k >= 0 and i - k <= 8 and rows[k]["subsection"] == row["subsection"]:
+                open_part = next((q for q in split(rows[k]["sub"])
+                                  if q.count("(") > q.count(")") and MODEL_RE.search(q)), None)
+                if open_part:
+                    break
+                k -= 1
+            if not open_part:
+                continue
+            full = open_part.rstrip() + " " + part.strip()
+            parts[j] = full
+            while k >= 0 and open_part in split(rows[k]["sub"]):  # 앞쪽의 같은 열린 목록 행들도 완성
+                rows[k]["sub"] = nl.join(full if q == open_part else q for q in split(rows[k]["sub"]))
+                k -= 1
+        if parts:
+            row["sub"] = nl.join(parts)
 
 
 def _continues(prev: dict, label: str | None, sub: str) -> bool:
@@ -259,7 +298,7 @@ def _merge_continuation(row: dict, value: str, page: int) -> None:
 
 
 def subsection_default(doc_id: str, subsection: str | None) -> list[str]:
-    """사양 하위 표의 기능 기본값: 팩스=MFC, 복사·스캐너·문서 크기=프린터 전용 제외."""
+    """사양 하위 표의 기능 기본값: 팩스=MFC. 복사·스캐너·문서 크기는 모든 대상 모델 (v4.6: HL-L2464DW도 스캐너 있음)."""
     targets = TARGETS[doc_id]
     s = subsection or ""
     if s.startswith("팩스"):
@@ -288,6 +327,8 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                     [x for x in label_models if x in MODEL_RE.findall(m.group(1))]
         crumb = row["crumb"]
         base = subsection_default(doc_id, row["subsection"])
+        if row.get("scope"):
+            base = [m for m in base if m in row["scope"]]
         is_adf = "ADF" in row["label"] or "ADF" in row["sub"]
         if is_adf and adf_models:
             base = [m for m in base if m in adf_models]
@@ -304,6 +345,14 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 continue  # 병합 셀 때문에 값이 빈 행 (예: 컴퓨터 요구 사항 Windows Server) (v2)
             marks = sorted(set(footnote_marks("\n".join([label_clean, *sub_parts]))
                                + footnote_marks(value, in_label=False)))
+            # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
+            # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
+            for ln in value.splitlines():
+                m = re.search(r"[가-힣]\s(\d{1,2})$", ln.strip())
+                if m and int(m.group(1)) not in marks and any(
+                        d["num"] == int(m.group(1)) and d["subsection"] == row["subsection"]
+                        and d["page"] >= min(row["pages"]) for d in footdefs):
+                    marks = sorted(set(marks) | {int(m.group(1))})
             notes = []
             for n in marks:
                 cands = [d for d in footdefs if d["num"] == n and d["subsection"] == row["subsection"]
