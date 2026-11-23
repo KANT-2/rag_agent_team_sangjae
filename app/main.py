@@ -101,13 +101,13 @@ def fit_response(resp: dict) -> dict:
     return out
 
 
-def write_run_log(record: dict) -> None:
+def write_run_log(record: dict, suffix: str = "") -> None:
     """runs/<run_id>.jsonl에 한 줄을 남긴다. 실패해도 응답에는 영향을 주지 않는다."""
     line = json.dumps(record, ensure_ascii=False)
     log.info("run_log %s", line[:500])
     try:
         os.makedirs(config.RUNS_DIR, exist_ok=True)
-        with open(os.path.join(config.RUNS_DIR, f"{config.RUN_ID}.jsonl"), "a", encoding="utf-8") as f:
+        with open(os.path.join(config.RUNS_DIR, f"{config.RUN_ID}{suffix}.jsonl"), "a", encoding="utf-8") as f:
             f.write(line + "\n")
     except OSError as e:
         log.warning("run_log 파일 기록 실패: %s", e)
@@ -122,7 +122,7 @@ def health() -> dict:
 async def invoke(request: Request) -> JSONResponse:
     started = time.perf_counter()
     question, request_id = None, None
-    status, error, calls, stage_latency = "OK", None, [], {}
+    status, error, calls, info = "OK", None, [], {}
 
     try:
         body = await request.json()
@@ -147,7 +147,7 @@ async def invoke(request: Request) -> JSONResponse:
             status = result.get("status", "OK")
             calls = result.get("calls") or []
             error = result.get("error")
-            stage_latency = result.get("latency_ms") or {}
+            info = result
         except asyncio.TimeoutError:
             # 마감 전에 이미 부른 LLM 토큰은 알 수 없다 (스레드가 아직 돌고 있음) → 로그에 남긴다.
             status = "TIMEOUT"
@@ -157,12 +157,14 @@ async def invoke(request: Request) -> JSONResponse:
             status = "RETRIEVAL_ERROR"
             error = {"stage": "retrieval", "type": type(e).__name__, "message": str(e)[:300]}
             calls = getattr(e, "calls", None) or []
+            info = getattr(e, "info", {})
             response = refusal(ERROR_ANSWER)
         except Exception as e:  # 생성 단계 및 예상하지 못한 오류
             status = "GENERATION_ERROR"
             error = {"stage": "generation", "type": type(e).__name__, "message": str(e)[:300]}
             # 실패 전까지 실제로 부른 LLM 호출이 있으면 예외의 .calls로 넘겨받아 합산한다.
             calls = getattr(e, "calls", None) or []
+            info = getattr(e, "info", {})
             response = refusal(ERROR_ANSWER)
 
     usage, usage_warnings = build_usage(response, calls)
@@ -172,11 +174,14 @@ async def invoke(request: Request) -> JSONResponse:
     response = fit_response(response)
     total_ms = round((time.perf_counter() - started) * 1000, 1)
 
+    stage_latency = info.get("latency_ms") or {}
+    for stage in info.get("stages", []):
+        write_run_log({"request_id": request_id, **stage}, ".retrieval")
     write_run_log({
         "request_id": request_id,
         "question_id": None,  # 공식 Runner는 문항 번호를 보내지 않는다. DEV 평가기가 따로 기록한다.
         "question": question,
-        "products": None,
+        "products": info.get("products"),
         "commit": config.COMMIT,
         "config": config.PIPELINE_CONFIG,
         "response": response,
@@ -191,7 +196,7 @@ async def invoke(request: Request) -> JSONResponse:
         "calls": calls,
         "error": error,
         "cache_hit": None,
-        "rewrite": None,
+        "rewrite": info.get("rewrite"),
         "usage_warnings": usage_warnings or None,
     })
     return JSONResponse(status_code=200, content=response)

@@ -1,33 +1,53 @@
-"""질문 하나를 처리하는 파이프라인 진입점.
+"""Runner 요청의 모델 추출, 검색, 근거 기반 생성."""
+from time import monotonic
 
-지금은 연결 테스트용 임시 응답만 돌려준다. 검색·생성(B)이 준비되면
-answer() 안에서 retrieve() → generate()를 호출하도록 바꾼다.
-
-반환 형식은 docs/interfaces.md 3절의 generate() 반환값과 같다.
-    {"response": {...}, "status": "...", "calls": [...], "error": None,
-     "latency_ms": {"retrieval": ..., "rerank": ..., "generation": ...}}  # latency_ms는 선택
-"""
+from app import config
+from app.generation import generate
+from app.products import extract_products
+from app.retrieval import retrieve
+from app.rewrite import rewrite
 
 
 class RetrievalError(Exception):
-    """검색 단계 실패 (색인 없음, DB 연결 실패 등) → status RETRIEVAL_ERROR"""
+    """색인·DB·검색 실패."""
 
 
 class GenerationError(Exception):
-    """생성 단계 실패 (LLM 호출 실패, 형식 깨짐 등) → status GENERATION_ERROR"""
-
-
-CONNECTION_TEST_RESPONSE = {
-    "answer": "연결 테스트용 응답입니다.",
-    "evidence": [],
-    "abstained": True,
-}
+    """답변 생성·형식 검증 실패."""
 
 
 def answer(question: str, request_id: str) -> dict:
-    return {
-        "response": dict(CONNECTION_TEST_RESPONSE),
-        "status": "NO_EVIDENCE",
-        "calls": [],
-        "error": None,
-    }
+    started = monotonic()
+    mode = config.PIPELINE_CONFIG["mode"]
+    if mode == "stub":
+        return {"response": {"answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": True},
+                "status": "NO_EVIDENCE", "calls": [], "error": None}
+    calls, stages = [], []
+    match = extract_products(question)
+    rewritten = rewrite(question)
+    info = {"products": match.products, "rewrite": rewritten.log(), "stages": stages, "latency_ms": {}}
+    try:
+        chunks = []
+        if match.products or not match.out_of_scope:
+            chunks = retrieve(rewritten.query, match.products, mode, config.MAX_RETRIEVED_IDS,
+                              calls=calls, stages=stages)
+    except Exception as exc:
+        error = RetrievalError(str(exc))
+        error.calls, error.info = calls, info
+        raise error from exc
+    retrieved = monotonic()
+    info["latency_ms"]["retrieval"] = round((retrieved - started) * 1000, 1)
+    try:
+        remaining = config.DEADLINE_S - (retrieved - started)
+        if remaining <= 0:
+            raise TimeoutError("검색 후 생성 대기 시간이 초과됐습니다")
+        result = generate(question, match.products, chunks, config.OPENAI_MODEL,
+                          calls=calls, timeout=min(remaining, 35))
+        if match.products and match.out_of_scope and result["status"] == "OK":
+            result["response"]["answer"] += "\n" + ", ".join(match.out_of_scope) + "은 지원 대상 모델 범위 밖입니다."
+    except Exception as exc:
+        error = GenerationError(str(exc))
+        error.calls, error.info = calls, info
+        raise error from exc
+    info["latency_ms"]["generation"] = round((monotonic() - retrieved) * 1000, 1)
+    return {**result, **info}

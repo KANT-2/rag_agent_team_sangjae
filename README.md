@@ -73,7 +73,7 @@ python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.
 - 내부 마감 `DEADLINE_S`(기본 50초)를 넘기면 거부 응답을 보내고 로그에 `TIMEOUT`으로 남깁니다. Runner의 60초 제한보다 먼저 끊기 위해서입니다.
 - 응답은 64KB 이하로 자르고, `evidence`는 5개, `retrieved_chunk_ids`는 20개까지 보냅니다.
 - 요청마다 `runs/<RUN_ID>.jsonl`에 한 줄을 남기고, 표준 출력에도 찍습니다.
-- 지금 `app/pipeline.py`는 연결 테스트용 임시 응답(`"연결 테스트용 응답입니다."`)만 돌려줍니다. 검색·생성이 준비되면 여기서 연결합니다.
+- 기본 모드는 `hybrid`입니다. 서버를 시작하기 전 같은 청크 파일로 위의 pgvector 색인과 `python scripts/build_bm25.py`를 준비합니다. 서버는 모델 필터와 리라이트를 적용하고, BM25·벡터 검색 결과를 RRF로 합친 뒤 상위 5개 청크로 답변을 생성합니다. 별도 색인 버전은 `INDEX_VERSION`으로 선택합니다. 연결 점검용 고정 응답은 `PIPELINE_MODE=stub`으로 실행할 수 있습니다.
 
 ### DEV 평가 (`eval/run_eval.py`)
 
