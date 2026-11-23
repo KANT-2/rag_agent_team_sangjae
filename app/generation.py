@@ -64,6 +64,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "refs": [refs[cid] for cid in row["ids"] if cid in refs]}
                 for row in scope["source_rows"]]
             instructions += ("\n장치 용량은 device_capacity_sources에서 해당 모델과 장치에 연결된 원문으로 확인한다. "
+                             "용지를 지정해 최대 매수를 물으면 같은 장치·용지 행의 허용 평량도 매수 옆에 답한다. "
+                             "원문이 허용 범위와 매수의 측정 기준을 구분하면 두 조건을 구분한다. "
                              "빈 목록이면 그 장치의 용량은 근거 부족으로 남긴다. 다른 장치의 값으로 대체하거나 "
                              "미지원으로 단정하지 않는다.")
         instructions += ("\n포괄적 사양 질문은 근거가 있는 측정 항목과 모드별 값을 단위와 함께 정리한다. "
