@@ -46,6 +46,8 @@ INDEX_VERSION = os.getenv("INDEX_VERSION", "v4.1-openai-1024")
 PIPELINE_CONFIG = {
     "mode": os.getenv("PIPELINE_MODE", "stub"),
     "k": 5,
+    "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
+    "rrf_k": 60,
     "model": OPENAI_MODEL,
     "embedding_model": OPENAI_EMBEDDING_MODEL,
     "prompt_version": None,
