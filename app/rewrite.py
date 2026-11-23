@@ -58,6 +58,9 @@ def rewrite(question: str) -> Rewrite:
         # "with"가 있으면 그 문맥 낱말도 하나 이상 있어야 한다 ('여러 장' + '원본/스캔' → ADF)
         if rule.get("with") and not any(_squash(w) in q for w in rule["with"]):
             continue
+        # "without"이 있으면 그 낱말이 있을 때는 걸지 않는다 ('소음' 규칙은 '저소음 모드'(전력 질문)에 걸지 않기)
+        if rule.get("without") and any(_squash(w) in q for w in rule["without"]):
+            continue
         out.matched += hits
         for term in rule["add"]:
             if term not in out.added and _squash(term) not in q:
