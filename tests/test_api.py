@@ -38,7 +38,7 @@ def test_invoke_connection_test_response(client, tmp_path, monkeypatch):
     assert r.json() == {
         "answer": "연결 테스트용 응답입니다.", "evidence": [], "abstained": True,
         "usage": {"model": "gpt-6-luna", "input_tokens": 0, "output_tokens": 0, "total_tokens": 0,
-                  "embedding_model": "text-embedding-3-small"},
+                  "embedding_model": "text-embedding-3-small", "cache_hit": False},
     }
     rec = read_log(tmp_path)[0]
     assert rec["request_id"] == "r1" and rec["status"] == "NO_EVIDENCE"
