@@ -1,4 +1,5 @@
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
+import re
 from app.citations import check_citations
 from app.model_response import structured_response
 
@@ -36,7 +37,14 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
-    if scope:
+    if any(re.search(r"(?:^|\n)\s*\d+\.\s*(?:을|를)\s*누", e["text"]) for e in excerpts):
+        instructions += ("\n'3. 를 누릅니다'처럼 버튼명이 빠진 단계에서는 확인·홈·OK 등 이름을 추정하지 않는다. "
+                         "해당 단계가 필요하면 버튼 아이콘은 인용한 설명서 그림에서 확인하라고 안내한다.")
+    if scope and scope.get("procedure"):
+        instructions += ("\n같은 모델·용지 경로·부품의 절차를 원래 순서로 정리한다. 분리, 재장착, 커버 닫기 등 "
+                         "완료에 필요한 단계를 빠뜨리지 말고 각 단계가 실린 발췌문을 인용한다. 용지함이 지정되지 "
+                         "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
+    elif scope:
         inputs["conditions_to_check"] = scope["conditions"]
         instructions += ("\n포괄적 사양 질문은 근거가 있는 측정 항목과 모드별 값을 단위와 함께 정리한다. "
                          "특정 조건 질문은 그 조건에 집중하고 비교는 같은 지표와 단위끼리 차이를 답한다. "

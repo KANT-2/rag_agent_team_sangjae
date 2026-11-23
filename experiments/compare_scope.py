@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--env", type=Path, required=True)
     parser.add_argument("--index-version", required=True)
     parser.add_argument("--only", nargs="+", help="특정 문항 쌍만 재실행")
+    parser.add_argument("--scoped-only", action="store_true", help="저장된 기준선과 비교할 보완 B만 실행")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -59,6 +60,8 @@ def main():
             if args.only and qid not in args.only:
                 continue
             for scoped in ((False, True) if i % 2 == 0 else (True, False)):
+                if args.scoped_only and not scoped:
+                    continue
                 config.PIPELINE_CONFIG["scope_completion"] = scoped
                 rid = ("scope-" if scoped else "base-") + qid
                 start = perf_counter()

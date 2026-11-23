@@ -115,7 +115,7 @@
 | 파일 | 한 줄의 단위와 필드 |
 | --- | --- |
 | `runs/<run_id>.jsonl` | 문항별 결과. `request_id`, `question_id`, `question`, `products`, `commit`, `config`, `response`, `status`, `latency_ms`, `retry_count`, `calls`, `error`, `cache_hit`, `rewrite` |
-| `runs/<run_id>.retrieval.jsonl` | 같은 실행의 검색 기록. 단계별로 `request_id`, 실제 적용한 `products` 필터, `stage`(vector / bm25 / rrf / scope / rerank), `candidates`(청크 ID·순위·점수 목록), 해당 단계의 `latency_ms`를 남긴다. scope 점수는 해당 사양 행이 충족한 모델·조건 조합 수다. |
+| `runs/<run_id>.retrieval.jsonl` | 같은 실행의 검색 기록. 단계별로 `request_id`, 실제 적용한 `products` 필터, `stage`(vector / bm25 / rrf / scope / procedure / rerank), `candidates`(청크 ID·순위·점수 목록), 해당 단계의 `latency_ms`를 남긴다. scope 점수는 해당 사양 행이 충족한 모델·조건 조합 수다. procedure 순위는 같은 모델 블록의 절차를 읽는 순서이며 선택된 청크의 점수는 1이다. |
 
 DEV 평가기는 호출 전에 `request_id`와 정답표의 `question_id`를 연결한다. 공식 Runner는 문항 번호를 보내지 않으므로 공식 요청의 `question_id`는 `null`이다. 두 로그는 실행별 파일명과 `request_id`로 연결한다. [포털 공지 §4](https://unawarely-lubricatory-lanita.ngrok-free.dev/#/announcements/621)
 

@@ -4,6 +4,7 @@ from time import monotonic
 from app import config
 from app.generation import generate
 from app.products import extract_products
+from app.procedures import procedure_context
 from app.retrieval import complete_scope, retrieve
 from app.rewrite import rewrite
 
@@ -33,8 +34,10 @@ def answer(question: str, request_id: str) -> dict:
             chunks = retrieve(rewritten.query, match.products, mode, config.MAX_RETRIEVED_IDS,
                               calls=calls, stages=stages, original_question=question)
             if mode == "hybrid" and config.PIPELINE_CONFIG["scope_completion"]:
-                chunks, scope = complete_scope(question, match.products, chunks, stages,
-                                               seconds_left=config.DEADLINE_S - (monotonic() - started))
+                remaining = config.DEADLINE_S - (monotonic() - started)
+                procedure = procedure_context(rewritten.query, match.products, chunks, stages, remaining)
+                chunks, scope = procedure or complete_scope(question, match.products, chunks, stages,
+                                                           seconds_left=remaining)
     except Exception as exc:
         error = RetrievalError(str(exc))
         error.calls, error.info = calls, info
