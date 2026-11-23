@@ -39,6 +39,7 @@ def test_queries_only_missing_conditions_and_keeps_model_filter(monkeypatch):
                                          [regular, other], stages, seconds_left=40)
     assert chunks[:2] == [regular, quiet]
     assert stages[0]["added"] == 1 and not stages[0]["unresolved"]
+    assert scope["row_conditions"] == {"ordinary": ["음압 일반 인쇄"], "quiet": ["음압 저소음 인쇄"]}
 
 
 def test_broad_question_and_procedure_and_deadline():

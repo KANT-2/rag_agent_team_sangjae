@@ -112,6 +112,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
 
     selected = {}
     remaining_matches = {}
+    row_conditions = {}
     source_rows = []
     exclusions = []
     absent = []
@@ -163,6 +164,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
             selected[found[0]["chunk_id"]] = found[0]
         for c in found:
             remaining_matches.setdefault(c["chunk_id"], c)
+            if len(facets) > 1 and c.get("content_type") == "spec_row":
+                row_conditions.setdefault(c["chunk_id"], set()).add(label)
     selected.update(remaining_matches)
     ordered = {**selected}
     for c in chunks:
@@ -182,7 +185,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
         limit = 0
     return list(ordered.values())[:config.MAX_RETRIEVED_IDS], {
         "conditions": [label for label, _ in facets], "context_limit": limit, "source_rows": source_rows,
-        "exclusions": exclusions}
+        "exclusions": exclusions, "row_conditions": {cid: sorted(labels) for cid, labels in row_conditions.items()}}
 
 
 def ranked(scores, limit):

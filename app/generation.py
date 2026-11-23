@@ -53,6 +53,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                          "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
     elif scope:
         inputs["conditions_to_check"] = scope["conditions"]
+        for excerpt, chunk in zip(excerpts, context):
+            labels = scope.get("row_conditions", {}).get(chunk["chunk_id"])
+            if labels:
+                excerpt["conditions"] = labels
         if scope.get("source_rows"):
             refs = {c["chunk_id"]: i for i, c in enumerate(context, 1)}
             inputs["device_capacity_sources"] = [
@@ -67,8 +71,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                          "검토할 조건 목록은 검색 힌트다. 각 값과 모델 적용 범위를 원문에서 확인하고, "
                          "물은 항목별로 무엇을 세는지 확인하고 각각의 근거를 인용한다. 각주 번호는 장치명과 구분한다. "
                          "조건이 불명확하거나 같은 조건의 값이 충돌하면 그대로 밝힌다. "
-                         "답변을 반환하기 전에 질문 범위 안에서 원문이 뒷받침하는 각 항목이 실제 답변에 "
-                         "포함되었는지 대조하고, 빠진 항목은 단위 및 근거와 함께 보완한다.")
+                         "포괄 질문에서 하나의 대표 지표만 고르지 않는다. 발췌문에 연결된 conditions를 "
+                         "하나씩 대조해 질문에 해당하는 모든 측정 기준과 모드의 값을 답하고 그 발췌문을 인용한다. "
+                         "질문에서 범위를 한정했으면 그 범위에 해당하는 조건만 답한다.")
     answers, cited, supported = [], [], set()
     negative_refs = set()
     excluded_fields = {}
