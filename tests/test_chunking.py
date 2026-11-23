@@ -179,3 +179,29 @@ def test_render_table_without_header():
     lines, header, _ = ck.render_table([["경고", "경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]])
     assert header is None and lines == ["■ 경고 / 경고는 사망 또는 심각한 부상을 초래할 수 있는 잠재적인 위험이 있는 상황을 나타냅니다."]
     assert ck.table_columns([["a", None], [None, None]]) == 1
+
+
+def test_row_models_from_first_cell_only():
+    # v4.3: 표 첫 칸의 괄호 모델 목록만 행 범위. 다른 칸·각주·메뉴 이름 괄호는 아님
+    from ingest.chunking import row_models, split_row_models
+    assert row_models("■ 다용도 용지함 (DCP-T830DW/ DCP-T835DW/ MFC-T930DW/ MFC-T935DW) (※ 광택지의 경우 …) / 매수: 80") == \
+        ["DCP-T830DW", "DCP-T835DW", "MFC-T930DW", "MFC-T935DW"]
+    assert row_models("■ 레벨 1: [Tray Setting (용지함설정)] (DCP-T830DW/ DCP-T835DW) / 레벨 2: -") == ["DCP-T830DW", "DCP-T835DW"]
+    assert row_models("■ 용지함 / 용지 크기: • DCP-T530DW/ DCP-T535DW A4 / 매수: 150") is None
+    assert row_models("■ 용도: 팩스 (※ MFC-T930DW/MFC-T935DW만 해당)") is None
+    assert row_models("1. (DCP-T530DW/ DCP-T730DW) 그림 설명") is None
+    groups = split_row_models(["■ 용지함 / 매수: 150", "■ 수동 급지 슬롯 (DCP-T530DW/ DCP-T730DW) / 매수: 1",
+                               "■ 수동 급지 슬롯 (DCP-T530DW/ DCP-T730DW) / 매수: 1", "각주"])
+    assert [g for g, _ in groups] == [None, ["DCP-T530DW", "DCP-T730DW"], None]
+    assert len(groups[1][1]) == 2
+
+
+def test_table_row_labels_in_chunk_file():
+    import json
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[1] / "data" / "chunks" / "chunks.jsonl"
+    if not p.exists():
+        return
+    rows = {c["chunk_id"]: c for c in (json.loads(l) for l in p.open(encoding="utf-8"))}
+    multi = [c for c in rows.values() if c["quote_text"].startswith("■ 다용도 용지함 (DCP-T830DW")]
+    assert multi and all("DCP-T530DW" not in c["applicable_models"] for c in multi)

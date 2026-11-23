@@ -35,6 +35,7 @@ BASIS_KO = {
     "spec_table": "사양표 (전 모델 공통 행)",
     "spec_row_group": "사양표 모델 그룹",
     "spec_capability_rule": "사양표 기능 규칙",
+    "table_row_models": "표 행 첫 칸의 모델 목록",
 }
 
 # 지난 버전 비교는 eval/compare_chunk_versions.py 실행 결과 (docs/chunking_eval.md, 2026-11-22)
@@ -73,7 +74,7 @@ CHECKS = [
     ("평가", "생성 모델 비교 허용 여부 Q&A (#21)", "빠를수록", "상재", "대기",
      "Portal Q&A 답변", "공식 모델은 gpt-6-luna 하나"),
     ("재현", "다른 팀원 PC에서 청크 재생성", "11/26 (#30)", "우섭", "대기",
-     "python scripts/build_chunks.py → sha256 685b26c7…", "데이터 재현성 증빙"),
+     "python scripts/build_chunks.py → sha256 48c64298…", "데이터 재현성 증빙"),
     ("데이터", "약점 보완: 무게↔중량, 용지함 용량", "DEV 재측정 뒤", "희주", "대기",
      "새 확인용 질문으로 다시 재기", "확인용 셋 오염 방지"),
     ("데이터", "'미지원' 근거 청크 조사 (예: HL 스캔 불가)", "11/24", "희주", "대기",

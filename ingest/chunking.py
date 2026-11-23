@@ -205,6 +205,40 @@ def split_model_blocks(lines: list[str], current: list[str] | None = None
     return out, models
 
 
+# ── 표 행의 모델 (v4.3) ───────────────────────────────────────
+# 표 첫 칸에 괄호 모델 목록이 있으면 그 행은 그 모델들만의 내용이다.
+#   ■ 다용도 용지함 (DCP-T830DW/ DCP-T835DW/ MFC-T930DW/ MFC-T935DW) / 용지 크기: … / 매수: 80
+# 다른 칸(용지 크기 칸의 '• DCP-T530DW/… A4, …')이나 각주 '(※ MFC-T930DW만 해당)'은 행 전체의 범위가 아니다.
+_ROW_FIRST_MODELS = re.compile(r"\((?!※)([^()]*?(?:DCP|MFC|HL)-[LT]\d{3,4}[^()]*)\)")
+
+
+def row_models(line: str) -> list[str] | None:
+    """'■ …' 표 행의 첫 칸 괄호 모델 목록. 없으면 None."""
+    if not line.startswith(ROW_MARK):
+        return None
+    first = line[len(ROW_MARK):].split(" / ", 1)[0]
+    if ": " in first:
+        first = first.split(": ", 1)[1]
+    m = _ROW_FIRST_MODELS.search(first)
+    if not m:
+        return None
+    rest = MODEL_RE.sub("", m.group(1)).replace("/", "").replace(",", "").strip()
+    return MODEL_RE.findall(m.group(1)) if not rest else None  # 괄호 안이 모델 목록뿐일 때만
+
+
+def split_row_models(lines: list[str]) -> list[tuple[list[str] | None, list[str]]]:
+    """줄들을 (행 모델, 줄들)로 나눈다. 모델이 있는 표 행이 연달아 나오면 같은 모델끼리 묶는다.
+    모델이 None인 묶음은 원래 범위(절·블록 모델) 그대로."""
+    out: list[tuple[list[str] | None, list[str]]] = []
+    for ln in lines:
+        models = row_models(ln.strip())
+        if out and out[-1][0] == models:
+            out[-1][1].append(ln)
+        else:
+            out.append((models, [ln]))
+    return out
+
+
 _NAV_LINE = re.compile(r"^(?:• .+|관련 정보|관련 내용:?|KOR|버전 \d+)$")
 
 
