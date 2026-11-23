@@ -47,7 +47,8 @@ PIPELINE_CONFIG = {
     "k": 5,
     "model": OPENAI_MODEL,
     "embedding_model": OPENAI_EMBEDDING_MODEL,
-    "prompt_version": "grounded-parts-v2",
+    "prompt_version": ("grounded-parts-v3-spec-review" if os.getenv("PIPELINE_MODE", "hybrid") == "hybrid"
+                       else "grounded-parts-v2"),
     "index_version": INDEX_VERSION,
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,
