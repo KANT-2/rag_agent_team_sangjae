@@ -81,6 +81,20 @@ def _connection_flow_rows(question, text):
     return rows
 
 
+def _keep_flow_steps(question, row, answer):
+    """한 경로 전체를 안내할 때 생성 과정에서 빠진 참조 단계는 원문의 순서로 복원한다."""
+    first_only = re.search(r"먼저|우선|첫\s*조치|어디부터", question)
+    if first_only and not re.search(r"순서|전체|계속|까지|그\s*다음", question):
+        return answer
+    if re.search(r"왜|원인|무슨\s*뜻|이미|했는데|한\s*뒤|한\s*후", question):
+        return answer
+    actions = row.partition(":")[2].strip()
+    for step in re.findall(r"\[(\d+)\]", actions):
+        if not re.search(rf"\[{step}\]|(?<!\d){step}\s*단계|단계\s*{step}(?!\d)", answer):
+            return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", actions.replace(" → ", " "))
+    return answer
+
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -231,6 +245,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             continue
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
+        if len(flow) == 1 and len(source_chunks) == 1 and refs == [1] and not additional:
+            answer = _keep_flow_steps(question, flow[0], answer)
         sources = [context[i-1] for i in refs]
         if service:
             # PDF 줄바꿈은 허용하지만 원문에 없는 정책이나 부정 표현은 반환하지 않는다.
