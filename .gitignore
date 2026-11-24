@@ -46,3 +46,6 @@ Thumbs.db
 runs/server-*
 
 # 주의: runs/(평가 로그, chunk_id 위주)와 .rag-league/(Portal 소유권 증명)는 커밋 대상이다.
+
+# Vercel 배포 묶음 (scripts/vercel_bundle.py)
+build/
