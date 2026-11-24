@@ -116,6 +116,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                          "확인한다. 사용자의 상황이 그 단계일 수 있으면 적용 조건과 시간을 함께 답하고 그 발췌를 인용한다. "
                          "설치가 끝난 뒤의 유지보수나 별도의 오류에 같은 시간을 적용하지 않는다. "
                          "발췌로 확인할 수 있는 동작과 고장 여부를 구분한다.")
+    elif scope and scope.get("setup_method"):
+        instructions += ("\n설치 방법을 선택하는 화면에서 앱을 건너뛰고 제품 자체로 설정하는 질문이다. "
+                         "첫 발췌에서 해당 모델의 화면 이름과 버튼 순서를 찾아 답하고 인용한다. "
+                         "이후의 네트워크 연결은 별도로 물은 경우에만 설명한다.")
     elif scope and scope.get("first_setup"):
         instructions += ("\n질문은 처음 설치하는 시점에 관한 것이다. 해당 모델의 빠른 설정 가이드에서 "
                          "그 단계의 화면 안내와 조작을 찾아 먼저 답하고 해당 발췌를 인용한다. "

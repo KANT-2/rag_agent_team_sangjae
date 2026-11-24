@@ -58,6 +58,13 @@ def _wireless_menu_sources(question, product, chunks):
             and "네트워크 찾기" in (c.get("quote_text") or c.get("text") or "")]
 
 
+def _asks_device_setup(question):
+    q = re.sub(r"\s+", "", question.lower())
+    return (re.search(r"(?:앱|어플|스마트폰|휴대폰|qr(?:코드)?)(?:을|를|은|는)?(?:말고|대신|없이|안쓰|안깔|건너뛰)", q)
+            and re.search(r"(?:프린터|복합기|제품|기기|본체|제어판|lcd|화면)(?:에서|로|으로)?(?:직접|바로|자체)?(?:설정|설치)", q)
+            and not re.search(r"와이파이|wi[‐‑-]?fi|무선|공유기|ssid|wps|날짜|언어|암호|비밀번호|초기화", q))
+
+
 def _setup_guide_sources(question, product, chunks):
     q = re.sub(r"\s+", "", question.lower())
     usb = "usb" in q
@@ -68,9 +75,7 @@ def _setup_guide_sources(question, product, chunks):
     elif (re.search("처음|첫설치|설치중|초기설치", q) and re.search("날짜|시간설정|시계", q)
           and not re.search("다시|재설정|틀려|초기화|시간대", q)):
         kind = "first_setup"
-    elif (re.search(r"(?:앱|어플|스마트폰|휴대폰|qr(?:코드)?)(?:을|를|은|는)?(?:말고|대신|없이|안쓰|안깔|건너뛰)", q)
-          and re.search(r"(?:프린터|복합기|제품|기기|본체|제어판|lcd|화면)(?:에서|로|으로)?(?:직접|바로|자체)?(?:설정|설치)", q)
-          and not re.search(r"와이파이|wi[‐‑-]?fi|무선|공유기|ssid|wps|날짜|언어|암호|비밀번호|초기화", q)):
+    elif _asks_device_setup(question):
         kind = "setup_method"
     else:
         return None, []
@@ -134,7 +139,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                 remaining.sort(key=lambda c: c.get("document_type") == "manual"
                                and bool(re.search("날짜.*시간.*설정", c.get("title", ""))))
             ordered = selected + remaining
-            scope = {"first_setup": True, "context_limit": 5} if kind in ("first_setup", "setup_method") else None
+            scope = {kind: True, "context_limit": 5} if kind in ("first_setup", "setup_method") else None
             return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
     if not facets:
@@ -434,7 +439,11 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             character_hits = lexical
             # 가이드는 선택 동작만 설명할 수 있어, 같은 모델의 문자 확정·전환 조작도 찾는다.
             manual_hits = index.search("제품에서 텍스트를 입력하는 방법 문자 기호 선택", products=products, k=5)
-        ids = {h["chunk_id"] for h in candidates + character_hits + manual_hits}
+        setup_hits = []
+        if (mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]
+                and _asks_device_setup(original_question or question)):
+            setup_hits = index.search("제어판에서 설정 설정 방법 선택 LCD", products=products, k=20)
+        ids = {h["chunk_id"] for h in candidates + character_hits + manual_hits + setup_hits}
         rows = db.execute("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND c.chunk_id=ANY(%s) AND e.model_name=%s AND e.model_revision=%s
@@ -455,6 +464,9 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 if package:
                     preferred = [dict(package, package_contents=True)]
                     record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
+        if setup_hits and not preferred:
+            _, preferred = _setup_guide_sources(original_question or question, products[0],
+                                                [payloads[h["chunk_id"]] for h in setup_hits])
         if (manual_hits or character_hits) and not preferred:
             started = monotonic()
             source = _character_source(character_hits, payloads, products[0])

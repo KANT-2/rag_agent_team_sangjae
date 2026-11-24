@@ -65,7 +65,7 @@ def test_app_alternative_keeps_model_specific_on_device_setup():
     for model, expected in [("A", lcd), ("B", qr)]:
         ranked, scope = retrieval.complete_scope("스마트폰 대신 본체에서 직접 설정하려면?", [model],
                                                  pool, [], seconds_left=0)
-        assert ranked[0] == expected and scope["first_setup"]
+        assert ranked[0] == expected and scope["setup_method"]
     for question in ("앱 없이 프린터에서 와이파이 설정", "언어를 앱 대신 본체에서 설정하는 법",
                      "스마트폰 앱에서 설정하려면?", "초기화 후 암호를 제품에서 설정하려면?"):
         assert not retrieval._setup_guide_sources(question, "A", pool)[1]
