@@ -277,7 +277,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
     if verify_specs and not service and not (scope and scope.get("procedure")):
-        parts = review_specs(parts, context, question, model, calls=calls,
+        parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
     for part in parts:

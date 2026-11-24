@@ -122,3 +122,34 @@ def test_quantity_claim_is_checked_even_without_quantity_word_in_question(monkey
         [dict(applicable_models=["A"], text="최대 50개", pdf_page=161)],
         "예약이 가능해?", "unused", calls=[], timeout=5)
     assert called and not result
+
+
+@pytest.mark.parametrize("decision", ["keep", "quote"])
+def test_comparison_recovers_only_each_models_confirmed_row(monkeypatch, decision):
+    chunks = [dict(chunk_id=product, document_id="manual", applicable_models=[product],
+                   content_type="spec_row", pdf_page=page, text=f"항목: 무게\n값: {weight} kg (비품 포함)")
+              for product, page, weight in [("A", 10, 12), ("B", 11, 19)]]
+    parts = [dict(model="A", refs=[1], answer="A 12 kg, B 99 kg"),
+             dict(model="B", refs=[1, 2], answer="B 19 kg, A 99 kg")]
+    monkeypatch.setattr(generation, "structured_response", lambda *a, **kw: {"parts": parts})
+    def review(model, instructions, inputs, *args, **kwargs):
+        assert [p["refs"] for p in inputs["drafts"]] == [[1], [2]]
+        return {"reviews": [dict(index=i, decision=decision,
+                                 spans=[dict(ref=r, line=2) for r in (1, 2)]) for i in (0, 1)]}
+    monkeypatch.setattr(spec_review, "structured_response", review)
+    result = generation.generate("두 모델의 무게는?", ["A", "B"], chunks, "gpt-6-luna", verify_specs=True)["response"]
+    assert result["answer"].split("B: ")[0].count("12 kg (비품 포함)") == 1
+    assert "19 kg" not in result["answer"].split("B: ")[0]
+    assert "19 kg (비품 포함)" in result["answer"].split("B: ")[1]
+    assert "12 kg" not in result["answer"].split("B: ")[1] and "99" not in result["answer"]
+    assert [e["pdf_page"] for e in result["evidence"]] == [10, 11]
+
+
+@pytest.mark.parametrize("spans", [[(2, 2)], [(1, 1), (2, 2)], [(1, 2), (2, 9)]])
+def test_comparison_rejects_foreign_value_header_only_and_invalid_line(monkeypatch, spans):
+    chunks = [dict(applicable_models=[m], content_type="spec_row", text=f"항목: 매수\n값: {n}매", pdf_page=1)
+              for m, n in [("A", 12), ("B", 19)]]
+    monkeypatch.setattr(spec_review, "structured_response", lambda *a, **kw: {"reviews": [
+        dict(index=0, decision="keep", spans=[dict(ref=r, line=l) for r, l in spans])]})
+    assert not spec_review.review_specs([dict(model="A", refs=[1], answer="19매")], chunks, "매수는?", "unused",
+                                        products=["A", "B"], calls=[], timeout=5)
