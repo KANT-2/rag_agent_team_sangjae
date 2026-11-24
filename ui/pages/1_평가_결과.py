@@ -42,10 +42,14 @@ gold_stem = st.selectbox("정답표", list(results.GOLD_NAMES), index=list(resul
 gold_rows = golds[gold_stem]
 after_recs = results.read_run(after["path"])
 n_match = results.matched(gold_rows, after_recs)
+try:
+    s, rows = results.score(gold_rows, after_recs)
+except ValueError as exc:
+    st.error(f"이 정답표로 채점할 수 없습니다. {exc}")
+    st.stop()
 if n_match < len(gold_rows):
     st.warning(f"정답표 {len(gold_rows)}문항 중 {n_match}문항만 로그에 있어요. 없는 문항은 0점(MISSING)으로 계산돼요.")
 
-s, rows = results.score(gold_rows, after_recs)
 cols = st.columns(6)
 for col, (name, value) in zip(cols, results.summary_cards(s)):
     col.metric(name, value)
@@ -64,8 +68,12 @@ with tab_cmp:
         st.info("같은 정답표로 돌린 다른 로그가 없어요.")
     else:
         before = st.selectbox("기준 로그 (전)", same_gold, format_func=label)
-        md, worse = results.compare(gold_rows, results.read_run(before["path"]), after_recs,
-                                    f"{before['name']} → {after['name']}")
+        try:
+            md, worse = results.compare(gold_rows, results.read_run(before["path"]), after_recs,
+                                        f"{before['name']} → {after['name']}")
+        except ValueError as exc:
+            st.error(f"이 로그를 비교할 수 없습니다. {exc}")
+            st.stop()
         (st.error if worse else st.success)(
             f"나빠진 문항 {worse}개 — 확인 전 제출 보류" if worse else "나빠진 문항 없음")
         st.markdown(md.split("\n", 3)[3])

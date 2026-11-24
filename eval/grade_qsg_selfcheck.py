@@ -11,56 +11,25 @@
   답 문장에 '설명서' 같은 말이 있다고 거부로 치지 않는다 (지어낸 답이 거부로 집계되던 문제).
 - Hit@5: 검색 후보 상위 5개 쪽이 gold 쪽과 겹치는지 (생성과 무관한 검색 지표).
 """
-import json, sys, re
+import argparse
+import json
+import sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from metrics import answer_paths_verdict, key_in  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
+from metrics import DEFAULT_CHUNKS, grade_one, load_chunk_meta, normalize_record
 
 
-def judge(g, r):
-    """문항 하나 판정. 정답형이면 (ans, ev, hit, why), 거부형이면 (ok, why)."""
-    text = r.get("answer") or ""
-    cited = {(e["document_id"], e["pdf_page"]) for e in r.get("evidence") or []}
+def judge(g, r, meta=None):
+    """같은 청크 메타데이터와 응답이면 metrics와 동일한 답변·근거·검색 점수를 반환한다."""
+    record = normalize_record({"answer": "", **r})
+    row = grade_one(g, record, meta or {}, {})
     if g["type"] != "answerable":
-        ok = r.get("abstained") is True
+        ok = row["abstention_ok"]
         return ok, "" if ok else "abstained≠true"
-    keys = {(x["document_id"], x["pdf_page"]) for x in g["gold"]}
-    why = []
-    # Day-2 공지: abstained가 빠지면 false(일반 답변)로 처리한다. true일 때만 거절로 보고 정답형에서 오답.
-    if r.get("abstained") is True:
-        why.append("abstained")
-    elif r.get("error") or not text.strip():
-        why.append("오류 또는 빈 답")
-    def missing(groups):
-        return [grp for grp in groups if not any(key_in(k, text) for k in grp)]
-
-    miss = missing(g["key_any"])
-    if g.get("answer_options") and not any(not missing(option) for option in g["answer_options"]):
-        why.append("대안 답의 조건 미충족")
-    if g.get("require") and not re.search(g["require"], text, re.IGNORECASE | re.DOTALL):
-        why.append("필수 동작 순서 또는 조건 미충족")
-    if miss:
-        why.append(f"key 없음 {miss[0][:3]}")
-    bad = [p for p in g.get("forbid", []) if re.search(p, text, re.IGNORECASE)]
-    if bad:
-        why.append(f"forbid {bad[0]}")
-    paths = answer_paths_verdict(g, text, cited)
-    if paths is not None and not paths[0]:
-        why.append(paths[2])
-    ans = not why
-    sets = g.get("evidence_sets")
-    if paths is not None:  # 답 경로별 근거 짝 (metrics.answer_paths_verdict와 같은 규칙)
-        ev = paths[1]
-    elif sets:
-        ev = any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in sets)
-    else:
-        ev = bool(cited & keys)
-    cand = [(c.split("#")[0], int(c.split("#p")[1][:3])) for c in (r.get("candidates") or [])[:5]]
-    hit = bool(set(cand) & keys)
-    return ans, ev, hit, "; ".join(why)
+    return bool(row["answer"]), bool(row["evidence"]), bool(row["hit5"]), row.get("answer_reason", "")
 
 
 def check_ids(gold_ids, run_ids):
@@ -80,7 +49,7 @@ def check_ids(gold_ids, run_ids):
     return errors
 
 
-def main(gold_path, run_path):
+def main(gold_path, run_path, chunks_path=DEFAULT_CHUNKS):
     gold_rows = [json.loads(l) for l in open(gold_path, encoding="utf-8") if l.strip()]
     runs = [json.loads(l) for l in open(run_path, encoding="utf-8") if l.strip()]
     errors = check_ids([g["question_id"] for g in gold_rows], [r["question_id"] for r in runs])
@@ -92,6 +61,7 @@ def main(gold_path, run_path):
     if errors:
         print("채점 중단 (문항 ID 또는 질문 원문 불일치)\n" + "\n".join(errors))
         sys.exit(2)
+    meta = load_chunk_meta(chunks_path)
     tot = {"ans": 0, "ev": 0, "hit5": 0, "n": 0, "rej_ok": 0, "rej_n": 0}
     rows = []
     for r in runs:
@@ -104,7 +74,7 @@ def main(gold_path, run_path):
                         f"    Q: {g['question']}\n    A: {text[:200]}")
             continue
         if g["type"] == "answerable":
-            ans, ev, hit, why = judge(g, r)
+            ans, ev, hit, why = judge(g, r, meta)
             tot["n"] += 1; tot["ans"] += ans; tot["ev"] += ev; tot["hit5"] += hit
             keys = sorted({(x["document_id"], x["pdf_page"]) for x in g["gold"]})
             flag = "" if ans and ev else f"  << {why}"
@@ -112,7 +82,7 @@ def main(gold_path, run_path):
                         f"cited={[d[4:7]+str(p) for d,p in cited]} gold={[d[4:7]+str(p) for d,p in keys]}{flag}\n"
                         f"    Q: {g['question']}\n    A: {text[:230]}")
         else:
-            ok, why = judge(g, r)
+            ok, why = judge(g, r, meta)
             tot["rej_n"] += 1; tot["rej_ok"] += ok
             rows.append(f"{r['question_id']} {g['type']} {'O' if ok else 'X << ' + why} abst={r.get('abstained')} "
                         f"cited={[d[4:7]+str(p) for d,p in cited]}\n    Q: {g['question']}\n    A: {text[:200]}")
@@ -128,4 +98,9 @@ def main(gold_path, run_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    parser = argparse.ArgumentParser(description="정답표와 저장 응답 채점")
+    parser.add_argument("gold")
+    parser.add_argument("run")
+    parser.add_argument("--chunks", type=Path, default=DEFAULT_CHUNKS, help="검색 청크의 전체 PDF 쪽 범위")
+    args = parser.parse_args()
+    main(args.gold, args.run, args.chunks)
