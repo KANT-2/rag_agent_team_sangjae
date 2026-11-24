@@ -20,10 +20,10 @@ def test_flow_excerpt_keeps_matching_row_and_other_requested_evidence(monkeypatc
         return {"parts": []}
 
     monkeypatch.setattr(generation, "structured_response", respond)
-    for question, expected in (("와이파이 연결 실패", wireless), ("USB 연결 실패와 케이블 길이", wired),
-                               ("Wi-Fi와 USB 연결이 둘 다 안 될 때", flow["text"])):
+    for question, expected in (("와이파이 연결 실패", [wireless]), ("USB 연결 실패와 케이블 길이", [wired, spec["text"]]),
+                               ("Wi-Fi와 USB 연결이 둘 다 안 될 때", [flow["text"], spec["text"]])):
         generation.generate(question, ["A"], [flow, spec], "gpt-6-luna")
-        assert seen[-1] == [expected, spec["text"]]
+        assert seen[-1] == expected
     assert not generation._connection_flow_rows("USB 연결 실패", "USB 연결\n공통 조치")
 
 

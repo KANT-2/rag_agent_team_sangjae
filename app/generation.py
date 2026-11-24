@@ -99,6 +99,19 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         source_chunks = source_chunks[:1]
     if not source_chunks:
         return result
+    flow = []
+    firmware_notice = False
+    first = source_chunks[0]
+    if first.get("setup_step") and not scope and not service:
+        flow = _connection_flow_rows(question, first.get("quote_text") or first["text"])
+        firmware_notice = "펌웨어" in (first.get("title") or "") and "알림" in first["title"]
+        # 한 단계로 답할 수 있으면 다른 절의 표·각주가 생성 및 수치 검증에 섞이지 않게 한다.
+        # 규격이나 별도 조작을 함께 묻는 경우에는 원래의 보조 근거도 제공한다.
+        additional = re.search(r"길이|(?:몇|\d)\s*(?:m|미터)|최대|규격|호환|지원\s*여부|허브|케이블\s*(?:종류|유형)|포트\s*(?:종류|위치)|"
+                               r"메뉴|경로|(?:직접|수동)\s*업데이트|업데이트.{0,5}(?:방법|필수|꼭|해야)|"
+                               r"다운로드|단계.{0,6}(?:내용|방법)|그리고|함께|둘\s*다", question, re.I)
+        if (flow or firmware_notice) and not additional:
+            source_chunks = source_chunks[:1]
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
     context = _split_footnotes([
         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
@@ -112,13 +125,12 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
                          "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "
                          "설치 중 표시되는 안내와 사용 중 유지보수는 구분한다. 시트 배치는 방향과 기준 표시를 함께 설명한다.")
-        flow = _connection_flow_rows(question, excerpts[0]["text"])
         if flow:
             excerpts[0]["text"] = "\n".join(flow)
             instructions += ("\n연결 문제의 조치는 첫 발췌의 해당 행으로 답한다. 처음 무엇을 할지만 물으면 첫 조치로 마친다. "
                              "해결 절차나 이후 조치도 물으면 화살표 순서대로 공통 단계, 단계 번호, 실패 조건까지 전달한다. "
                              "행 밖의 사양·주의 사항·다른 방법은 사용자가 별도로 물은 경우에만 해당 발췌를 인용해 답한다.")
-        elif "펌웨어" in (excerpts[0]["title"] or ""):
+        elif firmware_notice:
             instructions += ("\n알림 화면에서 지금 할 일부터 답한다. 펌웨어 업데이트 방법이나 필요성에 대해서는 "
                              "사용자가 그 사항을 별도로 물었을 때만 다른 발췌를 사용한다. 알림 설정과 업데이트 실행을 구분한다.")
     if source_chunks[0].get("package_contents"):
