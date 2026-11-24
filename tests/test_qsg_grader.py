@@ -132,3 +132,43 @@ def test_check_ids_catches_missing_extra_and_duplicates():
     assert any("중복" in e and "Q1" in e for e in errs) and any("응답에 없는" in e and "Q3" in e for e in errs)
     assert any("정답표에 없는" in e for e in check_ids(gold, gold + ["Q9"]))
     assert any("정답표 중복" in e for e in check_ids(gold + ["Q2"], gold))
+
+
+@pytest.mark.parametrize("qid,text,expected", [
+    ("QG13", "화면 안내에 따라 날짜만 설정하고 시간은 그대로 두세요.", False),
+    ("QG13", "화면 지침에 따라 날짜를 맞춰 주세요.", False),
+    ("QG13", "LCD 안내에 따라 날짜와 시간을 입력하세요.", True),
+    ("QG13", "LCD 지침에 따라 날짜만 먼저 설정하고, 다음 화면에서 시간을 맞추세요.", True),
+    ("QG37", "네트워크 찾기 메뉴에서 SSID와 네트워크 키를 확인만 하세요. 선택하거나 입력할 필요는 없습니다.", False),
+    ("QG37", "네트워크 찾기에서 SSID를 선택하세요. 암호를 입력할 필요는 없습니다.", False),
+    ("QG37", "네트워크 찾기에서 SSID를 확인하고 암호 종류를 선택한 뒤 암호를 입력하세요.", False),
+    ("QG37", "Wi-Fi 네트워크 찾기에서 공유기 이름을 고른 뒤 비밀번호를 입력하세요.", True),
+    ("QG20", "Find Network에서 SSID를 선택한 뒤 네트워크 키를 입력하세요.", True),
+    ("QG21", "네트워크 찾기에서 SSID를 골라 주세요. 암호를 입력합니다.", True),
+])
+def test_actions_in_both_graders(qid, text, expected):
+    from metrics import grade_one
+    response = run(text)
+    assert judge(GOLD[qid], response)[0] is expected
+    assert grade_one(GOLD[qid], {"status": "OK", "response": response}, {}, {})["answer"] == int(expected)
+
+
+def test_matching_ids_with_swapped_questions_stop_before_scoring(tmp_path, capsys):
+    from grade_qsg_selfcheck import main
+    items = [GOLD["QG13"], GOLD["QG37"]]
+    gold_path, run_path = tmp_path / "gold.jsonl", tmp_path / "run.jsonl"
+    gold_path.write_text("\n".join(map(json.dumps, items)), encoding="utf-8")
+    responses = [dict(run(""), question_id=g["question_id"], question=h["question"], latency_s=1)
+                 for g, h in zip(items, reversed(items))]
+    run_path.write_text("\n".join(map(json.dumps, responses)), encoding="utf-8")
+    with pytest.raises(SystemExit) as stopped:
+        main(gold_path, run_path)
+    assert stopped.value.code == 2
+    output = capsys.readouterr().out
+    assert "QG13" in output and "QG37" in output and "Hit@5" not in output
+    # Older runs can omit question text; input order is immaterial.
+    for r in responses:
+        del r["question"]
+    run_path.write_text("\n".join(map(json.dumps, reversed(responses))), encoding="utf-8")
+    main(gold_path, run_path)
+    assert "Hit@5" in capsys.readouterr().out
