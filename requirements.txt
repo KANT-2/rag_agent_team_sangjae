@@ -21,4 +21,4 @@ numpy==2.5.5
 psycopg[binary]==3.2.13
 
 # ── 화면 (C, D3): 확정되면 버전 고정해서 추가 ─────────────
-# streamlit==
+streamlit==1.67.0       # 시연 화면 ui/ (#27). 함께 설치되는 pyarrow DLL은 스마트 앱 컨트롤이 막아 st.dataframe은 쓰지 않음
