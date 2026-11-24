@@ -253,6 +253,34 @@ def _package_source(db, question, product):
     return best
 
 
+def _asks_character_input(question):
+    if re.search(r"입력(?:했|해도|한\s*(?:뒤|후)).{0,20}(?:연결|실패|오류)|"
+                 r"(?:느낌표|물음표|기호).{0,6}(?:아이콘|표시등|떠요|떴)", question):
+        return False
+    target = re.search(r"문자|글자|텍스트|기호|느낌표|물음표|골뱅이|공백|띄어쓰기|"
+                       r"[!@#$%&*?](?:['\"’”]?\s*[을를]|\s*입력)", question)
+    action = re.search(r"입력(?!했|한\s*뒤|한\s*후)|어떻게\s*(?:쳐|치|찍|넣)|"
+                       r"치려|치는\s*(?:법|방법)|전환|바꾸|어떤\s*(?:키|버튼)|누르|눌러", question)
+    return bool(target and action)
+
+
+def _character_source(lexical, payloads, product):
+    """BM25 순서에서 실제 키 조작이 담긴 해당 모델의 발췌를 고른다."""
+    for hit in lexical:
+        row = payloads[hit["chunk_id"]]
+        if product not in row["applicable_models"]:
+            continue
+        text = " ".join((row.get("quote_text") or row["text"]).split())
+        if re.search(r"텍스트(?:를)? 입력", row["title"]) and re.search(r"눌러|누르|누릅|누름|전환", text):
+            return row
+        if row.get("document_type") == "quick_setup_guide":
+            if "LCD DCP 모델의 경우" in text and not product.startswith("DCP-"):
+                continue
+            if re.search(r"(?:길게|반복).{0,45}눌러.{0,35}문자.{0,12}선택", text):
+                return row
+    return None
+
+
 def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None, original_question=None):
     if mode not in ("vector", "hybrid", "rerank"):
         raise ValueError(f"지원하지 않는 검색 방식: {mode}")
@@ -306,12 +334,16 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             record("rrf", candidates, started)
         if mode != "rerank":
             candidates = candidates[:k]
+        character_hits = []
+        if mode == "hybrid" and len(products) == 1 and _asks_character_input(original_question or question):
+            character_hits = lexical
+        ids = {h["chunk_id"] for h in candidates + character_hits}
         rows = db.execute("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND c.chunk_id=ANY(%s) AND e.model_name=%s AND e.model_revision=%s
-        """, (config.INDEX_VERSION, [h["chunk_id"] for h in candidates], MODEL, REVISION))
+        """, (config.INDEX_VERSION, sorted(ids), MODEL, REVISION))
         payloads = dict(rows.fetchall())
-        if len(payloads) != len(candidates):
+        if len(payloads) != len(ids):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")
         preferred = []
         if mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]:
@@ -326,6 +358,12 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 if package:
                     preferred = [dict(package, package_contents=True)]
                     record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
+        if character_hits and not preferred:
+            started = monotonic()
+            source = _character_source(character_hits, payloads, products[0])
+            if source:
+                preferred = [source]
+                record("character_input", [{"chunk_id": source["chunk_id"], "rank": 1}], started)
     chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
     if preferred:
         preferred_ids = {c["chunk_id"] for c in preferred}
