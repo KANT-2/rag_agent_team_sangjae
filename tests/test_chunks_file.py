@@ -1,12 +1,15 @@
 """만들어진 청크 파일 점검 (청크는 Git 밖 자료라 파일이 없으면 건너뜀)."""
 import csv
 import json
+import os
+import re
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
+# 후보 청크를 점검할 때: CHUNKS_FILE=runs/<후보>/chunks/chunks.jsonl
+CHUNKS = ROOT / os.environ.get("CHUNKS_FILE", "data/chunks/chunks.jsonl")
 REQUIRED = ["chunk_id", "document_id", "pdf_page", "applicable_models", "text", "title",
             "document_type", "source_url", "version", "collected_at"]
 
@@ -100,18 +103,26 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.8 (Day-2 BROTHER10-PUBLIC-v2): 빠른 설정 가이드 2종을 단계별로. 기존 설명서 청크는 그대로
     qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
     assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
-    # v4.12 restores seven merged OS rows and removes one header-only row.
-    expected_manual = 1543 if all(c["version"].endswith("chunker-v4.12") for c in chunks) else 1537
+    # v4.12: remove one header-only row and recover seven merged OS rows (+6).
+    # v4.13: 표 세로 병합(조치·설명)·상위 메뉴·각주로 길어진 청크 분할(+26), 그림 속 가짜 치수 표·머리글 행 제거(-6)
+    version = chunks[0]["version"].rsplit("chunker-", 1)[-1]
+    expected_manual = {"v4.12": 1543, "v4.13": 1563}.get(version, 1537)
     assert sum(c["document_id"].startswith("MAN-") for c in chunks) == expected_manual
-    ink = {c["title"]: c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
+    # v4.13부터 글꼴 경계 공백이 빠져 '연결 ( 필요한 경우 )' → '연결(필요한 경우)'(원문 추출과 같음). 공백을 지운 제목으로 찾는다
+    ink_by = {re.sub(r"\s+", "", c["title"]): c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
+
+    class _Ink(dict):
+        def __getitem__(self, title):
+            return ink_by[re.sub(r"\s+", "", title)]
+    ink = _Ink()
     titles = {c["title"]: c for c in qsg if c["document_id"] == "QSG-LASER-CVL2480"}
     # 잉크젯: 단계 표시(BrotherNum a~m = 화면의 1~13)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
     assert ink["3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)"]["applicable_models"] == ["MFC-T930DW"]
     # 9단계는 본문 첫머리 'MFC-T930DW / MFC-T935DW 모델만 이 단계를 따르십시오'
     assert ink["9. 펌웨어 업데이트 알림 설정"]["applicable_models"] == ["MFC-T930DW"]
     # 6쪽: 맨 아래 쪽 번호를 빼야 두 단이 나뉜다 — 12단계 포트 안내·기본 암호가 12단계에, 13단계에 안 섞임
-    side = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T530DW / DCP-T730DW"]
-    inside = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 ( 필요한 경우 ) — DCP-T830DW / DCP-T835DW / MFC-T930DW"]
+    side = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 (필요한 경우) — DCP-T530DW / DCP-T730DW"]
+    inside = ink["12. 제품에 컴퓨터 또는 모바일 장치 연결 (필요한 경우) — DCP-T830DW / DCP-T835DW / MFC-T930DW"]
     assert "제품 측면에서 올바른 포" in side["quote_text"] and "제품 안쪽" not in side["quote_text"]
     assert "제품 안쪽에 보" in inside["quote_text"] and "측면" not in inside["quote_text"]
     assert "기본 암호" in side["quote_text"] and "기본 암호" in inside["quote_text"]  # 공통 문장은 양쪽에
