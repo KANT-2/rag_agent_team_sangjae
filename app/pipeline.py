@@ -1,7 +1,7 @@
 """Runner 요청의 모델 추출, 검색, 근거 기반 생성."""
 from time import monotonic
 
-from app import config
+from app import cache, config
 from app.generation import generate
 from app.products import extract_products
 from app.procedures import procedure_context
@@ -27,6 +27,17 @@ def answer(question: str, request_id: str) -> dict:
     match = extract_products(question)
     rewritten = rewrite(question)
     info = {"products": match.products, "rewrite": rewritten.log(), "stages": stages, "latency_ms": {}}
+    cache_key, cached = cache.lookup(question, match.products)
+    if cache_key is not None:
+        info["cache_hit"] = cached is not None
+    if cached is not None:  # 적중: LLM·검색을 부르지 않는다 (토큰 0)
+        return {**cached, "calls": [], "error": None, **info}
+    result = _answer(question, mode, started, calls, stages, match, rewritten, info)
+    cache.save(cache_key, question, result)
+    return result
+
+
+def _answer(question, mode, started, calls, stages, match, rewritten, info) -> dict:
     try:
         chunks = []
         scope = None

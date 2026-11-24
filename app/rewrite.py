@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+from app import config
 from app.products import normalize
 
 SYNONYMS_PATH = Path(__file__).with_name("synonyms.json")
@@ -50,6 +51,8 @@ def _squash(s: str) -> str:
 
 def rewrite(question: str) -> Rewrite:
     out = Rewrite(original=question)
+    if not config.PIPELINE_CONFIG.get("rewrite", True):  # REWRITE=0: 원질문 그대로 (#28 4조합 실험)
+        return out
     q = _squash(question)  # 띄어쓰기·대소문자 차이 무시 ('와이 파이' = '와이파이')
     for rule in rules():
         hits = [w for w in rule["when"] if _squash(w) in q]

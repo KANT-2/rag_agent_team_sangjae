@@ -53,6 +53,15 @@ if not re.fullmatch(r"[a-z_][a-z0-9_]*", DB_SCHEMA):
 def sql(text: str) -> str:
     """SQL 안의 rag.<테이블>을 DB_SCHEMA.<테이블>로 바꾼다 (기본 rag이면 그대로)."""
     return text.replace("rag.", f"{DB_SCHEMA}.")
+
+
+# 정확 일치 답변 캐시 (#28, app/cache.py). off(기본) | memory | db. 공식 제출 서버에서는 off로 둔다.
+ANSWER_CACHE = os.getenv("ANSWER_CACHE", "off")
+if ANSWER_CACHE not in ("off", "memory", "db"):
+    raise ValueError(f"ANSWER_CACHE는 off / memory / db 중 하나여야 합니다: {ANSWER_CACHE!r}")
+# 질의 리라이트(동의어 덧붙이기, app/rewrite.py). 끄면 원질문 그대로 검색한다 (#28 4조합 실험용, 기본 켬)
+REWRITE = os.getenv("REWRITE", "1") == "1"
+
 PIPELINE_CONFIG = {
     "mode": os.getenv("PIPELINE_MODE", "hybrid"),
     "k": 5,
@@ -64,5 +73,7 @@ PIPELINE_CONFIG = {
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,
     "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
+    "rewrite": REWRITE,
+    "answer_cache": ANSWER_CACHE,
     "price_as_of": None,
 }
