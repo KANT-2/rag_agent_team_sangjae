@@ -11,6 +11,24 @@ def test_unofficial_generation_model_is_rejected_before_api_call():
         generation.generate("메모리는?", [], [], "other-model")
 
 
+@pytest.mark.parametrize("draft,abstained", [
+    ("설치 방문은 예약 후 가능합니다.", False), ("설치 방문은 무료입니다.", True),
+])
+def test_service_answer_requires_a_span_from_its_cited_source(monkeypatch, draft, abstained):
+    chunk = {"chunk_id": "notice", "applicable_models": ["printer"], "document_id": "guide",
+             "pdf_page": 2, "text": "설치 방문은 예약 후 가능합\n니다 ."}
+
+    def respond(model, instructions, inputs, *args, **kwargs):
+        assert instructions == generation.SERVICE_PROMPT
+        return {"parts": [{"model": "printer", "answer": draft, "refs": [1]}]}
+
+    monkeypatch.setattr(generation, "structured_response", respond)
+    response = generation.generate("설치 방문 조건은?", ["printer"], [chunk], "gpt-6-luna",
+                                   verify_specs=True)["response"]
+    assert response["abstained"] is abstained
+    assert [e["pdf_page"] for e in response["evidence"]] == ([] if abstained else [2])
+
+
 def test_excluded_interface_cites_only_scope_without_other_models_cable_or_footnote(monkeypatch):
     proof = {"chunk_id": "lan", "document_id": "manual", "pdf_page": 12,
              "applicable_models": ["wired"], "not_applicable_models": ["wireless"],
