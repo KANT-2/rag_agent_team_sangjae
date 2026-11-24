@@ -10,7 +10,7 @@ import httpx
 import psycopg
 
 from app import config
-from app.bm25 import BM25Index
+from app.bm25 import BM25Index, tokenize
 from app.embeddings import MODEL, REVISION, embed_texts
 from app.rerank import rerank
 from app.scope import AUXILIARY_PAPER, PAPER_SOURCES, requested_rows
@@ -226,6 +226,33 @@ def _excluded_sources(db, question, product):
     return proofs
 
 
+def _package_source(db, question, product):
+    """동봉 상태를 묻는 경우 그 부품을 언급한 모델별 구성품 목록을 찾는다."""
+    if not re.search(r"상자|박스|구성품|동봉|포장.*풀|안\s*들어\s*있|들어\s*있|포함", question):
+        return None
+    if re.search(r"몇\s*(장|매|쪽|페이지)|매수|수명|출력량|인쇄량|(?:페이지|장)\s*수|"
+                 r"얼마나.{0,5}(인쇄|출력)|교체|교환|꽂|끼우|단자|(?:어디|어떻게).{0,6}연결|"
+                 r"연결.{0,5}(방법|어떻게|안\s*[돼되됨])|설치.{0,5}(방법|어떻게)", question):
+        return None
+    generic = {"상자", "박스", "포장", "구성품", "동봉", "포함", "제품", "모델", "프린터", "구입", "구매",
+               "함께", "기본", "제공", "따로", "처음", "어디", "어떻게", "사용", "확인"}
+    terms = {t for t in tokenize(question) if len(t) > 1 and not re.search(r"\d", t)} - generic
+    if not terms:
+        return None
+    rows = db.execute("""
+        SELECT payload FROM rag.chunks WHERE index_version=%s AND applicable_models @> ARRAY[%s]::text[]
+          AND payload->>'document_type'='quick_setup_guide' AND strpos(payload->>'title', '구성품') > 0
+        ORDER BY chunk_id
+    """, (config.INDEX_VERSION, product))
+    best, best_score = None, 0
+    for row, in rows:
+        text = (row.get("quote_text") or row["text"]).lower()
+        score = sum(len(term) for term in terms if term in text)
+        if score > best_score:
+            best, best_score = row, score
+    return best
+
+
 def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None, original_question=None):
     if mode not in ("vector", "hybrid", "rerank"):
         raise ValueError(f"지원하지 않는 검색 방식: {mode}")
@@ -293,6 +320,12 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             if proofs:
                 record("model_exclusion", [{"chunk_id": c["chunk_id"], "rank": i}
                                            for i, c in enumerate(proofs, 1)], started)
+            else:
+                started = monotonic()
+                package = _package_source(db, original_question or question, products[0])
+                if package:
+                    proofs = [dict(package, package_contents=True)]
+                    record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
     chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
     if proofs:
         proof_ids = {c["chunk_id"] for c in proofs}

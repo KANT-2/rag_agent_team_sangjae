@@ -90,6 +90,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if source_chunks[0].get("package_contents"):
+        instructions += ("\n동봉 여부와 포장 상태는 구성품 목록의 해당 부품 설명을 우선 인용한다. 국가별 차이와 "
+                         "별도 구입 조건을 보존한다. 교체·연결 절차로 출고 시 장착 위치를 추정하지 않는다.")
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
