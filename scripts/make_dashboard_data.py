@@ -124,6 +124,15 @@ RETRIEVAL = [
 ]
 
 
+# 문서 ID → 대시보드 표시 이름. 빠른 설정 가이드(QSG)가 설명서로 잘못 표시되던 문제 수정 (#27)
+MANUAL_NAMES = {
+    "MAN-INKJET-CVT830": "잉크젯",
+    "MAN-LASER-CVL2508": "흑백 레이저",
+    "QSG-INKJET-CVT830": "잉크젯 QSG",
+    "QSG-LASER-CVL2480": "흑백 레이저 QSG",
+}
+
+
 def gold_rows(path: str) -> list[dict]:
     return [r for r in (json.loads(l) for l in (ROOT / path).open(encoding="utf-8") if l.strip())
             if r["type"] == "answerable"]
@@ -132,7 +141,7 @@ def gold_rows(path: str) -> list[dict]:
 def chunk_quality_rows(chunks: list[dict]) -> list[dict]:
     return [{
         "chunk_id": c["chunk_id"],
-        "manual": "잉크젯" if c["document_id"] == "MAN-INKJET-CVT830" else "흑백 레이저",
+        "manual": MANUAL_NAMES.get(c["document_id"], c["document_id"]),
         "pdf_page": c["pdf_page"],
         "title": c["title"],
         "basis": BASIS_KO.get(c["applicability_basis"], c["applicability_basis"]),
