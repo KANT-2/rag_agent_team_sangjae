@@ -14,7 +14,9 @@ AUXILIARY_PAPER = "보조 급지 장치"
 
 def _capacity_rows(q):
     rows = []
-    if re.search(r"용량|몇(?:장|매)|최대.{0,8}(?:장|매)|매수|적재량", q) and not re.search(r"분당|ppm|ipm", q):
+    amount = r"몇(?:장|매)|얼마나|얼마까지"
+    loading = bool(re.search(r"용지|종이", q) and re.search(rf"(?:{amount}).{{0,6}}(?:넣|담|적재|채우)", q))
+    if (loading or re.search(r"용량|몇(?:장|매)|최대.{0,8}(?:장|매)|매수|적재량", q)) and not re.search(r"분당|ppm|ipm", q):
         fields = {"다용도 용지함": "용지입력>다용도용지함", "수동 급지 슬롯": "용지입력>수동급지슬롯",
                   "표준 용지함": "용지입력>용지함", "자동 문서 공급장치": "일반사양>자동문서공급장치"}
         if re.search(r"보조(?:용지함|급지)|추가(?:용지함|급지)", q):
@@ -29,6 +31,9 @@ def _capacity_rows(q):
                 if name != "자동 문서 공급장치":
                     pattern += ".*/최대용지용량"
                 rows.append((name, pattern))
+        # 투입량만 물었을 때는 기본 용지함의 행으로 답한다. 별도 급지 경로는 추정하지 않는다.
+        if loading and not rows and not re.search(r"수동|슬롯|다목적|다용도|후면|보조|추가|출력|배지|원본|원고|토너|잉크", q):
+            rows.append(("표준 용지함", fields["표준 용지함"] + ".*/최대용지용량"))
     if re.search(r"몇|최대|용량|개수|저장.{0,6}(?:수량|한도)", q):
         # 그룹 수와 그룹당 구성원 수는 별도 값이다. 후자는 절차 본문에서 찾는다.
         for field in ("주소록", "바로가기", "그룹", "동보전송", "메모리전송"):
