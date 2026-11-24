@@ -159,6 +159,23 @@ def summarize(rows: list[dict], price_in: float | None = None, price_out: float 
     }
 
 
+def normalize_record(rec: dict) -> dict:
+    """run_qsg_selfcheck.py 형식(answer·evidence·candidates가 최상위)을 run_eval.py 형식으로 바꾼다."""
+    if "response" in rec or "answer" not in rec:
+        return rec
+    failed = bool(rec.get("error"))
+    response = None if failed else {
+        "answer": rec.get("answer") or "", "abstained": rec.get("abstained") is True,
+        "evidence": rec.get("evidence") or [], "retrieved_chunk_ids": rec.get("candidates") or [],
+    }
+    latency = rec.get("latency_s")
+    status = rec.get("status") or ("GENERATION_ERROR" if failed else
+                                   "NO_EVIDENCE" if rec.get("abstained") else "OK")
+    return {**rec, "response": response, "status": status,
+            "error": {"stage": "pipeline", "message": rec["error"]} if failed else None,
+            "latency_ms": {"total": None if latency is None else latency * 1000}}
+
+
 def match_record(gold: dict, records: list[dict]) -> dict | None:
     qid = gold["question_id"]
     for test in (lambda r: r.get("question_id") == qid,
@@ -173,6 +190,7 @@ def match_record(gold: dict, records: list[dict]) -> dict | None:
 def evaluate(gold_rows: list[dict], records: list[dict], meta: dict | None = None, manual: dict | None = None,
              price_in: float | None = None, price_out: float | None = None) -> tuple[dict, list[dict]]:
     """같은 문항 기록이 여러 번 있으면 마지막 기록을 쓴다."""
+    records = [normalize_record(r) for r in records]
     found = [match_record(g, records) for g in gold_rows]
     rows = [grade_one(g, rec, meta or {}, manual or {}) for g, rec in zip(gold_rows, found)]
     used = [rec for rec in found if rec is not None]

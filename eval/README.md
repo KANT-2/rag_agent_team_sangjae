@@ -6,6 +6,7 @@
 | `dev_gold.example.jsonl` | 형식 확인·평가기 시험용 예시 2문항 (정답형 1, 근거 없음 1). **실제 공개 문항이 아님** |
 | `run_eval.py` | `/agent/invoke`를 순서대로 호출하고 `runs/<run_id>.jsonl`에 기록 (#24) |
 | `metrics.py` | 실행 로그 + 정답표 → Hit@5·Evidence·Answer·Abstention·P50/P95·토큰 리포트 (#26). `run_eval.py`가 실행 끝에 자동 호출 |
+| `compare_runs.py` | 두 실행 로그를 같은 정답표로 채점해 나빠진·좋아진 문항을 보여 줌 (제출 전 회귀 확인) |
 | `check_gold.py` | 정답표를 원본 PDF와 대조 — 빠진 대체 근거 페이지, 조건별 다른 값, 넓은 key fact를 찾음 |
 
 `dev_gold.jsonl`이 없으면 `run_eval.py`는 예시 파일로 실행하고 경고를 출력합니다.
@@ -20,6 +21,19 @@ python eval/metrics.py --gold eval/holdout_gold.jsonl --run runs/holdout-hybrid-
 - **Answer**는 정답표에 `key_any`가 있는 문항만 자동 채점해요(QSG 세트). DEV·H·P처럼 `key_facts`만 있으면 `--manual grades.json`(`{"H08": 0.5}`)으로 사람이 준 점수를 넣고, 없으면 '미채점'으로 따로 세요.
 - 오류·타임아웃은 모든 지표 0점이고 거부로 세지 않아요. 정답형에서는 `abstained=true`만 거부로 봐요.
 - `run_eval.py`로 실행하면 `runs/<run_id>.report.md`가 생기고 score_log의 Hit@5·Answer 칸이 채워져요.
+
+## 제출 전 회귀 확인
+
+오늘 제출 후보로 돌린 로그를 기준 로그(어제 제출 버전 등)와 비교해요.
+
+```
+python eval/compare_runs.py --gold eval/dev_gold.jsonl --before runs/<기준>.jsonl --after runs/<후보>.jsonl --fail-on-regression
+```
+
+- 지표 전후 표와 함께 **나빠진 문항**(1→0, 정상 거부→답변, 성공→오류)과 좋아진 문항을 답변 원문과 같이 보여 줘요.
+- `--fail-on-regression`이면 나빠진 문항이 있을 때 종료 코드 1이에요. 확인하기 전에는 그 SHA로 제출하지 않아요.
+- 생성 결과는 실행마다 흔들려요. 나빠진 문항은 같은 버전을 한 번 더 돌려 재현되는지 본 뒤 판단해요.
+- `run_qsg_selfcheck.py` 출력 형식도 그대로 넣을 수 있어요 (metrics.py가 자동 변환).
 
 ## 정답표 만들 때 (재발 방지)
 
