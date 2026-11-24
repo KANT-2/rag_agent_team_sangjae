@@ -70,7 +70,8 @@ def test_abstention_and_partial_answer():
             rec("O1", answer="DCP-L2600D는 지원 대상 모델 범위 밖입니다.", evidence=[]),
             rec("Q1", answer="A: 50매. B는 설명서에서 근거를 찾지 못했습니다.")]
     s, rows = metrics.evaluate(golds, recs)
-    assert s["abstention"] == 2 and s["negative_n"] == 2
+    # Day-2 공지: abstained=true만 거부. '범위 밖' 문구만 있고 abstained=false면 거부로 세지 않는다.
+    assert s["abstention"] == 1 and s["negative_n"] == 2 and rows[1]["abstention_ok"] is False
     assert rows[2]["refused"] is False and s["false_abstention"] == 0
 
 

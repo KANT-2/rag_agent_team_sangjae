@@ -8,12 +8,12 @@
 - Hit@5     정답형 문항만 분모. retrieved_chunk_ids 앞 5개 중 하나가 value 근거 페이지(또는 page_span)에 들면 1.
 - Evidence  정답형 문항만 분모. 답변 evidence 앞 5개의 (document_id, pdf_page)가 value 근거와 맞으면 1.
             model_list·footnote 근거만 인용하면 0이고 cited_roles에 따로 남긴다.
-- Answer    정답형 문항만 분모. 정답표에 key_any가 있으면 자동 채점(그룹마다 단어 하나 이상 포함,
-            forbid 정규식이 하나라도 있으면 0 — '불가능합니다'가 '가능'에 걸리는 부정 뒤집기 방지),
-            없으면 --manual 파일의 점수(1 / 0.5 / 0)를 쓰고, 둘 다 없으면 '미채점'으로 따로 센다.
-- Abstention 근거 없음·범위 밖 문항만 분모. 거부(abstained=true 또는 거부 문구)하면 1.
-            정답형에서는 abstained=true만 거부로 본다 (일부 모델만 '근거를 찾지 못했다'는 부분 답변은 거부가 아님).
-- 로그 매칭  question_id → request_id(끝이 -<question_id>) → 질문 원문 순으로 찾는다 (예전 로그는 question_id가 비어 있음).
+- Answer    정답형 문항만 분모. key_any(또는 answer_options)가 있으면 자동 채점, 없으면 --manual 점수, 둘 다 없으면 미채점.
+            통과 조건: 답이 비어 있지 않고 key_any의 모든 묶음에서 표현 하나 이상,
+            answer_options가 있으면 그중 한 대안의 모든 묶음, require 정규식 일치, forbid 정규식 없음.
+            (eval/grade_qsg_selfcheck.py judge()와 같은 규칙)
+- Evidence  evidence_sets가 있으면 묶음 하나의 쪽을 모두 인용해야 1 (예: 627+628쪽), 없으면 value 쪽 하나와 겹치면 1.
+- Abstention 근거 없음·범위 밖 문항만 분모. abstained=true일 때만 올바른 거부 (Day-2 공지).
 - 오류·타임아웃은 모든 지표에서 0점이며 거부로 세지 않는다.
 - P50/P95   완료 응답 기준 nearest-rank (평가기 HTTP 왕복).
 - 토큰      응답 usage 합계. 재시도로 버려진 응답의 과금은 서버 로그에서 따로 확인한다.
@@ -39,7 +39,6 @@ def _norm(s: str) -> str:
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
 ANSWERABLE = "answerable"
-REFUSAL = re.compile(r"범위 밖|지원 대상.*아닙|찾지 못|근거.*없|확인할 수 없|제공된 설명서")
 CHUNK_PAGE = re.compile(r"#p(\d+)")
 
 
@@ -71,10 +70,6 @@ def percentile(values: list[float], p: float) -> float | None:
     return s[max(0, math.ceil(p / 100 * len(s)) - 1)]
 
 
-def is_refusal(resp: dict) -> bool:
-    return resp.get("abstained") is True or bool(REFUSAL.search(resp.get("answer") or ""))
-
-
 def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     qid = gold["question_id"]
     answerable = gold.get("type") == ANSWERABLE
@@ -90,7 +85,8 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     usage = resp.get("usage") or {}
     row["tokens"] = usage.get("total_tokens") or 0
     row["answer_text"] = (resp.get("answer") or "").replace("\n", " ")
-    row["refused"] = not failed and (is_refusal(resp) if not answerable else resp.get("abstained") is True)
+    # 거부 = abstained=true만 인정 (Day-2 공지·QSG 채점기와 같음). 답 문장의 '설명서에 없' 같은 말은 거부로 세지 않는다.
+    row["refused"] = not failed and resp.get("abstained") is True
 
     if not answerable:
         row["abstention_ok"] = row["refused"]
@@ -105,7 +101,11 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     cited = [(e.get("document_id"), e.get("pdf_page")) for e in (resp.get("evidence") or [])[:5]
              if e.get("pdf_page") is not None]
     row["cited"] = cited
-    row["evidence"] = int(bool(set(cited) & value_pages))
+    sets = gold.get("evidence_sets")
+    if sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
+        row["evidence"] = int(any({(x["document_id"], x["pdf_page"]) for x in s} <= set(cited) for s in sets))
+    else:
+        row["evidence"] = int(bool(set(cited) & value_pages))
     row["cited_roles"] = sorted({g.get("role") for g in gold.get("gold", [])
                                  if g.get("role", "value") != "value"
                                  and (g["document_id"], g["pdf_page"]) in set(cited)})
@@ -118,12 +118,16 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
     if failed or row["refused"]:
         row["answer"] = 0
-    elif gold.get("key_any"):
+    elif "key_any" in gold or gold.get("answer_options"):
         text = resp.get("answer") or ""
         flat = _norm(text)
-        row["answer"] = int(all(any(_norm(k) in flat for k in grp) for grp in gold["key_any"])
+        groups_ok = lambda groups: all(any(_norm(k) in flat for k in grp) for grp in groups)
+        options = gold.get("answer_options")
+        row["answer"] = int(bool(text.strip())
+                            and groups_ok(gold.get("key_any") or [])
+                            and (not options or any(groups_ok(o) for o in options))
                             and (not gold.get("require") or bool(re.search(gold["require"], text, re.I | re.S)))
-                            and not any(re.search(p, text) for p in gold.get("forbid", [])))
+                            and not any(re.search(p, text, re.I) for p in gold.get("forbid", [])))
     elif qid in manual:
         row["answer"] = manual[qid]
     return row
