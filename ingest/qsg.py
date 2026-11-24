@@ -101,6 +101,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     markers = [w for w in ws if _marker(w, doc_id)]
     unused = list(markers)
     items = []
+    ws = ws + _buttons(page, ws)
     if "INKJET" in doc_id:
         ws = ws + _arrows(page)
     for block in xy_cut([w for w in ws if w not in markers]):
@@ -110,6 +111,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
                 continue
             text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").replace("\x84", "■").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
+            text = re.sub(rf"([{BUTTONS}]) (?=을|를|로|으로)", r"\1", text)  # '◀ 을' → '◀을'
             size = max(w["size"] for w in row)
             if size >= 13.5:
                 # 단계 표시는 제목 첫 줄 왼쪽(같은 높이)에 있다. 잉크젯은 표시가 제목보다 몇 pt 아래라
@@ -137,6 +139,55 @@ def _arrows(page) -> list[dict]:
         if 12 <= o["width"] <= 16 and 7 <= o["height"] <= 11 and o.get("non_stroking_color") in (0.75, (0.75,)):
             out.append({"text": ARROW, "x0": o["x0"], "x1": o["x1"], "top": o["top"], "bottom": o["bottom"],
                         "size": 0.0, "fontname": "arrow"})
+    return out
+
+
+PARTICLE_START = ("을", "를", "로", "으로", "또는")  # '▲ 또는 ▼를'의 앞 버튼은 뒤에 '또는'이 온다
+BUTTONS = "◀▶▲▼"
+
+
+def _triangle_dir(o: dict) -> str | None:
+    """채운 검은 삼각형 도형의 방향. 밑변의 반대쪽이 뾰족한 쪽이다.
+    이 가이드의 삼각형은 변 중간점까지 꼭짓점이 6~7개이고, ▲도 세로가 길어(4.6×6.1) 가로세로 비율로는
+    못 가른다. 그래서 상자의 네 변마다 그 변 위에 놓인 점들이 얼마나 넓게 퍼졌는지 보고, 가장 넓은 변을 밑변으로 본다."""
+    pts = o.get("pts") or []
+    if len(pts) < 3:
+        return None
+    x0, x1, t, b = o["x0"], o["x1"], o["top"], o["bottom"]
+    on = lambda v, edge: abs(v - edge) < 0.4
+
+    def spread(vals):
+        return max(vals) - min(vals) if len(vals) >= 2 else 0.0
+    sides = {
+        "▶": spread([y for x, y in pts if on(x, x0)]) / (b - t),   # 밑변이 왼쪽
+        "◀": spread([y for x, y in pts if on(x, x1)]) / (b - t),   # 밑변이 오른쪽
+        "▲": spread([x for x, y in pts if on(y, b)]) / (x1 - x0),  # 밑변이 아래 (y는 아래로 커짐)
+        "▼": spread([x for x, y in pts if on(y, t)]) / (x1 - x0),  # 밑변이 위
+    }
+    best = max(sides, key=sides.get)
+    others = sorted(sides.values())[:-1]
+    return best if sides[best] > 0.8 and max(others) < 0.3 else None
+
+
+def _buttons(page, words: list[dict]) -> list[dict]:
+    """본문 속 방향 버튼(◀ ▶ ▲ ▼). 가이드는 글자가 아니라 4~5pt 검은 삼각형 그림이라
+    '1. QR 코드 화면이 나타나면 을 누릅니다'처럼 빠진다 (잉크젯 3·4·5·7쪽).
+    조사('을/를/로')로 시작하는 단어 바로 왼쪽(4pt 안, 같은 줄)에 붙은 삼각형만 버튼으로 본다 —
+    흐름도 화살표·머리 표시 같은 장식 삼각형은 뒤에 조사가 없다."""
+    out = []
+    for o in page.curves:
+        if not (3 < o["width"] < 9 and 3 < o["height"] < 9 and o.get("fill")):
+            continue
+        if o.get("non_stroking_color") not in ((0, 0, 0, 1), (0.0, 0.0, 0.0, 1.0), [0, 0, 0, 1], (0,), 0):
+            continue
+        mid = (o["top"] + o["bottom"]) / 2
+        nxt = [w for w in words if w["text"].startswith(PARTICLE_START) and 0 <= w["x0"] - o["x1"] < 4
+               and abs((w["top"] + w["bottom"]) / 2 - mid) < 4]
+        d = _triangle_dir(o) if nxt else None
+        if d:
+            w = nxt[0]
+            out.append({"text": d, "x0": o["x0"], "x1": o["x1"], "top": w["top"], "bottom": w["bottom"],
+                        "size": w["size"], "fontname": "button"})
     return out
 
 
