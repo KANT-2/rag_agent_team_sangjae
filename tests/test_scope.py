@@ -57,6 +57,20 @@ def test_setup_guide_matches_the_model_and_the_subject():
         assert retrieval._setup_guide_sources(question, "TEST", pool)[1] == []
 
 
+def test_app_alternative_keeps_model_specific_on_device_setup():
+    lcd = dict(row("lcd", "제품의 제어판에서 설정", "A"), document_type="quick_setup_guide",
+               quote_text="[LCD를 사용해 설정]을 고르고 OK를 누릅니다.")
+    qr = dict(lcd, chunk_id="qr", applicable_models=["B"], quote_text="QR 화면에서 ◀를 누릅니다.")
+    pool = [row("menu", "WLAN 메뉴", "A"), lcd, qr]
+    for model, expected in [("A", lcd), ("B", qr)]:
+        ranked, scope = retrieval.complete_scope("스마트폰 대신 본체에서 직접 설정하려면?", [model],
+                                                 pool, [], seconds_left=0)
+        assert ranked[0] == expected and scope["first_setup"]
+    for question in ("앱 없이 프린터에서 와이파이 설정", "언어를 앱 대신 본체에서 설정하는 법",
+                     "스마트폰 앱에서 설정하려면?", "초기화 후 암호를 제품에서 설정하려면?"):
+        assert not retrieval._setup_guide_sources(question, "A", pool)[1]
+
+
 def test_queries_only_missing_conditions_and_keeps_model_filter(monkeypatch):
     regular = row("ordinary", "소음 레벨 > 음압 5 / 인쇄")
     quiet = row("quiet", "소음 레벨 > 음압 5 / 인쇄 (저소음 모드)")

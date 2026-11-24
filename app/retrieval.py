@@ -68,6 +68,10 @@ def _setup_guide_sources(question, product, chunks):
     elif (re.search("처음|첫설치|설치중|초기설치", q) and re.search("날짜|시간설정|시계", q)
           and not re.search("다시|재설정|틀려|초기화|시간대", q)):
         kind = "first_setup"
+    elif (re.search(r"(?:앱|어플|스마트폰|휴대폰|qr(?:코드)?)(?:을|를|은|는)?(?:말고|대신|없이|안쓰|안깔|건너뛰)", q)
+          and re.search(r"(?:프린터|복합기|제품|기기|본체|제어판|lcd|화면)(?:에서|로|으로)?(?:직접|바로|자체)?(?:설정|설치)", q)
+          and not re.search(r"와이파이|wi[‐‑-]?fi|무선|공유기|ssid|wps|날짜|언어|암호|비밀번호|초기화", q)):
+        kind = "setup_method"
     else:
         return None, []
 
@@ -81,6 +85,9 @@ def _setup_guide_sources(question, product, chunks):
             if (usb and "usb" not in text) or (lan and not re.search(r"유선네트워크|유선lan|이더넷", text)):
                 continue
             if re.search(r"(?:usb|유선네트워크|유선lan|이더넷)[^.]{0,65}(?:측면|옆면|안쪽|후면|뒷면|앞면)[^.]{0,30}(?:포트|단자)", text):
+                selected.append(c)
+        elif kind == "setup_method":
+            if "제어판에서설정" in re.sub(r"\s+", "", c.get("title", "")) and "누" in text:
                 selected.append(c)
         elif re.search("날짜.*시간.*설정", c.get("title", "")) and "lcd" in text:
             selected.append(c)
@@ -127,7 +134,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                 remaining.sort(key=lambda c: c.get("document_type") == "manual"
                                and bool(re.search("날짜.*시간.*설정", c.get("title", ""))))
             ordered = selected + remaining
-            scope = {"first_setup": True, "context_limit": 5} if kind == "first_setup" else None
+            scope = {"first_setup": True, "context_limit": 5} if kind in ("first_setup", "setup_method") else None
             return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
     if not facets:
