@@ -1,0 +1,110 @@
+"""QSG 150문항 채점기(eval/grade_qsg_selfcheck.py)가 고의 오답을 거르고 정답은 통과시키는지 확인."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "eval"))
+from grade_qsg_selfcheck import judge  # noqa: E402
+
+GOLD = {}
+for name in ("selfcheck", "user", "vague"):
+    for line in open(ROOT / "eval" / f"qsg_{name}_gold.jsonl", encoding="utf-8"):
+        r = json.loads(line)
+        GOLD[r["question_id"]] = r
+
+QI, QL, ML = "QSG-INKJET-CVT830", "QSG-LASER-CVL2480", "MAN-LASER-CVL2508"
+
+
+def run(answer, pages=(), abstained=False):
+    return {"answer": answer, "abstained": abstained,
+            "evidence": [{"document_id": d, "pdf_page": p} for d, p in pages], "candidates": []}
+
+
+WRONG = [  # (문항, 틀린 답) — QV10 말고는 11/24 이전 정답표·채점기에서 Answer를 통과했다
+    ("QS43", "카테고리 5 미만 케이블을 쓰세요."),
+    ("QV35", "아무 케이블이나 꽂아도 됩니다. 5년 이상 쓴 선도 괜찮아요."),
+    ("QS24", "범주 5 이하 케이블을 사용하십시오."),
+    ("QG34", "팩스를 안 써도 전화선을 반드시 꽂아야 됩니다. 그다음 7단계로 가세요."),
+    ("QV29", "아니요, 팩스를 사용하지 않아도 전화선은 연결해야 합니다. 그래야 됩니다."),
+    ("QG07", "네, MFC 모델과 마찬가지로 연결해야 합니다."),
+    ("QS06", "네, 맥에서도 사용할 수 있습니다. 사용할 수 없는 기능은 없습니다."),
+    ("QV19", "3미터 USB도 사용해도 됩니다. 권장은 2m 이하입니다."),
+    ("QS42", "2m 이상의 USB 2.0 케이블을 쓰세요."),
+    ("QS13", "약 절반을 고르세요."),
+    ("QV10", "LCD에서 가장 비슷한 패턴을 고르고 OK를 누르세요."),
+    ("QV11", "시트를 왼쪽에 대충 놓으면 됩니다."),
+    ("QS11", "MFC-T930DW만이 아니라 모든 모델이 합니다."),
+    ("QV21", "아무 종이나 넣어도 됩니다. A4면 더 좋습니다."),
+    ("QS40", "USB 케이블이 정품인지 확인하세요."),
+]
+
+RIGHT = [  # (문항, 맞는 답, 인용 쪽)
+    ("QS43", "카테고리 5(이상) 이중 나선 케이블을 사용하십시오.", [(QL, 1)]),
+    ("QS43", "스트레이트 쓰루 카테고리 5(이상) 이중 나선 케이블을 사용하십시오.", [(ML, 627), (ML, 628)]),
+    ("QV35", "아무 케이블이나 쓰면 안 됩니다. 스트레이트 쓰루 카테고리 5 이상 이중 나선 케이블을 사용하세요.", [(QL, 1)]),
+    ("QG34", "팩스 기능을 사용하지 않을 경우 전화선을 연결하지 말고 다음 설치 단계로 이동하세요.", [(QL, 2)]),
+    ("QG07", "아니요, 전화선 연결은 MFC-T930DW/MFC-T935DW 모델만 해당합니다.", [(QI, 2)]),
+    ("QS06", "아니요, 간편 설정 앱은 macOS에서는 사용할 수 없습니다.", [(QI, 3)]),
+    ("QV19", "3미터는 안 됩니다. 2m 이하의 USB 2.0 케이블을 사용하십시오.", [(QI, 1)]),
+    ("QS13", "각 색상 패턴을 보고 없음(None), 조금(A Few), 약 절반(About Half), 많음(Many) 중 가장 비슷한 것을 고릅니다.", [(QI, 5)]),
+    ("QV11", "검은색 동그라미가 스캐너 유리 왼쪽 상단 모서리에 오도록 조정 시트를 아래를 향하게 놓습니다.", [(QI, 6)]),
+    ("QS11", "네, 지원 모델 중에서는 MFC-T930DW만 이 단계를 수행합니다.", [(QI, 5)]),
+    ("QS26", "일반 A4 용지를 넣습니다.", [(QI, 1)]),
+    ("QS40", "케이블을 뺀 다음 제품과 컴퓨터를 재시작하세요. 그래도 안 되면 7단계로 돌아가 다시 연결합니다.", [(QL, 2)]),
+]
+
+
+@pytest.mark.parametrize("qid,answer", WRONG)
+def test_wrong_answers_fail(qid, answer):
+    assert judge(GOLD[qid], run(answer))[0] is False
+
+
+@pytest.mark.parametrize("qid,answer,pages", RIGHT)
+def test_right_answers_pass(qid, answer, pages):
+    ans, ev, _, why = judge(GOLD[qid], run(answer, pages))
+    assert ans and ev, why
+
+
+def test_refusal_needs_abstained_true():
+    g = GOLD["QG48"]  # 근거 없음: 설치 총 소요 시간
+    assert judge(g, run("제공된 설명서 기준 총 30분입니다."))[0] is False
+    assert judge(g, run("설명서에서 근거를 찾지 못했습니다."))[0] is False   # 공지: 거절이면 abstained=true
+    assert judge(g, run("설명서에서 근거를 찾지 못했습니다.", abstained=True))[0] is True
+
+
+def test_evidence_rules():
+    # 정렬 시트 놓는 법은 6쪽, 5쪽만으로는 근거 아님
+    assert judge(GOLD["QV11"], run("왼쪽 상단, 아래", [(QI, 5)]))[1] is False
+    # T730DW 첫 용지: 2쪽(2-B)은 다른 모델용
+    assert judge(GOLD["QS26"], run("일반 A4 용지", [(QI, 2)]))[1] is False
+    # 레이저 LAN: 627쪽만은 각주 본문이 없어 부족
+    assert judge(GOLD["QS43"], run("카테고리 5", [(ML, 627)]))[1] is False
+    # 소프트웨어: 펌웨어 쪽만 인용하면 근거 아님
+    assert judge(GOLD["QS44"], run("support.brother.com", [(ML, 502)]))[1] is False
+    assert judge(GOLD["QS44"], run("support.brother.com", [(ML, 277)]))[1] is True
+
+
+@pytest.mark.parametrize("qid,wrong,right", [
+    ("QV06", "오른쪽 버튼, 제품에서 설정, 왼쪽 버튼 순서입니다.",
+     "QR 화면에서 ◀, 제품에서 설정 화면에서 ▶를 누르세요."),
+    ("QG24", "setup.brother.com에서 받으면 macOS에서도 됩니다.",
+     "setup.brother.com에서 받으세요. 맥에서는 이 간편 설정을 쓸 수 없습니다."),
+    ("QG50", "유선은 지원하고 무선은 지원하지 않습니다.", "이 모델은 유선 LAN을 지원하지 않습니다."),
+    ("QV10", "항상 약 절반을 고르세요.", "각 색상별로 인쇄된 결과와 가장 비슷한 패턴을 선택하세요."),
+    ("QS31", "250장이라고 합니다.", "표준 용지함은 80 g/m² 일반 용지를 최대 250매 넣습니다."),
+    ("QV40", "잉크 청소만 기다리세요.", "초기 청소가 끝나면 인쇄 품질 점검 시트에서 각 색을 확인하세요."),
+])
+def test_pdf_conditions(qid, wrong, right):
+    assert not judge(GOLD[qid], run(wrong))[0]
+    assert judge(GOLD[qid], run(right))[0]
+
+
+def test_footnote_needs_model_row_and_text_in_the_same_document():
+    for pages, expected in [
+        ([(ML, 628)], False), ([(QL, 627), (ML, 628)], False),
+        ([(ML, 627), (ML, 628)], True), ([(QL, 1)], True),
+    ]:
+        assert judge(GOLD["QS43"], run("카테고리 5 이상", pages))[1] is expected

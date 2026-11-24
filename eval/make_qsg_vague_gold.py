@@ -5,7 +5,9 @@
 1) 정답 쪽에 원문 구절이 있고 그 청크가 질문 모델에 적용되는지 (모델 생략 문항은 모델 조건 없음) — 아니면 ERROR
 2) 4개 문서 전체에서 같은 구절(+ALT 구절, 원문 대조한 것)이 있는 쪽을 전부 대체 근거로
 """
-import json, sys, re
+import json, sys, re, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qsg_gold_fixes import apply as apply_fixes
 
 QI, QL, MI = "QSG-INKJET-CVT830", "QSG-LASER-CVL2480", "MAN-INKJET-CVT830"
 A, N, O = "answerable", "no_evidence", "out_of_scope"
@@ -125,6 +127,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 print("\n".join(report))
 if errors:
     print("\nERROR\n" + "\n".join(errors)); sys.exit(1)
+print("보정:", apply_fixes(out))
 with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as f:
     for r in out:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")

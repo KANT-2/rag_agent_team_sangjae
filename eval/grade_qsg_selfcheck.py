@@ -1,33 +1,91 @@
+"""QSG 150문항(QG·QS·QV) 저장 응답 채점.
+
+사용: python eval/grade_qsg_selfcheck.py <정답표.jsonl> <응답.jsonl>
+
+판정 (11/24 보완)
+- 정답형 Answer: abstained가 false이고, key_any의 모든 묶음에서 표현 하나 이상이 답에 있고,
+  forbid 정규식(반대 사실·부정 뒤집기)이 하나도 없어야 통과.
+- 정답형 Evidence: evidence_sets가 있으면 그 묶음 중 하나의 쪽을 모두 인용해야 통과
+  (각주 본문이 다음 쪽에 있는 경우 등), 없으면 gold 쪽 중 하나라도 인용하면 통과.
+- 거부형(범위 밖·근거 없음): Day-2 공지대로 abstained가 true일 때만 올바른 거부.
+  답 문장에 '설명서' 같은 말이 있다고 거부로 치지 않는다 (지어낸 답이 거부로 집계되던 문제).
+- Hit@5: 검색 후보 상위 5개 쪽이 gold 쪽과 겹치는지 (생성과 무관한 검색 지표).
+"""
 import json, sys, re
+import unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
-gold = {json.loads(l)["question_id"]: json.loads(l) for l in open(sys.argv[1], encoding="utf-8")}
-runs = [json.loads(l) for l in open(sys.argv[2], encoding="utf-8")]
-REFUSE = re.compile(r"범위 밖|지원 대상.*아닙|찾지 못|근거.*없|확인할 수 없|제공된 설명서")
-tot = {"ans": 0, "ev": 0, "hit5": 0, "n": 0, "rej_ok": 0, "rej_n": 0}
-rows = []
-for r in runs:
-    g = gold[r["question_id"]]
-    text = r["answer"] or ""
+
+
+def norm(value):
+    return "".join(unicodedata.normalize("NFKC", value).casefold().split())
+
+
+def judge(g, r):
+    """문항 하나 판정. 정답형이면 (ans, ev, hit, why), 거부형이면 (ok, why)."""
+    text = r.get("answer") or ""
+    cited = {(e["document_id"], e["pdf_page"]) for e in r.get("evidence") or []}
+    if g["type"] != "answerable":
+        ok = r.get("abstained") is True
+        return ok, "" if ok else "abstained≠true"
     keys = {(x["document_id"], x["pdf_page"]) for x in g["gold"]}
-    cited = [(e["document_id"], e["pdf_page"]) for e in r["evidence"]]
-    cand_pages = [(c.split("#")[0], int(c.split("#p")[1][:3])) for c in r["candidates"][:5]]
-    if g["type"] == "answerable":
-        tot["n"] += 1
-        ok_ans = (not r["abstained"]) and all(any(k in text for k in grp) for grp in g["key_any"])
-        ok_ev = bool(set(cited) & keys)
-        hit = bool(set(cand_pages) & keys)
-        tot["ans"] += ok_ans; tot["ev"] += ok_ev; tot["hit5"] += hit
-        flag = "" if ok_ans and ok_ev else "  <<"
-        rows.append(f"{r['question_id']} A={'O' if ok_ans else 'X'} E={'O' if ok_ev else 'X'} H={'O' if hit else 'X'} "
-                    f"cited={[d[4:7]+str(p) for d,p in cited]} gold={[d[4:7]+str(p) for d,p in keys]}{flag}\n    Q: {g['question']}\n    A: {text[:230].replace(chr(10),' ')}")
+    why = []
+    if r.get("abstained") is not False or r.get("error") or not text.strip():
+        why.append("abstained")
+    flat = norm(text)
+    def missing(groups):
+        return [grp for grp in groups if not any(norm(k) in flat for k in grp)]
+
+    miss = missing(g["key_any"])
+    if g.get("answer_options") and not any(not missing(option) for option in g["answer_options"]):
+        why.append("대안 답의 조건 미충족")
+    if g.get("require") and not re.search(g["require"], text, re.IGNORECASE | re.DOTALL):
+        why.append("필수 동작 순서 또는 조건 미충족")
+    if miss:
+        why.append(f"key 없음 {miss[0][:3]}")
+    bad = [p for p in g.get("forbid", []) if re.search(p, text, re.IGNORECASE)]
+    if bad:
+        why.append(f"forbid {bad[0]}")
+    ans = not why
+    sets = g.get("evidence_sets")
+    if sets:
+        ev = any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in sets)
     else:
-        tot["rej_n"] += 1
-        ok = bool(r["abstained"]) or bool(REFUSE.search(text))
-        tot["rej_ok"] += ok
-        rows.append(f"{r['question_id']} {g['type']} {'O' if ok else 'X <<'} abst={r['abstained']} cited={[d[4:7]+str(p) for d,p in cited]}\n    Q: {g['question']}\n    A: {text[:200].replace(chr(10),' ')}")
-print("\n".join(rows))
-n = tot["n"]
-print(f"\n정답형 {n}: Answer {tot['ans']}/{n}  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
-print(f"거부형 {tot['rej_n']}: 올바른 거부 {tot['rej_ok']}/{tot['rej_n']}")
-lat = sorted(r["latency_s"] for r in runs)
-print("latency p50", lat[len(lat)//2], "p95", lat[int(len(lat)*0.95)-1], "max", lat[-1])
+        ev = bool(cited & keys)
+    cand = [(c.split("#")[0], int(c.split("#p")[1][:3])) for c in (r.get("candidates") or [])[:5]]
+    hit = bool(set(cand) & keys)
+    return ans, ev, hit, "; ".join(why)
+
+
+def main(gold_path, run_path):
+    gold = {json.loads(l)["question_id"]: json.loads(l) for l in open(gold_path, encoding="utf-8")}
+    runs = [json.loads(l) for l in open(run_path, encoding="utf-8")]
+    tot = {"ans": 0, "ev": 0, "hit5": 0, "n": 0, "rej_ok": 0, "rej_n": 0}
+    rows = []
+    for r in runs:
+        g = gold[r["question_id"]]
+        text = (r.get("answer") or "").replace("\n", " ")
+        cited = [(e["document_id"], e["pdf_page"]) for e in r.get("evidence") or []]
+        if g["type"] == "answerable":
+            ans, ev, hit, why = judge(g, r)
+            tot["n"] += 1; tot["ans"] += ans; tot["ev"] += ev; tot["hit5"] += hit
+            keys = sorted({(x["document_id"], x["pdf_page"]) for x in g["gold"]})
+            flag = "" if ans and ev else f"  << {why}"
+            rows.append(f"{r['question_id']} A={'O' if ans else 'X'} E={'O' if ev else 'X'} H={'O' if hit else 'X'} "
+                        f"cited={[d[4:7]+str(p) for d,p in cited]} gold={[d[4:7]+str(p) for d,p in keys]}{flag}\n"
+                        f"    Q: {g['question']}\n    A: {text[:230]}")
+        else:
+            ok, why = judge(g, r)
+            tot["rej_n"] += 1; tot["rej_ok"] += ok
+            rows.append(f"{r['question_id']} {g['type']} {'O' if ok else 'X << ' + why} abst={r.get('abstained')} "
+                        f"cited={[d[4:7]+str(p) for d,p in cited]}\n    Q: {g['question']}\n    A: {text[:200]}")
+    print("\n".join(rows))
+    n = tot["n"]
+    print(f"\n정답형 {n}: Answer {tot['ans']}/{n}  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
+    print(f"거부형 {tot['rej_n']}: 올바른 거부 {tot['rej_ok']}/{tot['rej_n']}")
+    lat = sorted(r["latency_s"] for r in runs if r.get("latency_s") is not None)
+    if lat:
+        print("latency p50", lat[len(lat)//2], "p95", lat[int(len(lat)*0.95)-1], "max", lat[-1])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
