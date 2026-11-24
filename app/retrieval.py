@@ -58,18 +58,52 @@ def _wireless_menu_sources(question, product, chunks):
             and "네트워크 찾기" in (c.get("quote_text") or c.get("text") or "")]
 
 
+def _setup_guide_sources(question, product, chunks):
+    q = re.sub(r"\s+", "", question.lower())
+    usb = "usb" in q
+    lan = bool(re.search(r"랜선|유선(?:lan|랜|네트워크)|이더넷", q))
+    if ((usb or lan) and re.search(r"어디|어딨|위치|어느(?:면|쪽)|꽂을데", q)
+            and not re.search(r"길이|미터|규격|구매|구입|드라이버|다운로드|장치관리자|연결안|인식", q)):
+        kind = "port_location"
+    elif (re.search("처음|첫설치|설치중|초기설치", q) and re.search("날짜|시간설정|시계", q)
+          and not re.search("다시|재설정|틀려|초기화|시간대", q)):
+        kind = "first_setup"
+    else:
+        return None, []
+
+    selected = []
+    for c in chunks:
+        if c.get("document_type") != "quick_setup_guide" or product not in c["applicable_models"]:
+            continue
+        text = re.sub(r"\s+", "", (c.get("quote_text") or c.get("text") or "").lower())
+        if kind == "port_location":
+            # 비밀번호 위치 등 같은 쪽의 다른 주의 사항을 포트 위치로 읽지 않는다.
+            if (usb and "usb" not in text) or (lan and not re.search(r"유선네트워크|유선lan|이더넷", text)):
+                continue
+            if re.search(r"(?:usb|유선네트워크|유선lan|이더넷)[^.]{0,65}(?:측면|옆면|안쪽|후면|뒷면|앞면)[^.]{0,30}(?:포트|단자)", text):
+                selected.append(c)
+        elif re.search("날짜.*시간.*설정", c.get("title", "")) and "lcd" in text:
+            selected.append(c)
+    return kind, selected
+
+
 def complete_scope(question, products, chunks, stages, *, seconds_left):
     """기존 후보 전체를 먼저 확인하고, 부족한 모델·조건의 표 행만 한 번 조회한다."""
     if len(products) == 1:
         started = monotonic()
-        menu = _wireless_menu_sources(question, products[0], chunks)
-        if menu:
-            ids = {c["chunk_id"] for c in menu}
-            stages.append({"stage": "wireless_menu", "products": products,
+        kind, selected = _setup_guide_sources(question, products[0], chunks)
+        if not selected:
+            kind = "wireless_menu"
+            selected = _wireless_menu_sources(question, products[0], chunks)
+        if selected:
+            ids = {c["chunk_id"] for c in selected}
+            stages.append({"stage": kind, "products": products,
                            "candidates": [{"chunk_id": c["chunk_id"], "rank": i}
-                                          for i, c in enumerate(menu, 1)],
+                                          for i, c in enumerate(selected, 1)],
                            "latency_ms": round((monotonic() - started) * 1000, 1)})
-            return menu + [c for c in chunks if c["chunk_id"] not in ids], None
+            ordered = selected + [c for c in chunks if c["chunk_id"] not in ids]
+            scope = {"first_setup": True, "context_limit": 5} if kind == "first_setup" else None
+            return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
     if not facets:
         return chunks, None

@@ -111,7 +111,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(re.search(r"(?:^|\n)\s*\d+\.\s*(?:을|를)\s*누", e["text"]) for e in excerpts):
         instructions += ("\n버튼 이름이 비어 있는 개별 단계에서만 이름을 추정하지 않는다. "
                          "같은 모델·단계의 다른 발췌문에도 이름이 없으면 인용한 그림을 안내한다.")
-    if scope and scope.get("procedure"):
+    if scope and scope.get("first_setup"):
+        instructions += ("\n질문은 처음 설치하는 시점에 관한 것이다. 해당 모델의 빠른 설정 가이드에서 "
+                         "그 단계의 화면 안내와 조작을 찾아 먼저 답하고 해당 발췌를 인용한다. "
+                         "사용 중 설정을 다시 바꾸는 메뉴는 사용자가 함께 물을 때 설명한다.")
+    elif scope and scope.get("procedure"):
         instructions += ("\n같은 모델·용지 경로·부품의 절차를 원래 순서로 정리한다. 분리, 재장착, 커버 닫기 등 "
                          "완료에 필요한 단계를 빠뜨리지 말고 각 단계가 실린 발췌문을 인용한다. 용지함이 지정되지 "
                          "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
