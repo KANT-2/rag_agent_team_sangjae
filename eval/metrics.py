@@ -38,6 +38,33 @@ def _norm(s: str) -> str:
     생성 답에 'Wi‑Fi'(U+2011)·'920W'/'920 W' 같은 표기 차이가 흔해 그대로 비교하면 맞는 답을 놓친다."""
     return "".join(_DASHES.sub("-", unicodedata.normalize("NFKC", s)).casefold().split())
 
+
+
+def answer_paths_verdict(gold: dict, text: str, cited) -> tuple[bool, bool, str] | None:
+    """답 경로별 key + 근거 묶음 짝 채점 (11/24 상재님·희주 합의). 정답표에 answer_paths가 없으면 None.
+
+    answer_paths: [{"label", "key_any": [[...]], "evidence_sets": [[{document_id, pdf_page}, ...]], "required": bool,
+                    "unless": [이 표현이 답에 있으면 이 경로로 보지 않음]}]
+    - 답: required 경로는 모두 충족, 그리고 경로가 하나 이상 충족 (예: QS31 '표시선' 또는 '250매')
+    - 근거: 답에서 충족된 경로마다 그 경로의 근거 묶음 하나를 모두 인용 ('250매'라고 답하면 625쪽이 있어야 함).
+      충족된 경로가 없으면 아무 경로의 근거 묶음이라도 인용하면 근거 통과 (답이 틀려도 근거 지표는 따로 본다).
+    QSG 채점기(grade_qsg_selfcheck.judge)도 이 함수를 그대로 쓴다."""
+    paths = gold.get("answer_paths")
+    if not paths:
+        return None
+    flat = _norm(text)
+    cited = set(cited)
+    groups_ok = lambda groups: all(any(_norm(k) in flat for k in grp) for grp in groups)
+    covered = lambda p: any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in p["evidence_sets"])
+    # unless: 이 표현이 있으면 그 경로로 보지 않는다 (메뉴 경로 답에도 'OK'·'▲/▼'가 나와 가이드 경로와 겹치는 경우)
+    hit = [p for p in paths if groups_ok(p["key_any"]) and not any(_norm(u) in flat for u in p.get("unless", []))]
+    why = [f"필수 답 경로 '{p['label']}' 없음" for p in paths if p.get("required") and p not in hit]
+    if not hit:
+        why.append("어느 답 경로의 조건도 충족하지 않음")
+    ev = all(covered(p) for p in hit) if hit else any(covered(p) for p in paths)
+    return not why, ev, "; ".join(why)
+
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
 ANSWERABLE = "answerable"
@@ -105,7 +132,10 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
              if e.get("pdf_page") is not None]
     row["cited"] = cited
     sets = gold.get("evidence_sets")
-    if sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
+    paths = answer_paths_verdict(gold, "" if failed else (resp.get("answer") or ""), cited)
+    if paths is not None:  # 답 경로별 근거 짝 (answer_paths)
+        row["evidence"] = int(paths[1])
+    elif sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
         row["evidence"] = int(any({(x["document_id"], x["pdf_page"]) for x in s} <= set(cited) for s in sets))
     else:
         row["evidence"] = int(bool(set(cited) & value_pages))
@@ -121,7 +151,7 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
     if failed or row["refused"]:
         row["answer"] = 0
-    elif "key_any" in gold or gold.get("answer_options"):
+    elif "key_any" in gold or gold.get("answer_options") or gold.get("answer_paths"):
         text = resp.get("answer") or ""
         flat = _norm(text)
         groups_ok = lambda groups: all(any(_norm(k) in flat for k in grp) for grp in groups)
@@ -130,6 +160,7 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
                             and groups_ok(gold.get("key_any") or [])
                             and (not options or any(groups_ok(o) for o in options))
                             and (not gold.get("require") or bool(re.search(gold["require"], text, re.I | re.S)))
+                            and (paths is None or paths[0])
                             and not any(re.search(p, text, re.I) for p in gold.get("forbid", [])))
     elif qid in manual:
         row["answer"] = manual[qid]

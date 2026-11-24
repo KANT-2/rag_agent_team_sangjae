@@ -138,6 +138,42 @@ FIXES["QG13"].update({
     "add_pages": [(MI, 418), (MI, 419)],
     "evidence_sets": [[(QI, 4)], [(QI, 5)], [(MI, 418)], [(MI, 418), (MI, 419)]],
 })
+
+# ── 11/24 오후 상재님·희주 합의: 답 경로별 key + 근거 묶음 (answer_paths, metrics.answer_paths_verdict) ──
+# 날짜·시간. 잉크젯 가이드 4쪽 DCP 상자 '1. OK → 2. ▲ 또는 ▼로 숫자 선택 → OK', MFC 상자는 4·5쪽 'LCD 지침에 따라'.
+# 설명서 418쪽 DCP 절 '[Initial Setup (초기 설정)] > [Date & Time (날짜및시간)]', MFC 절 '[초기 설정] > [날짜 및 시간]',
+# MFC 시간 네 자리 입력은 419쪽 (418쪽과 함께일 때만). 418쪽 위 '(팩시밀리 기능이 없는 모델의 경우) 제품 전원을 끈 경우
+# … 다시 입력하십시오'는 DCP 전용이라 MFC-T930DW 답에 붙이면 오답.
+_DATE_DCP = [
+    {"label": "가이드 첫 설치 화면 조작", "key_any": [["OK"], ["▲", "▼", "위쪽", "아래쪽", "위/아래", "화살표"]],
+     "unless": ["초기 설정", "Initial Setup"], "evidence_sets": [[(QI, 4)]]},
+    {"label": "설명서 메뉴 경로", "key_any": [["초기 설정", "Initial Setup"], ["날짜 및 시간", "Date & Time"]],
+     "evidence_sets": [[(MI, 418)]]},
+]
+_DATE_MFC = [
+    {"label": "LCD 안내에 따라 설정", "key_any": [["LCD", "화면"], ["지침", "안내", "단계", "따라", "따르"]],
+     "evidence_sets": [[(QI, 4)], [(QI, 5)]]},
+    {"label": "설명서 메뉴 경로", "key_any": [["초기 설정"], ["날짜 및 시간"]], "evidence_sets": [[(MI, 418)]]},
+    {"label": "시간 네 자리 입력", "key_any": [["네 자리", "4자리", "네자리"]], "evidence_sets": [[(MI, 418), (MI, 419)]]},
+]
+_NOFAX_ONLY = r"전원을?\s*(?:끈|끄면|꺼지)[^.。\n]{0,60}(?:다시\s*입력|현재\s*시점)"
+FIXES["QG12"] = {"key_any": [], "answer_paths": _DATE_DCP}
+FIXES["QV23"] = {"key_any": [], "answer_paths": _DATE_DCP}          # 버튼을 묻는 질문: 'OK' 한 단어로는 부족
+FIXES["QG13"].update({"answer_paths": _DATE_MFC, "forbid": FIXES["QG13"]["forbid"] + [_NOFAX_ONLY]})
+FIXES["QS28"].update({"key_any": [["날짜", "시간"]], "forbid": [_NOFAX_ONLY],    # '처음에 뭐 보고 맞춤' → LCD 안내 필수
+                      "answer_paths": [dict(_DATE_MFC[0], required=True)] + _DATE_MFC[1:]})
+# USB 포트 위치 (T730): 가이드 6쪽 '제품 측면'(글), 설명서 26쪽(그림). '외부'만으로는 위치를 답하지 못함
+for q in ("QG17", "QS16", "QV12"):
+    FIXES.setdefault(q, {})["key_any"] = [["측면", "옆면", "옆"]]
+# 용지량 (MFC-L2805DW): 표시선 답 → 레이저 가이드 1쪽 또는 설명서 40쪽('최대 용지 표시 아래'),
+# 매수 답 → 설명서 625쪽('일반 용지(80 g/m2) 최대 250매'). 둘 다 답하면 근거도 둘 다
+FIXES["QS31"].update({"key_any": [], "answer_paths": [
+    {"label": "최대 용지 표시선", "key_any": [["표시", "한계선", "최대선"], ["넘지", "넘기지", "초과하지", "아래", "이하", "까지만"]],
+     "evidence_sets": [[(QL, 1)], [(ML, 40)]]},
+    {"label": "표준 용지함 최대 매수", "key_any": [["250매", "250장"], ["80g", "80gsm", "80그램"],
+                                           ["일반 용지", "일반지", "보통 용지"]],
+     "evidence_sets": [[(ML, 625)]]},
+]})
 for q in ("QG25", "QG41", "QS23", "QS42", "QV19", "QV34", "QV43"):
     FIXES[q] = {"forbid": _USB_FORBID}
 
@@ -166,6 +202,18 @@ def apply(rows):
         for k in ("key_any", "key_facts", "forbid", "require", "answer_options"):
             if k in f:
                 r[k] = f[k]
+        if "answer_paths" in f:  # 답 경로별 key + 근거 묶음 (metrics.answer_paths_verdict). 예전 대안·묶음 규칙은 지운다
+            r["answer_paths"] = [{"label": p["label"], "key_any": p["key_any"], "required": p.get("required", False),
+                                  **({"unless": p["unless"]} if p.get("unless") else {}),
+                                  "evidence_sets": [[{"document_id": d, "pdf_page": n} for d, n in es] for es in p["evidence_sets"]]}
+                                 for p in f["answer_paths"]]
+            r.pop("answer_options", None)
+            r.pop("evidence_sets", None)
+            for p in f["answer_paths"]:  # Hit@5용 gold 쪽에도 모든 경로의 근거 쪽
+                for es in p["evidence_sets"]:
+                    for d, n in es:
+                        if not any((x["document_id"], x["pdf_page"]) == (d, n) for x in r["gold"]):
+                            r["gold"].append({"document_id": d, "pdf_page": n, "role": "value"})
         r.setdefault("checked_by", []).append("manual 11/24: 상재님 PDF 대조 검토 반영 (eval/qsg_gold_fixes.py)")
     missing = set(FIXES) - set(seen) - {q for q in FIXES if not any(r["question_id"][:2] == q[:2] for r in rows)}
     assert not missing, f"보정 대상 문항 없음: {sorted(missing)}"
