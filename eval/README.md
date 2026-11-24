@@ -57,6 +57,7 @@ python eval/check_gold.py eval/practice_gold.jsonl eval/holdout_gold.jsonl eval/
 |---|---|
 | `brother400_gold.jsonl` | 직접 만든 질문 400개(PDF 4종 × 대충의 질문 50 + 구체적인 질문 50)의 정답표. 전부 정답형(PDF 독해 세트). `contest_scope`: in 379 · mixed 20(대상+범위 밖 모델, 대상 부분만 답) · out 1(ML-S22, 대회 기준 거절) |
 | `fix_brother400_gold.py` | 원문 대조로 확인된 보정(MI-V27 458쪽, MI-V07 398쪽, QL-V10·S04 '카테고리 5(이상)', MI-V46 '기울이거나 뒤집지')과 `contest_scope` 표시. 다시 돌려도 같은 결과 |
+| `brother400_contest_gold.jsonl` · `make_brother400_contest.py` | 400문항의 **대회 기준** 정답표 (같은 ID). 범위 밖 단독 ML-S22는 거절이 정답, key의 범위 밖 모델 이름(22문항)·전용 값(ML-S02 3.5인치, ML-S46 11.9kg·421mm)은 요구하지 않음, ML-V31(Universal Print, L2920DW만)은 점수 제외. 평가 결과 페이지는 이 파일을 먼저 고름 |
 | `brother_refusal_gold.jsonl` · `make_refusal_gold.py` | 거절 23문항: 근거 없음 8(가격·출시일·보증 기간·운영 시간·제조국·중고 시세·최저가·주가, 표현이 PDF 1,108쪽에 없음을 자동 확인) + 범위 밖 15(형제 모델 13, 문서에 없는 모델·다른 회사 2). 3D 프린팅·카카오톡·공기청정은 사양으로 부분 답이 가능해 뺐어요 |
 
 ```
@@ -67,3 +68,5 @@ python eval/grade_qsg_selfcheck.py eval/brother_refusal_gold.jsonl <응답.jsonl
 채점은 key 묶음 기반이라 키워드만 나열한 답도 통과할 수 있어요(순서·부정은 `require`·`forbid`가 있는 문항만 거름). 점수가 높게 나오면 답 원문을 함께 보세요.
 
 **점수 제외 (`exclude_reason`)**: 정답표에 이 필드가 있는 문항은 `metrics.py`·`grade_qsg_selfcheck.py` 둘 다 문항별 표에만 남기고 분모에서 빼요. 지금은 확인용 H14('MFC-T930DW로 3D 프린팅이 되나요?') 하나예요. 사양으로 부분 답이 가능해 거절만 정답으로 보기 애매하고, 과거 실행과 비교할 수 있게 문항은 남겨 뒀어요.
+
+**분모 변경 (11/24, PR #108)**: DEV·확인용·연습은 여전히 44문항을 실행하지만 채점 대상은 **43개(정답형 39 + 거절형 4)**예요. #111까지는 거절형 분모가 5였으니, 전후를 비교할 때는 이전 저장 응답도 H14 제외 기준으로 다시 채점해서 맞춰요.

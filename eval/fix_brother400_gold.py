@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 from app.products import extract_products  # noqa: E402
 
 PATH = ROOT / "eval" / "brother400_gold.jsonl"
-MI = "MAN-INKJET-CVT830"
+MI, ML, QL = "MAN-INKJET-CVT830", "MAN-LASER-CVL2508", "QSG-LASER-CVL2480"
 NOTE = "kixxuya 11/24: PDF 원문 대조 보정 (eval/fix_brother400_gold.py)"
 
 
@@ -46,10 +46,20 @@ FIXES = {
                                     evidence_sets=[[{"document_id": MI, "pdf_page": 458}]]),
     "B4-MI-V07": lambda g: g.update(gold=pages((MI, 397), (MI, 398)),
                                     evidence_sets=[[{"document_id": MI, "pdf_page": 398}]]),
-    "B4-QL-V10": lambda g: g.update(key_any=replace_group(g["key_any"], "5 이상", CAT5)),
     "B4-QL-S04": lambda g: g.update(key_any=replace_group(g["key_any"], "5 이상", CAT5)),
     "B4-MI-V46": lambda g: g.update(key_any=replace_group(
         g["key_any"], "수평", ["수평", "평평", "기울이지", "기울이거나", "뒤집지"])),
+    # (상재님 검토) 잉크젯 p456: 컬러 70노즐×3 = T530 계열, 210노즐×3 = T730 이상. 값을 뒤집은 답도 통과하던 것 →
+    # 모델과 수치를 짝으로 요구. 사이에 다른 모델 이름이 끼면 짝으로 보지 않는다 (순서는 자유).
+    "B4-MI-S02": lambda g: g.update(require=(
+        r"(?=.*?530(?:(?!730|830|930).){0,40}?(?<![0-9])70(?![0-9]))"
+        r"(?=.*?730(?:(?!530).){0,40}?(?<![0-9])210(?![0-9]))")),
+    # (상재님 검토) 케이블 규격은 레이저 설명서 627쪽 LAN 행 + 628쪽 각주 3도 뒷받침 → 가이드 1쪽 또는 627+628쪽
+    "B4-QL-V10": lambda g: g.update(
+        key_any=replace_group(g["key_any"], "5 이상", CAT5),
+        gold=pages((QL, 1), (ML, 627), (ML, 628)),
+        evidence_sets=[[{"document_id": QL, "pdf_page": 1}],
+                       [{"document_id": ML, "pdf_page": 627}, {"document_id": ML, "pdf_page": 628}]]),
 }
 
 

@@ -1,5 +1,6 @@
 """Brother 4종 400문항 정답표·거절 문항 세트 점검 (eval/fix_brother400_gold.py, eval/make_refusal_gold.py)."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -117,3 +118,40 @@ def test_missing_abstained_is_false_per_day2_notice():
     assert (rows[0]["answer"], rows[0]["evidence"]) == (1, 1)
     assert judge(g, {**r, "abstained": True})[0] is False                 # 답할 수 있는데 true → 오답
     assert judge(REFUSE[0], {"answer": "근거를 찾지 못했습니다.", "evidence": []})[0] is False  # 빠지면 거절 아님
+
+
+ML = "MAN-LASER-CVL2508"
+CONTEST = {json.loads(l)["question_id"]: json.loads(l)
+           for l in (ROOT / "eval" / "brother400_contest_gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
+
+
+def test_mi_s02_model_value_pairs():
+    """(상재님 검토) 잉크젯 p456: T530 계열 70노즐×3, T730 이상 210노즐×3. 값을 뒤집으면 탈락, 순서는 자유."""
+    g = BY["B4-MI-S02"]
+    ok = ["T530/535/536은 색별 70노즐×3, T730 이상은 색별 210노즐×3입니다.",
+          "DCP-T730DW 이상은 210노즐×3이고, DCP-T530DW 계열은 70노즐×3입니다."]
+    bad = ["T530/535/536은 색별 210노즐×3, T730 이상은 색별 70노즐×3입니다.",
+           "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델은 각각 210노즐, 70노즐입니다."]
+    assert all(judge(g, run(a, [(MI, 456)]))[0] for a in ok)
+    assert not any(judge(g, run(a, [(MI, 456)]))[0] for a in bad)
+
+
+def test_ql_v10_manual_pages_as_alternative():
+    g = BY["B4-QL-V10"]
+    ref = g["reference_answer"]
+    assert judge(g, run(ref, [(QL, 1)]))[1] and judge(g, run(ref, [(ML, 627), (ML, 628)]))[1]
+    assert not judge(g, run(ref, [(ML, 627)]))[1] and not judge(g, run(ref, [(ML, 628)]))[1]
+
+
+def test_contest_gold():
+    """대회 기준: 범위 밖 단독은 거절, 범위 밖 모델 이름·전용 값은 요구하지 않음."""
+    assert len(CONTEST) == 400 and set(CONTEST) == set(BY)
+    assert [q for q, c in CONTEST.items() if c["type"] != "answerable"] == ["B4-ML-S22"]
+    assert judge(CONTEST["B4-ML-S22"], run("근거를 찾지 못했습니다.", [], True))[0] is True
+    adf = "DCP-T730DW·DCP-T830DW·DCP-T835DW·MFC-T930DW는 80gsm 일반 용지 기준 ADF에 최대 20매까지 넣을 수 있습니다."
+    assert judge(BY["B4-MI-S04"], run(adf, [(MI, 458)]))[0] is False      # PDF 독해: T735DW·T935DW도 요구
+    assert judge(CONTEST["B4-MI-S04"], run(adf, [(MI, 458)]))[0] is True   # 대회 기준: 대상 모델만
+    assert "11.9" not in json.dumps(CONTEST["B4-ML-S46"]["key_any"])     # MFC-L2880DWXL 전용 값
+    assert CONTEST["B4-ML-V31"].get("exclude_reason")                    # Universal Print는 범위 밖 모델만
+    for c in CONTEST.values():
+        assert not any(re.search(r"L2920|T935|T735", k) for grp in c["key_any"] for k in grp), c["question_id"]
