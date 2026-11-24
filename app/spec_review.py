@@ -55,6 +55,8 @@ def review_specs(parts, context, question, model, *, calls, timeout):
                  for cell in (row.split(" / ") if row.lstrip().startswith("■") else [row]) if cell.strip()]
         excerpts.append({"ref": i, "models": chunk["applicable_models"], "title": chunk.get("title"),
                          "lines": dict(enumerate(lines, 1))})
+        if "footnote_for" in chunk:
+            excerpts[-1]["footnote_for"] = chunk["footnote_for"]
     inputs = {"question": question, "drafts": [dict(index=i, **p) for i, p in drafts.items()],
               "excerpts": excerpts}
     if timeout <= 0:
