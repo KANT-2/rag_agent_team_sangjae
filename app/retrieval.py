@@ -101,7 +101,12 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                            "candidates": [{"chunk_id": c["chunk_id"], "rank": i}
                                           for i, c in enumerate(selected, 1)],
                            "latency_ms": round((monotonic() - started) * 1000, 1)})
-            ordered = selected + [c for c in chunks if c["chunk_id"] not in ids]
+            remaining = [c for c in chunks if c["chunk_id"] not in ids]
+            if kind == "first_setup":
+                # 설치 화면과 사용 중 변경 메뉴는 제목이 같다. 다른 주제의 보조 근거는 유지한다.
+                remaining.sort(key=lambda c: c.get("document_type") == "manual"
+                               and bool(re.search("날짜.*시간.*설정", c.get("title", ""))))
+            ordered = selected + remaining
             scope = {"first_setup": True, "context_limit": 5} if kind == "first_setup" else None
             return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []

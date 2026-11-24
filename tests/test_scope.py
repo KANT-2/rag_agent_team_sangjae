@@ -42,6 +42,7 @@ def test_setup_guide_matches_the_model_and_the_subject():
             guide("other", "USB 연결은 안쪽의 포트를 찾습니다.", "OTHER"),
             guide("side", "USB 연결 시 제품 측면의 포트를 찾습니다."),
             guide("date", "LCD 단계에 따라 설정합니다.", title="날짜 및 시간 설정")]
+    pool.insert(0, dict(row("later", "날짜 및 시간 설정"), document_type="manual"))
     for question, cid, kind in [("USB 단자는 어느 쪽인가요?", "side", "port_location"),
                                 ("첫 설치 중 날짜는 어떻게 맞추나요?", "date", "first_setup")]:
         stages = []
@@ -49,6 +50,8 @@ def test_setup_guide_matches_the_model_and_the_subject():
         assert ranked[0]["chunk_id"] == cid and len(ranked) == len(pool)
         assert stages[0]["stage"] == kind
         assert bool(scope and scope.get("first_setup")) == (kind == "first_setup")
+        if kind == "first_setup":
+            assert ranked[-1]["chunk_id"] == "later"
     for question in ("USB 케이블 구입은 어디서?", "USB 케이블은 몇 미터?", "유선 LAN 포트는 어디?",
                      "날짜를 다시 맞추는 메뉴는 어디?", "제품 초기 설정 메뉴에서 시계 변경"):
         assert retrieval._setup_guide_sources(question, "TEST", pool)[1] == []
