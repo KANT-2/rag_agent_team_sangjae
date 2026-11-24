@@ -27,6 +27,10 @@ VALUE_DROPS = {  # 문항: 범위 밖 모델에만 해당하는 값 (레이저 �
     "B4-ML-S02": ["3.5"],          # p622 3.5인치 터치스크린 = MFC-L2880DW/L2880DWXL/L2920DW
     "B4-ML-S46": ["11.9", "421"],  # p623 11.9kg = MFC-L2880DWXL, 깊이 421mm = MFC-L2880DW/XL/L2920DW
 }
+# 범위 밖 전용 값을 빼면 그 값이 있던 쪽이 근거로 필요 없어지는 문항 (624쪽 11.9kg은 MFC-L2880DWXL 전용)
+EVIDENCE_OVERRIDE = {
+    "B4-ML-S46": [[{"document_id": "MAN-LASER-CVL2508", "pdf_page": 623}]],
+}
 NO_TARGET_ANSWER = {
     "B4-ML-V31": "Universal Print는 범위 밖 MFC-L2920DW만 지원(레이저 p82·83) — 대상 10종 기준 정답이 정의되지 않아 대회 기준 점수에서 제외",
 }
@@ -53,6 +57,8 @@ def contest_row(g: dict) -> dict:
     r["key_any"] = keep(r.get("key_any") or [])
     if r.get("answer_options"):
         r["answer_options"] = [keep(o) for o in r["answer_options"]]
+    if qid in EVIDENCE_OVERRIDE:
+        r["evidence_sets"] = EVIDENCE_OVERRIDE[qid]
     if qid in NO_TARGET_ANSWER:
         r["exclude_reason"] = NO_TARGET_ANSWER[qid]
     elif not r["key_any"] and not r.get("answer_options"):
@@ -66,7 +72,7 @@ def main() -> None:
     src = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows = [contest_row(g) for g in src]
     assert len(rows) == 400
-    for qid in list(VALUE_DROPS) + list(NO_TARGET_ANSWER):
+    for qid in list(VALUE_DROPS) + list(NO_TARGET_ANSWER) + list(EVIDENCE_OVERRIDE):
         assert any(r["question_id"] == qid for r in rows), qid
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
     changed = sum(1 for r in rows if r.get("contest_note") and r["type"] == "answerable")

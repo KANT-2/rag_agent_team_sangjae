@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from metrics import _norm as norm, answer_paths_verdict  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
+from metrics import answer_paths_verdict, key_in  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
 
 
 def judge(g, r):
@@ -34,9 +34,8 @@ def judge(g, r):
         why.append("abstained")
     elif r.get("error") or not text.strip():
         why.append("오류 또는 빈 답")
-    flat = norm(text)
     def missing(groups):
-        return [grp for grp in groups if not any(norm(k) in flat for k in grp)]
+        return [grp for grp in groups if not any(key_in(k, text) for k in grp)]
 
     miss = missing(g["key_any"])
     if g.get("answer_options") and not any(not missing(option) for option in g["answer_options"]):

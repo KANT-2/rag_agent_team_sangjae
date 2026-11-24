@@ -155,3 +155,61 @@ def test_contest_gold():
     assert CONTEST["B4-ML-V31"].get("exclude_reason")                    # Universal Print는 범위 밖 모델만
     for c in CONTEST.values():
         assert not any(re.search(r"L2920|T935|T735", k) for grp in c["key_any"] for k in grp), c["question_id"]
+
+
+# ---- 11/24 400문항 원문 감사 반영 (eval/fix_brother400_gold.py 4절) ----
+
+def test_number_keys_need_a_number_boundary():
+    """'20매'가 '120매' 안에서, '30'이 'T530DW' 안에서 맞던 문제. 소수점·천 단위 뒤도 다른 수, 나열·문장 끝 마침표는 통과."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("metrics", ROOT / "eval" / "metrics.py")
+    metrics = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(metrics)
+    cases = [("20매", "최대 120매입니다", False), ("20매", "최대 20매입니다", True), ("30", "DCP-T530DW", False),
+             ("250매", "1,250매", False), ("2019", "Server 2016, 2019, 2022", True),
+             ("2m", "벗어납니다. 2m 이하", True), ("2.7", "입니다. 2.7인치", True), ("7", "2.7인치", False),
+             ("USB 2.0", "USB 2.0 케이블", True)]
+    for key, text, expected in cases:
+        assert metrics.key_in(key, text) is expected, (key, text)
+    assert judge(BY["B4-MI-V27"], run("ADF에는 최대 120매까지 넣을 수 있습니다.", [(MI, 458)]))[0] is False
+
+
+def test_ml_v33_part_life_menu():
+    g = BY["B4-ML-V33"]                                          # 레이저 528쪽: [기기 정보] > [부품 수명]
+    assert judge(g, run(g["reference_answer"], [(ML, 528)]))[0] is True
+    assert judge(g, run("[부품 수명]에서 드럼을, 토너 잔량은 토너 상태 표시에서 확인합니다.", [(ML, 528)]))[0] is False
+
+
+def test_ml_s46_weight_pairs():
+    ok = "MFC-L2805DW는 11.6kg, MFC-L2885DW는 11.8kg입니다. 폭 410mm, 높이 319mm, 깊이 399mm입니다."
+    swapped = "MFC-L2805DW는 11.8kg, MFC-L2885DW는 11.6kg입니다. 폭 410mm, 높이 319mm, 깊이 399mm입니다."
+    c = CONTEST["B4-ML-S46"]
+    assert judge(c, run(ok, [(ML, 623)]))[:2] == (True, True)    # 대회 기준: 623쪽만으로 근거 충분
+    assert judge(c, run(swapped, [(ML, 623)]))[0] is False
+    assert judge(BY["B4-ML-S46"], run(swapped + " XL 11.9kg, 깊이 421mm", [(ML, 623), (ML, 624)]))[0] is False
+    tail = " 폭 410mm, 높이 319mm, 깊이 399mm입니다."                # '각각' 형태는 순서가 맞을 때만
+    assert judge(c, run("MFC-L2805DW와 MFC-L2885DW의 무게는 각각 11.6kg, 11.8kg입니다." + tail, [(ML, 623)]))[0] is True
+    assert judge(c, run("MFC-L2885DW와 MFC-L2805DW는 각각 11.8kg, 11.6kg입니다." + tail, [(ML, 623)]))[0] is True
+    assert judge(c, run("MFC-L2805DW와 MFC-L2885DW의 무게는 각각 11.8kg, 11.6kg입니다." + tail, [(ML, 623)]))[0] is False
+
+
+def test_source_wording_and_pages():
+    assert judge(BY["B4-ML-V23"], run("[지연된 팩스]에서 보낼 시간을 입력합니다.", [(ML, 161)]))[0] is True
+    assert judge(BY["B4-MI-V29"], run(BY["B4-MI-V29"]["reference_answer"], [(MI, 42)]))[1] is True
+    g = BY["B4-QI-S04"]                                          # 잉크젯 가이드 1쪽 '범주 5 이상'
+    base = "10BASE-T/100BASE-TX용 스트레이트 범주 {} 이중 나선 케이블, DCP-T830DW/T835DW, MFC-T930DW/T935DW"
+    assert judge(g, run(base.format("5 이상"), [(QI, 1)]))[0] is True
+    assert judge(g, run(base.format("3 이상"), [(QI, 1)]))[0] is False
+    g = BY["B4-QI-V30"]                                          # 수동 연결 2~4단계는 7쪽
+    assert judge(g, run(g["reference_answer"], [(QI, 6)]))[1] is False
+    assert judge(g, run(g["reference_answer"], [(QI, 6), (QI, 7)]))[1] is True
+
+
+def test_inkjet_guide_steps_are_numbers():
+    """잉크젯 가이드 단계 표시는 BrotherNum 글꼴 a~m(화면 ❶~⑬). 질문에는 화면에 보이는 숫자로 쓴다."""
+    for g in B400:
+        if g["question_id"].startswith("B4-QI-"):
+            assert not re.search(r"(?<![A-Za-z0-9-])[a-m]\s*단계", g["question"]), g["question_id"]
+    assert BY["B4-QI-S03"]["question"].startswith("1단계(제품 포장 풀기")
+    assert BY["B4-QI-S30"]["question"].startswith("13단계(수동 무선 설정)")
+    assert "3단계" in BY["B4-QL-S32"]["reference_answer"]          # 뒤쪽/앞쪽은 3단계 그림
