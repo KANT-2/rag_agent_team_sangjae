@@ -40,8 +40,36 @@ def _body_table_matches(row, pattern):
     return False
 
 
+def _wireless_menu_sources(question, product, chunks):
+    """일반 공유기를 찾는 조작 질문에 기존 후보의 모델별 설정 절차를 보존한다."""
+    wifi = r"(?:와이파이|와파|wi[\s‐‑-]?fi|무선|SSID)"
+    if not re.search(wifi, question, re.I) or not re.search(
+            r"메뉴|[뭐뭘]\s*골|어디.{0,6}누|직접\s*찾", question):
+        return []
+    if not re.search(r"연결|수동|잡|찾|목록|검색|" + wifi + r"\s*버튼", question, re.I):
+        return []
+    # 특수 연결 방식, 키 입력, 상태·사양 및 장애 처리는 각각 다른 근거가 필요하다.
+    if re.search(r"WPS|PIN|푸시|누름\s*버튼|공유기.{0,4}버튼|Direct|다이렉트|숨겨|숨긴|숨은|비공개|동보|"
+                 r"숨김|SSID.{0,8}(?:직접|수동)\s*입력|암호|비밀\s*번호|네트워크\s*키|문자|"
+                 r"실패|오류|안\s*[되돼됨]|활성화|켜[기지]|끄[기려]|해제|초기화|상태|규격|사양|보안", question, re.I):
+        return []
+    return [c for c in chunks if product in c["applicable_models"]
+            and re.search(r"수동 무선 설정|제어판 설정 마법사", c.get("title", ""))
+            and "네트워크 찾기" in (c.get("quote_text") or c.get("text") or "")]
+
+
 def complete_scope(question, products, chunks, stages, *, seconds_left):
     """기존 후보 전체를 먼저 확인하고, 부족한 모델·조건의 표 행만 한 번 조회한다."""
+    if len(products) == 1:
+        started = monotonic()
+        menu = _wireless_menu_sources(question, products[0], chunks)
+        if menu:
+            ids = {c["chunk_id"] for c in menu}
+            stages.append({"stage": "wireless_menu", "products": products,
+                           "candidates": [{"chunk_id": c["chunk_id"], "rank": i}
+                                          for i, c in enumerate(menu, 1)],
+                           "latency_ms": round((monotonic() - started) * 1000, 1)})
+            return menu + [c for c in chunks if c["chunk_id"] not in ids], None
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
     if not facets:
         return chunks, None

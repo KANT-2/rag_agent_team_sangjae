@@ -8,6 +8,22 @@ def row(cid, title, product="TEST"):
     return {"chunk_id": cid, "applicable_models": [product], "content_type": "spec_row", "title": title}
 
 
+def test_wifi_menu_preserves_model_specific_operating_steps():
+    setup = dict(row("wizard", "제어판 설정 마법사"), quote_text="[네트워크 찾기]를 선택합니다.")
+    pool = [row("spec", "인터페이스 사양 > 무선 LAN"),
+            dict(setup, chunk_id="other", applicable_models=["OTHER"]),
+            dict(setup, chunk_id="wps", title="WPS 원푸시 설정"),
+            dict(setup, chunk_id="intro", quote_text="네트워크 키를 준비합니다."), setup]
+    stages = []
+    ranked, scope = retrieval.complete_scope("무선 공유기 목록을 보려면 어떤 메뉴인가요?", ["TEST"],
+                                              pool, stages, seconds_left=0)
+    assert ranked == [setup, *pool[:-1]] and scope is None
+    assert stages[0]["stage"] == "wireless_menu"
+    for other in ("WPS 버튼으로 연결하는 메뉴", "숨겨진 SSID 연결 메뉴", "Direct 수동 연결 메뉴",
+                  "연결 실패 후 설정 메뉴", "연결 상태 확인 메뉴", "다시 켜기 메뉴"):
+        assert not retrieval._wireless_menu_sources("와이파이 " + other, "TEST", pool)
+
+
 def test_narrow_reuses_candidate_outside_generation_window(monkeypatch):
     monkeypatch.setattr(retrieval.psycopg, "connect", lambda *a, **k: (_ for _ in ()).throw(AssertionError()))
     target = row("target", "소음 레벨 > 음압 5 / 인쇄 (저소음 모드)")
