@@ -22,6 +22,8 @@ GOLD_NAMES = {
     "qsg_selfcheck_gold": "QSG 평이형 QG 50",
     "qsg_user_gold": "QSG 사용자형 QS 50",
     "qsg_vague_gold": "QSG 모호형 QV 50",
+    "brother400_gold": "Brother 4종 B4 400",
+    "brother_refusal_gold": "거절 RJ 23",
 }
 
 
