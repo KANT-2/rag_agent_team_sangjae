@@ -1,0 +1,11 @@
+# Vercel 서버 함수용 패키지 (저장소 requirements.txt에서 서버 실행에 필요한 것만, 버전 동일).
+# streamlit·pdfplumber·pytest는 빼서 함수 크기를 줄인다 (250MB 한도). 버전은 tests/test_vercel_bundle.py가 맞춰 본다.
+fastapi==0.165.0
+httpx==0.28.1
+pydantic==2.14.2
+python-dotenv==1.2.4
+kiwipiepy==0.25.1
+kiwipiepy_model==0.25.0
+rank-bm25==0.2.2
+numpy==2.5.5
+psycopg[binary]==3.2.13
