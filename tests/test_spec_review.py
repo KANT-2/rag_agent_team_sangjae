@@ -3,6 +3,31 @@ import pytest
 from app import generation, spec_review
 
 
+@pytest.mark.parametrize("ref, verify, expected_pages", [
+    (1, False, [32]), (2, False, [32, 34]), (2, True, [32, 34]),
+])
+def test_only_cited_footnotes_add_their_pdf_page(monkeypatch, ref, verify, expected_pages):
+    chunk = dict(chunk_id="row", document_id="manual", pdf_page=32, applicable_models=["A"],
+                 source_url="https://example.org/manual.pdf#page=32", content_type="spec_row",
+                 text="값: 허용 폭 20 mm\n각주 2: 20 mm는 안쪽에서 측정한다.", footnote_pages=[34])
+
+    def generate(model, instructions, inputs, schema, **kwargs):
+        row, note = inputs["excerpts"]
+        assert row["text"] == "값: 허용 폭 20 mm" and note["footnote_for"] == 1
+        return {"parts": [{"model": "A", "refs": [ref], "answer": "20 mm"}]}
+
+    monkeypatch.setattr(generation, "structured_response", generate)
+    monkeypatch.setattr(spec_review, "structured_response", lambda *args, **kw: {
+        "reviews": [{"index": 0, "decision": "quote", "spans": [{"ref": ref, "line": 1}]}]})
+    out = generation.generate("폭은 얼마인가요?", ["A"], [chunk], "gpt-6-luna",
+                              verify_specs=verify)["response"]
+    assert out["retrieved_chunk_ids"] == ["row"]
+    assert [e["pdf_page"] for e in out["evidence"]] == expected_pages
+    assert all(e["url"].endswith(f"#page={e['pdf_page']}") for e in out["evidence"])
+    if verify:
+        assert "(PDF 34쪽)" in out["answer"]
+
+
 def test_procedure_with_numbers_does_not_enter_spec_review(monkeypatch):
     chunk = dict(chunk_id="guide", document_id="guide", pdf_page=3,
                  applicable_models=["A"], text="덮개 2개를 엽니다.")

@@ -55,3 +55,16 @@ def test_two_model_question_reports_coverage():
 def test_no_products_keeps_everything():
     r = check_citations([], [ADF, PEAK])
     assert len(r.evidence) == 2 and r.dropped == [] and r.uncovered == []
+
+
+def test_footnote_uses_kept_chunk_document_and_remaining_evidence_slots():
+    row = dict(ADF, footnote_pages=[53])
+    guide = ch("guide", 53, ["MFC-L2805DW"], doc="QSG-LASER")
+    other_model = dict(COPY_490, footnote_pages=[624])
+    selected = {(row["chunk_id"], 53), (other_model["chunk_id"], 624)}
+    cited = [row, guide, row, other_model]
+    result = check_citations(["MFC-L2805DW"], cited, used_footnotes=selected)
+    assert [(e["document_id"], e["pdf_page"]) for e in result.evidence] == [
+        (L, 52), ("QSG-LASER", 53), (L, 53)]
+    limited = check_citations(["MFC-L2805DW"], cited, max_evidence=2, used_footnotes=selected)
+    assert limited.evidence == result.evidence[:2]
