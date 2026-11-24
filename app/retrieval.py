@@ -87,10 +87,30 @@ def _setup_guide_sources(question, product, chunks):
     return kind, selected
 
 
+def _setup_wait_source(question, product, chunks):
+    """진행 중인 동작과 그 소요 시간이 함께 적힌 해당 모델의 설치 발췌만 찾는다."""
+    operation = re.search(r"(청소|정렬|준비|초기화|충전|업데이트)\s*(?:중|[이가]?\s*(?:끝나지|안\s*끝))", question)
+    if not operation or re.search(r"수동|유지\s*보수|드라이버|오류|에러|청소\s*불가", question):
+        return None
+    duration = operation[1] + r"[^.。]{0,30}(?:몇|수|약?\d+)(?:분|초|시간)(?:정도|동안|이상|이내|소요|걸)"
+    for c in chunks:
+        if c.get("document_type") == "quick_setup_guide" and product in c["applicable_models"]:
+            if re.search(duration, re.sub(r"\s+", "", c.get("quote_text") or c["text"])):
+                return c
+    return None
+
+
 def complete_scope(question, products, chunks, stages, *, seconds_left):
     """기존 후보 전체를 먼저 확인하고, 부족한 모델·조건의 표 행만 한 번 조회한다."""
     if len(products) == 1:
         started = monotonic()
+        wait = _setup_wait_source(question, products[0], chunks)
+        if wait:
+            stages.append({"stage": "setup_wait", "products": products,
+                           "candidates": [{"chunk_id": wait["chunk_id"], "rank": 1}],
+                           "latency_ms": round((monotonic() - started) * 1000, 1)})
+            remaining = [c for c in chunks if c["chunk_id"] != wait["chunk_id"]]
+            return [wait] + remaining, {"setup_wait": True, "context_limit": 5}
         kind, selected = _setup_guide_sources(question, products[0], chunks)
         if not selected:
             kind = "wireless_menu"

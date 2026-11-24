@@ -66,17 +66,6 @@ def _quote_key(text):
     return re.sub(r"(?<!\d) | (?!\d)", "", " ".join(text.split()))
 
 
-def _setup_wait_refs(question, product, chunks):
-    """진행 중인 동작과 그 소요 시간이 함께 적힌 해당 모델의 설치 발췌만 찾는다."""
-    operation = re.search(r"(청소|정렬|준비|초기화|충전|업데이트)\s*(?:중|[이가]?\s*(?:끝나지|안\s*끝))", question)
-    if not operation:
-        return []
-    duration = operation[1] + r"[^.。]{0,30}(?:몇|수|약?\d+)(?:분|초|시간)(?:정도|동안|이상|이내|소요|걸)"
-    return [i for i, c in enumerate(chunks, 1) if c.get("document_type") == "quick_setup_guide"
-            and product in c["applicable_models"]
-            and re.search(duration, re.sub(r"\s+", "", c.get("quote_text") or c["text"]))]
-
-
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -104,12 +93,6 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
-    if len(products) == 1 and (refs := _setup_wait_refs(question, products[0], context)):
-        inputs["setup_duration_refs"] = refs
-        instructions += ("\n진행 표시가 계속된다는 질문에서는 setup_duration_refs의 설치 단계와 예상 시간을 "
-                         "확인한다. 사용자의 상황이 그 단계일 수 있으면 적용 조건과 시간을 함께 답하고 그 발췌를 인용한다. "
-                         "설치가 끝난 뒤의 유지보수나 별도의 오류에 같은 시간을 적용하지 않는다. "
-                         "발췌로 확인할 수 있는 동작과 고장 여부를 구분한다.")
     if source_chunks[0].get("package_contents"):
         instructions += ("\n포장 안내에는 실제 제공품과 사용자가 별도로 준비할 품목이 함께 나온다. "
                          "구입해야 한다는 문장이 있으면 그 대상과 하위 항목에도 구매 조건을 적용한다. "
@@ -128,7 +111,12 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(re.search(r"(?:^|\n)\s*\d+\.\s*(?:을|를)\s*누", e["text"]) for e in excerpts):
         instructions += ("\n버튼 이름이 비어 있는 개별 단계에서만 이름을 추정하지 않는다. "
                          "같은 모델·단계의 다른 발췌문에도 이름이 없으면 인용한 그림을 안내한다.")
-    if scope and scope.get("first_setup"):
+    if scope and scope.get("setup_wait"):
+        instructions += ("\n진행 표시가 계속된다는 질문에서는 첫 발췌의 설치 단계와 예상 시간을 "
+                         "확인한다. 사용자의 상황이 그 단계일 수 있으면 적용 조건과 시간을 함께 답하고 그 발췌를 인용한다. "
+                         "설치가 끝난 뒤의 유지보수나 별도의 오류에 같은 시간을 적용하지 않는다. "
+                         "발췌로 확인할 수 있는 동작과 고장 여부를 구분한다.")
+    elif scope and scope.get("first_setup"):
         instructions += ("\n질문은 처음 설치하는 시점에 관한 것이다. 해당 모델의 빠른 설정 가이드에서 "
                          "그 단계의 화면 안내와 조작을 찾아 먼저 답하고 해당 발췌를 인용한다. "
                          "사용 중 설정을 다시 바꾸는 메뉴는 사용자가 함께 물을 때 설명한다.")

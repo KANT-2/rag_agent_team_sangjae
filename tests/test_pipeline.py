@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 
-from app import generation, pipeline
+from app import generation, pipeline, retrieval
 
 
 def test_setup_duration_context_needs_matching_operation_and_named_model(monkeypatch):
@@ -14,14 +14,17 @@ def test_setup_duration_context_needs_matching_operation_and_named_model(monkeyp
     captures = []
 
     def respond(model, instructions, inputs, *args, **kwargs):
-        captures.append(inputs.get("setup_duration_refs"))
+        captures.append("진행 표시가 계속" in instructions)
         return {"parts": []}
 
     monkeypatch.setattr(generation, "structured_response", respond)
     for q, models in (("정렬 중이라고 떠요", ["A"]), ("정렬 중이라고 떠요", []),
-                      ("정렬 시트를 어디에 놓나요?", ["A"])):
-        generation.generate(q, models, [other, unrelated, guide], "gpt-6-luna")
-    assert captures == [[3], None, None]
+                      ("수동 정렬 중인데 얼마나 기다리나요?", ["A"]), ("정렬 시트를 어디에 놓나요?", ["A"])):
+        chunks, scope = retrieval.complete_scope(q, models, [other, unrelated, guide], [], seconds_left=0)
+        if scope and scope.get("setup_wait"):
+            assert chunks == [guide, other, unrelated]
+        generation.generate(q, models, chunks, "gpt-6-luna", scope=scope)
+    assert captures == [True, False, False, False]
 
 
 def test_unofficial_generation_model_is_rejected_before_api_call():
