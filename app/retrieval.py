@@ -345,6 +345,30 @@ def _excluded_sources(db, question, product):
     return proofs
 
 
+def _scope_cable_actions(db, payloads, products):
+    """공통 오류 표의 케이블 조치는 같은 문서의 유선 LAN 적용 범위를 따른다."""
+    cable_bullet = re.compile(r"•\s*네트워크\s*케이블이\s*제품에\s*연결되어\s*있는\s*경우[^•\n.]*\.")
+    affected = [c for c in payloads.values() if cable_bullet.search(c.get("quote_text") or "")]
+    if not affected or not products:
+        return
+    docs = sorted({c["document_id"] for c in affected})
+    rows = db.execute("""
+        SELECT payload FROM rag.chunks WHERE index_version=%s
+          AND payload->>'document_id'=ANY(%s) AND payload->>'content_type'='spec_row'
+          AND payload->>'title'='인터페이스 사양 > LAN'
+    """, (config.INDEX_VERSION, docs))
+    for proof, in rows:
+        excluded = set(products).intersection(proof.get("not_applicable_models") or [])
+        if not excluded:
+            continue
+        for c in affected:
+            if c["document_id"] == proof["document_id"]:
+                if excluded.issuperset(products):
+                    c["quote_text"] = cable_bullet.sub("", c["quote_text"]).strip()
+                else:
+                    c["cable_action_excluded"] = sorted(excluded)
+
+
 def _package_source(db, question, product):
     """동봉 상태를 묻는 경우 그 부품을 언급한 모델별 구성품 목록을 찾는다."""
     if not re.search(r"상자|박스|구성품|동봉|포장.*풀|안\s*들어\s*있|들어\s*있|포함", question):
@@ -476,6 +500,8 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         payloads = dict(rows.fetchall())
         if len(payloads) != len(ids):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")
+        if mode == "hybrid" and config.PIPELINE_CONFIG["scope_completion"]:
+            _scope_cable_actions(db, payloads, products)
         preferred = []
         if mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]:
             started = monotonic()

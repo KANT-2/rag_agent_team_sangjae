@@ -133,6 +133,15 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    for excerpt, chunk in zip(excerpts, context):
+        if chunk.get("cable_action_excluded"):
+            excerpt["network_cable_action_excluded_models"] = chunk["cable_action_excluded"]
+    if any(c.get("cable_action_excluded") for c in context):
+        instructions += "\nnetwork_cable_action_excluded_models에 속한 모델에는 제품의 네트워크 케이블 조치를 적용하지 않는다."
+    if (not service and first.get("applicability_basis") in {"qsg_step_title", "qsg_model_box"}
+            and re.search(r"(?:어느|어떤|무슨)\s*(?:모델|기종|제품)|(?:대상|해당|적용)\s*(?:모델|기종)|(?:모델|기종)용", question)):
+        instructions += ("\n어떤 모델을 위한 단계인지 물었다. 해당 단계의 제목에 적힌 모델 그룹과 사용 조건을 먼저 답한다. "
+                         "해당하는 평가 대상 모델은 그 단계의 models 목록에서 확인한다. 질문에 이름이 나온 한 기기로 범위를 좁히지 않는다.")
     if source_chunks[0].get("setup_step") and not service:
         instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
                          "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "

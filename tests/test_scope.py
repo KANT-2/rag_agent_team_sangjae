@@ -248,3 +248,25 @@ def test_pc_fax_direction_is_matched_to_the_feature_cell():
     assert requested_rows("PC 팩스를 받을 수 있나요?") == [("PC 팩스 수신", "^pc팩스수신$")]
     assert retrieval._body_table_matches(record, "^pc팩스수신$")
     assert not retrieval._body_table_matches(record, "^pc팩스송신$")
+def test_cable_action_requires_an_explicit_exclusion_in_the_same_manual():
+    from app.retrieval import _scope_cable_actions
+
+    class DB:
+        def execute(self, query, args):
+            return [({"document_id": "laser", "not_applicable_models": ["wireless-only"]},)]
+
+    actions = ("TS-01: • WLAN 설정을 켭니다. • 네트워크 케이블이 제품에 연결되어 있는 경우 연결 해제합니다.\n"
+               "TS-02: • 라우터 전원을 확인합니다.")
+    def check(products):
+        rows = {d: {"document_id": d, "quote_text": actions} for d in ("laser", "inkjet")}
+        _scope_cable_actions(DB(), rows, products)
+        assert rows["inkjet"]["quote_text"] == actions
+        return rows["laser"]
+
+    single = check(["wireless-only"])
+    assert "케이블" not in single["quote_text"] and "WLAN" in single["quote_text"] and "TS-02" in single["quote_text"]
+    assert check(["wired"])["quote_text"] == actions
+    mixed = check(["wired", "wireless-only"])
+    assert mixed["quote_text"] == actions and mixed["cable_action_excluded"] == ["wireless-only"]
+
+
