@@ -14,6 +14,8 @@
             (eval/grade_qsg_selfcheck.py judge()와 같은 규칙)
 - Evidence  evidence_sets가 있으면 묶음 하나의 쪽을 모두 인용해야 1 (예: 627+628쪽), 없으면 value 쪽 하나와 겹치면 1.
 - Abstention 근거 없음·범위 밖 문항만 분모. abstained=true일 때만 올바른 거부 (Day-2 공지).
+- 제외      정답표에 exclude_reason이 있는 문항은 문항별 표에만 남기고 모든 분모에서 뺀다 (예: H14 3D 프린팅 —
+            사양으로 부분 답이 가능해 거절만 정답으로 보기 애매함).
 - 오류·타임아웃은 모든 지표에서 0점이며 거부로 세지 않는다.
 - P50/P95   완료 응답 기준 nearest-rank (평가기 HTTP 왕복).
 - 토큰      응답 usage 합계. 재시도로 버려진 응답의 과금은 서버 로그에서 따로 확인한다.
@@ -76,7 +78,8 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     row = {"question_id": qid, "type": gold.get("type"), "answerable": answerable,
            "status": "MISSING", "hit5": None, "evidence": None, "answer": None,
            "abstention_ok": None, "refused": False, "cited_roles": [], "model_coverage": None,
-           "cited": [], "latency_ms": None, "tokens": 0, "answer_text": ""}
+           "cited": [], "latency_ms": None, "tokens": 0, "answer_text": "",
+           "excluded": bool(gold.get("exclude_reason"))}
     failed = rec is None or rec.get("response") is None or rec.get("error") is not None
     if rec is not None:
         row["status"] = rec.get("status", "?")
@@ -135,8 +138,9 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
 def summarize(rows: list[dict], price_in: float | None = None, price_out: float | None = None,
               records: list[dict] | None = None) -> dict:
-    ans = [r for r in rows if r["answerable"]]
-    neg = [r for r in rows if not r["answerable"]]
+    # exclude_reason이 있는 문항(공식 채점 판단이 애매한 질문)은 표에는 남기고 점수 분모에서는 뺀다
+    ans = [r for r in rows if r["answerable"] and not r["excluded"]]
+    neg = [r for r in rows if not r["answerable"] and not r["excluded"]]
     graded = [r for r in ans if r["answer"] is not None]
     done = [r["latency_ms"] for r in rows if r["status"] in ("OK", "NO_EVIDENCE") and r["latency_ms"] is not None]
     by_status: dict[str, int] = {}
@@ -152,6 +156,7 @@ def summarize(rows: list[dict], price_in: float | None = None, price_out: float 
         cost = round(tin / 1e6 * price_in + tout / 1e6 * price_out, 4)
     return {
         "n": len(rows), "answerable_n": len(ans), "negative_n": len(neg), "by_status": by_status,
+        "excluded_n": sum(1 for r in rows if r["excluded"]),
         "hit5": sum(r["hit5"] for r in ans), "evidence": sum(r["evidence"] for r in ans),
         "answer": sum(r["answer"] for r in graded), "answer_graded_n": len(graded),
         "answer_ungraded_n": len(ans) - len(graded),
@@ -241,7 +246,7 @@ def render_markdown(title: str, s: dict, rows: list[dict]) -> str:
         if r["cited_roles"]:
             cited += f" [{','.join(r['cited_roles'])}]"
         text = r["answer_text"][:80].replace("|", "/")
-        out.append(f"| {r['question_id']} | {r['type']} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
+        out.append(f"| {r['question_id']} | {r['type']}{' (점수 제외)' if r['excluded'] else ''} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
                    f"| {mark(r['answer'])} | {refuse} | {r['model_coverage'] or ''} | {cited} | {text} |")
     return "\n".join(out) + "\n"
 
