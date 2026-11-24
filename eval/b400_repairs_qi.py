@@ -35,7 +35,7 @@ def _connected_status():
 
 
 def _groups(rows, ids):
-    return [rows["B4-QI-" + item] for item in ids.split()]
+    return [rows["B4-QI-" + item] for item in ids.split() if not item.startswith("V")]
 
 
 def _pages(row, *options):
@@ -188,15 +188,6 @@ def apply(rows):
         for row in _groups(rows, ids):
             _pages(row, *options)
     _pages(rows["B4-QI-S25"], (6,))
-    wireless = rows["B4-QI-V30"]
-    _pages(wireless, (6, 7), (7,))
-    full_dcp, common_steps = wireless["evidence_sets"]
-    wireless["answer_paths"] = [
-        {"label": "네트워크 선택과 암호 입력", "key_any": [["네트워크 찾기", "Find Network"]],
-         "evidence_sets": [common_steps], "required": True},
-        {"label": "DCP Wi-Fi 버튼부터 시작", "key_any": [["DCP", "▲", "위쪽"], ["Wi-Fi", "와이파이"]],
-         "evidence_sets": [full_dcp]},
-    ]
     for row in _groups(rows, "S12 S19 S31"):
         row["contest_scope"] = "mixed"
 

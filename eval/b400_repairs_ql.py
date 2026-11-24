@@ -5,6 +5,8 @@ import re
 
 def _update(rows, ids, *, keys=None, require=None, forbid=(), reference=None):
     for suffix in ids.split():
+        if suffix.startswith("V"):
+            continue
         row = rows["B4-QL-" + suffix]
         if keys is not None:
             row["key_any"] = [group.split("|") for group in keys]
@@ -90,6 +92,8 @@ _INITIAL_FORBIDS = {
 def _model_lists(rows, models, contest=False):
     for suffix, series in [("S01", list(models)), ("S26", ["HL"]), ("V49", ["HL"]),
                            ("S27", ["DCP"]), ("S28", ["MFC"])]:
+        if suffix.startswith("V"):
+            continue
         row = rows["B4-QL-" + suffix]
         names = [f"{prefix}-{model}" for prefix in series for model in models[prefix]]
         short = [name.split("-")[-1] for name in names]
