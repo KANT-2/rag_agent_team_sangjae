@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from ingest.icons import annotate_lines, fix_symbol_chars, icon_marks  # noqa: E402
+from ingest.matrix import requirements_header, requirements_rows  # noqa: E402
 from ingest.qsg import QSG_LABEL, QSG_TARGETS, qsg_chunks  # noqa: E402
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
@@ -33,7 +34,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.10"
+CHUNKER_VERSION = "chunker-v4.12"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -182,6 +183,8 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     subsection = None
     sub_scope: list[str] | None = None
     free: dict | None = None  # 표가 아닌 항목 목록 (v4.8)
+    matrix_header = None
+    matrix_section = None
     for p in pages:
         page = pdf.pages[p - 1]
         fix_symbol_chars(page)
@@ -246,6 +249,19 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
             if free is not None:
                 _flush_free(free, rows, crumbs)
                 free = None
+            columns = requirements_header(obj)
+            if columns:
+                matrix_header, matrix_section = columns, (crumbs[p], subsection)
+                continue
+            if matrix_header and matrix_section == (crumbs[p], subsection):
+                matrix_rows = requirements_rows(obj, matrix_header)
+                if matrix_rows is not None:
+                    for label, value in matrix_rows:
+                        rows.append({"label": label, "sub": "", "subsection": subsection,
+                                     "crumb": crumbs[p], "groups": _groups_with_pages(value, p),
+                                     "pages": {p}, "scope": sub_scope, "raw": value,
+                                     "matrix": True})
+                    continue
             prev_label = None
             prev_mids: list[str] = []
             for raw in obj.extract():
@@ -428,6 +444,10 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 continue  # 병합 셀 때문에 값이 빈 행 (예: 컴퓨터 요구 사항 Windows Server) (v2)
             marks = sorted(set(footnote_marks("\n".join([label_clean, *sub_parts]))
                                + footnote_marks(value, in_label=False)))
+            if row.get("matrix"):
+                markers = re.findall(r"\s([1-9])(?=\s|:|$)", label_clean + "\n" + value)
+                marks = sorted(set(marks) | {int(n) for n in markers if any(
+                    d["num"] == int(n) and d["subsection"] == row["subsection"] for d in footdefs)})
             # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
             # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
             # v4.8: 닫는 괄호 뒤도 ('• 최대 600 x 600 dpi(ADF에서) 1' → 627쪽 각주 1 'ADF 모델만 해당', 상재님 확인)

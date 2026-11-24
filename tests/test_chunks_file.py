@@ -100,7 +100,9 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.8 (Day-2 BROTHER10-PUBLIC-v2): 빠른 설정 가이드 2종을 단계별로. 기존 설명서 청크는 그대로
     qsg = [c for c in chunks if c["document_id"].startswith("QSG-")]
     assert {c["document_id"] for c in qsg} == {"QSG-INKJET-CVT830", "QSG-LASER-CVL2480"}
-    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == 1537  # 1528 + 레이저 628쪽 프로토콜·보안 목록 9 (v4.8)
+    # v4.12 restores seven merged OS rows and removes one header-only row.
+    expected_manual = 1543 if all(c["version"].endswith("chunker-v4.12") for c in chunks) else 1537
+    assert sum(c["document_id"].startswith("MAN-") for c in chunks) == expected_manual
     ink = {c["title"]: c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
     titles = {c["title"]: c for c in qsg if c["document_id"] == "QSG-LASER-CVL2480"}
     # 잉크젯: 단계 표시(BrotherNum a~m = 화면의 1~13)가 제목 뒤에 읽혀도 제목과 짝이 맞는다
