@@ -91,6 +91,11 @@ def main(gold_path, run_path):
         g = gold[r["question_id"]]
         text = (r.get("answer") or "").replace("\n", " ")
         cited = [(e["document_id"], e["pdf_page"]) for e in r.get("evidence") or []]
+        if g.get("exclude_reason"):  # 표에만 남기고 점수에서 뺀다 (metrics.py와 같은 규칙)
+            tot["excluded"] = tot.get("excluded", 0) + 1
+            rows.append(f"{r['question_id']} {g['type']} 점수 제외 ({g['exclude_reason'][:60]}) abst={r.get('abstained')}\n"
+                        f"    Q: {g['question']}\n    A: {text[:200]}")
+            continue
         if g["type"] == "answerable":
             ans, ev, hit, why = judge(g, r)
             tot["n"] += 1; tot["ans"] += ans; tot["ev"] += ev; tot["hit5"] += hit
@@ -108,6 +113,8 @@ def main(gold_path, run_path):
     n = tot["n"]
     print(f"\n정답형 {n}: Answer {tot['ans']}/{n}  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
     print(f"거부형 {tot['rej_n']}: 올바른 거부 {tot['rej_ok']}/{tot['rej_n']}")
+    if tot.get("excluded"):
+        print(f"점수 제외 {tot['excluded']}문항 (exclude_reason)")
     lat = sorted(r["latency_s"] for r in runs if r.get("latency_s") is not None)
     if lat:
         print("latency p50", lat[len(lat)//2], "p95", lat[int(len(lat)*0.95)-1], "max", lat[-1])

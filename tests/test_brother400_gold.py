@@ -61,9 +61,42 @@ def test_wrong_answers_fail():
 
 
 def test_refusal_set():
-    assert len(REFUSE) == 26 and len({r["question_id"] for r in REFUSE}) == 26
+    assert len(REFUSE) == 23 and len({r["question_id"] for r in REFUSE}) == 23
+    ids = {r["question_id"] for r in REFUSE}
+    assert not ids & {"RJ-N05", "RJ-N07", "RJ-N10"}              # 사양으로 부분 답 가능 → 뺌 (make_refusal_gold.EXCLUDED)
     assert {r["type"] for r in REFUSE} == {"no_evidence", "out_of_scope"}
     assert not {r["question"] for r in REFUSE} & {g["question"] for g in B400}
     for r in REFUSE:
         assert judge(r, run("제공된 설명서에서 근거를 찾지 못했습니다.", [], True))[0] is True
         assert judge(r, run("제공된 설명서에서 근거를 찾지 못했습니다.", [], False))[0] is False  # abstained=true만 거절
+
+
+def test_exclude_reason_drops_question_from_scores():
+    """H14(3D 프린팅)는 표에만 남기고 거절 분모에서 뺀다. 두 채점기가 같은 규칙."""
+    import importlib.util
+    holdout = [json.loads(l) for l in (ROOT / "eval" / "holdout_gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    h14 = next(g for g in holdout if g["question_id"] == "H14")
+    assert h14["type"] == "no_evidence" and h14.get("exclude_reason")
+    spec = importlib.util.spec_from_file_location("metrics", ROOT / "eval" / "metrics.py")
+    metrics = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(metrics)
+    negatives = [g for g in holdout if g["type"] != "answerable"]
+    recs = [{"question_id": g["question_id"], "status": "OK", "error": None, "latency_ms": {"total": 1.0},
+             "response": {"answer": "x", "abstained": False, "evidence": [], "retrieved_chunk_ids": []}} for g in negatives]
+    s, rows = metrics.evaluate(negatives, recs)
+    assert s["negative_n"] == len(negatives) - 1 and s["excluded_n"] == 1
+    assert any(r["question_id"] == "H14" and r["excluded"] for r in rows)
+
+
+def test_exclude_reason_in_qsg_grader(tmp_path, capsys):
+    import grade_qsg_selfcheck
+    gold = [{"question_id": "X1", "question": "q1", "type": "no_evidence", "gold": [], "key_any": []},
+            {"question_id": "X2", "question": "q2", "type": "no_evidence", "gold": [], "key_any": [],
+             "exclude_reason": "애매함"}]
+    runs = [{"question_id": q, "question": f"q{i}", "answer": "a", "abstained": True, "evidence": [], "candidates": []}
+            for i, q in ((1, "X1"), (2, "X2"))]
+    (tmp_path / "g.jsonl").write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in gold), encoding="utf-8")
+    (tmp_path / "r.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in runs), encoding="utf-8")
+    grade_qsg_selfcheck.main(str(tmp_path / "g.jsonl"), str(tmp_path / "r.jsonl"))
+    out = capsys.readouterr().out
+    assert "올바른 거부 1/1" in out and "점수 제외 1문항" in out
