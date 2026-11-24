@@ -56,9 +56,31 @@ def judge(g, r):
     return ans, ev, hit, "; ".join(why)
 
 
+def check_ids(gold_ids, run_ids):
+    """정답표·응답의 question_id 중복과 누락·추가를 찾는다. 문제가 없으면 빈 목록.
+    행 개수만 보면 한 문항이 빠지고 다른 문항이 두 번 들어온 경우를 놓치므로 집합과 중복을 함께 본다."""
+    errors = []
+    for name, ids in (("정답표", gold_ids), ("응답", run_ids)):
+        dup = sorted({q for q in ids if ids.count(q) > 1})
+        if dup:
+            errors.append(f"{name} 중복 ID: {dup}")
+    missing = sorted(set(gold_ids) - set(run_ids))
+    extra = sorted(set(run_ids) - set(gold_ids))
+    if missing:
+        errors.append(f"응답에 없는 ID: {missing}")
+    if extra:
+        errors.append(f"정답표에 없는 ID: {extra}")
+    return errors
+
+
 def main(gold_path, run_path):
-    gold = {json.loads(l)["question_id"]: json.loads(l) for l in open(gold_path, encoding="utf-8")}
-    runs = [json.loads(l) for l in open(run_path, encoding="utf-8")]
+    gold_rows = [json.loads(l) for l in open(gold_path, encoding="utf-8") if l.strip()]
+    runs = [json.loads(l) for l in open(run_path, encoding="utf-8") if l.strip()]
+    errors = check_ids([g["question_id"] for g in gold_rows], [r["question_id"] for r in runs])
+    if errors:
+        print("채점 중단 (문항 ID 불일치)\n" + "\n".join(errors))
+        sys.exit(2)
+    gold = {g["question_id"]: g for g in gold_rows}
     tot = {"ans": 0, "ev": 0, "hit5": 0, "n": 0, "rej_ok": 0, "rej_n": 0}
     rows = []
     for r in runs:

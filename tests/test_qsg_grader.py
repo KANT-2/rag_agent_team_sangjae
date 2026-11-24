@@ -108,3 +108,27 @@ def test_footnote_needs_model_row_and_text_in_the_same_document():
         ([(ML, 627), (ML, 628)], True), ([(QL, 1)], True),
     ]:
         assert judge(GOLD["QS43"], run("카테고리 5 이상", pages))[1] is expected
+
+
+@pytest.mark.parametrize("qid,wrong,right,pages", [
+    ("QG13", "LCD를 확인하세요.", "화면 안내에 따라 날짜와 시간을 설정하세요.", [(QI, 4)]),
+    ("QG21", "Wi-Fi 네트워크 찾기를 선택하세요.",
+     "Wi-Fi 버튼을 누르고 [Wi-Fi 네트워크 찾기]에서 예를 고른 뒤 SSID를 선택하고 네트워크 키를 입력하세요.", [(QI, 7)]),
+    ("QG37", "Wi-Fi 네트워크 찾기를 누르세요.",
+     "Wi-Fi 아이콘 > [Wi-Fi 네트워크 찾기]를 누르고 공유기 SSID를 고른 다음 네트워크 키(암호)를 입력하세요.", [(QL, 2)]),
+])
+def test_procedure_needs_actions(qid, wrong, right, pages):
+    assert judge(GOLD[qid], run(wrong, pages))[0] is False
+    ans, ev, _, why = judge(GOLD[qid], run(right, pages))
+    assert ans and ev, why
+
+
+def test_check_ids_catches_missing_extra_and_duplicates():
+    from grade_qsg_selfcheck import check_ids
+    gold = ["Q1", "Q2", "Q3"]
+    assert check_ids(gold, ["Q3", "Q1", "Q2"]) == []
+    # 개수는 같아도 Q3이 빠지고 Q1이 두 번
+    errs = check_ids(gold, ["Q1", "Q2", "Q1"])
+    assert any("중복" in e and "Q1" in e for e in errs) and any("응답에 없는" in e and "Q3" in e for e in errs)
+    assert any("정답표에 없는" in e for e in check_ids(gold, gold + ["Q9"]))
+    assert any("정답표 중복" in e for e in check_ids(gold + ["Q2"], gold))
