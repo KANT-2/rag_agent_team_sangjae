@@ -53,5 +53,6 @@ PIPELINE_CONFIG = {
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,
     "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
+    "selective_supplement": os.getenv("SELECTIVE_SUPPLEMENT", "0") == "1",
     "price_as_of": None,
 }
