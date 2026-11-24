@@ -185,3 +185,18 @@ def test_v48_capability_rows_mark_other_targets(chunks):
     fax = [c for c in chunks if c["document_id"] == "MAN-LASER-CVL2508" and c["title"].startswith("팩스 사양")]
     assert fax and all({"HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW"} <= set(c["not_applicable_models"]) for c in fax)
 
+
+
+def test_direction_buttons_restored(chunks):
+    """v4.9: 방향 버튼 복원. 설명서 기호 글꼴 a~d → ▲▼▶◀, 가이드 그림 삼각형 → 조사 앞 ◀▶▲▼ (원본 렌더링 대조)."""
+    by_id = {c["chunk_id"]: c["text"] for c in chunks}
+    qr = by_id["QSG-INKJET-CVT830#p003#03"]          # MFC-T930DW 상자: QR 화면 ◀, [제품에서 설정] ▶
+    assert "QR 코드 화면이 나타나면 ◀을 누릅니다" in qr and "화면이 나타나면 ▶을 누릅니" in qr
+    assert "3. ▶를 눌러 예를 선택합니다" in by_id["QSG-INKJET-CVT830#p007#02"]
+    man = next(c["text"] for c in chunks if c["document_id"] == "MAN-INKJET-CVT830" and c["pdf_page"] == 244
+               and "WLAN을활성화" in c["text"])
+    assert "나타나면 ▶를 누릅니다" in man and "취소하려면 ◀를 누릅니다" in man
+    import re
+    left = [c["chunk_id"] for c in chunks
+            if re.search(r"(?<![A-Za-z0-9])[abcd](?:\s*또는\s*[abcd])?(?:를|을)\s*(?:눌|누르)", c["text"])]
+    assert left == []
