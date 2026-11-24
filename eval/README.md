@@ -50,3 +50,18 @@ python eval/check_gold.py eval/practice_gold.jsonl eval/holdout_gold.jsonl eval/
 
 자동 점검은 후보만 보여 줘요. 추가·수정은 원문을 직접 보고 정하고, 모델 답을 본 뒤 정답표를 넓힌 경우는 PR에 적어 두세요(그 세트 점수는 낙관적이 돼요).
 원본 PDF 글자는 처음 실행 때 `data/derived/pages.json`(Git 밖)에 저장해요.
+
+## Brother 4종 400문항 · 거절 문항 세트 (11/24)
+
+| 파일 | 내용 |
+|---|---|
+| `brother400_gold.jsonl` | 직접 만든 질문 400개(PDF 4종 × 대충의 질문 50 + 구체적인 질문 50)의 정답표. 전부 정답형(PDF 독해 세트). `contest_scope`: in 379 · mixed 20(대상+범위 밖 모델, 대상 부분만 답) · out 1(ML-S22, 대회 기준 거절) |
+| `fix_brother400_gold.py` | 원문 대조로 확인된 보정(MI-V27 458쪽, MI-V07 398쪽, QL-V10·S04 '카테고리 5(이상)', MI-V46 '기울이거나 뒤집지')과 `contest_scope` 표시. 다시 돌려도 같은 결과 |
+| `brother_refusal_gold.jsonl` · `make_refusal_gold.py` | 거절 26문항: 근거 없음 11(가격·출시일·보증 기간 등, 표현이 PDF 1,108쪽에 없음을 자동 확인) + 범위 밖 15(형제 모델 13, 문서에 없는 모델·다른 회사 2) |
+
+```
+python eval/grade_qsg_selfcheck.py eval/brother400_gold.jsonl <응답.jsonl>
+python eval/grade_qsg_selfcheck.py eval/brother_refusal_gold.jsonl <응답.jsonl>   # abstained=true만 거절로 인정
+```
+
+채점은 key 묶음 기반이라 키워드만 나열한 답도 통과할 수 있어요(순서·부정은 `require`·`forbid`가 있는 문항만 거름). 점수가 높게 나오면 답 원문을 함께 보세요.
