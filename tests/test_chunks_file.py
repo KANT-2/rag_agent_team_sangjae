@@ -170,3 +170,18 @@ def test_v48_free_text_protocol_list(chunks):
     assert p628["Ethernet 이더넷"]["not_applicable_models"] == ["HL-L2464DW"]
     assert "HL-L2464DW" in p628["무선 네트워크 보안"]["applicable_models"]
 
+
+def test_v48_capability_rows_mark_other_targets(chunks):
+    # 기능 자체가 일부 모델 전용인 사양 행: 나머지 대상 모델은 '해당 없음' (Day-2 함정 대비)
+    def row(doc, title_part):
+        return [c for c in chunks if c["document_id"] == doc and c.get("content_type") == "spec_row"
+                and title_part in c["title"]]
+    adf_ink = row("MAN-INKJET-CVT830", "일반 사양 > 자동 문서 공급장치")[0]
+    assert adf_ink["not_applicable_models"] == ["DCP-T530DW"]
+    adf_las = row("MAN-LASER-CVL2508", "일반 사양 > 자동 문서 공급장치")[0]
+    assert adf_las["not_applicable_models"] == ["HL-L2464DW", "DCP-L2605DW"]
+    usb = row("MAN-INKJET-CVT830", "USB 플래시 드라이브 사양")
+    assert usb and all(c["not_applicable_models"] == ["DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW"] for c in usb)
+    fax = [c for c in chunks if c["document_id"] == "MAN-LASER-CVL2508" and c["title"].startswith("팩스 사양")]
+    assert fax and all({"HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW"} <= set(c["not_applicable_models"]) for c in fax)
+
