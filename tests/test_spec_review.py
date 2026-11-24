@@ -3,6 +3,34 @@ import pytest
 from app import generation, spec_review
 
 
+@pytest.mark.parametrize("answer,table,expected", [
+    ("DCP-L2605DW는 A4 자동 양면 인쇄를 지원합니다.", True, False),
+    ("ＭＦＣ‑Ｌ２８０５ＤＷ, 2605DW, t530은 A5/B5를 지원합니다.", True, False),
+    ("A4 이상 크기를 지원합니다.", False, False),
+    ("2605는 A4를 지원합니다.", True, False),
+    ("최대 2605매입니다.", True, True),
+    ("A4(210 × 297 mm)를 지원합니다.", True, True),
+    ("DCP-L2605DW는 60~105 g/m²입니다.", False, True),
+    ("A4 일반 용지 80gsm에서 최대 250매입니다.", True, True),
+    ("MFC-L2805DW의 최대 적재량은 50장입니다.", False, True),
+    ("표의 최대값은 250입니다.", True, True),
+])
+def test_identifiers_alone_do_not_trigger_quantity_review(monkeypatch, answer, table, expected):
+    parts = [{"model": "DCP-L2605DW", "refs": [1], "answer": answer}]
+    chunk = {"applicable_models": ["DCP-L2605DW"], "content_type": "spec_row" if table else "text", "text": answer}
+    calls = []
+
+    def review(model, instructions, inputs, *args, **kwargs):
+        calls.append(inputs["drafts"][0]["answer"])
+        return {"reviews": [{"index": 0, "decision": "keep", "spans": [{"ref": 1, "line": 1}]}]}
+
+    monkeypatch.setattr(spec_review, "structured_response", review)
+    result = spec_review.review_specs(parts, [dict(chunk, pdf_page=1)], "규격은?", "gpt-6-luna",
+                                      calls=[], timeout=5)
+    assert calls == ([answer] if expected else [])
+    assert result == parts
+
+
 @pytest.mark.parametrize("ref, verify, expected_pages", [
     (1, False, [32]), (2, False, [32, 34]), (2, True, [32, 34]),
 ])
