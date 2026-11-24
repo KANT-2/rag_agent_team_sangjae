@@ -405,6 +405,14 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
         if not {m for m in MODEL_RE.findall(raw_text) if m in targets} <= covered:
             explicit = False  # 원문에 적힌 대상 모델을 다 읽지 못함 = 파싱이 불완전
         not_listed = [m for m in base if m not in covered] if explicit else []
+        # v4.8: 기능 자체가 일부 모델 전용으로 좁혀진 행은 나머지 대상 모델을 '해당 없음'으로 (Day-2 함정 대비).
+        # 근거는 설명서 원문뿐: ADF 절 '관련 모델' 목록(adf_models), 하위 표의 '이 기능은 …에서 사용할 수 있습니다'
+        # 문장(row['scope'], USB 플래시), 팩스 사양 = MFC 전용(팩스 절 '관련 모델'이 전부 MFC, 구조 조사 3절).
+        narrowed_by = ((is_adf and adf_models) or row.get("scope")
+                       or (row["subsection"] or "").startswith("팩스"))
+        if narrowed_by and covered:
+            not_listed += [m for m in targets if m not in base and m not in not_listed]
+            not_listed = [m for m in targets if m in not_listed]
         for g in row["groups"]:
             models = list(base)
             if g["models"]:
