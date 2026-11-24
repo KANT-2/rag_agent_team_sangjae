@@ -77,10 +77,14 @@ def main(gold_path, run_path):
     gold_rows = [json.loads(l) for l in open(gold_path, encoding="utf-8") if l.strip()]
     runs = [json.loads(l) for l in open(run_path, encoding="utf-8") if l.strip()]
     errors = check_ids([g["question_id"] for g in gold_rows], [r["question_id"] for r in runs])
-    if errors:
-        print("채점 중단 (문항 ID 불일치)\n" + "\n".join(errors))
-        sys.exit(2)
     gold = {g["question_id"]: g for g in gold_rows}
+    for r in runs:
+        qid = r["question_id"]
+        if "question" in r and qid in gold and r["question"] != gold[qid]["question"]:
+            errors.append(f"{qid}: 응답 질문 원문이 정답표와 다릅니다")
+    if errors:
+        print("채점 중단 (문항 ID 또는 질문 원문 불일치)\n" + "\n".join(errors))
+        sys.exit(2)
     tot = {"ans": 0, "ev": 0, "hit5": 0, "n": 0, "rej_ok": 0, "rej_n": 0}
     rows = []
     for r in runs:

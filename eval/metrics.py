@@ -122,6 +122,7 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
         text = resp.get("answer") or ""
         flat = _norm(text)
         row["answer"] = int(all(any(_norm(k) in flat for k in grp) for grp in gold["key_any"])
+                            and (not gold.get("require") or bool(re.search(gold["require"], text, re.I | re.S)))
                             and not any(re.search(p, text) for p in gold.get("forbid", [])))
     elif qid in manual:
         row["answer"] = manual[qid]
