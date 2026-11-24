@@ -93,6 +93,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if source_chunks[0].get("setup_step") and not service:
+        instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
+                         "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "
+                         "설치 중 표시되는 안내와 사용 중 유지보수는 구분한다. 시트 배치는 방향과 기준 표시를 함께 설명한다.")
     if source_chunks[0].get("package_contents"):
         instructions += ("\n포장 안내에는 실제 제공품과 사용자가 별도로 준비할 품목이 함께 나온다. "
                          "구입해야 한다는 문장이 있으면 그 대상과 하위 항목에도 구매 조건을 적용한다. "

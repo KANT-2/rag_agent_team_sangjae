@@ -4,6 +4,17 @@ from app import retrieval
 from app.scope import requested_rows
 
 
+def test_setup_step_search_requires_matching_context():
+    for question in ("처음 설치하는데 무선 연결에 실패했어요", "USB 연결이 안 됩니다",
+                     "펌웨어 알림 화면을 봤습니다", "정렬 시트를 스캐너 유리에 놓는 방향",
+                     "처음 잉크를 채운 뒤 인쇄물 색상이 흐릿해"):
+        assert retrieval._setup_step_terms(question)
+    for question in ("복사할 종이는 스캐너에 어떻게 놓지?", "USB 케이블 길이가 얼마죠?",
+                     "WPS로 처음 설치하다 무선 연결 실패", "펌웨어 업데이트 오류 메시지",
+                     "처음 잉크 뚜껑을 여는 방법"):
+        assert not retrieval._setup_step_terms(question)
+
+
 def row(cid, title, product="TEST"):
     return {"chunk_id": cid, "applicable_models": [product], "content_type": "spec_row", "title": title}
 

@@ -65,6 +65,26 @@ def _asks_device_setup(question):
             and not re.search(r"와이파이|wi[‐‑-]?fi|무선|공유기|ssid|wps|날짜|언어|암호|비밀번호|초기화", q))
 
 
+def _setup_step_terms(question):
+    """사용자가 설명한 작업과 상황을 함께 나타내는 가이드 검색어."""
+    q = re.sub(r"\s+", "", question.lower())
+    failed = re.search(r"연결.{0,4}(?:안[되돼됨됩]|실패|되지않|못하)|접속.{0,3}실패", q)
+    if failed and not re.search(r"wps|direct|다이렉트|드라이버|암호|비밀번호|ssid|오류코드|설치프로그램", q):
+        if "usb" in q:
+            return ("USB 연결", "케이블", "재시작")
+        if re.search(r"무선|와이파이|wi-?fi", q) and re.search(r"처음|설치|초기설정", q):
+            return ("무선 네트워크", "라우터", "재시작")
+    if ("펌웨어" in q and re.search(r"화면|메시지|알림|안내", q)
+            and not re.search(r"오류|에러|실패|멈|끄|해제|버전확인", q)):
+        return ("펌웨어 업데이트 알림", "정보 화면")
+    if re.search(r"조정|정렬|맞추는|맞춤", q) and re.search(r"시트|종이|용지", q) and re.search(r"스캐너|유리", q):
+        return ("조정 시트", "스캐너 유리")
+    if ("잉크" in q and re.search(r"처음|초기|첫인쇄|첫출력", q)
+            and re.search(r"(?:색|컬러|출력물|인쇄물).{0,8}(?:이상|흐리|흐릿|빠져|안나)", q)):
+        return ("초기 잉크", "인쇄 품질", "시트")
+    return ()
+
+
 def _setup_guide_sources(question, product, chunks):
     q = re.sub(r"\s+", "", question.lower())
     usb = "usb" in q
@@ -440,9 +460,14 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             # 가이드는 선택 동작만 설명할 수 있어, 같은 모델의 문자 확정·전환 조작도 찾는다.
             manual_hits = index.search("제품에서 텍스트를 입력하는 방법 문자 기호 선택", products=products, k=5)
         setup_hits = []
-        if (mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]
-                and _asks_device_setup(original_question or question)):
-            setup_hits = index.search("제어판에서 설정 설정 방법 선택 LCD", products=products, k=20)
+        terms = ()
+        if mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]:
+            source_question = original_question or question
+            terms = _setup_step_terms(source_question)
+            if terms:
+                setup_hits = index.search(" ".join(terms), products=products, k=20)
+            elif _asks_device_setup(source_question):
+                setup_hits = index.search("제어판에서 설정 설정 방법 선택 LCD", products=products, k=20)
         ids = {h["chunk_id"] for h in candidates + character_hits + manual_hits + setup_hits}
         rows = db.execute("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
@@ -464,7 +489,18 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 if package:
                     preferred = [dict(package, package_contents=True)]
                     record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
-        if setup_hits and not preferred:
+        if terms and not preferred:
+            started = monotonic()
+            for hit in setup_hits + candidates:
+                row = payloads[hit["chunk_id"]]
+                if row.get("document_type") != "quick_setup_guide" or products[0] not in row["applicable_models"]:
+                    continue
+                body = re.sub(r"\s+", "", (row.get("quote_text") or row["text"]).lower())
+                if all(term.lower().replace(" ", "") in body for term in terms):
+                    preferred = [dict(row, setup_step=True)]
+                    record("setup_step", [{"chunk_id": row["chunk_id"], "rank": 1}], started)
+                    break
+        elif setup_hits and not preferred:
             _, preferred = _setup_guide_sources(original_question or question, products[0],
                                                 [payloads[h["chunk_id"]] for h in setup_hits])
         if (manual_hits or character_hits) and not preferred:
