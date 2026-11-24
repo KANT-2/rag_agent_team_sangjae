@@ -41,3 +41,23 @@ def test_wps_only_with_condition():
     assert judge(GOLD["QV16"], run("[Find Network (네트워크 찾기)]를 고르거나 [WPS/PushButton]을 누르세요.", [(QI, 7)]))[0] is False
     assert judge(GOLD["QV16"], run("[WPS/PushButton]을 고르세요.", [(QI, 7)]))[0] is False
     assert judge(GOLD["QV16"], run("[Find Network (네트워크 찾기)]를 고르세요.", [(QI, 7)]))[0] is True
+
+
+@pytest.mark.parametrize("cond", ["있으면", "있다면", "있을 때는", "있는 경우", "지원하면", "지원한다면", "지원하는 경우"])
+def test_wps_condition_wordings(cond):
+    """11/24 상재님: 실제 답 '공유기에 WPS 버튼이 있다면'이 '있으면'과 다르게 탈락하던 것. 조건 표현은 모두 같은 조건으로 인정."""
+    QI = "QSG-INKJET-CVT830"
+    ans = f"먼저 [Find Network (네트워크 찾기)]를 고르세요. 공유기에 WPS 버튼이 {cond} [WPS/PushButton]도 쓸 수 있어요."
+    r = {"answer": ans, "abstained": False, "error": None, "candidates": [],
+         "evidence": [{"document_id": QI, "pdf_page": 7}]}
+    assert judge(GOLD["QV16"], r)[0] is True
+
+
+@pytest.mark.parametrize("ans", ["[Find Network (네트워크 찾기)]를 고르거나 WPS로 연결하세요.",
+                                 "WPS 버튼을 누르세요. [Find Network (네트워크 찾기)]도 있습니다.",
+                                 "[WPS/PushButton]을 고르세요."])
+def test_wps_without_condition_still_fails(ans):
+    QI = "QSG-INKJET-CVT830"
+    r = {"answer": ans, "abstained": False, "error": None, "candidates": [],
+         "evidence": [{"document_id": QI, "pdf_page": 7}]}
+    assert judge(GOLD["QV16"], r)[0] is False
