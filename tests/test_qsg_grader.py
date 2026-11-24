@@ -83,3 +83,26 @@ def test_evidence_rules():
     # 소프트웨어: 펌웨어 쪽만 인용하면 근거 아님
     assert judge(GOLD["QS44"], run("support.brother.com", [(ML, 502)]))[1] is False
     assert judge(GOLD["QS44"], run("support.brother.com", [(ML, 277)]))[1] is True
+
+
+@pytest.mark.parametrize("qid,wrong,right", [
+    ("QV06", "오른쪽 버튼, 제품에서 설정, 왼쪽 버튼 순서입니다.",
+     "QR 화면에서 ◀, 제품에서 설정 화면에서 ▶를 누르세요."),
+    ("QG24", "setup.brother.com에서 받으면 macOS에서도 됩니다.",
+     "setup.brother.com에서 받으세요. 맥에서는 이 간편 설정을 쓸 수 없습니다."),
+    ("QG50", "유선은 지원하고 무선은 지원하지 않습니다.", "이 모델은 유선 LAN을 지원하지 않습니다."),
+    ("QV10", "항상 약 절반을 고르세요.", "각 색상별로 인쇄된 결과와 가장 비슷한 패턴을 선택하세요."),
+    ("QS31", "250장이라고 합니다.", "표준 용지함은 80 g/m² 일반 용지를 최대 250매 넣습니다."),
+    ("QV40", "잉크 청소만 기다리세요.", "초기 청소가 끝나면 인쇄 품질 점검 시트에서 각 색을 확인하세요."),
+])
+def test_pdf_conditions(qid, wrong, right):
+    assert not judge(GOLD[qid], run(wrong))[0]
+    assert judge(GOLD[qid], run(right))[0]
+
+
+def test_footnote_needs_model_row_and_text_in_the_same_document():
+    for pages, expected in [
+        ([(ML, 628)], False), ([(QL, 627), (ML, 628)], False),
+        ([(ML, 627), (ML, 628)], True), ([(QL, 1)], True),
+    ]:
+        assert judge(GOLD["QS43"], run("카테고리 5 이상", pages))[1] is expected

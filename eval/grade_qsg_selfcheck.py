@@ -12,7 +12,12 @@
 - Hit@5: 검색 후보 상위 5개 쪽이 gold 쪽과 겹치는지 (생성과 무관한 검색 지표).
 """
 import json, sys, re
+import unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
+
+
+def norm(value):
+    return "".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
 def judge(g, r):
@@ -24,12 +29,20 @@ def judge(g, r):
         return ok, "" if ok else "abstained≠true"
     keys = {(x["document_id"], x["pdf_page"]) for x in g["gold"]}
     why = []
-    if r.get("abstained"):
+    if r.get("abstained") is not False or r.get("error") or not text.strip():
         why.append("abstained")
-    miss = [grp for grp in g["key_any"] if not any(k in text for k in grp)]
+    flat = norm(text)
+    def missing(groups):
+        return [grp for grp in groups if not any(norm(k) in flat for k in grp)]
+
+    miss = missing(g["key_any"])
+    if g.get("answer_options") and not any(not missing(option) for option in g["answer_options"]):
+        why.append("대안 답의 조건 미충족")
+    if g.get("require") and not re.search(g["require"], text, re.IGNORECASE | re.DOTALL):
+        why.append("필수 동작 순서 또는 조건 미충족")
     if miss:
         why.append(f"key 없음 {miss[0][:3]}")
-    bad = [p for p in g.get("forbid", []) if re.search(p, text)]
+    bad = [p for p in g.get("forbid", []) if re.search(p, text, re.IGNORECASE)]
     if bad:
         why.append(f"forbid {bad[0]}")
     ans = not why
