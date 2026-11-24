@@ -11,6 +11,23 @@ def test_unofficial_generation_model_is_rejected_before_api_call():
         generation.generate("메모리는?", [], [], "other-model")
 
 
+def test_excluded_interface_cites_only_scope_without_other_models_cable_or_footnote(monkeypatch):
+    proof = {"chunk_id": "lan", "document_id": "manual", "pdf_page": 12,
+             "applicable_models": ["wired"], "not_applicable_models": ["wireless"],
+             "text": "100Base-TX\n각주 1: 케이블 규격", "footnote_pages": [13],
+             "exclusion_claim": "wireless는 유선 LAN 인터페이스를 지원하지 않습니다."}
+
+    def respond(model, instructions, inputs, *args, **kwargs):
+        assert [e["text"] for e in inputs["excerpts"]] == [proof["exclusion_claim"]]
+        return {"parts": [{"model": "wireless", "answer": proof["exclusion_claim"], "refs": [1]}]}
+
+    monkeypatch.setattr(generation, "structured_response", respond)
+    result = generation.generate("유선 연결이 가능한가요?", ["wireless"], [proof], "gpt-6-luna")
+    assert not result["response"]["abstained"]
+    assert [e["pdf_page"] for e in result["response"]["evidence"]] == [12]
+    assert proof["applicable_models"] == ["wired"]
+
+
 @pytest.mark.parametrize("second_ref", [1, 99])
 def test_partial_comparison_rejects_wrong_model_or_unknown_reference(monkeypatch, second_ref):
     models = ["HL-L2464DW", "DCP-L2640DW"]

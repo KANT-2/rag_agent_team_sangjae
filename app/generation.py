@@ -59,11 +59,20 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     source_chunks = chunks[:scope["context_limit"] if scope else 5]
     if not source_chunks:
         return result
-    context = _split_footnotes(source_chunks)
+    # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
+    context = _split_footnotes([
+        dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
+        if c.get("exclusion_claim") and len(products) == 1 and products[0] in c["not_applicable_models"]
+        else c for c in source_chunks])
     excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if any(c.get("exclusion_claim") for c in context):
+        instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
+                         "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
+                         "제외 사실이 질문의 배경에만 해당하고 실제로 묻는 사실의 근거가 없으면 "
+                         "parts는 빈 배열이다. 묻지 않은 다음 절차를 덧붙이지 않는다.")
     if len(context) > len(source_chunks):
         for excerpt, chunk in zip(excerpts[len(source_chunks):], context[len(source_chunks):]):
             excerpt["footnote_for"] = chunk["footnote_for"]
@@ -110,7 +119,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         proof = by_id.get(row["id"])
         if product not in products or not proof or product not in (proof.get("not_applicable_models") or []):
             continue
-        answer = f"{product}: 설명서의 {field} 적용 모델 목록에 포함되지 않습니다."
+        answer = proof.get("exclusion_claim") or f"{product}: 설명서의 {field} 적용 모델 목록에 포함되지 않습니다."
         cited.append(proof)
         negative_refs.add((product, proof["chunk_id"]))
         alternative = row.get("alternative")
@@ -147,6 +156,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             if "footnote_for" in source:
                 used_footnotes.add((source["chunk_id"], source["pdf_page"]))
                 cited.append(source_chunks[source["footnote_for"] - 1])
+            elif source.get("exclusion_claim") and product in (source.get("not_applicable_models") or []):
+                negative_refs.add((product, source["chunk_id"]))
+                cited.append(by_id[source["chunk_id"]])
             else:
                 cited.append(source)
         supported.add(product)
