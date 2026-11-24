@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from metrics import _norm as norm  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
+from metrics import _norm as norm, answer_paths_verdict  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
 
 
 def judge(g, r):
@@ -48,9 +48,14 @@ def judge(g, r):
     bad = [p for p in g.get("forbid", []) if re.search(p, text, re.IGNORECASE)]
     if bad:
         why.append(f"forbid {bad[0]}")
+    paths = answer_paths_verdict(g, text, cited)
+    if paths is not None and not paths[0]:
+        why.append(paths[2])
     ans = not why
     sets = g.get("evidence_sets")
-    if sets:
+    if paths is not None:  # 답 경로별 근거 짝 (metrics.answer_paths_verdict와 같은 규칙)
+        ev = paths[1]
+    elif sets:
         ev = any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in sets)
     else:
         ev = bool(cited & keys)
