@@ -3,7 +3,7 @@
 사용: python eval/grade_qsg_selfcheck.py <정답표.jsonl> <응답.jsonl>
 
 판정 (11/24 보완)
-- 정답형 Answer: abstained가 false이고, key_any의 모든 묶음에서 표현 하나 이상이 답에 있고,
+- 정답형 Answer: abstained가 true가 아니고(필드가 빠지면 false로 봄, Day-2 공지), key_any의 모든 묶음에서 표현 하나 이상이 답에 있고,
   forbid 정규식(반대 사실·부정 뒤집기)이 하나도 없어야 통과.
 - 정답형 Evidence: evidence_sets가 있으면 그 묶음 중 하나의 쪽을 모두 인용해야 통과
   (각주 본문이 다음 쪽에 있는 경우 등), 없으면 gold 쪽 중 하나라도 인용하면 통과.
@@ -17,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from metrics import _norm as norm  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
+from metrics import _norm as norm, answer_paths_verdict  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
 
 
 def judge(g, r):
@@ -29,8 +29,11 @@ def judge(g, r):
         return ok, "" if ok else "abstained≠true"
     keys = {(x["document_id"], x["pdf_page"]) for x in g["gold"]}
     why = []
-    if r.get("abstained") is not False or r.get("error") or not text.strip():
+    # Day-2 공지: abstained가 빠지면 false(일반 답변)로 처리한다. true일 때만 거절로 보고 정답형에서 오답.
+    if r.get("abstained") is True:
         why.append("abstained")
+    elif r.get("error") or not text.strip():
+        why.append("오류 또는 빈 답")
     flat = norm(text)
     def missing(groups):
         return [grp for grp in groups if not any(norm(k) in flat for k in grp)]
@@ -45,9 +48,14 @@ def judge(g, r):
     bad = [p for p in g.get("forbid", []) if re.search(p, text, re.IGNORECASE)]
     if bad:
         why.append(f"forbid {bad[0]}")
+    paths = answer_paths_verdict(g, text, cited)
+    if paths is not None and not paths[0]:
+        why.append(paths[2])
     ans = not why
     sets = g.get("evidence_sets")
-    if sets:
+    if paths is not None:  # 답 경로별 근거 짝 (metrics.answer_paths_verdict와 같은 규칙)
+        ev = paths[1]
+    elif sets:
         ev = any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in sets)
     else:
         ev = bool(cited & keys)
@@ -91,6 +99,11 @@ def main(gold_path, run_path):
         g = gold[r["question_id"]]
         text = (r.get("answer") or "").replace("\n", " ")
         cited = [(e["document_id"], e["pdf_page"]) for e in r.get("evidence") or []]
+        if g.get("exclude_reason"):  # 표에만 남기고 점수에서 뺀다 (metrics.py와 같은 규칙)
+            tot["excluded"] = tot.get("excluded", 0) + 1
+            rows.append(f"{r['question_id']} {g['type']} 점수 제외 ({g['exclude_reason'][:60]}) abst={r.get('abstained')}\n"
+                        f"    Q: {g['question']}\n    A: {text[:200]}")
+            continue
         if g["type"] == "answerable":
             ans, ev, hit, why = judge(g, r)
             tot["n"] += 1; tot["ans"] += ans; tot["ev"] += ev; tot["hit5"] += hit
@@ -108,6 +121,8 @@ def main(gold_path, run_path):
     n = tot["n"]
     print(f"\n정답형 {n}: Answer {tot['ans']}/{n}  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
     print(f"거부형 {tot['rej_n']}: 올바른 거부 {tot['rej_ok']}/{tot['rej_n']}")
+    if tot.get("excluded"):
+        print(f"점수 제외 {tot['excluded']}문항 (exclude_reason)")
     lat = sorted(r["latency_s"] for r in runs if r.get("latency_s") is not None)
     if lat:
         print("latency p50", lat[len(lat)//2], "p95", lat[int(len(lat)*0.95)-1], "max", lat[-1])

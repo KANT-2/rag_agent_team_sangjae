@@ -179,9 +179,54 @@ def test_qg13_manual_menu_path_accepted_but_not_p419_alone():
     MI = "MAN-INKJET-CVT830"
     menu = ("[설정]을 누르고 [초기 설정] > [날짜 및 시간] > [날짜]를 선택해 다이얼 패드로 날짜를 입력한 뒤, "
             "[시간]에서 시간 네 자리를 입력하고 중지/나가기를 누릅니다.")
-    assert judge(GOLD["QG13"], run(menu, [(MI, 418)]))[:2] == (True, True)
+    # 시간 네 자리 입력까지 말하면 419쪽도 필요 (answer_paths, 11/24 오후 합의)
+    assert judge(GOLD["QG13"], run(menu, [(MI, 418)]))[:2] == (True, False)
     assert judge(GOLD["QG13"], run(menu, [(MI, 419), (MI, 418)]))[:2] == (True, True)
+    menu_only = "[설정]을 누르고 [초기 설정] > [날짜 및 시간]에서 날짜와 시간을 입력합니다."
+    assert judge(GOLD["QG13"], run(menu_only, [(MI, 418)]))[:2] == (True, True)
     assert judge(GOLD["QG13"], run(menu, [(MI, 419)]))[:2] == (True, False)
     assert judge(GOLD["QG13"], run("LCD 안내에 따라 날짜와 시간을 설정하세요.", [(QI, 5)]))[:2] == (True, True)
     assert judge(GOLD["QG13"], run("LCD를 확인하세요.", [(QI, 4)]))[0] is False
     assert judge(GOLD["QG13"], run("날짜와 시간을 맞추세요.", [(QI, 4)]))[0] is False   # 방법 없이 결과만
+
+
+MI_ = "MAN-INKJET-CVT830"
+ML_ = "MAN-LASER-CVL2508"
+QL_ = "QSG-LASER-CVL2480"
+
+
+def test_answer_paths_date_time():
+    """11/24 오후 합의: 날짜·시간은 '가이드 조작' 또는 '설명서 메뉴 경로'를 각각의 근거와 짝지어 채점."""
+    # T730 (QG12·QV23): 가이드 4쪽 'OK → ▲/▼로 숫자 선택 → OK' 또는 설명서 418쪽 메뉴
+    guide = "처음 화면에서 OK를 누르고 ▲ 또는 ▼로 숫자를 고른 다음 OK로 확정하세요."
+    menu = "메뉴 > [초기 설정] > [날짜 및 시간]에서 ▲/▼로 숫자를 고르고 OK를 누르세요."
+    for q in ("QG12", "QV23"):
+        assert judge(GOLD[q], run(guide, [(QI, 4)]))[:2] == (True, True)
+        assert judge(GOLD[q], run(menu, [(MI_, 418)]))[:2] == (True, True)
+    assert judge(GOLD["QV23"], run("OK를 누르세요.", [(QI, 4)]))[0] is False          # OK 한 단어로는 부족
+    assert judge(GOLD["QG12"], run("날짜는 OK를 눌러 맞춥니다.", [(QI, 4)]))[0] is False
+    # T930 QS28: LCD 안내 필수, 메뉴 경로는 추가로 말하면 418쪽도 필요
+    lcd = "LCD 화면의 안내에 따라 날짜와 시간을 맞추세요."
+    assert judge(GOLD["QS28"], run(lcd, [(QI, 5)]))[:2] == (True, True)
+    assert judge(GOLD["QS28"], run("[초기 설정] > [날짜 및 시간]에서 날짜와 시간을 입력하세요.", [(MI_, 418)]))[0] is False
+    both = lcd + " 나중에 바꾸려면 [초기 설정] > [날짜 및 시간]을 쓰세요."
+    assert judge(GOLD["QS28"], run(both, [(QI, 5)]))[:2] == (True, False)              # 메뉴 경로 근거 418쪽 없음
+    assert judge(GOLD["QS28"], run(both, [(QI, 5), (MI_, 418)]))[:2] == (True, True)
+    # 팩스 없는 모델용 주의문을 MFC-T930DW에 붙이면 오답 (418쪽 '(팩시밀리 기능이 없는 모델의 경우)')
+    nofax = lcd + " 전원을 끈 경우 날짜와 시간을 다시 입력해야 합니다."
+    assert judge(GOLD["QS28"], run(nofax, [(QI, 5)]))[0] is False
+    assert judge(GOLD["QG13"], run(nofax, [(QI, 5)]))[0] is False
+
+
+def test_usb_side_and_paper_amount_paths():
+    for q in ("QG17", "QS16", "QV12"):                                                # T730 USB: 측면만 인정
+        assert judge(GOLD[q], run("USB 포트는 제품 측면에 있습니다.", [(QI, 6)]))[0] is True
+        assert judge(GOLD[q], run("USB 포트는 제품 외부에 있으며 어느 면인지는 확인할 수 없습니다.", [(QI, 6)]))[0] is False
+    g = GOLD["QS31"]                                                                   # 표시선 ↔ 가이드 1쪽·설명서 40쪽, 250매 ↔ 625쪽
+    line = "용지함의 최대 용지 표시를 넘지 않게 넣으세요."
+    count = "표준 용지함에는 80 g/m² 일반 용지를 최대 250매 넣을 수 있습니다."
+    assert judge(g, run(line, [(QL_, 1)]))[:2] == (True, True)
+    assert judge(g, run(count, [(ML_, 625)]))[:2] == (True, True)
+    assert judge(g, run(count, [(QL_, 1)]))[:2] == (True, False)                       # 가이드 1쪽에는 매수가 없음
+    assert judge(g, run(line + " " + count, [(QL_, 1)]))[:2] == (True, False)
+    assert judge(g, run(line + " " + count, [(QL_, 1), (ML_, 625)]))[:2] == (True, True)

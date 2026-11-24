@@ -14,6 +14,8 @@
             (eval/grade_qsg_selfcheck.py judge()와 같은 규칙)
 - Evidence  evidence_sets가 있으면 묶음 하나의 쪽을 모두 인용해야 1 (예: 627+628쪽), 없으면 value 쪽 하나와 겹치면 1.
 - Abstention 근거 없음·범위 밖 문항만 분모. abstained=true일 때만 올바른 거부 (Day-2 공지).
+- 제외      정답표에 exclude_reason이 있는 문항은 문항별 표에만 남기고 모든 분모에서 뺀다 (예: H14 3D 프린팅 —
+            사양으로 부분 답이 가능해 거절만 정답으로 보기 애매함).
 - 오류·타임아웃은 모든 지표에서 0점이며 거부로 세지 않는다.
 - P50/P95   완료 응답 기준 nearest-rank (평가기 HTTP 왕복).
 - 토큰      응답 usage 합계. 재시도로 버려진 응답의 과금은 서버 로그에서 따로 확인한다.
@@ -35,6 +37,33 @@ def _norm(s: str) -> str:
     """key_any 비교용: NFKC, 여러 대시(‑ – — − 등)를 '-'로, 공백 제거, 대소문자 무시.
     생성 답에 'Wi‑Fi'(U+2011)·'920W'/'920 W' 같은 표기 차이가 흔해 그대로 비교하면 맞는 답을 놓친다."""
     return "".join(_DASHES.sub("-", unicodedata.normalize("NFKC", s)).casefold().split())
+
+
+
+def answer_paths_verdict(gold: dict, text: str, cited) -> tuple[bool, bool, str] | None:
+    """답 경로별 key + 근거 묶음 짝 채점 (11/24 상재님·희주 합의). 정답표에 answer_paths가 없으면 None.
+
+    answer_paths: [{"label", "key_any": [[...]], "evidence_sets": [[{document_id, pdf_page}, ...]], "required": bool,
+                    "unless": [이 표현이 답에 있으면 이 경로로 보지 않음]}]
+    - 답: required 경로는 모두 충족, 그리고 경로가 하나 이상 충족 (예: QS31 '표시선' 또는 '250매')
+    - 근거: 답에서 충족된 경로마다 그 경로의 근거 묶음 하나를 모두 인용 ('250매'라고 답하면 625쪽이 있어야 함).
+      충족된 경로가 없으면 아무 경로의 근거 묶음이라도 인용하면 근거 통과 (답이 틀려도 근거 지표는 따로 본다).
+    QSG 채점기(grade_qsg_selfcheck.judge)도 이 함수를 그대로 쓴다."""
+    paths = gold.get("answer_paths")
+    if not paths:
+        return None
+    flat = _norm(text)
+    cited = set(cited)
+    groups_ok = lambda groups: all(any(_norm(k) in flat for k in grp) for grp in groups)
+    covered = lambda p: any({(x["document_id"], x["pdf_page"]) for x in s} <= cited for s in p["evidence_sets"])
+    # unless: 이 표현이 있으면 그 경로로 보지 않는다 (메뉴 경로 답에도 'OK'·'▲/▼'가 나와 가이드 경로와 겹치는 경우)
+    hit = [p for p in paths if groups_ok(p["key_any"]) and not any(_norm(u) in flat for u in p.get("unless", []))]
+    why = [f"필수 답 경로 '{p['label']}' 없음" for p in paths if p.get("required") and p not in hit]
+    if not hit:
+        why.append("어느 답 경로의 조건도 충족하지 않음")
+    ev = all(covered(p) for p in hit) if hit else any(covered(p) for p in paths)
+    return not why, ev, "; ".join(why)
+
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
@@ -76,7 +105,8 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     row = {"question_id": qid, "type": gold.get("type"), "answerable": answerable,
            "status": "MISSING", "hit5": None, "evidence": None, "answer": None,
            "abstention_ok": None, "refused": False, "cited_roles": [], "model_coverage": None,
-           "cited": [], "latency_ms": None, "tokens": 0, "answer_text": ""}
+           "cited": [], "latency_ms": None, "tokens": 0, "answer_text": "",
+           "excluded": bool(gold.get("exclude_reason"))}
     failed = rec is None or rec.get("response") is None or rec.get("error") is not None
     if rec is not None:
         row["status"] = rec.get("status", "?")
@@ -102,7 +132,10 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
              if e.get("pdf_page") is not None]
     row["cited"] = cited
     sets = gold.get("evidence_sets")
-    if sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
+    paths = answer_paths_verdict(gold, "" if failed else (resp.get("answer") or ""), cited)
+    if paths is not None:  # 답 경로별 근거 짝 (answer_paths)
+        row["evidence"] = int(paths[1])
+    elif sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
         row["evidence"] = int(any({(x["document_id"], x["pdf_page"]) for x in s} <= set(cited) for s in sets))
     else:
         row["evidence"] = int(bool(set(cited) & value_pages))
@@ -118,7 +151,7 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
     if failed or row["refused"]:
         row["answer"] = 0
-    elif "key_any" in gold or gold.get("answer_options"):
+    elif "key_any" in gold or gold.get("answer_options") or gold.get("answer_paths"):
         text = resp.get("answer") or ""
         flat = _norm(text)
         groups_ok = lambda groups: all(any(_norm(k) in flat for k in grp) for grp in groups)
@@ -127,6 +160,7 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
                             and groups_ok(gold.get("key_any") or [])
                             and (not options or any(groups_ok(o) for o in options))
                             and (not gold.get("require") or bool(re.search(gold["require"], text, re.I | re.S)))
+                            and (paths is None or paths[0])
                             and not any(re.search(p, text, re.I) for p in gold.get("forbid", [])))
     elif qid in manual:
         row["answer"] = manual[qid]
@@ -135,8 +169,9 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
 def summarize(rows: list[dict], price_in: float | None = None, price_out: float | None = None,
               records: list[dict] | None = None) -> dict:
-    ans = [r for r in rows if r["answerable"]]
-    neg = [r for r in rows if not r["answerable"]]
+    # exclude_reason이 있는 문항(공식 채점 판단이 애매한 질문)은 표에는 남기고 점수 분모에서는 뺀다
+    ans = [r for r in rows if r["answerable"] and not r["excluded"]]
+    neg = [r for r in rows if not r["answerable"] and not r["excluded"]]
     graded = [r for r in ans if r["answer"] is not None]
     done = [r["latency_ms"] for r in rows if r["status"] in ("OK", "NO_EVIDENCE") and r["latency_ms"] is not None]
     by_status: dict[str, int] = {}
@@ -152,6 +187,7 @@ def summarize(rows: list[dict], price_in: float | None = None, price_out: float 
         cost = round(tin / 1e6 * price_in + tout / 1e6 * price_out, 4)
     return {
         "n": len(rows), "answerable_n": len(ans), "negative_n": len(neg), "by_status": by_status,
+        "excluded_n": sum(1 for r in rows if r["excluded"]),
         "hit5": sum(r["hit5"] for r in ans), "evidence": sum(r["evidence"] for r in ans),
         "answer": sum(r["answer"] for r in graded), "answer_graded_n": len(graded),
         "answer_ungraded_n": len(ans) - len(graded),
@@ -241,7 +277,7 @@ def render_markdown(title: str, s: dict, rows: list[dict]) -> str:
         if r["cited_roles"]:
             cited += f" [{','.join(r['cited_roles'])}]"
         text = r["answer_text"][:80].replace("|", "/")
-        out.append(f"| {r['question_id']} | {r['type']} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
+        out.append(f"| {r['question_id']} | {r['type']}{' (점수 제외)' if r['excluded'] else ''} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
                    f"| {mark(r['answer'])} | {refuse} | {r['model_coverage'] or ''} | {cited} | {text} |")
     return "\n".join(out) + "\n"
 

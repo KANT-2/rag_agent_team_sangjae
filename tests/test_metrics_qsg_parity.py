@@ -62,7 +62,7 @@ def test_same_verdict_as_qsg_grader(g):
 
 def test_fields_used_by_named_questions():
     by = {g["question_id"]: g for g in GOLD}
-    assert by["QS31"].get("answer_options") and by["QS43"].get("evidence_sets")
+    assert (by["QS31"].get("answer_options") or by["QS31"].get("answer_paths")) and by["QS43"].get("evidence_sets")
     # QS31: key_any가 비어 있어도 대안 답으로 자동 채점된다 (미채점으로 빠지지 않음)
     s, _ = metrics.evaluate([by["QS31"]], [as_qsg("QS31", "모르겠어요", pages(by["QS31"]["gold"][:1]), False)])
     assert s["answer_graded_n"] == 1

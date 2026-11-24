@@ -1,0 +1,43 @@
+"""PR #120(상재님 QSG 150문항 PDF 전수 검토)의 통제 입력 80건 — 정답표·채점기가 PDF 판독과 같은 답/쪽 판정을 내는지.
+
+tests/fixtures/qsg120_controls.json: 문항, 사람이 만든 통제 답변, 인용 쪽, PDF 기준 답·쪽 판정, 이유 (#120 채점-대조실험.md에서 옮김).
+"""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "eval"))
+from grade_qsg_selfcheck import judge  # noqa: E402
+
+GOLD = {}
+for name in ("selfcheck", "user", "vague"):
+    for line in (ROOT / "eval" / f"qsg_{name}_gold.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            GOLD[r["question_id"]] = r
+CONTROLS = json.loads((ROOT / "tests" / "fixtures" / "qsg120_controls.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("c", CONTROLS, ids=[f"{c['question_id']}-{i}" for i, c in enumerate(CONTROLS)])
+def test_matches_pdf_reading(c):
+    r = {"answer": c["answer"], "abstained": False, "error": None, "candidates": [],
+         "evidence": [{"document_id": d, "pdf_page": p} for d, p in c["pages"]]}
+    ans, ev, _, why = judge(GOLD[c["question_id"]], r)
+    assert (ans, ev) == (c["pdf_answer"], c["pdf_evidence"]), f"{c['why']} | 채점기: {why}"
+
+
+def test_wps_only_with_condition():
+    """11/24 합의: 무선 메뉴는 네트워크 찾기가 기본, WPS는 공유기 지원 조건을 밝힐 때만 보조 경로."""
+    QI, QL = "QSG-INKJET-CVT830", "QSG-LASER-CVL2480"
+    run = lambda a, p: {"answer": a, "abstained": False, "error": None, "candidates": [],
+                        "evidence": [{"document_id": d, "pdf_page": n} for d, n in p]}
+    ok16 = "[Find Network (네트워크 찾기)]를 고르세요. 공유기에 WPS 버튼이 있으면 [WPS/PushButton]도 쓸 수 있어요."
+    ok30 = "메뉴 > [네트워크] > [WLAN(Wi-Fi)] > [네트워크 찾기]예요. 공유기가 WPS를 지원하는 경우 WPS/누름 버튼도 됩니다."
+    assert judge(GOLD["QV16"], run(ok16, [(QI, 7)]))[0] is True
+    assert judge(GOLD["QV30"], run(ok30, [(QL, 2)]))[0] is True
+    assert judge(GOLD["QV16"], run("[Find Network (네트워크 찾기)]를 고르거나 [WPS/PushButton]을 누르세요.", [(QI, 7)]))[0] is False
+    assert judge(GOLD["QV16"], run("[WPS/PushButton]을 고르세요.", [(QI, 7)]))[0] is False
+    assert judge(GOLD["QV16"], run("[Find Network (네트워크 찾기)]를 고르세요.", [(QI, 7)]))[0] is True
