@@ -196,6 +196,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
+                         "사용자가 다른 연결 방식이나 적용 기종도 물으면 각각의 근거와 조치까지 답한다. "
+                         "특정 기종 전용 원문은 그 기종의 절차로만 안내한다. "
                          "제외 사실이 질문의 배경에만 해당하고 실제로 묻는 사실의 근거가 없으면 "
                          "parts는 빈 배열이다. 묻지 않은 다음 절차를 덧붙이지 않는다.")
     if len(context) > len(source_chunks):
