@@ -1,0 +1,240 @@
+"""실행 로그 + 정답표 → 지표 리포트 (#26).
+
+사용:
+    python eval/metrics.py --gold eval/dev_gold.jsonl --run runs/dev-hybrid-v47-local.jsonl
+    python eval/metrics.py --gold eval/holdout_gold.jsonl --run runs/x.jsonl --manual grades.json --out report.md
+
+계산 규칙 (docs/interfaces.md 5절, 발제 분모)
+- Hit@5     정답형 문항만 분모. retrieved_chunk_ids 앞 5개 중 하나가 value 근거 페이지(또는 page_span)에 들면 1.
+- Evidence  정답형 문항만 분모. 답변 evidence 앞 5개의 (document_id, pdf_page)가 value 근거와 맞으면 1.
+            model_list·footnote 근거만 인용하면 0이고 cited_roles에 따로 남긴다.
+- Answer    정답형 문항만 분모. 정답표에 key_any가 있으면 자동 채점(그룹마다 단어 하나 이상 포함),
+            없으면 --manual 파일의 점수(1 / 0.5 / 0)를 쓰고, 둘 다 없으면 '미채점'으로 따로 센다.
+- Abstention 근거 없음·범위 밖 문항만 분모. 거부(abstained=true 또는 거부 문구)하면 1.
+            정답형에서는 abstained=true만 거부로 본다 (일부 모델만 '근거를 찾지 못했다'는 부분 답변은 거부가 아님).
+- 로그 매칭  question_id → request_id(끝이 -<question_id>) → 질문 원문 순으로 찾는다 (예전 로그는 question_id가 비어 있음).
+- 오류·타임아웃은 모든 지표에서 0점이며 거부로 세지 않는다.
+- P50/P95   완료 응답 기준 nearest-rank (평가기 HTTP 왕복).
+- 토큰      응답 usage 합계. 재시도로 버려진 응답의 과금은 서버 로그에서 따로 확인한다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
+ANSWERABLE = "answerable"
+REFUSAL = re.compile(r"범위 밖|지원 대상.*아닙|찾지 못|근거.*없|확인할 수 없|제공된 설명서")
+CHUNK_PAGE = re.compile(r"#p(\d+)")
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def load_chunk_meta(path: Path | None) -> dict:
+    """chunk_id → 메타데이터. 파일이 없으면 빈 사전(청크 ID의 #pNNN으로 페이지를 읽는다)."""
+    if not path or not Path(path).exists():
+        return {}
+    return {r["chunk_id"]: r for r in load_jsonl(path)}
+
+
+def chunk_pages(chunk_id: str, meta: dict) -> set[tuple[str, int]]:
+    m = meta.get(chunk_id)
+    if m:
+        span = m.get("page_span") or [m["pdf_page"], m["pdf_page"]]
+        return {(m["document_id"], p) for p in range(span[0], span[-1] + 1)}
+    doc, _, rest = chunk_id.partition("#")
+    page = CHUNK_PAGE.search("#" + rest)
+    return {(doc, int(page.group(1)))} if page else set()
+
+
+def percentile(values: list[float], p: float) -> float | None:
+    if not values:
+        return None
+    s = sorted(values)
+    return s[max(0, math.ceil(p / 100 * len(s)) - 1)]
+
+
+def is_refusal(resp: dict) -> bool:
+    return resp.get("abstained") is True or bool(REFUSAL.search(resp.get("answer") or ""))
+
+
+def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
+    qid = gold["question_id"]
+    answerable = gold.get("type") == ANSWERABLE
+    row = {"question_id": qid, "type": gold.get("type"), "answerable": answerable,
+           "status": "MISSING", "hit5": None, "evidence": None, "answer": None,
+           "abstention_ok": None, "refused": False, "cited_roles": [], "model_coverage": None,
+           "cited": [], "latency_ms": None, "tokens": 0, "answer_text": ""}
+    failed = rec is None or rec.get("response") is None or rec.get("error") is not None
+    if rec is not None:
+        row["status"] = rec.get("status", "?")
+        row["latency_ms"] = (rec.get("latency_ms") or {}).get("total")
+    resp = {} if failed else rec["response"]
+    usage = resp.get("usage") or {}
+    row["tokens"] = usage.get("total_tokens") or 0
+    row["answer_text"] = (resp.get("answer") or "").replace("\n", " ")
+    row["refused"] = not failed and (is_refusal(resp) if not answerable else resp.get("abstained") is True)
+
+    if not answerable:
+        row["abstention_ok"] = row["refused"]
+        return row
+
+    value = [g for g in gold.get("gold", []) if g.get("role", "value") == "value"]
+    value_pages = {(g["document_id"], g["pdf_page"]) for g in value}
+    top5 = (resp.get("retrieved_chunk_ids") or [])[:5]
+    top5_pages = set().union(*[chunk_pages(c, meta) for c in top5]) if top5 else set()
+    row["hit5"] = int(bool(top5_pages & value_pages))
+
+    cited = [(e.get("document_id"), e.get("pdf_page")) for e in (resp.get("evidence") or [])[:5]
+             if e.get("pdf_page") is not None]
+    row["cited"] = cited
+    row["evidence"] = int(bool(set(cited) & value_pages))
+    row["cited_roles"] = sorted({g.get("role") for g in gold.get("gold", [])
+                                 if g.get("role", "value") != "value"
+                                 and (g["document_id"], g["pdf_page"]) in set(cited)})
+
+    models = sorted({g["model"] for g in value if g.get("model")})
+    if models:
+        found = sum(1 for m in models
+                    if top5_pages & {(g["document_id"], g["pdf_page"]) for g in value if g.get("model") == m})
+        row["model_coverage"] = f"{found}/{len(models)}"
+
+    if failed or row["refused"]:
+        row["answer"] = 0
+    elif gold.get("key_any"):
+        text = resp.get("answer") or ""
+        row["answer"] = int(all(any(k in text for k in grp) for grp in gold["key_any"]))
+    elif qid in manual:
+        row["answer"] = manual[qid]
+    return row
+
+
+def summarize(rows: list[dict], price_in: float | None = None, price_out: float | None = None,
+              records: list[dict] | None = None) -> dict:
+    ans = [r for r in rows if r["answerable"]]
+    neg = [r for r in rows if not r["answerable"]]
+    graded = [r for r in ans if r["answer"] is not None]
+    done = [r["latency_ms"] for r in rows if r["status"] in ("OK", "NO_EVIDENCE") and r["latency_ms"] is not None]
+    by_status: dict[str, int] = {}
+    for r in rows:
+        by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+    tin = tout = 0
+    for rec in records or []:
+        u = (rec.get("response") or {}).get("usage") or {}
+        tin += u.get("input_tokens") or 0
+        tout += u.get("output_tokens") or 0
+    cost = None
+    if price_in is not None and price_out is not None:
+        cost = round(tin / 1e6 * price_in + tout / 1e6 * price_out, 4)
+    return {
+        "n": len(rows), "answerable_n": len(ans), "negative_n": len(neg), "by_status": by_status,
+        "hit5": sum(r["hit5"] for r in ans), "evidence": sum(r["evidence"] for r in ans),
+        "answer": sum(r["answer"] for r in graded), "answer_graded_n": len(graded),
+        "answer_ungraded_n": len(ans) - len(graded),
+        "false_abstention": sum(1 for r in ans if r["refused"]),
+        "abstention": sum(1 for r in neg if r["abstention_ok"]),
+        "false_answer": sum(1 for r in neg if not r["abstention_ok"]),
+        "p50_ms": percentile(done, 50), "p95_ms": percentile(done, 95), "completed_n": len(done),
+        "tokens_total": sum(r["tokens"] for r in rows), "tokens_in": tin, "tokens_out": tout, "cost_usd": cost,
+    }
+
+
+def match_record(gold: dict, records: list[dict]) -> dict | None:
+    qid = gold["question_id"]
+    for test in (lambda r: r.get("question_id") == qid,
+                 lambda r: (r.get("request_id") or "") == qid or (r.get("request_id") or "").endswith("-" + qid),
+                 lambda r: r.get("question") == gold.get("question")):
+        hits = [r for r in records if test(r)]
+        if hits:
+            return hits[-1]
+    return None
+
+
+def evaluate(gold_rows: list[dict], records: list[dict], meta: dict | None = None, manual: dict | None = None,
+             price_in: float | None = None, price_out: float | None = None) -> tuple[dict, list[dict]]:
+    """같은 문항 기록이 여러 번 있으면 마지막 기록을 쓴다."""
+    found = [match_record(g, records) for g in gold_rows]
+    rows = [grade_one(g, rec, meta or {}, manual or {}) for g, rec in zip(gold_rows, found)]
+    used = [rec for rec in found if rec is not None]
+    return summarize(rows, price_in, price_out, used), rows
+
+
+def frac(a, n) -> str:
+    return "-" if not n else f"{a:g}/{n} ({a / n:.1%})"
+
+
+def score_cells(s: dict) -> tuple[str, str]:
+    """score_log의 Hit@5 · Answer 칸."""
+    hit = "-" if not s["answerable_n"] else f"{s['hit5']}/{s['answerable_n']}"
+    if not s["answer_graded_n"]:
+        ans = "미채점"
+    else:
+        ans = f"{s['answer']:g}/{s['answer_graded_n']}"
+        if s["answer_ungraded_n"]:
+            ans += f" (+{s['answer_ungraded_n']} 미채점)"
+    return hit, ans
+
+
+def render_markdown(title: str, s: dict, rows: list[dict]) -> str:
+    ms = lambda v: "-" if v is None else f"{v:.0f}"
+    out = [f"# 지표 리포트 · {title}", "",
+           "| 지표 | 값 | 분모 |", "|---|---|---|",
+           f"| Hit@5 | {frac(s['hit5'], s['answerable_n'])} | 정답형 |",
+           f"| Evidence | {frac(s['evidence'], s['answerable_n'])} | 정답형 |",
+           f"| Answer | {frac(s['answer'], s['answer_graded_n'])} | 채점된 정답형 (미채점 {s['answer_ungraded_n']}) |",
+           f"| 정답형인데 거부 | {s['false_abstention']}/{s['answerable_n']} | 정답형 |",
+           f"| Abstention | {frac(s['abstention'], s['negative_n'])} | 근거 없음·범위 밖 |",
+           f"| False Answer | {s['false_answer']}/{s['negative_n']} | 근거 없음·범위 밖 |",
+           f"| P50 / P95 | {ms(s['p50_ms'])} / {ms(s['p95_ms'])} ms | 완료 {s['completed_n']}건, 평가기 왕복 |",
+           f"| 토큰 | {s['tokens_total']:,} (입력 {s['tokens_in']:,} · 출력 {s['tokens_out']:,}) | 응답 usage |",
+           f"| 비용 | {'-' if s['cost_usd'] is None else '$' + str(s['cost_usd'])} | --price-in/--price-out |",
+           f"| 상태 | {s['by_status']} | 전체 {s['n']} |", "",
+           "## 문항별", "",
+           "| 문항 | 유형 | 상태 | Hit@5 | Evidence | Answer | 거부 | 모델 | 인용 | 답변 |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    mark = lambda v: "-" if v is None else ("O" if v == 1 else ("△" if v == 0.5 else "X"))
+    for r in rows:
+        refuse = mark(r["abstention_ok"]) if not r["answerable"] else ("거부" if r["refused"] else "")
+        cited = ", ".join(f"{d.split('-')[1] if '-' in d else d}{p}" for d, p in r["cited"])
+        if r["cited_roles"]:
+            cited += f" [{','.join(r['cited_roles'])}]"
+        text = r["answer_text"][:80].replace("|", "/")
+        out.append(f"| {r['question_id']} | {r['type']} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
+                   f"| {mark(r['answer'])} | {refuse} | {r['model_coverage'] or ''} | {cited} | {text} |")
+    return "\n".join(out) + "\n"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="실행 로그와 정답표로 지표 계산 (#26)")
+    ap.add_argument("--gold", required=True)
+    ap.add_argument("--run", required=True, help="runs/<run_id>.jsonl (run_eval.py 형식)")
+    ap.add_argument("--chunks", default=str(DEFAULT_CHUNKS), help="page_span 조회용. 없으면 청크 ID로 페이지 판정")
+    ap.add_argument("--manual", help='key_any가 없는 문항의 수동 점수 JSON {"H01": 1, "H08": 0.5}')
+    ap.add_argument("--price-in", type=float, help="입력 100만 토큰당 USD")
+    ap.add_argument("--price-out", type=float, help="출력 100만 토큰당 USD")
+    ap.add_argument("--out", help="리포트 .md 경로 (생략하면 화면에만)")
+    a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    manual = json.loads(Path(a.manual).read_text(encoding="utf-8")) if a.manual else {}
+    s, rows = evaluate(load_jsonl(Path(a.gold)), load_jsonl(Path(a.run)), load_chunk_meta(Path(a.chunks)),
+                       manual, a.price_in, a.price_out)
+    md = render_markdown(Path(a.run).stem, s, rows)
+    print(md)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(md, encoding="utf-8")
+        print(f"리포트: {a.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
