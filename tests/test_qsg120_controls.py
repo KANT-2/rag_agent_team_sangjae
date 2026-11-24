@@ -61,3 +61,30 @@ def test_wps_without_condition_still_fails(ans):
     r = {"answer": ans, "abstained": False, "error": None, "candidates": [],
          "evidence": [{"document_id": QI, "pdf_page": 7}]}
     assert judge(GOLD["QV16"], r)[0] is False
+
+
+_WPS_GOLD = {"QV16": ("[Find Network (네트워크 찾기)]", [("QSG-INKJET-CVT830", 7)]),
+             "QV30": ("메뉴 > [네트워크] > [WLAN(Wi-Fi)] > [네트워크 찾기]", [("QSG-LASER-CVL2480", 2)]),
+             "QV41": ("[Wi-Fi 네트워크 찾기]", [("QSG-INKJET-CVT830", 7)])}
+
+
+def _wps_run(q, tail):
+    head, pages = _WPS_GOLD[q]
+    return {"answer": f"먼저 {head}를 고르세요. {tail}", "abstained": False, "error": None, "candidates": [],
+            "evidence": [{"document_id": d, "pdf_page": p} for d, p in pages]}
+
+
+@pytest.mark.parametrize("q", list(_WPS_GOLD))
+@pytest.mark.parametrize("tail", ["공유기가 WPS를 지원하지 않아도 WPS로 연결하세요.",
+                                  "공유기 WPS 지원 여부와 관계없이 WPS로 연결하세요.",
+                                  "공유기의 WPS 지원 여부와 관계없이 WPS로 연결하세요."])   # 상재님 문장 그대로
+def test_wps_condition_negated_fails(q, tail):
+    """11/24 상재님: 조건을 부정하며 WPS를 권하는 답 6건(3문항 × 2)이 통과하던 것."""
+    assert judge(GOLD[q], _wps_run(q, tail))[0] is False
+
+
+@pytest.mark.parametrize("q", list(_WPS_GOLD))
+@pytest.mark.parametrize("tail", ["공유기에 WPS 버튼이 있다면 WPS/누름 버튼도 쓸 수 있어요.",
+                                  "공유기가 WPS를 지원하지 않으면 이 방법만 쓰고, 지원하면 WPS도 됩니다."])
+def test_wps_real_condition_still_passes(q, tail):
+    assert judge(GOLD[q], _wps_run(q, tail))[0] is True
