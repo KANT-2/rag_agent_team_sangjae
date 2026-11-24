@@ -6,6 +6,24 @@ import pytest
 from app import generation, pipeline
 
 
+def test_setup_duration_context_needs_matching_operation_and_named_model(monkeypatch):
+    guide = dict(chunk_id="setup", document_id="guide", pdf_page=1, document_type="quick_setup_guide",
+                 applicable_models=["A"], text="초기 정렬에는 몇 분 정도 걸립니다.")
+    other = dict(guide, chunk_id="other", applicable_models=["B"])
+    unrelated = dict(guide, chunk_id="later", text="정렬 시트를 확인하세요. 충전에는 몇 분 정도 걸립니다.")
+    captures = []
+
+    def respond(model, instructions, inputs, *args, **kwargs):
+        captures.append(inputs.get("setup_duration_refs"))
+        return {"parts": []}
+
+    monkeypatch.setattr(generation, "structured_response", respond)
+    for q, models in (("정렬 중이라고 떠요", ["A"]), ("정렬 중이라고 떠요", []),
+                      ("정렬 시트를 어디에 놓나요?", ["A"])):
+        generation.generate(q, models, [other, unrelated, guide], "gpt-6-luna")
+    assert captures == [[3], None, None]
+
+
 def test_unofficial_generation_model_is_rejected_before_api_call():
     with pytest.raises(ValueError, match="gpt-6-luna"):
         generation.generate("메모리는?", [], [], "other-model")
