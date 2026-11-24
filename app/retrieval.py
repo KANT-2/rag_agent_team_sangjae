@@ -193,6 +193,39 @@ def ranked(scores, limit):
     return [{"chunk_id": cid, "rank": i, "score": scores[cid]} for i, cid in enumerate(ids, 1)]
 
 
+def _excluded_sources(db, question, product):
+    """명시적으로 제외된 설치 단계나 인터페이스만 그 항목의 부정 근거로 읽는다."""
+    q = re.sub(r"\s+", "", question.lower())
+    wired = bool(re.search(r"유선(?:랜|lan|네트워크)|랜선|이더넷|ethernet|(?:랜|lan)케이블", q))
+    setup = bool(re.search(r"처음|초기|설치|단계|연결해야|꽂아야|설정해야", q))
+    if not wired and not setup:
+        return []
+    rows = db.execute("""
+        SELECT payload FROM rag.chunks
+        WHERE index_version=%s AND payload->'not_applicable_models' ? %s
+          AND NOT (applicable_models @> ARRAY[%s]::text[])
+          AND (payload->>'applicability_basis'='qsg_step_title'
+               OR (payload->>'content_type'='spec_row' AND payload->>'title'='인터페이스 사양 > LAN'))
+        ORDER BY chunk_id
+    """, (config.INDEX_VERSION, product, product))
+    proofs = []
+    for row, in rows:
+        title = row["title"]
+        if row.get("applicability_basis") == "qsg_step_title":
+            # 모델 꼬리표와 공통 동작을 빼고 단계 제목의 대상이 전부 일치해야 한다.
+            words = set(re.findall(r"[가-힣a-zA-Z]+", title.partition("(")[0].lower()))
+            subject = words - {"코드", "연결", "설정", "업데이트", "설치", "단계"}
+            if not setup or not subject or not all(word in q for word in subject):
+                continue
+            claim = f"{product}에는 빠른 설정 가이드의 '{title}' 설치 단계가 해당하지 않습니다."
+        elif wired:
+            claim = f"{product}는 유선 LAN 인터페이스를 지원하지 않습니다."
+        else:
+            continue
+        proofs.append(dict(row, exclusion_claim=claim))
+    return proofs
+
+
 def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None, original_question=None):
     if mode not in ("vector", "hybrid", "rerank"):
         raise ValueError(f"지원하지 않는 검색 방식: {mode}")
@@ -253,7 +286,17 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         payloads = dict(rows.fetchall())
         if len(payloads) != len(candidates):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")
+        proofs = []
+        if mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]:
+            started = monotonic()
+            proofs = _excluded_sources(db, original_question or question, products[0])
+            if proofs:
+                record("model_exclusion", [{"chunk_id": c["chunk_id"], "rank": i}
+                                           for i, c in enumerate(proofs, 1)], started)
     chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
+    if proofs:
+        proof_ids = {c["chunk_id"] for c in proofs}
+        chunks = (proofs + [c for c in chunks if c["chunk_id"] not in proof_ids])[:k]
     if mode == "rerank" and len(chunks) > 1 and k > 0:
         started = monotonic()
         # 답변 생성 시간을 남기고, 선택 단계 실패 시 이미 확보한 RRF 순위를 쓴다.
