@@ -33,7 +33,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.9"
+CHUNKER_VERSION = "chunker-v4.10"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
