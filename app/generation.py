@@ -3,6 +3,7 @@ import re
 from time import monotonic
 from app.citations import check_citations
 from app.model_response import structured_response
+from app.rerank import missing_evidence
 from app.spec_review import review_specs
 
 NO_EVIDENCE = "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다."
@@ -136,6 +137,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                                r"다운로드|단계.{0,6}(?:내용|방법)|그리고|함께|둘\s*다", question, re.I)
         if (flow or firmware_notice) and not additional:
             source_chunks = source_chunks[:1]
+    extra = []
+    if verify_specs and not scope and not service and len(source_chunks) == 5:
+        extra = missing_evidence(question, products, chunks, calls=calls, timeout=timeout)
+        source_chunks += extra
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
     context = _split_footnotes([
         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
@@ -145,6 +150,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if extra:
+        instructions += ("\n각 모델·항목별로 직접 근거가 있는 값·단계와 그 조건을 한 번씩 답한다. "
+                         "기종 공통 운영체제 표에 나열된 기능은 그 기능을 갖춘 모델에서의 범위다. "
+                         "해당 모델의 별도 근거 없이 모든 포트나 팩스를 그 기종이 지원한다고 단정하지 않는다. "
+                         "인터페이스를 묻지 않으면 포트를 나열하지 않는다.")
     if any("케이블" in e["text"] and re.search(r"\d\s*(?:m|cm|mm|미터)\s*(?:이하|미만|이상|초과)", e["text"], re.I)
            for e in excerpts):
         instructions += ("\n케이블 길이를 답할 때는 해당 모델에 명시된 경계와 사용 지침을 먼저 밝힌다. "
@@ -186,6 +196,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
+                         "사용자가 다른 연결 방식이나 적용 기종도 물으면 각각의 근거와 조치까지 답한다. "
+                         "특정 기종 전용 원문은 그 기종의 절차로만 안내한다. "
                          "제외 사실이 질문의 배경에만 해당하고 실제로 묻는 사실의 근거가 없으면 "
                          "parts는 빈 배열이다. 묻지 않은 다음 절차를 덧붙이지 않는다.")
     if len(context) > len(source_chunks):
@@ -265,9 +277,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         inputs["already_answered"] = answers.copy()
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
     parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
-                                 calls=calls, timeout=timeout)["parts"] if remaining or not products else [])
+                                 calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
     if verify_specs and not service and not (scope and scope.get("procedure")):
-        parts = review_specs(parts, context, question, model, calls=calls,
+        parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
     for part in parts:

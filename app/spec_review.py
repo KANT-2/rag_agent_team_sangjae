@@ -36,16 +36,25 @@ keep과 quote 모두 각 주장을 지지하는 발췌문 번호 ref와 해당 �
 표의 행과 각주가 떨어져 있으면 각 줄을 선택한다. 유효한 근거가 없으면 abstain이다."""
 
 
-def review_specs(parts, context, question, model, *, calls, timeout):
+def review_specs(parts, context, question, model, *, calls, timeout, products=()):
     """Batch all eligible parts in one call. Invalid or missing verdicts drop only that part."""
     drafts = {}
+    compared = set(products)
+    if len(compared) < 2:
+        compared.clear()
     for i, part in enumerate(parts):
         refs = part["refs"]
         if not refs or not all(type(r) is int and 1 <= r <= len(context) for r in refs):
             continue
         cited = [context[r - 1] for r in refs]
         if part["model"] and any(part["model"] not in c["applicable_models"] for c in cited):
-            continue
+            if part["model"] not in compared:
+                continue
+            own = [r for r in refs if part["model"] in context[r - 1]["applicable_models"]]
+            if not own:
+                continue
+            part = dict(part, refs=own)
+            cited = [context[r - 1] for r in own]
         table = any(c.get("content_type") == "spec_row" or c.get("applicability_basis") == "table_row_models"
                     for c in cited)
         values = _PAPER_SIZE.sub(" ", without_model_codes(part["answer"], part["model"]))
@@ -67,7 +76,11 @@ def review_specs(parts, context, question, model, *, calls, timeout):
               "excerpts": excerpts}
     if timeout <= 0:
         raise TimeoutError("사양 검증 대기 시간이 초과됐습니다")
-    result = structured_response(model, INSTRUCTIONS, inputs, FORMAT, kind="generation",
+    instructions = INSTRUCTIONS
+    if compared:
+        instructions += ("\n모델 비교에서는 각 초안 모델에 적용되는 줄만 spans로 선택한다. "
+                         "다른 기종의 값이나 비교 계산까지 초안에 섞였으면 quote로 현재 기종의 원문 값과 조건만 남긴다.")
+    result = structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=timeout)
     accepted = {}
     seen = set()
@@ -81,19 +94,35 @@ def review_specs(parts, context, question, model, *, calls, timeout):
             continue
         part = drafts[i]
         refs, lines = [], []
+        mixed = part["refs"] != parts[i]["refs"]
         for span in review["spans"]:
             ref, line = span["ref"], span["line"]
             if not 1 <= ref <= len(context):
                 break
             excerpt = excerpts[ref - 1]
-            if line not in excerpt["lines"] or (
-                part["model"] and part["model"] not in excerpt["models"]
-            ):
+            if line not in excerpt["lines"]:
                 break
+            if part["model"] and part["model"] not in excerpt["models"]:
+                if part["model"] not in compared or not compared.intersection(excerpt["models"]):
+                    break
+                mixed = True
+                continue
             refs.append(ref)
             quote = excerpt["lines"][line]
             lines.append(f"“{quote}” (PDF {context[ref - 1]['pdf_page']}쪽)")
         else:
-            answer = part["answer"] if review["decision"] == "keep" else "\n".join(lines)
+            if mixed:
+                # Recover only a value row independently named by both the draft and the verdict.
+                # Render source text (including attached conditions), never the mixed-model draft.
+                own_rows = {span["ref"] for span in review["spans"]
+                            if span["ref"] in refs and span["ref"] in part["refs"]
+                            and context[span["ref"] - 1].get("content_type") == "spec_row"
+                            and re.match(r"값:\s*.*\d", excerpts[span["ref"] - 1]["lines"][span["line"]])}
+                if not own_rows:
+                    continue
+                refs = [e["ref"] for e in excerpts if e["ref"] in own_rows or e.get("footnote_for") in own_rows]
+                lines = [f"“{text}” (PDF {context[r - 1]['pdf_page']}쪽)" for r in refs
+                         for text in excerpts[r - 1]["lines"].values()]
+            answer = part["answer"] if review["decision"] == "keep" and not mixed else "\n".join(lines)
             accepted[i] = dict(part, answer=answer, refs=list(dict.fromkeys(refs)))
     return [accepted.get(i, part) for i, part in enumerate(parts) if i not in drafts or i in accepted]

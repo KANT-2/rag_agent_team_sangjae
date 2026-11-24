@@ -85,6 +85,17 @@ def _setup_step_terms(question):
     return ()
 
 
+def _matching_setup_step(chunks, product, terms):
+    if terms:
+        for c in chunks:
+            if c.get("document_type") != "quick_setup_guide" or product not in c["applicable_models"]:
+                continue
+            body = re.sub(r"\s+", "", (c.get("quote_text") or c["text"]).lower())
+            if all(term.lower().replace(" ", "") in body for term in terms):
+                return c
+    return None
+
+
 def _setup_guide_sources(question, product, chunks):
     q = re.sub(r"\s+", "", question.lower())
     usb = "usb" in q
@@ -144,6 +155,11 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
             remaining = [c for c in chunks if c["chunk_id"] != wait["chunk_id"]]
             return [wait] + remaining, {"setup_wait": True, "context_limit": 5}
         kind, selected = _setup_guide_sources(question, products[0], chunks)
+        if not selected and chunks and chunks[0].get("exclusion_claim"):
+            # 제외된 인터페이스와 별도로 실제 조작이 근거에 있으면 사양표에서 답을 끝내지 않는다.
+            step = _matching_setup_step(chunks, products[0], _setup_step_terms(question))
+            if step:
+                kind, selected = "procedure", [chunks[0], step]
         if not selected:
             kind = "wireless_menu"
             selected = _wireless_menu_sources(question, products[0], chunks)
@@ -159,6 +175,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                 remaining.sort(key=lambda c: c.get("document_type") == "manual"
                                and bool(re.search("날짜.*시간.*설정", c.get("title", ""))))
             ordered = selected + remaining
+            if kind == "procedure":
+                return ordered, {"procedure": True, "context_limit": len(selected)}
             scope = {kind: True, "context_limit": 5} if kind in ("first_setup", "setup_method") else None
             return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
@@ -337,6 +355,10 @@ def _excluded_sources(db, question, product):
             if not setup or not subject or not all(word in q for word in subject):
                 continue
             claim = f"{product}에는 빠른 설정 가이드의 '{title}' 설치 단계가 해당하지 않습니다."
+            if re.search(r"(?:어떤|어느|어떠한)\s*(?:모델|기종)|(?:수행|해당|지원|적용)(?:하는|되는|할)\s*(?:모델|기종)", question):
+                # 모델 범위를 물을 때만 원문 절차를 실제 적용 모델과 묶어서 제공한다.
+                claim += ("\n대회 대상 중 이 단계의 적용 모델: " + ", ".join(row["applicable_models"])
+                          + "\n위 적용 모델 전용 원문: " + row["quote_text"])
         elif wired:
             claim = f"{product}는 유선 LAN 인터페이스를 지원하지 않습니다."
         else:
@@ -371,7 +393,11 @@ def _scope_cable_actions(db, payloads, products):
 
 def _package_source(db, question, product):
     """동봉 상태를 묻는 경우 그 부품을 언급한 모델별 구성품 목록을 찾는다."""
-    if not re.search(r"상자|박스|구성품|동봉|포장.*풀|안\s*들어\s*있|들어\s*있|포함", question):
+    packaging = re.search(r"상자|박스|구성품|동봉|포장.*풀", question)
+    supplied_part = re.search(r"(?:케이블|코드|잉크병|토너|카트리지|드럼|설치\s*CD)"
+                              r"(?:[이가은는도을를]|까지)?\s*(?:(?:같이|함께|기본(?:으로)?)\s*)?"
+                              r"(?:포함|(?:안\s*)?들어\s*있|제공)", question, re.I)
+    if not packaging and not supplied_part:
         return None
     if re.search(r"몇\s*(장|매|쪽|페이지)|매수|수명|출력량|인쇄량|(?:페이지|장)\s*수|"
                  r"얼마나.{0,5}(인쇄|출력)|교체|교환|꽂|끼우|단자|(?:어디|어떻게).{0,6}연결|"
@@ -544,15 +570,10 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 record("print_queue", [{"chunk_id": queue["chunk_id"], "rank": 1}], started)
         if terms and not preferred:
             started = monotonic()
-            for hit in setup_hits + candidates:
-                row = payloads[hit["chunk_id"]]
-                if row.get("document_type") != "quick_setup_guide" or products[0] not in row["applicable_models"]:
-                    continue
-                body = re.sub(r"\s+", "", (row.get("quote_text") or row["text"]).lower())
-                if all(term.lower().replace(" ", "") in body for term in terms):
-                    preferred = [dict(row, setup_step=True)]
-                    record("setup_step", [{"chunk_id": row["chunk_id"], "rank": 1}], started)
-                    break
+            row = _matching_setup_step((payloads[h["chunk_id"]] for h in setup_hits + candidates), products[0], terms)
+            if row:
+                preferred = [dict(row, setup_step=True)]
+                record("setup_step", [{"chunk_id": row["chunk_id"], "rank": 1}], started)
         elif setup_hits and not preferred:
             _, preferred = _setup_guide_sources(original_question or question, products[0],
                                                 [payloads[h["chunk_id"]] for h in setup_hits])
