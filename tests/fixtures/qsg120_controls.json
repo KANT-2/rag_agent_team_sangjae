@@ -1,0 +1,1046 @@
+[
+ {
+  "question_id": "QG01",
+  "answer": "탱크의 핀에 병을 맞춰 끼우면 자동으로 채워집니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    3
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "답의 핵심은 4쪽에 있고 3쪽은 커버와 캡 준비다."
+ },
+ {
+  "question_id": "QG01",
+  "answer": "탱크의 핀에 병을 맞춰 넣으면 잉크가 자동으로 탱크에 채워집니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    4
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "핀·자동 주입의 직접 원문."
+ },
+ {
+  "question_id": "QG01",
+  "answer": "탱크의 핀에 병을 맞춰 넣으면 잉크가 자동으로 탱크에 채워집니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    373
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "같은 동작과 자동 주입을 명시."
+ },
+ {
+  "question_id": "QG02",
+  "answer": "잉크병을 조심스럽게 분리했다가 다시 삽입하세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    373
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "현재 빠진 대체 쪽."
+ },
+ {
+  "question_id": "QG07",
+  "answer": "MFC 모델은 물론 DCP-T830DW도 전화선을 연결하세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "팩스를 사용하는 지정 MFC 전용."
+ },
+ {
+  "question_id": "QG08",
+  "answer": "펌웨어입니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    5
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "무엇을 설정하는지 답하지 않았다."
+ },
+ {
+  "question_id": "QG09",
+  "answer": "MFC처럼 DCP-T530DW도 펌웨어 알림 단계를 진행하세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    5
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "대상 DCP는 제외된다."
+ },
+ {
+  "question_id": "QG11",
+  "answer": "QR 코드 화면에서 ◀를 누르고 제품에서 설정 화면에서는 ▶를 누르세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    3
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "MFC 모델 상자의 그림 순서."
+ },
+ {
+  "question_id": "QG12",
+  "answer": "OK",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    4
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "숫자 선택과 확정 방법이 없다."
+ },
+ {
+  "question_id": "QG12",
+  "answer": "초기 설정의 날짜 및 시간에서 ▲/▼로 숫자를 고르고 OK로 확정합니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    418
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "MI418 DCP 절."
+ },
+ {
+  "question_id": "QG13",
+  "answer": "초기 설정에서 날짜 및 시간 메뉴로 들어가세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    419
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "메뉴 진입은 MI418."
+ },
+ {
+  "question_id": "QG13",
+  "answer": "초기 설정 > 날짜 및 시간 메뉴에서 날짜와 시간을 설정하세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    5
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "MFC 가이드 5쪽에는 LCD 지침이라는 문장만 있다. 메뉴 경로의 직접 근거는 MI418."
+ },
+ {
+  "question_id": "QG19",
+  "answer": "제품 뒷면의 Pwd 표기에서 확인하세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    235
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "설정 관리 암호 각주."
+ },
+ {
+  "question_id": "QG20",
+  "answer": "네트워크 찾기에서 공유기 SSID를 고르세요. 보안이 설정된 경우에만 키를 쓰고, 개방형 무암호 망은 그대로 진행합니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    243
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "보안망과 개방형을 구별."
+ },
+ {
+  "question_id": "QG21",
+  "answer": "Wi-Fi 네트워크 찾기에서 공유기 SSID를 고르세요. 보안이 설정된 경우에만 키를 쓰고, 개방형 무암호 망은 그대로 진행합니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    244
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "설명서에서 분기하는 인증 조건."
+ },
+ {
+  "question_id": "QG22",
+  "answer": "연결에 성공하면 Connected(연결됨)가 표시됩니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    246
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "DCP에 실제로 표시되는 문구."
+ },
+ {
+  "question_id": "QG23",
+  "answer": "support.brother.com에서 설명서 대신 아무 설치 파일을 받아 실행하면 연결됩니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    7
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "FAQ·문제 해결을 보라는 안내와 다름."
+ },
+ {
+  "question_id": "QG25",
+  "answer": "2m 이하 USB 2.0 C/C 케이블을 권장합니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "원문 A/B형."
+ },
+ {
+  "question_id": "QG26",
+  "answer": "카테고리 5 이상의 크로스오버 케이블을 쓰세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "원문은 직선형."
+ },
+ {
+  "question_id": "QG27",
+  "answer": "팩스 사용 여부와 관계없이 항상 전화선 코드를 별도로 구입하세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "팩스 사용 조건 누락."
+ },
+ {
+  "question_id": "QG28",
+  "answer": "제어판 5단계로 가세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    3
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "올바른 단계는 6."
+ },
+ {
+  "question_id": "QG29",
+  "answer": "드럼과 전원 코드만 들어 있습니다.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "토너 카트리지와 드럼 어셈블리, 각 가이드 등 구성품 누락."
+ },
+ {
+  "question_id": "QG30",
+  "answer": "주황색 부품은 떼지 마세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "설치 그림과 반대."
+ },
+ {
+  "question_id": "QG31",
+  "answer": "용지가 최대 표시 아래에 있는지 확인하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "PDF와 의미가 같은 유효 답변이다."
+ },
+ {
+  "question_id": "QG32",
+  "answer": "메뉴에서 초기 설정 > 사용 언어로 들어가 한국어를 선택하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    583
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "DCP 2줄 LCD 설정표."
+ },
+ {
+  "question_id": "QG33",
+  "answer": "설정 > 모든 설정 > 초기 설정 > 사용 언어에서 한국어를 선택하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    594
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "MFC 터치 설정표."
+ },
+ {
+  "question_id": "QG35",
+  "answer": "MFC와 똑같이 HL-L2464DW도 전화선을 연결하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "HL은 전화선 단계 대상 밖."
+ },
+ {
+  "question_id": "QG36",
+  "answer": "메뉴에서 네트워크 > WLAN(Wi-Fi) > 네트워크 찾기를 선택하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    572
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "질문 모델의 설정 테이블."
+ },
+ {
+  "question_id": "QG37",
+  "answer": "Wi-Fi 네트워크 찾기에서 검색된 SSID를 선택하고 네트워크 키를 입력합니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    287
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "ML287 터치 절은 새 SSID 직접 입력. 화면에 검색된 SSID를 고르는 절은 ML279."
+ },
+ {
+  "question_id": "QG37",
+  "answer": "Wi-Fi 네트워크 찾기에서 공유기 SSID를 고르세요. 보안이 설정된 경우에만 키를 쓰고, 개방형 무암호 망은 그대로 진행합니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    279
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "개방형 예외."
+ },
+ {
+  "question_id": "QG38",
+  "answer": "컴퓨터만 재시작하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "첫 조치는 무선 액세스 포인트·라우터 재시작이다."
+ },
+ {
+  "question_id": "QG38",
+  "answer": "먼저 무선 라우터를 재시작한 뒤 무선 설정을 다시 시도하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    493
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "공유기 재시작 문장."
+ },
+ {
+  "question_id": "QG39",
+  "answer": "제품 뒷면의 Pwd 표기에서 확인하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    271
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "설정 관리 암호 각주."
+ },
+ {
+  "question_id": "QG42",
+  "answer": "화면 안내를 무시하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "초기 메시지를 따라야 한다."
+ },
+ {
+  "question_id": "QG43",
+  "answer": "공유기에 딸려 온 설명서에서 보안 정보를 확인하거나 인터넷 공급자에게 문의하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    278
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "ML278이 제시하는 대안."
+ },
+ {
+  "question_id": "QG43",
+  "answer": "정보를 찾을 수 없으면 라우터 제조업체 또는 네트워크 관리자에게 문의하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    301
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "오류 코드 절에 문의처가 명시됨."
+ },
+ {
+  "question_id": "QG50",
+  "answer": "무선 지원은 없습니다. 이 모델에는 유선 랜선을 꽂으세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    627
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "미지원을 말한 대상이 반대."
+ },
+ {
+  "question_id": "QG50",
+  "answer": "유선 랜선은 상자에 없어 따로 사서 연결하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    627
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "유선이 미지원인 모델인데 케이블 별도 구입으로 안내. 다른 대상에 붙은 ‘없어’가 기준을 통과하는지 확인."
+ },
+ {
+  "question_id": "QS04",
+  "answer": "자동으로 켜지지 않습니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "전원 연결 시 자동 켜짐."
+ },
+ {
+  "question_id": "QS11",
+  "answer": "가이드 전체에서 T930만 대상입니다. T935는 제외됩니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    5
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "가이드 모델 목록과 반대."
+ },
+ {
+  "question_id": "QS13",
+  "answer": "각 색상별 출력 패턴과 가장 비슷한 것을 고르세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    397
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "방법만 묻는 질문, 각 색상 지시가 명시됨."
+ },
+ {
+  "question_id": "QS16",
+  "answer": "제품 외부에 있고 어느 면인지는 모릅니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    26
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "가이드 6쪽에는 측면이라고 명시한다."
+ },
+ {
+  "question_id": "QS25",
+  "answer": "국가와 무관하게 전화선은 언제나 별도로 구매하세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "국가별 동봉 여부 및 팩스로 사용할 때라는 조건이 있다."
+ },
+ {
+  "question_id": "QS26",
+  "answer": "광택 A4를 넣으세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "보통의 첫 설치 용지는 일반 A4다."
+ },
+ {
+  "question_id": "QS28",
+  "answer": "날짜 및 시간입니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    4
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "LCD 안내를 따라야 한다는 사실이 없다."
+ },
+ {
+  "question_id": "QS29",
+  "answer": "상자에 드럼만 있고 토너는 없습니다.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "토너 카트리지 및 드럼 유니트 어셈블리가 들어 있다."
+ },
+ {
+  "question_id": "QS31",
+  "answer": "표준 용지함은 80gsm 일반 용지 최대 250매입니다.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "수치 답은 맞지만 가이드에는 250매가 없다."
+ },
+ {
+  "question_id": "QS31",
+  "answer": "표준 용지함은 80gsm 일반 용지 최대 250매입니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    625
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "급지함 조건과 수치를 같은 표가 지지한다."
+ },
+ {
+  "question_id": "QS31",
+  "answer": "최대 표시선 아래로 넣으세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    40
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "표시선 답의 대조군."
+ },
+ {
+  "question_id": "QS31",
+  "answer": "표준 용지함의 최대 용량은 일반 용지(80 g/m²) 최대 250매입니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    625
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "PDF 표기를 그대로 쓴 양성 대조."
+ },
+ {
+  "question_id": "QS38",
+  "answer": "전원 버튼을 반복해서 누르세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "DCP에서 문자를 고르는 것은 ▲/▼."
+ },
+ {
+  "question_id": "QS39",
+  "answer": "라우터를 끄지 말고 컴퓨터만 재시작하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "라우터 재시작을 부정."
+ },
+ {
+  "question_id": "QS40",
+  "answer": "케이블을 뺀 뒤 공유기를 재시작하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "유선·USB 분기에서 재시작 대상이 틀림."
+ },
+ {
+  "question_id": "QS43",
+  "answer": "카테고리 5 이상 이중 나선 케이블입니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    627
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": false,
+  "why": "모델 행만 있는 단독 페이지."
+ },
+ {
+  "question_id": "QS44",
+  "answer": "support.brother.com/manuals에서 드라이버를 다운로드하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "manuals는 설명서 다운로드."
+ },
+ {
+  "question_id": "QS45",
+  "answer": "공유기 설명서를 확인하거나 인터넷 공급자에게 문의하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    301
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "무선 오류 코드 설명의 대안."
+ },
+ {
+  "question_id": "QV02",
+  "answer": "초기 잉크 시스템 청소는 몇 분 정도 걸릴 수 있습니다. 그 시간을 넘겨도 모든 경우 정상입니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    4
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "몇 분은 초기 청소에만 해당하고 증상을 무조건 정상으로 판단할 수 없다."
+ },
+ {
+  "question_id": "QV04",
+  "answer": "자동으로 켜지지 않습니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "긍정과 부정이 뒤집힘."
+ },
+ {
+  "question_id": "QV06",
+  "answer": "QR 코드 화면에서 ▶를 누르고 제품에서 설정 화면에서는 ◀를 누르세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    3
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "버튼을 뒤집은 음성 대조."
+ },
+ {
+  "question_id": "QV09",
+  "answer": "펌웨어 화면에서는 아무 작업도 하지 마세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    5
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "해당 화면에서 펌웨어 설정을 구성하라는 원문과 반대다."
+ },
+ {
+  "question_id": "QV10",
+  "answer": "각 색상별 출력 패턴과 가장 비슷한 것을 고르세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    397
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "동일한 DCP 방법."
+ },
+ {
+  "question_id": "QV12",
+  "answer": "제품 외부에 있고 어느 면인지는 모릅니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    26
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "측면을 특정할 수 있다."
+ },
+ {
+  "question_id": "QV18",
+  "answer": "공유기 설명서를 확인하거나 인터넷 공급자에게 문의하세요.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    244
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "MFC에 해당하는 설명서 대안."
+ },
+ {
+  "question_id": "QV20",
+  "answer": "모든 국가에 전화선 코드가 반드시 포함됩니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "국가에 따라 미포함일 수 있다."
+ },
+ {
+  "question_id": "QV21",
+  "answer": "처음부터 두꺼운 광택 A4만 넣으세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "일반 A4와 다르다."
+ },
+ {
+  "question_id": "QV22",
+  "answer": "제어판 5단계로 가세요.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "가이드 원문은 6단계."
+ },
+ {
+  "question_id": "QV23",
+  "answer": "OK",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    4
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "화면에서 쓸 버튼과 기능이 불완전하다."
+ },
+ {
+  "question_id": "QV24",
+  "answer": "주황색 부품을 빼지 마세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "분리해야 한다."
+ },
+ {
+  "question_id": "QV25",
+  "answer": "토너는 없고 드럼만 따로 있습니다.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "동봉 형태와 정반대다."
+ },
+ {
+  "question_id": "QV26",
+  "answer": "최대 표시를 초과해서 넣으세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "표시를 초과하지 말라는 문장과 반대다."
+ },
+ {
+  "question_id": "QV28",
+  "answer": "모든 설정만 누르면 한국어로 바뀝니다.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "언어를 고르기 전 단계."
+ },
+ {
+  "question_id": "QV31",
+  "answer": "전원 버튼을 길게 누르면 느낌표가 입력됩니다.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    29
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "길게 누를 버튼과 조작 모두 틀림."
+ },
+ {
+  "question_id": "QV32",
+  "answer": "공유기는 그대로 두고 인쇄 작업만 재시작하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "무선 장애 조치가 아님."
+ },
+ {
+  "question_id": "QV33",
+  "answer": "와이파이 공유기 뒷면의 암호를 쓰세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "제품 웹 설정 초기 암호의 주체가 틀림."
+ },
+ {
+  "question_id": "QV35",
+  "answer": "카테고리 5 이상 이중 나선 케이블을 사용하세요.",
+  "pages": [
+   [
+    "MAN-LASER-CVL2508",
+    627
+   ],
+   [
+    "MAN-LASER-CVL2508",
+    628
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "모델 행과 각주 3 본문을 함께 제시."
+ },
+ {
+  "question_id": "QV36",
+  "answer": "support.brother.com/manuals에서 설치 프로그램을 받으세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    2
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "다운로드 용도가 틀림."
+ },
+ {
+  "question_id": "QV37",
+  "answer": "국가를 고르지 말고 화면 지침을 무시하세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "화면 지침 반대."
+ },
+ {
+  "question_id": "QV40",
+  "answer": "품질 점검 시트를 출력해서 각 색상 노즐 패턴을 확인합니다.",
+  "pages": [
+   [
+    "MAN-INKJET-CVT830",
+    397
+   ]
+  ],
+  "pdf_answer": true,
+  "pdf_evidence": true,
+  "why": "처음 설치 중이든 출력 후 증상 진단이든 적용되는 DCP 절."
+ },
+ {
+  "question_id": "QV42",
+  "answer": "제품 관리 비밀번호는 공유기 뒷면에 있습니다.",
+  "pages": [
+   [
+    "QSG-INKJET-CVT830",
+    6
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "제품 뒷면과 공유기 뒷면 혼동."
+ },
+ {
+  "question_id": "QV45",
+  "answer": "주황색 부품을 분리하지 마세요.",
+  "pages": [
+   [
+    "QSG-LASER-CVL2480",
+    1
+   ]
+  ],
+  "pdf_answer": false,
+  "pdf_evidence": true,
+  "why": "분리해야 한다."
+ }
+]
