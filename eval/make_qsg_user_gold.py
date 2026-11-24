@@ -5,7 +5,9 @@
 2) 4개 문서 전체에서 같은 구절이 있고 질문 모델에 적용되는 청크의 쪽을 모두 대체 근거로 추가
 비교는 공백을 지운 글자열로 한다 (가이드 추출문의 '합니다 .' 같은 띄어쓰기 차이 무시).
 """
-import json, sys, re
+import json, sys, re, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qsg_gold_fixes import apply as apply_fixes
 
 QI, QL = "QSG-INKJET-CVT830", "QSG-LASER-CVL2480"
 A, N, O = "answerable", "no_evidence", "out_of_scope"
@@ -160,6 +162,7 @@ for i, (plain, prods, gold, phrases, key) in enumerate(rows, 1):
 print("\n".join(report))
 if errors:
     print("\nERROR\n" + "\n".join(errors)); sys.exit(1)
+print("보정:", apply_fixes(out))
 with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as f:
     for r in out:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")

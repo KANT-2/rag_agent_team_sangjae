@@ -1,5 +1,7 @@
 """Day-2 빠른 설정 가이드 자체 검증 50문항 (희주 작성, 원문 대조). key는 '하나라도 있으면 통과'인 표현 묶음 목록."""
-import json, sys
+import json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from qsg_gold_fixes import apply as apply_fixes
 
 QI, QL, MI, ML = "QSG-INKJET-CVT830", "QSG-LASER-CVL2480", "MAN-INKJET-CVT830", "MAN-LASER-CVL2508"
 A, N, O = "answerable", "no_evidence", "out_of_scope"
@@ -61,8 +63,10 @@ rows = [
  ("HL-L2464DW에 유선 랜선을 연결하려면 어떤 케이블을 써야 하나요?", A, ["HL-L2464DW"], G((ML,627)), [["지원하지","없","해당하지","무선"]]),
 ]
 out = sys.argv[1]
+recs = [{"question_id": f"QG{i:02d}", "question": q, "type": t, "products": prods, "gold": gold, "key_any": key}
+        for i, (q, t, prods, gold, key) in enumerate(rows, 1)]
+print("보정:", apply_fixes(recs))
 with open(out, "w", encoding="utf-8", newline="\n") as f:
-    for i, (q, t, prods, gold, key) in enumerate(rows, 1):
-        f.write(json.dumps({"question_id": f"QG{i:02d}", "question": q, "type": t, "products": prods,
-                            "gold": gold, "key_any": key}, ensure_ascii=False) + "\n")
+    for r in recs:
+        f.write(json.dumps(r, ensure_ascii=False) + "\n")
 print(len(rows))
