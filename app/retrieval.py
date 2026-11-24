@@ -313,23 +313,23 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         payloads = dict(rows.fetchall())
         if len(payloads) != len(candidates):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")
-        proofs = []
+        preferred = []
         if mode == "hybrid" and len(products) == 1 and config.PIPELINE_CONFIG["scope_completion"]:
             started = monotonic()
-            proofs = _excluded_sources(db, original_question or question, products[0])
-            if proofs:
+            preferred = _excluded_sources(db, original_question or question, products[0])
+            if preferred:
                 record("model_exclusion", [{"chunk_id": c["chunk_id"], "rank": i}
-                                           for i, c in enumerate(proofs, 1)], started)
+                                           for i, c in enumerate(preferred, 1)], started)
             else:
                 started = monotonic()
                 package = _package_source(db, original_question or question, products[0])
                 if package:
-                    proofs = [dict(package, package_contents=True)]
+                    preferred = [dict(package, package_contents=True)]
                     record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
     chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
-    if proofs:
-        proof_ids = {c["chunk_id"] for c in proofs}
-        chunks = (proofs + [c for c in chunks if c["chunk_id"] not in proof_ids])[:k]
+    if preferred:
+        preferred_ids = {c["chunk_id"] for c in preferred}
+        chunks = (preferred + [c for c in chunks if c["chunk_id"] not in preferred_ids])[:k]
     if mode == "rerank" and len(chunks) > 1 and k > 0:
         started = monotonic()
         # 답변 생성 시간을 남기고, 선택 단계 실패 시 이미 확보한 RRF 순위를 쓴다.

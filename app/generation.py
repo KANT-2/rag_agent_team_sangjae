@@ -91,8 +91,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
     if source_chunks[0].get("package_contents"):
-        instructions += ("\n동봉 여부와 포장 상태는 구성품 목록의 해당 부품 설명을 우선 인용한다. 국가별 차이와 "
-                         "별도 구입 조건을 보존한다. 교체·연결 절차로 출고 시 장착 위치를 추정하지 않는다.")
+        instructions += ("\n구성품 질문에는 목록이 명시한 부품명과 제공 형태, 국가별 차이·별도 구입 조건으로 "
+                         "직접 답한다. 출력 매수나 연결 순서는 물었을 때만 쓴다. 목록이 조립품이라고만 하면 "
+                         "그렇게 안내하고, 별도 상자 유무나 출고 시 장착 위치까지 추정하지 않는다.")
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
