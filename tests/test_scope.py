@@ -149,6 +149,21 @@ def test_paper_capacity_never_substitutes_another_device_and_accepts_named_prose
     assert result[0] == prose and scope["context_limit"] > 0
 
 
+def test_unspecified_paper_loading_selects_the_applicable_standard_tray():
+    title = "인쇄 용지 사양 > 용지 입력 > 용지함 / 최대 용지 용량"
+    base = row("base", title)
+    slot = row("slot", title.replace("입력 > 용지함", "입력 > 수동 급지 슬롯"))
+    pool = [slot, row("other", title, "OTHER"), base]
+    for q in ("종이를 한 번에 얼마나 넣을 수 있죠?", "일반 용지 몇 매까지 담을 수 있나요?"):
+        ranked, plan = retrieval.complete_scope(q, ["TEST"], pool, [], seconds_left=0)
+        assert ranked[0] == base and plan["source_rows"][0]["ids"] == ["base"]
+    ranked, plan = retrieval.complete_scope("수동 급지 슬롯에 종이를 얼마나 넣나요?", ["TEST"], pool, [], seconds_left=0)
+    assert ranked[0] == slot and plan["source_rows"][0]["ids"] == ["slot"]
+    for q in ("토너로 종이 몇 장을 인쇄하나요?", "후면 슬롯에 종이를 얼마나 넣을 수 있나요?",
+              "원본 용지를 얼마나 넣어도 되나요?", "출력 용지함에는 종이가 몇 장 쌓이나요?"):
+        assert "표준 용지함" not in dict(requested_rows(q))
+
+
 def test_independent_counts_are_selected_before_duplicate_rows():
     memory = row("memory", "팩스 사양 > 메모리 전송")
     shortcuts = row("shortcuts", "팩스 사양 > 바로 가기")
