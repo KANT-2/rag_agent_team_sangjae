@@ -25,6 +25,9 @@
    - QI 단계 이름: PDF 글자는 BrotherNum 글꼴 a~m이지만 화면에는 ❶~⑬으로 보인다 → 질문·참고 답의 'f단계'를 '6단계'로
    - QL-S32: '뒤쪽/앞쪽' 표시는 1단계가 아니라 3단계(전원 코드 연결) 그림에 있다 → 전제가 틀린 질문을 원문대로 고쳐 씀
    질문 문구는 단계 이름(QI)과 전제 오류(QL-S32)만 바꾸고 ID·순서·문항 수는 그대로 둔다.
+5. 11/24 채점기 검증 (공식 채점처럼 인용 앞 5개만 본다)
+   - ML-S09: 근거 묶음이 두 모델군 절차 6쪽(521~526) 전부라 5개 인용으로는 통과할 수 없었다 →
+     2줄 LCD 절차(521 [드럼 도트 인쇄] + 523 마른 면봉) 또는 터치스크린 절차(523 [드럼 도트 인쇄] + 525 마른 면봉)
 """
 import re
 import json
@@ -34,6 +37,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.products import extract_products  # noqa: E402
+import b400_repairs_mi_s
+import b400_repairs_mi_v
+import b400_repairs_ml_s
+import b400_repairs_ml_v
+import b400_repairs_qi
+import b400_repairs_ql
 
 PATH = ROOT / "eval" / "brother400_gold.jsonl"
 MI, ML, QL = "MAN-INKJET-CVT830", "MAN-LASER-CVL2508", "QSG-LASER-CVL2480"
@@ -99,6 +108,7 @@ FIXES = {
         gold=pages((QL, 1), (ML, 627), (ML, 628)),
         evidence_sets=[[{"document_id": QL, "pdf_page": 1}],
                        [{"document_id": ML, "pdf_page": 627}, {"document_id": ML, "pdf_page": 628}]]),
+    "B4-ML-S09": lambda g: g.update(evidence_sets=ev((ML, 521), (ML, 523)) + ev((ML, 523), (ML, 525))),
     # --- 11/24 400문항 원문 감사 ---
     "B4-ML-V33": lambda g: g.update(
         reference_answer="[기기 정보] > [부품 수명]에서 [토너] 또는 [드럼]을 고르면 남은 수명이 대략 표시됩니다. "
@@ -115,6 +125,129 @@ FIXES = {
                          "앞쪽은 앞면의 전원 버튼을 누르는 모습입니다.",
         key_any=[["3단계"], ["코드"], ["버튼", "전원을 켜", "전원 켜"]]),
 }
+
+
+# Source corrections shared by the PDF and contest editions.
+FEED = ("DCP: 유지 관리 → 품질 향상 → 올바른 공급. "
+        "MFC: 인쇄 품질 검사를 먼저 마친 뒤 잉크 → 인쇄 품질 향상 → 올바른 용지 공급. "
+        "용지 크기와 지원 모델의 용지 종류를 선택해 점검 시트를 출력하고 LCD 안내를 따릅니다.")
+
+def source_corrections(g):
+    q = g["question_id"][3:]
+    answers = {
+        "MI-V06": FEED, "MI-S39": FEED,
+        "MI-V23": "PC로 스캔에서 파일을 선택하고 파일 유형을 [PDF 다중 페이지]로 설정한 뒤 흑백 시작 또는 컬러 시작을 누릅니다.",
+        "MI-V31": "MFC-T930DW/T935DW는 필요한 수신 팩스를 먼저 전송하고 전원을 분리합니다. 용지함을 빼고 안쪽 녹색 레버 두 개를 당깁니다. 뒤쪽 양쪽 레버를 돌려 용지 걸림 해제 커버를 열고 종이를 천천히 빼낸 뒤 커버를 완전히 닫고 용지함을 넣습니다. 용지 지지대를 당겨 지지 플랩을 펴고 전원 코드를 다시 연결합니다.",
+        "MI-V44": "MFC-T930DW/T935DW에서 Google Drive를 지원합니다. Brother Web Connect에 계정을 등록한 뒤 서비스를 선택해 스캔 문서를 업로드합니다.",
+        "MI-S46": "128MB입니다. 중지/나가기로 취소하고 다른 작업이 끝나면 재시도하거나, 흑백 시작 또는 컬러 시작으로 지금까지 스캔한 페이지를 복사합니다.",
+        "ML-V24": "기지국 ID를 먼저 설정해야 합니다. 표지 설정에서 다음 팩스 또는 모든 송신 팩스에 표지를 추가하고 메시지를 선택합니다.",
+        "ML-V40": "제품 전원을 켠 채 내부 팬으로 약 10분 식힙니다. 용지함과 양면 용지함을 빼고 제품 안과 아래의 걸린 용지를 제거합니다. 양면 용지함 안에 걸리지 않았다면 뒤 커버를 엽니다. 녹색 봉투 레버가 봉투 위치라면 원위치에 놓고 파란 탭으로 퓨저 커버를 내립니다. 식은 뒤 양손으로 종이를 빼고 퓨저 커버를 닫습니다. 봉투 인쇄 시에는 봉투 레버를 봉투 위치로 되돌립니다. 뒤 커버를 닫고 두 용지함을 다시 장착합니다.",
+        "QL-S08": "단단히 누릅니다.", "QL-S09": "용지 조정대를 조절합니다. 이 표시를 초과하지 마십시오.",
+        "QL-S29": "SSID (네트워크 이름), 네트워크 키 (암호)",
+    }
+    if q in answers:
+        g["reference_answer"] = answers[q]
+    if q in {"ML-V45", "ML-S28", "ML-S30"}:
+        prefix = "설명서의 관련 모델은 MFC-L2920DW입니다. "
+        g["reference_answer"] = prefix + g["reference_answer"].removeprefix(prefix)
+    if q == "ML-S46":
+        g["question"] = g["question"].replace("(10.1kg ~ 11.9kg)", "").replace("무게및", "무게 및")
+    if q == "QL-S46":
+        g["question"] = g["question"].replace("1단계에서", "포장 풀기 및 구성품 점검에서")
+    if q == "QL-S29":
+        g["question"] = "8단계 수동 무선 설정 표에 적힌 두 항목의 명칭을 괄호 안 표기까지 알려주세요."
+    groups = {
+        "MI-V23": [["PDF"], ["다중 페이지", "여러 페이지", "멀티페이지", "multi-page", "multipage"]],
+        "MI-V31": [["전원", "플러그"], ["분리", "뽑", "빼"], ["레버"], ["커버", "덮개"], ["종이", "용지"]],
+        "ML-V40": [["양면 용지함", "양면 트레이"], ["10분", "십 분"],
+                   ["켠", "켜 둔", "켜둔", "켜 놓", "켜놓", "켜진", "끄지", "켜고", "켜 두", "켜두"],
+                   ["걸린 용지", "걸린 종이", "용지 걸림"]],
+        "QL-S29": [["SSID"], ["네트워크 이름"], ["네트워크 키"], ["암호", "비밀번호"]],
+        "ML-V24": [["기지국 ID", "스테이션 ID", "Station ID"], ["표지", "커버 페이지"]],
+        "QL-V08": [["구입", "구매", "따로 준비", "별도 준비"]],
+        "QL-V09": [["2m", "2미터"], ["USB 2.0"], ["A/B", "A-B", "A형과 B형", "A to B"]],
+        "QL-V02": [["주황색", "오렌지색"], ["분리", "제거", "빼", "떼"]],
+        "QL-V04": [["소모품"], ["제거", "분리", "떼", "벗"]],
+        "QL-V05": [["포장재"], ["상자", "박스"], ["보관", "보존", "남겨"]],
+        "QL-V07": [["용지 조정대", "가이드"], ["조절", "조정합니다", "맞추", "맞춰"]],
+        "ML-V33": [["부품 수명", "부품수명"], ["기기 정보", "기기정보"], ["드럼"], ["토너"]],
+        "QI-V30": [["네트워크 찾기", "Find Network"], ["활성화", "WLAN Enable"], ["SSID", "네트워크 이름"], ["네트워크 키", "암호", "비밀번호"]],
+    }
+    if q in groups:
+        g["key_any"] = groups[q]
+    if q == "MI-S10":
+        g["key_any"] = [([".JPG", "JPG"] if ".JPG" in group else group) for group in g["key_any"]]
+    # Bind values to the model or cartridge without crossing the other group's identifier.
+    pairs = {
+        "MI-S02": [(r"530", r"730|830|930", r"70"), (r"730", r"530", r"210")],
+        "MI-S05": [(r"730", r"830|930", r"210"), (r"830|930", r"730", r"148")],
+        "MI-S06": [(r"검정|검은색|BTD100BK", r"컬러|BTD100[YCM]", r"7,?500"),
+                   (r"컬러|BTD100[YCM]", r"검정|BTD100BK", r"5,?000")],
+    }
+    if q in pairs:
+        g["require"] = "".join(
+            rf"(?=.*?(?:{label})(?:(?!(?:{other})).)*?(?<![0-9])(?:{value})(?![0-9]))"
+            for label, other, value in pairs[q])
+    forbidden = {
+        "MI-S05": r"(?:148|210)\s*(?:mm)?\s*(?:[~～–—-]|부터|에서)\s*(?!355\.6(?![\d.]))\d",
+        "ML-V40": r"(?:전원|제품|프린터)(?:을|를)?\s*끄고\s*(?:약\s*)?(?:10|십)\s*분",
+        "QL-V09": r"2\s*(?:미터|m)\s*(?:이상|초과)(?:입니|이어야|만\s*(?:사용|권장)|(?:의)?\s*(?:케이블을?\s*)?(?:사용해야|권장))",
+        "QL-V02": r"(?:분리|제거)하지\s*(?:않|마)|안\s*(?:빼|떼)",
+        "QL-V04": r"(?:제거|분리)하지\s*(?:않|마)|안\s*(?:떼|벗)",
+        "QL-V05": r"보관하지\s*(?:않|마)|(?:상자|포장재).{0,10}버려도",
+        "QL-V07": r"(?:조절|조정)하지\s*(?:않|마)",
+        "MI-S01": r"(?:TFT|컬러 LCD)\s*(?:는|:|모델은)\s*DCP|1(?:열|줄)\s*(?:LCD)?\s*(?:는|:|모델은)\s*MFC",
+        "MI-S09": r"(?:보급한|채운)\s*색(?:상)?(?:은|에는)?\s*(?:아니오|no\b)|(?:않은|않으신)\s*색(?:상)?(?:은|에는)?\s*(?:예|yes\b)",
+    }
+    # When an optional numeric condition is stated, its value must agree with the PDF.
+    # Test the unit as well: a model suffix, paper size or humidity is not a capacity.
+    if q in {"MI-V27", "MI-S16"}:
+        forbidden[q] = r"(?<![\d.])(?!80(?:\.0+)?\s*(?:gsm|g/m[²2]))\d+(?:\.\d+)?\s*(?:gsm|g/m[²2])"
+    additional = {
+        "MI-V30": r"(?<![\d.])(?!4(?:\.0+)?\s*초)\d+(?:\.\d+)?\s*초",
+        "MI-V20": r"(?:여백\s*없이|테두리\s*없|A4)[^.!?]{0,32}?폭(?:은|이|이\s*최대)?\s*(?:최대\s*)?(?!210(?:\.0+)?\s*mm)\d+(?:\.\d+)?\s*mm",
+        "MI-S41": r"(?:T830|T930)[^()\n]{0,25}\(\s*16(?:\.0+)?\s*/[^/()]+/[^/()]+/\s*(?!0\.10*\s*W)\d+(?:\.\d+)?\s*W",
+        "ML-V49": r"초대용량(?:\s*토너)?\s*(?:약\s*)?(?!5,?000(?:\s*(?:장|페이지)))\d[\d,]*\s*(?:장|페이지)",
+        "ML-S05": r"TN25[67]0/XL\s*\(\s*1,?200\s*/\s*(?!3,?000(?:\s*(?:장|페이지)))\d[\d,]*\s*(?:장|페이지)",
+        "ML-S06": r"작업당[^.!?\n]{0,22}?단면\s*(?!1\s*(?:장|페이지))\d+\s*(?:장|페이지)",
+        "ML-S13": r"대기(?:\s*모드)?\s*(?!23(?:\.0+)?\s*°C)\d+(?:\.\d+)?\s*°C",
+        "ML-S36": r"(?<![\d.])(?!50\s*(?:매|장))\d+\s*(?:매|장)",
+    }
+    forbidden.update(additional)
+    if q in forbidden:
+        g["forbid"] = list(dict.fromkeys([*g.get("forbid", []), forbidden[q]]))
+    sources = {
+        "MI-V08": (MI,[99,461]), "MI-V44": (MI,[276,284,285]), "MI-V45": (MI,[55,300]),
+        "MI-S08": (MI,[299,304]), "MI-S33": (MI,[301,303]), "ML-V34": (ML,[513,514]),
+        "QL-V35": (QL,[1,2]), "QL-S42": (QL,[1,2]), "QI-S25": (QI,[5,6]),
+    }
+    if q == "ML-S09":
+        # Position matching is on 522 (LCD) / 525 (touch); reinstallation on 523 / 526.
+        lcd = ev((ML, 521), (ML, 522), (ML, 523))
+        touch = ev((ML, 523), (ML, 525))
+        reinstall = ["재장착", "다시 삽입", "다시 넣", "다시 설치", "다시 장착"]
+        g["evidence_sets"] = lcd + ev((ML, 523), (ML, 525), (ML, 526))
+        g["answer_paths"] = [
+            {"label": "위치 확인과 청소", "key_any": [["면봉"]], "evidence_sets": lcd + touch},
+            {"label": "청소 후 재장착", "key_any": [reinstall], "evidence_sets": g["evidence_sets"]},
+        ]
+    if q == "ML-S46":
+        g["forbid"] = [r"(?:폭|너비|가로)\s*[:=]?\s*(?:319|399|421)|(?:높이|세로 높이)\s*[:=]?\s*(?:410|399|421)|깊이\s*[:=]?\s*(?:319|410)"]
+    if q in sources:
+        doc, nums = sources[q]
+        g["gold"] = pages(*[(doc,n) for n in nums])
+    if q == "MI-V44":
+        # 지원 여부는 276쪽 표, 제품에 계정을 등록하는 조작은 284쪽.
+        g["evidence_sets"] = ev((MI,276), (MI,284), (MI,285))
+        g["key_any"] = [["Google Drive", "구글 드라이브"], ["스캔", "업로드", "올릴", "올립"]]
+        g["answer_paths"] = [
+            {"label": "스캔 이미지 업로드 지원", "key_any": [["Google Drive", "구글 드라이브"]],
+             "required": True, "evidence_sets": ev((MI,276))},
+            {"label": "제품에 계정 등록", "key_any": [["등록"]], "evidence_sets": ev((MI,284))},
+        ]
+    if q in {"MI-V08","MI-V45"}:
+        doc, nums = sources[q]
+        g["evidence_sets"] = ev(*[(doc,n) for n in nums])
 
 
 def contest_scope(question: str) -> tuple[str, list[str], list[str]]:
@@ -141,6 +274,7 @@ def main() -> None:
             if (r["question"], r.get("reference_answer")) != before:
                 steps += 1
                 f = f or fix_letter_steps
+        source_corrections(r)
         scope, prods, out = contest_scope(r["question"])
         r["contest_scope"] = scope
         if out:
@@ -150,6 +284,15 @@ def main() -> None:
         if f:
             r["checked_by"] = [c for c in r.get("checked_by", []) if "fix_brother400_gold" not in c] + [NOTE]
     assert done == set(FIXES), set(FIXES) - done
+    indexed = {r["question_id"]: r for r in rows}
+    for module in (b400_repairs_mi_s, b400_repairs_mi_v, b400_repairs_ml_s,
+                   b400_repairs_ml_v, b400_repairs_qi, b400_repairs_ql):
+        module.apply(indexed)
+    # Some reviewed records replace the old forbid list. Keep it in a stable
+    # position even if a prior run had already introduced a require field.
+    for row in rows:
+        if "forbid" in row:
+            row["forbid"] = row.pop("forbid")
     PATH.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
     scopes = {}
     for r in rows:

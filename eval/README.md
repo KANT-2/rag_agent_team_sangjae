@@ -55,9 +55,9 @@ python eval/check_gold.py eval/practice_gold.jsonl eval/holdout_gold.jsonl eval/
 
 | 파일 | 내용 |
 |---|---|
-| `brother400_gold.jsonl` | 직접 만든 질문 400개(PDF 4종 × 대충의 질문 50 + 구체적인 질문 50)의 정답표. 전부 정답형(PDF 독해 세트). `contest_scope`: in 379 · mixed 20(대상+범위 밖 모델, 대상 부분만 답) · out 1(ML-S22, 대회 기준 거절) |
-| `fix_brother400_gold.py` | 원문 대조로 확인된 보정(MI-V27 458쪽, MI-V07 398쪽, QL-V10·S04 '카테고리 5(이상)', MI-V46 '기울이거나 뒤집지')과 `contest_scope` 표시. 다시 돌려도 같은 결과 |
-| `brother400_contest_gold.jsonl` · `make_brother400_contest.py` | 400문항의 **대회 기준** 정답표 (같은 ID). 범위 밖 단독 ML-S22는 거절이 정답, key의 범위 밖 모델 이름(22문항)·전용 값(ML-S02 3.5인치, ML-S46 11.9kg·421mm)은 요구하지 않음, ML-V31(Universal Print, L2920DW만)은 점수 제외. 평가 결과 페이지는 이 파일을 먼저 고름 |
+| `brother400_gold.jsonl` | PDF 4종별 사용자형 50개와 상세형 50개, 총 400개 정답형. 문서 전체 모델을 대상으로 합니다. |
+| `fix_brother400_gold.py` · `b400_repairs_*.py` | 원문 근거, 모델·수치 대응, 조건·절차를 보정합니다. PDF판을 생성한 다음 대회판을 생성합니다. |
+| `brother400_contest_gold.jsonl` · `make_brother400_contest.py` | 대회 대상 모델 기준. 정답형 395개와 범위 밖 거절형 ML-S22 한 개를 채점합니다. ML-V31·V45·S28·S30은 점수에서 제외합니다. |
 | `brother_refusal_gold.jsonl` · `make_refusal_gold.py` | 거절 23문항: 근거 없음 8(가격·출시일·보증 기간·운영 시간·제조국·중고 시세·최저가·주가, 표현이 PDF 1,108쪽에 없음을 자동 확인) + 범위 밖 15(형제 모델 13, 문서에 없는 모델·다른 회사 2). 3D 프린팅·카카오톡·공기청정은 사양으로 부분 답이 가능해 뺐어요 |
 
 ```
@@ -66,6 +66,8 @@ python eval/grade_qsg_selfcheck.py eval/brother_refusal_gold.jsonl <응답.jsonl
 ```
 
 채점은 key 묶음 기반이라 키워드만 나열한 답도 통과할 수 있어요(순서·부정은 `require`·`forbid`가 있는 문항만 거름). 점수가 높게 나오면 답 원문을 함께 보세요.
+
+B4는 두 판의 ID와 순서가 같아도 질문 문구가 다른 문항이 있습니다. 변경된 문항을 새 질문으로 실행한 뒤 같은 판의 응답과 합쳐 채점하세요. 중복·누락·질문 불일치는 오류로 처리합니다. Hit@5 비교 시 두 채점기에 같은 `--chunks` 파일을 지정하세요. `tests/fixtures/brother400_facts.jsonl`에는 PDF 원문과 대조한 독립 정답·오답과 시험 인용이 문항별로 들어 있습니다.
 
 **점수 제외 (`exclude_reason`)**: 정답표에 이 필드가 있는 문항은 `metrics.py`·`grade_qsg_selfcheck.py` 둘 다 문항별 표에만 남기고 분모에서 빼요. 지금은 확인용 H14('MFC-T930DW로 3D 프린팅이 되나요?') 하나예요. 사양으로 부분 답이 가능해 거절만 정답으로 보기 애매하고, 과거 실행과 비교할 수 있게 문항은 남겨 뒀어요.
 
