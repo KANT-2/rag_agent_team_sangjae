@@ -51,13 +51,15 @@ python eval/check_gold.py eval/practice_gold.jsonl eval/holdout_gold.jsonl eval/
 자동 점검은 후보만 보여 줘요. 추가·수정은 원문을 직접 보고 정하고, 모델 답을 본 뒤 정답표를 넓힌 경우는 PR에 적어 두세요(그 세트 점수는 낙관적이 돼요).
 원본 PDF 글자는 처음 실행 때 `data/derived/pages.json`(Git 밖)에 저장해요.
 
-## Brother 4종 400문항 · 거절 문항 세트 (11/24)
+## Brother 4종 상세형 200문항 · 거절 문항 세트 (11/24)
+
+사용자 요청으로 사용자형(대충의 질문) V01~V50을 문서별 50개씩 제거했습니다. S01~S50만 남겼으며 기존 파일명과 상세형 ID·질문·정답은 유지합니다. 과거 400문항 감사 기록은 당시 기준입니다.
 
 | 파일 | 내용 |
 |---|---|
-| `brother400_gold.jsonl` | PDF 4종별 사용자형 50개와 상세형 50개, 총 400개 정답형. 문서 전체 모델을 대상으로 합니다. |
+| `brother400_gold.jsonl` | PDF 4종별 상세형 50개, 총 200개 정답형. 문서 전체 모델을 대상으로 합니다. |
 | `fix_brother400_gold.py` · `b400_repairs_*.py` | 원문 근거, 모델·수치 대응, 조건·절차를 보정합니다. PDF판을 생성한 다음 대회판을 생성합니다. |
-| `brother400_contest_gold.jsonl` · `make_brother400_contest.py` | 대회 대상 모델 기준. 정답형 395개와 범위 밖 거절형 ML-S22 한 개를 채점합니다. ML-V31·V45·S28·S30은 점수에서 제외합니다. |
+| `brother400_contest_gold.jsonl` · `make_brother400_contest.py` | 대회 대상 모델 기준. 정답형 197개와 범위 밖 거절형 ML-S22 한 개를 채점합니다. ML-S28·S30은 점수에서 제외합니다. |
 | `brother_refusal_gold.jsonl` · `make_refusal_gold.py` | 거절 23문항: 근거 없음 8(가격·출시일·보증 기간·운영 시간·제조국·중고 시세·최저가·주가, 표현이 PDF 1,108쪽에 없음을 자동 확인) + 범위 밖 15(형제 모델 13, 문서에 없는 모델·다른 회사 2). 3D 프린팅·카카오톡·공기청정은 사양으로 부분 답이 가능해 뺐어요 |
 
 ```

@@ -22,7 +22,9 @@ def run(answer, pages=(), abstained=False):
 
 
 def test_shape():
-    assert len(B400) == 400 and len(BY) == 400
+    assert len(B400) == 200 and len(BY) == 200
+    assert all(re.fullmatch(r"B4-(MI|ML|QI|QL)-S[0-9]{2}", q) for q in BY)
+    assert all(sum(q.startswith(f"B4-{doc}-") for q in BY) == 50 for doc in ("MI", "ML", "QI", "QL"))
     assert all(g["type"] == "answerable" for g in B400)          # PDF 독해 세트: 거절은 별도 세트
     assert {g["contest_scope"] for g in B400} == {"in", "mixed", "out"}
     assert [g["question_id"] for g in B400 if g["contest_scope"] == "out"] == ["B4-ML-S22"]
@@ -36,28 +38,15 @@ def test_reference_answers_pass_with_their_evidence():
         assert ans and ev, (g["question_id"], why)
 
 
-def test_fixed_evidence_pages():
-    g = BY["B4-MI-V27"]                                          # ADF 20매는 458쪽 (64쪽은 넣는 방법뿐)
-    assert judge(g, run("최대 20매", [(MI, 64)]))[1] is False
-    assert judge(g, run("최대 20매", [(MI, 458)]))[1] is True
-    g = BY["B4-MI-V07"]                                          # 청소 시작 조작은 398쪽
-    assert judge(g, run(g["reference_answer"], [(MI, 397)]))[1] is False
-    assert judge(g, run(g["reference_answer"], [(MI, 397), (MI, 398)]))[1] is True
 
 
-def test_fixed_keys_follow_source_wording():
-    ans = "스트레이트 쓰루 카테고리 5(이상) 이중 나선 케이블을 사용하십시오."   # 레이저 가이드 1쪽 원문
-    assert judge(BY["B4-QL-V10"], run(ans, [(QL, 1)]))[0] is True
-    assert judge(BY["B4-QL-V10"], run("스트레이트 카테고리 5 이중 나선 케이블", [(QL, 1)]))[0] is False  # '이상' 빠짐
-    move = "잉크 탱크 캡을 단단히 닫고 원래 포장재로 포장하세요. 제품을 기울이거나 뒤집지 마십시오."
-    assert judge(BY["B4-MI-V46"], run(move, [(MI, 408)]))[0] is True
 
 
 def test_wrong_answers_fail():
     g = BY["B4-QI-S13"]                                          # 가이드 3쪽: QR 화면 ◀, [제품에서 설정] ▶
     assert judge(g, run("QR 코드 화면에서 ◀을, [제품에서 설정] 화면에서 ▶을 누릅니다.", [(QI, 3)]))[0] is True
     assert judge(g, run("QR 코드 화면에서 ▶을, [제품에서 설정] 화면에서 ◀을 누릅니다.", [(QI, 3)]))[0] is False
-    g = BY["B4-QL-V10"]                                          # 다른 PDF의 같은 쪽 번호는 근거 아님
+    g = BY["B4-QL-S04"]                                          # 다른 PDF의 같은 쪽 번호는 근거 아님
     assert judge(g, run(g["reference_answer"], [(QI, 1)]))[1] is False
 
 
@@ -109,7 +98,7 @@ def test_missing_abstained_is_false_per_day2_notice():
     spec = importlib.util.spec_from_file_location("metrics", ROOT / "eval" / "metrics.py")
     metrics = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(metrics)
-    g = BY["B4-MI-V27"]
+    g = {"question_id": "SYNTHETIC-ADF", "type": "answerable", "key_any": [["20매"]], "gold": [{"document_id": MI, "pdf_page": 458}]}
     r = {"answer": "ADF에는 최대 20매까지 넣을 수 있습니다.", "error": None, "candidates": [],
          "evidence": [{"document_id": MI, "pdf_page": 458}]}               # abstained 필드 없음
     assert judge(g, r)[:2] == (True, True)
@@ -136,23 +125,17 @@ def test_mi_s02_model_value_pairs():
     assert not any(judge(g, run(a, [(MI, 456)]))[0] for a in bad)
 
 
-def test_ql_v10_manual_pages_as_alternative():
-    g = BY["B4-QL-V10"]
-    ref = g["reference_answer"]
-    assert judge(g, run(ref, [(QL, 1)]))[1] and judge(g, run(ref, [(ML, 627), (ML, 628)]))[1]
-    assert not judge(g, run(ref, [(ML, 627)]))[1] and not judge(g, run(ref, [(ML, 628)]))[1]
 
 
 def test_contest_gold():
     """대회 기준: 범위 밖 단독은 거절, 범위 밖 모델 이름·전용 값은 요구하지 않음."""
-    assert len(CONTEST) == 400 and set(CONTEST) == set(BY)
+    assert len(CONTEST) == 200 and set(CONTEST) == set(BY)
     assert [q for q, c in CONTEST.items() if c["type"] != "answerable"] == ["B4-ML-S22"]
     assert judge(CONTEST["B4-ML-S22"], run("근거를 찾지 못했습니다.", [], True))[0] is True
     adf = "DCP-T730DW·DCP-T830DW·DCP-T835DW·MFC-T930DW는 80gsm 일반 용지 기준 ADF에 최대 20매까지 넣을 수 있습니다."
     assert judge(BY["B4-MI-S04"], run(adf, [(MI, 458)]))[0] is False      # PDF 독해: T735DW·T935DW도 요구
     assert judge(CONTEST["B4-MI-S04"], run(adf, [(MI, 458)]))[0] is True   # 대회 기준: 대상 모델만
     assert "11.9" not in json.dumps(CONTEST["B4-ML-S46"]["key_any"])     # MFC-L2880DWXL 전용 값
-    assert CONTEST["B4-ML-V31"].get("exclude_reason")                    # Universal Print는 범위 밖 모델만
     for c in CONTEST.values():
         assert not any(re.search(r"L2920|T935|T735", k) for grp in c["key_any"] for k in grp), c["question_id"]
 
@@ -171,13 +154,8 @@ def test_number_keys_need_a_number_boundary():
              ("USB 2.0", "USB 2.0 케이블", True)]
     for key, text, expected in cases:
         assert metrics.key_in(key, text) is expected, (key, text)
-    assert judge(BY["B4-MI-V27"], run("ADF에는 최대 120매까지 넣을 수 있습니다.", [(MI, 458)]))[0] is False
 
 
-def test_ml_v33_part_life_menu():
-    g = BY["B4-ML-V33"]                                          # 레이저 528쪽: [기기 정보] > [부품 수명]
-    assert judge(g, run(g["reference_answer"], [(ML, 528)]))[0] is True
-    assert judge(g, run("[부품 수명]에서 드럼을, 토너 잔량은 토너 상태 표시에서 확인합니다.", [(ML, 528)]))[0] is False
 
 
 def test_ml_s46_weight_pairs():
@@ -194,15 +172,11 @@ def test_ml_s46_weight_pairs():
 
 
 def test_source_wording_and_pages():
-    assert judge(BY["B4-ML-V23"], run("[지연된 팩스]에서 보낼 시간을 입력합니다.", [(ML, 161)]))[0] is True
-    assert judge(BY["B4-MI-V29"], run(BY["B4-MI-V29"]["reference_answer"], [(MI, 42)]))[1] is True
     g = BY["B4-QI-S04"]                                          # 잉크젯 가이드 1쪽 '범주 5 이상'
     base = "10BASE-T/100BASE-TX용 스트레이트 범주 {} 이중 나선 케이블, DCP-T830DW/T835DW, MFC-T930DW/T935DW"
     assert judge(g, run(base.format("5 이상"), [(QI, 1)]))[0] is True
     assert judge(g, run(base.format("3 이상"), [(QI, 1)]))[0] is False
-    g = BY["B4-QI-V30"]                                          # 수동 연결 2~4단계는 7쪽
-    assert judge(g, run(g["reference_answer"], [(QI, 6)]))[1] is False
-    assert judge(g, run(g["reference_answer"], [(QI, 6), (QI, 7)]))[1] is True
+
 
 
 def test_inkjet_guide_steps_are_numbers():
