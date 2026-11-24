@@ -12,7 +12,8 @@
 주의
 - 여기서 기록하는 status는 평가기(클라이언트)가 본 상태다. abstained=true면 NO_EVIDENCE로 적는다.
   서버 내부 오류로 거부한 경우도 같은 모양이므로, 정확한 원인은 같은 request_id의 서버 로그로 확인한다.
-- Answer·Evidence·Hit@5 계산은 #26에서 이 로그와 dev_gold.jsonl을 합쳐 한다.
+- 문항에 type(정답표 형식)이 있으면 실행 후 eval/metrics.py로 Hit@5·Evidence·Answer를 계산해
+  runs/<run_id>.report.md를 쓰고 score_log 칸을 채운다 (#26).
 """
 from __future__ import annotations
 
@@ -26,6 +27,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import metrics  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TIME_LIMIT_S = 60.0
@@ -215,14 +219,15 @@ def summarize(records: list[dict]) -> dict:
 SCORE_LOG_HEADER = """# score_log
 
 실행·제출 기록. 한 줄 = 한 번의 실행. 바꾼 것은 한 번에 하나만 적는다.
-Hit@5·Answer·Evidence는 #26 지표 계산이 붙으면 채운다. 지연은 완료 응답 기준 nearest-rank.
+Hit@5·Answer는 eval/metrics.py가 채운다 (정답형 분모, Answer는 자동 채점 가능한 문항만). 지연은 완료 응답 기준 nearest-rank.
 
 | 날짜 | run_id / 태그 | commit | 바꾼 것 1개 | 조건(mode) | 정상/거부/실패 | Hit@5 | Answer | P50 / P95 (ms) | 메모 |
 |---|---|---|---|---|---|---|---|---|---|
 """
 
 
-def append_score_log(path: Path, run_id: str, commit: str | None, mode: str, note: str, s: dict) -> None:
+def append_score_log(path: Path, run_id: str, commit: str | None, mode: str, note: str, s: dict,
+                     hit5: str = "-", answer: str = "-") -> None:
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(SCORE_LOG_HEADER, encoding="utf-8")
@@ -232,7 +237,7 @@ def append_score_log(path: Path, run_id: str, commit: str | None, mode: str, not
     p50 = "-" if s["p50_ms"] is None else f"{s['p50_ms']:.0f}"
     p95 = "-" if s["p95_ms"] is None else f"{s['p95_ms']:.0f}"
     row = (f"| {datetime.now().strftime('%m-%d %H:%M')} | {run_id} | {(commit or '-')[:7]} | {note or '-'} "
-           f"| {mode} | {ok}/{abst}/{fail} | - | - | {p50} / {p95} (n={s['completed_n']}) | |\n")
+           f"| {mode} | {ok}/{abst}/{fail} | {hit5} | {answer} | {p50} / {p95} (n={s['completed_n']}) | |\n")
     with path.open("a", encoding="utf-8") as f:
         f.write(row)
 
@@ -270,8 +275,16 @@ def main(argv=None) -> int:
     print(f"\n상태별: {s['by_status']}  형식 오류: {s['format_errors']}")
     print(f"지연(완료 {s['completed_n']}건, nearest-rank): P50 {s['p50_ms']} ms / P95 {s['p95_ms']} ms / 최대 {s['max_ms']} ms")
     print(f"로그: {Path(a.runs_dir) / (run_id + '.jsonl')}")
+    hit5 = answer = "-"
+    if questions and all("type" in q for q in questions):
+        m, rows = metrics.evaluate(questions, records, metrics.load_chunk_meta(metrics.DEFAULT_CHUNKS))
+        hit5, answer = metrics.score_cells(m)
+        report = Path(a.runs_dir) / f"{run_id}.report.md"
+        report.write_text(metrics.render_markdown(run_id, m, rows), encoding="utf-8")
+        print(f"Hit@5 {hit5}  Evidence {m['evidence']}/{m['answerable_n']}  Answer {answer}  "
+              f"Abstention {m['abstention']}/{m['negative_n']}  → {report}")
     if not a.no_score_log:
-        append_score_log(Path(a.score_log), run_id, commit, a.mode, a.note, s)
+        append_score_log(Path(a.score_log), run_id, commit, a.mode, a.note, s, hit5, answer)
         print(f"score_log: {a.score_log}")
     return 0
 
