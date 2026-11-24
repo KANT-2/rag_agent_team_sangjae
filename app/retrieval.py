@@ -335,9 +335,12 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         if mode != "rerank":
             candidates = candidates[:k]
         character_hits = []
+        manual_hits = []
         if mode == "hybrid" and len(products) == 1 and _asks_character_input(original_question or question):
             character_hits = lexical
-        ids = {h["chunk_id"] for h in candidates + character_hits}
+            # 가이드는 선택 동작만 설명할 수 있어, 같은 모델의 문자 확정·전환 조작도 찾는다.
+            manual_hits = index.search("제품에서 텍스트를 입력하는 방법 문자 기호 선택", products=products, k=5)
+        ids = {h["chunk_id"] for h in candidates + character_hits + manual_hits}
         rows = db.execute("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND c.chunk_id=ANY(%s) AND e.model_name=%s AND e.model_revision=%s
@@ -358,12 +361,19 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 if package:
                     preferred = [dict(package, package_contents=True)]
                     record("package_contents", [{"chunk_id": package["chunk_id"], "rank": 1}], started)
-        if character_hits and not preferred:
+        if (manual_hits or character_hits) and not preferred:
             started = monotonic()
             source = _character_source(character_hits, payloads, products[0])
+            if source is None or source.get("document_type") == "quick_setup_guide":
+                manuals = [h for h in manual_hits if payloads[h["chunk_id"]].get("document_type") == "manual"]
+                manual = _character_source(manuals, payloads, products[0])
+                if manual:
+                    preferred.append(manual)
             if source:
-                preferred = [source]
-                record("character_input", [{"chunk_id": source["chunk_id"], "rank": 1}], started)
+                preferred.append(source)
+            if preferred:
+                record("character_input", [{"chunk_id": c["chunk_id"], "rank": i}
+                                           for i, c in enumerate(preferred, 1)], started)
     chunks = [{**payloads[h["chunk_id"]], **h} for h in candidates]
     if preferred:
         preferred_ids = {c["chunk_id"] for c in preferred}
