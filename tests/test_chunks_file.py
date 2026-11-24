@@ -200,3 +200,17 @@ def test_direction_buttons_restored(chunks):
     left = [c["chunk_id"] for c in chunks
             if re.search(r"(?<![A-Za-z0-9])[abcd](?:\s*또는\s*[abcd])?(?:를|을)\s*(?:눌|누르)", c["text"])]
     assert left == []
+
+
+def test_laser_guide_icons_and_flow(chunks):
+    """v4.10: 레이저 가이드 2쪽 그림 아이콘([7]·[8]·[홈])과 '연결이 안 됩니까?' 흐름도 행 (원본 렌더링 대조)."""
+    page2 = [c for c in chunks if c["document_id"] == "QSG-LASER-CVL2480" and c["pdf_page"] == 2]
+    flow = [c for c in page2 if c["title"].endswith("연결이 안 됩니까?")]
+    assert len(flow) == 1
+    t = flow[0]["text"]
+    assert ("■ 무선 네트워크: 무선 액세스 포인트 또는 라우터를 재시작합니다. 가능하지 않으면 다음 단계로 이동하십시오. "
+            "→ 제품과 컴퓨터를 재시작한 다음 [7]로 이동합니다. → 아직도 연결이 안 될 경우 [8]로 이동합니다.") in t
+    assert "■ 유선 네트워크 USB 연결: 케이블을 뺍니다. → 제품과 컴퓨터를 재시작한 다음 [7]로 이동합니다." in t
+    text = "\n".join(c["text"] for c in page2)
+    assert "2. [홈]를 누릅니다." in text and "[7]로 이동하여" in text and "[8]을 반복합니다." in text
+    assert not any(" 로 이동합니다" in c["text"].replace("단계로", "") for c in page2)   # 숫자 빠진 '다음 로 이동' 없음

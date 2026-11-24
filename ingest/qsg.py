@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 
 from ingest.chunking import MODEL_RE
+from ingest.icons import icon_objects, signature
 
 QSG_TARGETS: dict[str, list[str]] = {
     "QSG-INKJET-CVT830": ["DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW", "MFC-T930DW"],
@@ -101,7 +102,8 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     markers = [w for w in ws if _marker(w, doc_id)]
     unused = list(markers)
     items = []
-    ws = ws + _buttons(page, ws)
+    ws = ws + _buttons(page, ws) + _icons(page)
+    ws = _flow_rows(page, ws)  # 아이콘([7]·[8])을 넣은 뒤에 흐름도 칸을 엮는다
     if "INKJET" in doc_id:
         ws = ws + _arrows(page)
     for block in xy_cut([w for w in ws if w not in markers]):
@@ -112,6 +114,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
             text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").replace("\x84", "■").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             text = re.sub(rf"([{BUTTONS}]) (?=을|를|로|으로)", r"\1", text)  # '◀ 을' → '◀을'
+            text = re.sub(r"(\[(?:\d|홈)\]) (?=을|를|로|으로)", r"\1", text)   # '[7] 로' → '[7]로' (v4.10 아이콘)
             size = max(w["size"] for w in row)
             if size >= 13.5:
                 # 단계 표시는 제목 첫 줄 왼쪽(같은 높이)에 있다. 잉크젯은 표시가 제목보다 몇 pt 아래라
@@ -167,6 +170,71 @@ def _triangle_dir(o: dict) -> str | None:
     best = max(sides, key=sides.get)
     others = sorted(sides.values())[:-1]
     return best if sides[best] > 0.8 and max(others) < 0.3 else None
+
+
+FLOW_HEAD = "연결이 안 됩니까?"
+
+
+def _flow_rows(page, ws: list[dict]) -> list[dict]:
+    """레이저 가이드 7단계 '연결이 안 됩니까? 다음을 확인하십시오.' 흐름도 (v4.10).
+    상자(무선 네트워크 / 유선 네트워크·USB 연결 → 조치 → 공통 조치 → 다음 조치)가 화살표로 이어진 그림이라
+    단어 순서로 읽으면 무선·유선 행의 칸이 섞인다. 상자 좌표로 행마다 '■ 라벨: 칸 → 칸 → 칸' 한 줄을 만들어
+    그 행 왼쪽 끝 위치의 가짜 단어로 넣고, 상자 안 단어는 뺀다 (사양표 행을 '■ 머리글: 값'으로 펴는 것과 같은 방식).
+    두 행에 걸친 상자(가운데 '제품과 컴퓨터를 재시작한 다음 [7]로 이동')는 두 행 모두에 넣는다."""
+    head = [w for w in ws if "됩니까?" in w["text"]]
+    if not head:
+        return ws
+    top = head[0]["top"]
+    boxes = {(round(o["x0"]), round(o["top"]), round(o["x1"]), round(o["bottom"]))
+             for o in page.rects + page.curves
+             if top < o["top"] < top + 130 and o["width"] > 60 and o["height"] > 20}
+    if len(boxes) < 4:
+        return ws
+    inside = lambda w, b: b[0] <= w["x0"] and w["x1"] <= b[2] + 1 and b[1] <= w["top"] and w["bottom"] <= b[3] + 1
+    def text_of(b):
+        got = sorted((w for w in ws if inside(w, b)), key=lambda w: (round(w["top"]), w["x0"]))
+        t = " ".join(w["text"] for w in got)
+        return re.sub(r"(\[(?:\d|홈)\]) (?=을|를|로|으로)", lambda m: m.group(1), t)
+    left = min(b[0] for b in boxes)
+    labels = sorted((b for b in boxes if b[0] - left < 3), key=lambda b: b[1])
+    rows, used = [], set()
+    for lb in labels:
+        cells = sorted((b for b in boxes if b[0] > lb[0] and b[1] <= lb[1] + 2 and b[3] >= lb[3] - 2), key=lambda b: b[0])
+        rows.append((lb, f"■ {text_of(lb)}: " + " → ".join(text_of(b) for b in cells)))
+        used.update([lb, *cells])
+    kept = [w for w in ws if not any(inside(w, b) for b in used)]
+    for lb, line in rows:
+        kept.append({"text": line, "x0": lb[0], "x1": max(b[2] for b in used), "top": lb[1], "bottom": lb[1] + 9,
+                     "size": head[0]["size"] - 4, "fontname": "flow"})
+    return kept
+
+
+# 가이드 전용 그림 아이콘 (v4.10). 서명은 ingest/icons.signature, 이름은 원본 렌더링으로 확인.
+# 레이저 가이드 2쪽: 흐름도의 파란 상자 단계 번호와 터치스크린 언어 설정 '2. [홈]를 누릅니다'.
+# 설명서용 ingest/icons.json에 넣지 않는다 (같은 모양이 설명서에서 다른 뜻일 수 있음).
+QSG_ICONS = {
+    "cur:13x13:9|cur:5x7:12": "7",                               # '다음 [7]로 이동합니다' (상자 + 숫자 7)
+    "cur:13x13:9|cur:2x2:9|cur:3x3:10|cur:5x7:17": "8",          # '[8]로 이동' '[8]을 반복' (숫자 8의 구멍 두 개)
+    "cur:8x9:14|rect:10x10": "홈",                                # 집 모양 아이콘
+}
+
+
+def _icons(page) -> list[dict]:
+    """조사(을·를·로) 바로 왼쪽의 그림 아이콘을 QSG_ICONS로 찾아 '[7]'·'[홈]' 가짜 단어로 넣는다."""
+    out = []
+    chars = page.chars
+    for i, ch in enumerate(chars):
+        if ch["text"] not in ("을", "를", "로"):
+            continue
+        prev = chars[i - 1] if i else None
+        if prev and abs(prev["top"] - ch["top"]) < 2 and ch["x0"] - prev["x1"] < 1.5 and prev["text"].strip():
+            continue                                             # 낱말 중간 글자
+        objs = icon_objects(page, ch)
+        name = QSG_ICONS.get(signature(objs)) if objs else None
+        if name:
+            out.append({"text": f"[{name}]", "x0": min(o["x0"] for _, o in objs), "x1": ch["x0"] - 0.5,
+                        "top": ch["top"], "bottom": ch["bottom"], "size": ch["size"], "fontname": "icon"})
+    return out
 
 
 def _buttons(page, words: list[dict]) -> list[dict]:
@@ -244,6 +312,10 @@ def qsg_chunks(doc_id: str, pdf) -> list[dict]:
                 sections.append(cur)
                 cur = {"step": text, "title": "", "page": pno, "lines": [], "need_title": True, "ttop": None}
                 continue
+            if text.startswith(FLOW_HEAD) and cur["step"]:  # 흐름도는 같은 단계의 별도 청크로 (v4.10)
+                sections.append(cur)
+                cur = {"step": cur["step"], "title": cur["title"] + " — " + FLOW_HEAD, "page": pno, "lines": [],
+                       "need_title": False, "ttop": None}
             # 제목은 바로 이어지는 큰 글자 줄까지만 ('설정 방법 선택' 아래 상자 제목 '간편 설정'은 본문)
             if cur["need_title"] and size >= 13.5 and (cur["ttop"] is None or top - cur["ttop"] < 28):
                 cur["title"] = (cur["title"] + " " + text).strip()

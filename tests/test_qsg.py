@@ -53,3 +53,11 @@ def test_symbol_font_letters_to_buttons():
     assert fix_symbol_chars(page) == 4
     assert "".join(c["text"] for c in chars) == "▲▼▶◀uc"   # u(관련 정보 표시)·일반 글꼴 c는 그대로
     assert fix_symbol_chars(page) == 0                       # 두 번 불러도 같음
+
+
+def test_qsg_icon_signatures_are_guide_only():
+    """가이드 전용 아이콘 사전은 설명서용 icons.json과 따로 둔다 (같은 모양이 다른 뜻일 수 있음)."""
+    from ingest.icons import icon_names
+    from ingest.qsg import QSG_ICONS
+    assert set(QSG_ICONS.values()) == {"7", "8", "홈"}
+    assert not set(QSG_ICONS) & set(icon_names())
