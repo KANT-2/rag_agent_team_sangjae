@@ -87,7 +87,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
         try:
             with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
                 db.execute("SET LOCAL statement_timeout = '1500ms'")
-                rows = db.execute("""
+                rows = db.execute(config.sql("""
                     SELECT c.payload FROM rag.chunks c
                     WHERE c.index_version=%s
                       AND EXISTS (SELECT 1 FROM unnest(%s::text[], %s::text[]) AS f(product, pat)
@@ -100,7 +100,7 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
                                          OR (f.pat LIKE '소비전력%%' AND
                                              regexp_replace(c.payload->>'title', '\\s+', '', 'g') ~ '^일반사양>소비전력[0-9]*$')))))
                     ORDER BY c.chunk_id
-                """, (config.INDEX_VERSION, [n[0] for n in lookup], [n[2] for n in lookup]))
+                """), (config.INDEX_VERSION, [n[0] for n in lookup], [n[2] for n in lookup]))
                 existing = {c["chunk_id"] for c in chunks}
                 extra = [c for (c,) in rows if c["chunk_id"] not in existing
                          and any(matches(c, p, pat) or excluded(c, p, label, pat) for p, label, pat in lookup)]
@@ -200,14 +200,14 @@ def _excluded_sources(db, question, product):
     setup = bool(re.search(r"처음|초기|설치|단계|연결해야|꽂아야|설정해야", q))
     if not wired and not setup:
         return []
-    rows = db.execute("""
+    rows = db.execute(config.sql("""
         SELECT payload FROM rag.chunks
         WHERE index_version=%s AND payload->'not_applicable_models' ? %s
           AND NOT (applicable_models @> ARRAY[%s]::text[])
           AND (payload->>'applicability_basis'='qsg_step_title'
                OR (payload->>'content_type'='spec_row' AND payload->>'title'='인터페이스 사양 > LAN'))
         ORDER BY chunk_id
-    """, (config.INDEX_VERSION, product, product))
+    """), (config.INDEX_VERSION, product, product))
     proofs = []
     for row, in rows:
         title = row["title"]
@@ -256,20 +256,20 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
         db.execute("SET LOCAL statement_timeout = '4s'")
         dense = {}
         for product in pools:
-            rows = db.execute("""
+            rows = db.execute(config.sql("""
                 SELECT c.chunk_id, 1 - (e.embedding <=> %s::vector) AS similarity
                 FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
                 WHERE c.index_version=%s AND e.model_name=%s AND e.model_revision=%s
                   AND (%s::text IS NULL OR c.applicable_models @> ARRAY[%s]::text[])
                 ORDER BY similarity DESC, c.chunk_id LIMIT 20
-            """, (vector, config.INDEX_VERSION, MODEL, REVISION, product, product))
+            """), (vector, config.INDEX_VERSION, MODEL, REVISION, product, product))
             dense.update(rows.fetchall())
         candidates = ranked(dense, 20)
         record("vector", candidates, started)
-        if not candidates and not db.execute("""
+        if not candidates and not db.execute(config.sql("""
             SELECT 1 FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND e.model_name=%s AND e.model_revision=%s LIMIT 1
-        """, (config.INDEX_VERSION, MODEL, REVISION)).fetchone():
+        """), (config.INDEX_VERSION, MODEL, REVISION)).fetchone():
             raise ValueError("선택한 버전의 벡터 색인이 없습니다")
         if mode in ("hybrid", "rerank"):
             started = monotonic()
@@ -279,10 +279,10 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
             record("rrf", candidates, started)
         if mode != "rerank":
             candidates = candidates[:k]
-        rows = db.execute("""
+        rows = db.execute(config.sql("""
             SELECT c.chunk_id, c.payload FROM rag.chunks c JOIN rag.embeddings e USING (embedding_key)
             WHERE c.index_version=%s AND c.chunk_id=ANY(%s) AND e.model_name=%s AND e.model_revision=%s
-        """, (config.INDEX_VERSION, [h["chunk_id"] for h in candidates], MODEL, REVISION))
+        """), (config.INDEX_VERSION, [h["chunk_id"] for h in candidates], MODEL, REVISION))
         payloads = dict(rows.fetchall())
         if len(payloads) != len(candidates):
             raise ValueError("BM25와 pgvector 색인의 청크가 일치하지 않습니다")

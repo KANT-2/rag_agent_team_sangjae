@@ -10,6 +10,7 @@ import psycopg
 from dotenv import load_dotenv
 from psycopg.types.json import Jsonb
 
+from app import config
 from app.embeddings import MODEL, REVISION, embed_texts
 
 SCHEMA = Path(__file__).resolve().parents[1] / "sql" / "016_chunks.sql"
@@ -56,7 +57,7 @@ def index_chunks(conn, chunks, index_version):
     encoded = 0
     for batch in batched(sorted(texts), 32):
         cached = conn.execute(
-            "SELECT embedding_key FROM rag.embeddings WHERE embedding_key = ANY(%s)",
+            config.sql("SELECT embedding_key FROM rag.embeddings WHERE embedding_key = ANY(%s)"),
             (list(batch),),
         ).fetchall()
         existing = {row[0] for row in cached}
@@ -65,8 +66,8 @@ def index_chunks(conn, chunks, index_version):
             vectors = embed_texts([texts[key] for key in missing])
             with conn.transaction(), conn.cursor() as cur:
                 cur.executemany(
-                    """INSERT INTO rag.embeddings (embedding_key, model_name, model_revision, embedding)
-                       VALUES (%s, %s, %s, %s) ON CONFLICT (embedding_key) DO NOTHING""",
+                    config.sql("""INSERT INTO rag.embeddings (embedding_key, model_name, model_revision, embedding)
+                       VALUES (%s, %s, %s, %s) ON CONFLICT (embedding_key) DO NOTHING"""),
                     [(key, MODEL, REVISION, json.dumps(vec, allow_nan=False))
                      for key, vec in zip(missing, vectors, strict=True)],
                 )
@@ -74,15 +75,36 @@ def index_chunks(conn, chunks, index_version):
 
     with conn.transaction(), conn.cursor() as cur:
         cur.executemany(
-            """INSERT INTO rag.chunks (index_version, chunk_id, applicable_models, payload, embedding_key)
+            config.sql("""INSERT INTO rag.chunks (index_version, chunk_id, applicable_models, payload, embedding_key)
                VALUES (%s, %s, %s, %s, %s)
                ON CONFLICT (index_version, chunk_id) DO UPDATE
                SET applicable_models = EXCLUDED.applicable_models, payload = EXCLUDED.payload,
-                   embedding_key = EXCLUDED.embedding_key""",
+                   embedding_key = EXCLUDED.embedding_key"""),
             [(index_version, cid, chunks[cid]["applicable_models"], Jsonb(chunks[cid]), keys[cid])
              for cid in sorted(chunks)],
         )
     return encoded
+
+
+def init_statements(conn):
+    """016_chunks.sql을 DB_SCHEMA에 맞춰 문장 단위로 돌려준다. 이미 있는 스키마·확장은 만들지 않는다.
+    Supabase 팀 계정은 DB 수준 CREATE 권한이 없어 IF NOT EXISTS여도 CREATE SCHEMA가 거부되기 때문이다."""
+    text = SCHEMA.read_text(encoding="utf-8").replace("CREATE SCHEMA IF NOT EXISTS rag;",
+                                                      f"CREATE SCHEMA IF NOT EXISTS {config.DB_SCHEMA};")
+    out = []
+    for stmt in (s.strip() for s in config.sql(text).split(";")):
+        body = chr(10).join(l for l in stmt.splitlines() if not l.lstrip().startswith("--")).strip()
+        if not body:
+            continue
+        words = body.split()
+        if body.startswith("CREATE SCHEMA IF NOT EXISTS") and conn.execute(
+                "SELECT 1 FROM pg_namespace WHERE nspname = %s", (words[5],)).fetchone():
+            continue
+        if body.startswith("CREATE EXTENSION IF NOT EXISTS") and conn.execute(
+                "SELECT 1 FROM pg_extension WHERE extname = %s", (words[5],)).fetchone():
+            continue
+        out.append(body)
+    return out
 
 
 def main():
@@ -99,8 +121,9 @@ def main():
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
         if args.command == "init":
             with conn.transaction():
-                conn.execute(SCHEMA.read_text(encoding="utf-8"))
-            print("rag.embeddings, rag.chunks 준비 완료")
+                for stmt in init_statements(conn):
+                    conn.execute(stmt)
+            print(f"{config.DB_SCHEMA}.embeddings, {config.DB_SCHEMA}.chunks 준비 완료")
         else:
             chunks = read_chunks(args.jsonl)
             encoded = index_chunks(conn, chunks, args.index_version)

@@ -40,6 +40,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 프로젝트의 `.env`에 `OPENAI_API_KEY`를 설정한다. 색인과 질문 검색 모두 `text-embedding-3-small`에 `dimensions=1024`를 지정해 기존 pgvector 열과 차원을 맞춘다.
 
 1. 로컬 pgvector 또는 Supabase Postgres의 연결 문자열을 `.env`의 `DATABASE_URL`에 넣는다. Supabase에서는 프로젝트의 **Connect**에서 Direct 또는 Session pooler 주소를 확인하고 `sslmode=require`를 사용한다.
+   팀 계정처럼 스키마가 정해져 있으면 `.env`에 `DB_SCHEMA=<스키마>`를 함께 넣는다 (기본 `rag`). `init`은 이미 있는 스키마와 `vector` 확장은 다시 만들지 않아서, DB 수준 생성 권한이 없는 계정에서도 테이블 2개만 만든다.
 2. 저장소 루트에서 아래 명령을 실행한다. 입력은 [인터페이스 1절](docs/interfaces.md)의 UTF-8 JSONL이며 `--index-version`은 실행 로그의 `config.index_version`과 맞춘다.
 
 ```bash
