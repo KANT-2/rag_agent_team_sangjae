@@ -81,18 +81,15 @@ def _connection_flow_rows(question, text):
     return rows
 
 
-def _keep_flow_steps(question, row, answer):
-    """한 경로 전체를 안내할 때 생성 과정에서 빠진 참조 단계는 원문의 순서로 복원한다."""
-    first_only = re.search(r"먼저|우선|첫\s*조치|어디부터", question)
-    if first_only and not re.search(r"순서|전체|계속|까지|그\s*다음", question):
-        return answer
+def _render_connection_flow(question, row, answer):
+    """근거가 확인된 한 경로의 순서와 조건을 PDF 셀 단위로 보존한다."""
     if re.search(r"왜|원인|무슨\s*뜻|이미|했는데|한\s*뒤|한\s*후", question):
         return answer
-    actions = row.partition(":")[2].strip()
-    for step in re.findall(r"\[(\d+)\]", actions):
-        if not re.search(rf"\[{step}\]|(?<!\d){step}\s*단계|단계\s*{step}(?!\d)", answer):
-            return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", actions.replace(" → ", " "))
-    return answer
+    cells = [cell.strip() for cell in row.partition(":")[2].split("→")]
+    first_only = re.search(r"먼저|우선|첫\s*조치|어디부터", question)
+    if first_only and not re.search(r"순서|전체|계속|까지|그\s*다음", question):
+        cells = cells[:1]
+    return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", " ".join(cells))
 
 
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
@@ -118,7 +115,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     first = source_chunks[0]
     if first.get("setup_step") and not scope and not service:
         flow = _connection_flow_rows(question, first.get("quote_text") or first["text"])
-        firmware_notice = "펌웨어" in (first.get("title") or "") and "알림" in first["title"]
+        firmware_notice = ("펌웨어" in (first.get("title") or "") and "알림" in first["title"]
+                           and re.search(r"화면|메시지|표시|떴|뜨", question))
         # 한 단계로 답할 수 있으면 다른 절의 표·각주가 생성 및 수치 검증에 섞이지 않게 한다.
         # 규격이나 별도 조작을 함께 묻는 경우에는 원래의 보조 근거도 제공한다.
         additional = re.search(r"길이|(?:몇|\d)\s*(?:m|미터)|최대|규격|호환|지원\s*여부|허브|케이블\s*(?:종류|유형)|포트\s*(?:종류|위치)|"
@@ -246,7 +244,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
         if len(flow) == 1 and len(source_chunks) == 1 and refs == [1] and not additional:
-            answer = _keep_flow_steps(question, flow[0], answer)
+            answer = _render_connection_flow(question, flow[0], answer)
         sources = [context[i-1] for i in refs]
         if service:
             # PDF 줄바꿈은 허용하지만 원문에 없는 정책이나 부정 표현은 반환하지 않는다.

@@ -27,14 +27,13 @@ def test_flow_excerpt_keeps_matching_row_and_other_requested_evidence(monkeypatc
     assert not generation._connection_flow_rows("USB 연결 실패", "USB 연결\n공통 조치")
 
 
-def test_missing_step_uses_the_selected_flow_row_only():
+def test_single_flow_renders_the_requested_cells_in_source_order():
     row = "■ 무선: 장치를 점검합니다. → [3]으로 이동합니다. → 실패하면 [9]로 이동합니다."
     short = "장치를 점검하세요."
-    assert generation._keep_flow_steps("먼저 뭘 해요?", row, short) == short
-    fixed = generation._keep_flow_steps("첫 조치부터 끝까지 순서가 뭔가요?", row, short)
+    assert generation._render_connection_flow("먼저 뭘 해요?", row, short) == "장치를 점검합니다."
+    fixed = generation._render_connection_flow("첫 조치부터 끝까지 순서가 뭔가요?", row, short)
     assert fixed == "장치를 점검합니다. 3단계로 이동합니다. 실패하면 9단계로 이동합니다."
-    complete = "장치를 점검하고 3단계로 간 뒤 실패하면 9단계로 가세요."
-    assert generation._keep_flow_steps("연결이 안 돼요", row, complete) == complete
+    assert generation._render_connection_flow("이미 점검했는데 다음에는요?", row, short) == short
 
 
 def test_setup_duration_context_needs_matching_operation_and_named_model(monkeypatch):
