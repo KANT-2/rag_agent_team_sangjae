@@ -79,6 +79,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         # 모델 제외나 표 행이 서비스 제공 여부까지 자동으로 답하지 않도록 한다.
         scope = None
     source_chunks = chunks[:scope["context_limit"] if scope else 5]
+    if source_chunks and source_chunks[0].get("package_contents") and not scope and not service:
+        # 포장 상태는 개봉 전 구성품 목록으로 판단한다. 교체·사용 단계는 다른 시점의 근거다.
+        source_chunks = source_chunks[:1]
     if not source_chunks:
         return result
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
@@ -91,9 +94,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
     if source_chunks[0].get("package_contents"):
-        instructions += ("\n구성품 질문에는 목록이 명시한 부품명과 제공 형태, 국가별 차이·별도 구입 조건으로 "
-                         "직접 답한다. 출력 매수나 연결 순서는 물었을 때만 쓴다. 목록이 조립품이라고만 하면 "
-                         "그렇게 안내하고, 별도 상자 유무나 출고 시 장착 위치까지 추정하지 않는다.")
+        instructions += ("\n포장 안내에는 실제 제공품과 사용자가 별도로 준비할 품목이 함께 나온다. "
+                         "구입해야 한다는 문장이 있으면 그 대상과 하위 항목에도 구매 조건을 적용한다. "
+                         "권장 종류·규격으로 언급된 것만으로 동봉품에 넣지 않는다. 국가별 예외를 보존한다. "
+                         "질문한 부품의 제공 형태까지만 답하고 조립품의 개별 포장이나 장착 위치는 추정하지 않는다.")
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
