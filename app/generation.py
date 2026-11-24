@@ -66,6 +66,32 @@ def _quote_key(text):
     return re.sub(r"(?<!\d) | (?!\d)", "", " ".join(text.split()))
 
 
+def _connection_flow_rows(question, text):
+    """복원된 흐름도에서 질문한 연결 방식의 행을 공통 단계까지 그대로 보존한다."""
+    labels = [label for label, alias in (
+        ("무선", r"무선|와이파이|와파|wi[\s-]?fi"),
+        ("유선", r"유선|랜선|이더넷|ethernet"), ("USB", r"usb"),
+    ) if re.search(alias, question, re.I)]
+    rows = []
+    for line in text.splitlines():
+        header, sep, actions = line.partition(":")
+        if (header.startswith("■") and sep and "→" in actions
+                and any(label in header for label in labels)):
+            rows.append(line)
+    return rows
+
+
+def _render_connection_flow(question, row, answer):
+    """근거가 확인된 한 경로의 순서와 조건을 PDF 셀 단위로 보존한다."""
+    if re.search(r"왜|원인|무슨\s*뜻|이미|했는데|한\s*뒤|한\s*후", question):
+        return answer
+    cells = [cell.strip() for cell in row.partition(":")[2].split("→")]
+    first_only = re.search(r"먼저|우선|첫\s*조치|어디부터", question)
+    if first_only and not re.search(r"순서|전체|계속|까지|그\s*다음", question):
+        cells = cells[:1]
+    return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", " ".join(cells))
+
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -79,8 +105,25 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         # 모델 제외나 표 행이 서비스 제공 여부까지 자동으로 답하지 않도록 한다.
         scope = None
     source_chunks = chunks[:scope["context_limit"] if scope else 5]
+    if source_chunks and source_chunks[0].get("package_contents") and not scope and not service:
+        # 포장 상태는 개봉 전 구성품 목록으로 판단한다. 교체·사용 단계는 다른 시점의 근거다.
+        source_chunks = source_chunks[:1]
     if not source_chunks:
         return result
+    flow = []
+    firmware_notice = False
+    first = source_chunks[0]
+    if first.get("setup_step") and not scope and not service:
+        flow = _connection_flow_rows(question, first.get("quote_text") or first["text"])
+        firmware_notice = ("펌웨어" in (first.get("title") or "") and "알림" in first["title"]
+                           and re.search(r"화면|메시지|표시|떴|뜨", question))
+        # 한 단계로 답할 수 있으면 다른 절의 표·각주가 생성 및 수치 검증에 섞이지 않게 한다.
+        # 규격이나 별도 조작을 함께 묻는 경우에는 원래의 보조 근거도 제공한다.
+        additional = re.search(r"길이|(?:몇|\d)\s*(?:m|미터)|최대|규격|호환|지원\s*여부|허브|케이블\s*(?:종류|유형)|포트\s*(?:종류|위치)|"
+                               r"메뉴|경로|(?:직접|수동)\s*업데이트|업데이트.{0,5}(?:방법|필수|꼭|해야)|"
+                               r"다운로드|단계.{0,6}(?:내용|방법)|그리고|함께|둘\s*다", question, re.I)
+        if (flow or firmware_notice) and not additional:
+            source_chunks = source_chunks[:1]
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
     context = _split_footnotes([
         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
@@ -90,6 +133,44 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if any("케이블" in e["text"] and re.search(r"\d\s*(?:m|cm|mm|미터)\s*(?:이하|미만|이상|초과)", e["text"], re.I)
+           for e in excerpts):
+        instructions += ("\n케이블 길이를 답할 때는 해당 모델에 명시된 경계와 사용 지침을 먼저 밝힌다. "
+                         "범위를 벗어난 길이도 작동한다거나 반드시 고장 난다고 추측하지 않는다. "
+                         "특정 길이를 물으면 그 길이가 원문 범위에 드는지 설명하고, 권장과 필수 표현을 원문대로 구분한다.")
+    if first.get("print_queue") and not service:
+        instructions += ("\n컴퓨터의 인쇄 대기열에 남은 작업은 해당 프린터의 대기열에서 삭제하는 절차와 그 근거를 답한다. "
+                         "본체 조작도 물으면 해당 모델의 버튼과 근거를 따로 안내한다. 이미 취소한 작업에 "
+                         "같은 버튼을 다시 누르라고 하지 않는다. 다른 작업까지 취소하는 옵션은 그 범위를 밝힌다.")
+    for excerpt, chunk in zip(excerpts, context):
+        if chunk.get("cable_action_excluded"):
+            excerpt["network_cable_action_excluded_models"] = chunk["cable_action_excluded"]
+    if any(c.get("cable_action_excluded") for c in context):
+        instructions += "\nnetwork_cable_action_excluded_models에 속한 모델에는 제품의 네트워크 케이블 조치를 적용하지 않는다."
+    if (not service and first.get("applicability_basis") in {"qsg_step_title", "qsg_model_box"}
+            and re.search(r"(?:어느|어떤|무슨)\s*(?:모델|기종|제품)|(?:대상|해당|적용)\s*(?:모델|기종)|(?:모델|기종)용", question)):
+        excerpts[0]["supported_step_models"] = first["applicable_models"]
+        instructions += ("\n설치 안내서를 읽는 사용자에게 이 단계가 어느 모델용인지 답한다. "
+                         "첫 발췌의 그룹 이름과 supported_step_models의 해당 기종을 한 번만 안내한다. "
+                         "질문 모델이 제외되면 해당 기종과 구분한다. 원문에 언제 수행하거나 건너뛰는지 "
+                         "조건이 있으면 그 조건도 반드시 전달한다.")
+    if source_chunks[0].get("setup_step") and not service:
+        instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
+                         "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "
+                         "설치 중 표시되는 안내와 사용 중 유지보수는 구분한다. 시트 배치는 방향과 기준 표시를 함께 설명한다.")
+        if flow:
+            excerpts[0]["text"] = "\n".join(flow)
+            instructions += ("\n연결 문제의 조치는 첫 발췌의 해당 행으로 답한다. 처음 무엇을 할지만 물으면 첫 조치로 마친다. "
+                             "해결 절차나 이후 조치도 물으면 화살표 순서대로 공통 단계, 단계 번호, 실패 조건까지 전달한다. "
+                             "행 밖의 사양·주의 사항·다른 방법은 사용자가 별도로 물은 경우에만 해당 발췌를 인용해 답한다.")
+        elif firmware_notice:
+            instructions += ("\n알림 화면에서 지금 할 일부터 답한다. 펌웨어 업데이트 방법이나 필요성에 대해서는 "
+                             "사용자가 그 사항을 별도로 물었을 때만 다른 발췌를 사용한다. 알림 설정과 업데이트 실행을 구분한다.")
+    if source_chunks[0].get("package_contents"):
+        instructions += ("\n포장 안내에는 실제 제공품과 사용자가 별도로 준비할 품목이 함께 나온다. "
+                         "구입해야 한다는 문장이 있으면 그 대상과 하위 항목에도 구매 조건을 적용한다. "
+                         "권장 종류·규격으로 언급된 것만으로 동봉품에 넣지 않는다. 국가별 예외를 보존한다. "
+                         "질문한 부품의 제공 형태까지만 답하고 조립품의 개별 포장이나 장착 위치는 추정하지 않는다.")
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
@@ -103,7 +184,20 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(re.search(r"(?:^|\n)\s*\d+\.\s*(?:을|를)\s*누", e["text"]) for e in excerpts):
         instructions += ("\n버튼 이름이 비어 있는 개별 단계에서만 이름을 추정하지 않는다. "
                          "같은 모델·단계의 다른 발췌문에도 이름이 없으면 인용한 그림을 안내한다.")
-    if scope and scope.get("procedure"):
+    if scope and scope.get("setup_wait"):
+        instructions += ("\n진행 표시가 계속된다는 질문에서는 첫 발췌의 설치 단계와 예상 시간을 "
+                         "확인한다. 사용자의 상황이 그 단계일 수 있으면 적용 조건과 시간을 함께 답하고 그 발췌를 인용한다. "
+                         "설치가 끝난 뒤의 유지보수나 별도의 오류에 같은 시간을 적용하지 않는다. "
+                         "발췌로 확인할 수 있는 동작과 고장 여부를 구분한다.")
+    elif scope and scope.get("setup_method"):
+        instructions += ("\n설치 방법을 선택하는 화면에서 앱을 건너뛰고 제품 자체로 설정하는 질문이다. "
+                         "첫 발췌에서 해당 모델의 화면 이름과 버튼 순서를 찾아 답하고 인용한다. "
+                         "이후의 네트워크 연결은 별도로 물은 경우에만 설명한다.")
+    elif scope and scope.get("first_setup"):
+        instructions += ("\n질문은 처음 설치하는 시점에 관한 것이다. 해당 모델의 빠른 설정 가이드에서 "
+                         "그 단계의 화면 안내와 조작을 찾아 먼저 답하고 해당 발췌를 인용한다. "
+                         "사용 중 설정을 다시 바꾸는 메뉴는 사용자가 함께 물을 때 설명한다.")
+    elif scope and scope.get("procedure"):
         instructions += ("\n같은 모델·용지 경로·부품의 절차를 원래 순서로 정리한다. 분리, 재장착, 커버 닫기 등 "
                          "완료에 필요한 단계를 빠뜨리지 말고 각 단계가 실린 발췌문을 인용한다. 용지함이 지정되지 "
                          "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
@@ -170,6 +264,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             continue
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
+        if len(flow) == 1 and len(source_chunks) == 1 and refs == [1] and not additional:
+            answer = _render_connection_flow(question, flow[0], answer)
         sources = [context[i-1] for i in refs]
         if service:
             # PDF 줄바꿈은 허용하지만 원문에 없는 정책이나 부정 표현은 반환하지 않는다.
