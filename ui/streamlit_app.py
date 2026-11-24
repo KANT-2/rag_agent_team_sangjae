@@ -67,6 +67,10 @@ if history:
     body = result["body"] or {}
     usage = body.get("usage") or {}
 
+    # 결과는 마지막으로 '보내기'한 질문의 것이다. 예시 버튼은 질문 칸만 채우므로, 칸이 바뀌었으면 알린다.
+    if question.strip() and question.strip() != q:
+        st.warning("아래 결과는 이전 질문에 대한 답이에요. 바뀐 질문은 **보내기**를 눌러야 답을 받아요.")
+    st.markdown(f"**답한 질문** {q}")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("상태", status)
     c2.metric("지연", f"{result['latency_ms'] / 1000:.1f}초")
