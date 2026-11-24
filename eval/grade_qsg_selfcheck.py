@@ -3,7 +3,7 @@
 사용: python eval/grade_qsg_selfcheck.py <정답표.jsonl> <응답.jsonl>
 
 판정 (11/24 보완)
-- 정답형 Answer: abstained가 false이고, key_any의 모든 묶음에서 표현 하나 이상이 답에 있고,
+- 정답형 Answer: abstained가 true가 아니고(필드가 빠지면 false로 봄, Day-2 공지), key_any의 모든 묶음에서 표현 하나 이상이 답에 있고,
   forbid 정규식(반대 사실·부정 뒤집기)이 하나도 없어야 통과.
 - 정답형 Evidence: evidence_sets가 있으면 그 묶음 중 하나의 쪽을 모두 인용해야 통과
   (각주 본문이 다음 쪽에 있는 경우 등), 없으면 gold 쪽 중 하나라도 인용하면 통과.
@@ -29,8 +29,11 @@ def judge(g, r):
         return ok, "" if ok else "abstained≠true"
     keys = {(x["document_id"], x["pdf_page"]) for x in g["gold"]}
     why = []
-    if r.get("abstained") is not False or r.get("error") or not text.strip():
+    # Day-2 공지: abstained가 빠지면 false(일반 답변)로 처리한다. true일 때만 거절로 보고 정답형에서 오답.
+    if r.get("abstained") is True:
         why.append("abstained")
+    elif r.get("error") or not text.strip():
+        why.append("오류 또는 빈 답")
     flat = norm(text)
     def missing(groups):
         return [grp for grp in groups if not any(norm(k) in flat for k in grp)]

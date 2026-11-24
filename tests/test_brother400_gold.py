@@ -100,3 +100,20 @@ def test_exclude_reason_in_qsg_grader(tmp_path, capsys):
     grade_qsg_selfcheck.main(str(tmp_path / "g.jsonl"), str(tmp_path / "r.jsonl"))
     out = capsys.readouterr().out
     assert "올바른 거부 1/1" in out and "점수 제외 1문항" in out
+
+
+def test_missing_abstained_is_false_per_day2_notice():
+    """Day-2 공지: abstained가 빠지면 false(일반 답변). 정답형은 내용으로 채점하고, 거절형은 거절로 보지 않는다."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("metrics", ROOT / "eval" / "metrics.py")
+    metrics = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(metrics)
+    g = BY["B4-MI-V27"]
+    r = {"answer": "ADF에는 최대 20매까지 넣을 수 있습니다.", "error": None, "candidates": [],
+         "evidence": [{"document_id": MI, "pdf_page": 458}]}               # abstained 필드 없음
+    assert judge(g, r)[:2] == (True, True)
+    _, rows = metrics.evaluate([g], [{"question_id": g["question_id"], "status": "OK", "error": None,
+                                      "latency_ms": {"total": 1.0}, "response": {**r, "retrieved_chunk_ids": []}}])
+    assert (rows[0]["answer"], rows[0]["evidence"]) == (1, 1)
+    assert judge(g, {**r, "abstained": True})[0] is False                 # 답할 수 있는데 true → 오답
+    assert judge(REFUSE[0], {"answer": "근거를 찾지 못했습니다.", "evidence": []})[0] is False  # 빠지면 거절 아님
