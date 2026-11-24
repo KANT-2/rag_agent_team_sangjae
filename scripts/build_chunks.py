@@ -22,7 +22,7 @@ import pdfplumber
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ingest.icons import annotate_lines, icon_marks  # noqa: E402
+from ingest.icons import annotate_lines, fix_symbol_chars, icon_marks  # noqa: E402
 from ingest.qsg import QSG_LABEL, QSG_TARGETS, qsg_chunks  # noqa: E402
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
@@ -33,7 +33,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.8"
+CHUNKER_VERSION = "chunker-v4.9"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -114,6 +114,7 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     """페이지 글자. 열이 2개 이상인 표는 extract_text() 대신 행 단위 '■ 머리글: 값' 줄로 바꿔 끼운다 (v3).
     carry["header"]: 앞 페이지에서 이어지는 표의 머리글.
     carry["line_table"]: 이 페이지에서 표 행 줄 → 표 ID (청크의 table_ids용, v4.1)."""
+    fix_symbol_chars(page)  # 방향 버튼 기호 글꼴 a~d → ▲▼▶◀ (v4.9, ingest/icons.py)
     text = page.extract_text() or ""
     # 버튼 아이콘 이름 복원 (v4.7): '7. 를 누릅니다.' → '7. [홈]를 누릅니다.' (ingest/icons.py)
     marks = icon_marks(page)
@@ -183,6 +184,7 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     free: dict | None = None  # 표가 아닌 항목 목록 (v4.8)
     for p in pages:
         page = pdf.pages[p - 1]
+        fix_symbol_chars(page)
         tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
         boxes = [t.bbox for t in tables]
 

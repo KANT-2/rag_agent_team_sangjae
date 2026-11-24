@@ -172,3 +172,16 @@ def test_matching_ids_with_swapped_questions_stop_before_scoring(tmp_path, capsy
     run_path.write_text("\n".join(map(json.dumps, reversed(responses))), encoding="utf-8")
     main(gold_path, run_path)
     assert "Hit@5" in capsys.readouterr().out
+
+
+def test_qg13_manual_menu_path_accepted_but_not_p419_alone():
+    """11/24 합의: 설명서 418쪽 MFC 날짜·시간 절(메뉴 경로)도 인정, 419쪽 단독 인용은 근거 아님."""
+    MI = "MAN-INKJET-CVT830"
+    menu = ("[설정]을 누르고 [초기 설정] > [날짜 및 시간] > [날짜]를 선택해 다이얼 패드로 날짜를 입력한 뒤, "
+            "[시간]에서 시간 네 자리를 입력하고 중지/나가기를 누릅니다.")
+    assert judge(GOLD["QG13"], run(menu, [(MI, 418)]))[:2] == (True, True)
+    assert judge(GOLD["QG13"], run(menu, [(MI, 419), (MI, 418)]))[:2] == (True, True)
+    assert judge(GOLD["QG13"], run(menu, [(MI, 419)]))[:2] == (True, False)
+    assert judge(GOLD["QG13"], run("LCD 안내에 따라 날짜와 시간을 설정하세요.", [(QI, 5)]))[:2] == (True, True)
+    assert judge(GOLD["QG13"], run("LCD를 확인하세요.", [(QI, 4)]))[0] is False
+    assert judge(GOLD["QG13"], run("날짜와 시간을 맞추세요.", [(QI, 4)]))[0] is False   # 방법 없이 결과만

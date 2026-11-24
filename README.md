@@ -44,10 +44,10 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 
 ```bash
 python -m scripts.index_chunks init
-python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.8-openai-1024
+python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.9-openai-1024
 ```
 
-현재 main의 청크는 `chunker-v4.8`(1,574청크 = 설명서 1,537 + 빠른 설정 가이드 37, sha256 `c9f6eb20…d97c`, `docs/chunking_v4.md` 13절, Day-2 BROTHER10-PUBLIC-v2)예요. 청크를 다시 만들면 색인 버전 이름도 바꾸고 서버 `.env`의 `INDEX_VERSION`을 같은 이름으로 맞춰요. `app/config.py`의 기본값(`v4.1-openai-1024`)은 `.env`에 `INDEX_VERSION`이 없을 때만 쓰여요.
+현재 main의 청크는 `chunker-v4.9`(1,574청크 = 설명서 1,537 + 빠른 설정 가이드 37, sha256 `58bcdca2…316b`, `docs/chunking_v4.md` 14절, Day-2 BROTHER10-PUBLIC-v2)예요. 청크를 다시 만들면 색인 버전 이름도 바꾸고 서버 `.env`의 `INDEX_VERSION`을 같은 이름으로 맞춰요. `app/config.py`의 기본값(`v4.1-openai-1024`)은 `.env`에 `INDEX_VERSION`이 없을 때만 쓰여요.
 
 `rag.embeddings`는 모델명·리비전·본문으로 만든 키마다 정규화된 1024차원 벡터를 저장한다. 같은 본문은 재실행하거나 새 색인 버전을 만들 때도 재사용한다. `rag.chunks`에는 원래 청크 전체와 모델 필터용 `applicable_models` GIN 인덱스가 있다. 같은 색인 버전·청크 ID는 갱신하고, 입력에 없는 기존 청크는 유지한다. 청크 삭제를 반영한 전체 색인은 새 버전명으로 적재한다. 검색은 버전과 모델을 먼저 제한하고 코사인 거리로 정확 검색한다.
 
