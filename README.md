@@ -117,9 +117,9 @@ ngrok http 8000
 | 1. PDF 받기·해시 | `python scripts/fetch_sources.py` | - | `OK` 4줄 (설명서 2 + 빠른 설정 가이드 2). 이미 받았으면 `--check` |
 | 2. 청크 | `python scripts/build_chunks.py` | - | 1,574청크 (잉크젯 639 · 레이저 898 · QSG 잉크젯 26 · QSG 레이저 11), sha256 `c9f6eb20…d97c`, errors `[]` |
 | 3. BM25 | `python scripts/build_bm25.py` | - | `n_chunks` 1574, `chunks_sha256`이 2단계와 같음, errors `[]` |
-| 4. 벡터 색인 | `python -m scripts.index_chunks init` → `python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.8-openai-1024` | `OPENAI_API_KEY`, `DATABASE_URL` | `.env`의 `INDEX_VERSION`과 같은 이름 |
+| 4. 벡터 색인 | `python -m scripts.index_chunks init` → `python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.8-openai-1024` | `OPENAI_API_KEY`, `DATABASE_URL` | 처음이면 DB `brother_rag`와 `create extension vector`를 먼저 만들어요. 1,574개 적재, `.env`의 `INDEX_VERSION`과 같은 이름 |
 | 5. 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | 위와 같음 | `GET /health` → 200 `{"status":"ok"}` |
-| 6. 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "재현"` | - | `runs/<run_id>.report.md`, score_log 한 줄 |
+| 6. 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "재현"` | - | 공개 DEV: Hit@5 8/8 · Evidence 8/8 · Answer 8/8 · 거부 2/2 (11/24 리허설) |
 | 테스트 | `python -m pytest -q` | - | 모두 통과 (DB가 필요한 1개는 건너뜀) |
 
 - 2단계 해시는 청크를 바꾸는 PR이 머지될 때마다 바뀌어요. 그때 이 표와 위 "공식 임베딩 벡터 색인" 절의 값을 같이 고쳐요.

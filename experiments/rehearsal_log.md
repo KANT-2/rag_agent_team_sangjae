@@ -19,8 +19,33 @@ README "재현 절차"만 보고 새 작업 폴더에서 처음부터 다시 만
 | 리라이트 비교 | 연습 질문 BM25 Hit@5 원질문 11/19 → 리라이트 19/19 | - |
 | 테스트 | `pytest` 245 passed, 1 skipped | - |
 
-### 하지 못한 것
-- 4~6단계(pgvector 색인, 서버, run_eval)는 `OPENAI_API_KEY`·`DATABASE_URL`이 없어 이번에 돌리지 않았다. 키를 받으면 같은 표에 이어서 적는다.
+### 4~6단계 (같은 날 11:40, main `7214304`)
+
+키를 받은 뒤 **비어 있는 새 DB**에서 이어서 돌렸다.
+
+| 단계 | 결과 |
+|---|---|
+| DB | 로컬 PostgreSQL 18 + pgvector 0.8.7, 새 데이터베이스 `brother_rag` 생성 |
+| 4. 벡터 색인 | `index_chunks init` → `load … --index-version v4.8-openai-1024`: 청크 1,574개 적재, 새로 임베딩 1,574개, 27초. `.env`에 `INDEX_VERSION=v4.8-openai-1024` |
+| 5. 서버 | `uvicorn app.main:app --port 8765` → `GET /health` 200 `{"status":"ok"}` |
+| 6. 평가 | `run_eval.py` 공개 DEV 10문항 → 정상 8 · 거부 2 · 실패 0, 형식 오류 0 |
+
+| 지표 (metrics.py) | 값 |
+|---|---|
+| Hit@5 | 8/8 |
+| Evidence | 8/8 |
+| Answer (key_any 자동 채점) | 8/8 (DEV-06 '해당 없음'까지 정답) |
+| Abstention | 2/2, False Answer 0/2 |
+| P50 / P95 (평가기 왕복) | 4,775 / 6,121 ms |
+| 토큰 | 24,712 (입력 23,234 · 출력 1,478) |
+
+성적표 `runs/rehearsal-dev-v48-7214304.report.md`, 로그 `runs/rehearsal-dev-v48-7214304.jsonl`, score_log 11-24 11:44 줄.
+
+**결론:** README "재현 절차"만으로 PDF → 청크 → BM25 → pgvector → 서버 → 평가까지 다른 PC에서 같은 결과를 냈다.
+
+### 리허설 중 걸린 점
+- `.env.example`의 `DATABASE_URL` 예시가 `user:password@…`라서 비밀번호만 바꾸면 사용자 이름 `user`로 인증이 실패한다. 로컬 PostgreSQL 기본 계정은 `postgres`다.
+- `brother_rag` 데이터베이스와 `vector` 확장은 `index_chunks init` 전에 만들어 둬야 한다.
 
 ### README에서 고친 것
 - "PDF 2개 받기 + SHA-256 OK 2줄" → Day 2부터 빠른 설정 가이드가 더해져 **4개·4줄**.
