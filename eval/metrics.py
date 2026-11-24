@@ -32,32 +32,53 @@ import unicodedata
 from pathlib import Path
 
 _DASHES = re.compile(r"[‐-―−﹘﹣－]")
+# NFKC가 ①~⑳은 숫자로 바꾸지만 ❶~❿·➀~➉·➊~➓(빠른 설정 가이드 단계 표시 모양)는 그대로 둔다 → 같은 숫자로
+_DINGBAT_DIGITS = {base + i: str(i + 1) for base in (0x2776, 0x2780, 0x278A) for i in range(10)}
+# 위 첨자는 NFKC가 숫자로 붙여 버려 '19200²'이 '192002'가 된다 → 제곱 표시로 떼어 둔다
+_DINGBAT_DIGITS.update({ord("¹"): "^1", ord("²"): "^2", ord("³"): "^3"})
+# 천 단위 쉼표: '1,200' = '1200'. 뒤에 정확히 세 자리가 올 때만 ('2016,2019' 같은 나열은 그대로)
+_THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+
+
+def _fold(s: str) -> str:
+    return _DASHES.sub("-", unicodedata.normalize("NFKC", s.translate(_DINGBAT_DIGITS))).casefold()
 
 
 def _norm(s: str) -> str:
-    """key_any 비교용: NFKC, 여러 대시(‑ – — − 등)를 '-'로, 공백 제거, 대소문자 무시.
+    """key_any 비교용: NFKC, 원 문자 숫자(❻)를 숫자로, 여러 대시(‑ – — − 등)를 '-'로, 공백 제거, 대소문자 무시.
     생성 답에 'Wi‑Fi'(U+2011)·'920W'/'920 W' 같은 표기 차이가 흔해 그대로 비교하면 맞는 답을 놓친다."""
-    return "".join(_DASHES.sub("-", unicodedata.normalize("NFKC", s)).casefold().split())
-
+    return "".join(_fold(s).split())
 
 
 def _spaced(s: str) -> str:
     """_norm과 같지만 공백을 한 칸으로 남긴다 — 숫자 경계 판정용 ('T530 7.2kg'이 't5307.2kg'으로 붙지 않게)."""
-    return " ".join(_DASHES.sub("-", unicodedata.normalize("NFKC", s)).casefold().split())
+    return " ".join(_fold(s).split())
 
 
 def key_in(key: str, text: str) -> bool:
-    """답 원문(text)에 key가 있는지 (공백·대시·대소문자 무시). 숫자로 시작하는 key는 앞에 숫자·소수점이 붙어 있으면
-    다른 수로 본다 ('20매'가 '120매' 안에서, '30'이 'T530DW' 안에서 맞던 문제, 11/24 400문항 원문 대조)."""
+    """답 원문(text)에 key가 있는지 (공백·대시·대소문자 무시). 숫자로 시작·끝나는 key는 숫자 경계를 본다:
+    앞에 숫자·'숫자.'이 붙거나('20매'∉'120매', '30'∉'T530DW') 뒤에 숫자·'.숫자'가 이어지면('9'∉'T930', '0.1'∉'0.15')
+    다른 수다 (11/24 400문항 원문 대조·채점기 검증). 천 단위 쉼표는 무시한다('1,200' = '1200')."""
     k = _norm(key)
-    if not k[:1].isdigit():
+    lead, tail = k[:1].isdigit(), k[-1:].isdigit()
+    if not (lead or tail):
         return k in _norm(text)
     # 공백을 지우면 'T530 7.2kg'의 7.2 앞에 숫자가 붙어 보이므로, 공백을 남긴 문자열에서 key 글자 사이 공백만 허용한다
-    # ('920 W' = '920W'). 앞 글자가 숫자이거나 '숫자.'(소수점)이면 막는다 — 문장 끝 마침표 '입니다.2m'은 통과.
-    # ','는 key가 세 자리 숫자로 시작할 때만 천 단위로 본다 ('1,250매'의 '250매'). '2016,2019' 같은 나열은 통과
-    lead = len(re.match(r"\d+", k).group())
-    guard = r"(?<![0-9])(?<![0-9]\.)" + (r"(?<![0-9],)" if lead == 3 else "")
-    return re.search(guard + " ?".join(map(re.escape, k)), _spaced(text)) is not None
+    # ('920 W' = '920W'). 앞 글자가 '숫자.'(소수점)이면 막지만 문장 끝 마침표 '입니다.2m'은 통과.
+    pat = " ?".join(map(re.escape, _THOUSANDS.sub("", k)))
+    if lead:
+        pat = r"(?<![0-9])(?<![0-9]\.)" + pat
+    if tail:
+        pat += r"(?![0-9])(?!\.[0-9])"
+    return re.search(pat, _THOUSANDS.sub("", _spaced(text))) is not None
+
+
+def answer_body(gold: dict, text: str) -> str:
+    """B4 응답이 질문을 그대로 인용하면 그 밖에 직접 쓴 내용만 답으로 평가한다."""
+    question = gold.get("question", "").strip()
+    if question and gold.get("question_id", "").startswith("B4-"):
+        return text.replace(question, "").strip()
+    return text
 
 
 def answer_paths_verdict(gold: dict, text: str, cited) -> tuple[bool, bool, str] | None:
@@ -152,7 +173,8 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
              if e.get("pdf_page") is not None]
     row["cited"] = cited
     sets = gold.get("evidence_sets")
-    paths = answer_paths_verdict(gold, "" if failed else (resp.get("answer") or ""), cited)
+    text = answer_body(gold, resp.get("answer") or "")
+    paths = answer_paths_verdict(gold, text, cited)
     if paths is not None:  # 답 경로별 근거 짝 (answer_paths)
         row["evidence"] = int(paths[1])
     elif sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
@@ -171,16 +193,29 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
 
     if failed or row["refused"]:
         row["answer"] = 0
+        row["answer_reason"] = "오류 또는 누락" if failed else "abstained"
     elif "key_any" in gold or gold.get("answer_options") or gold.get("answer_paths"):
-        text = resp.get("answer") or ""
-        groups_ok = lambda groups: all(any(key_in(k, text) for k in grp) for grp in groups)
-        options = gold.get("answer_options")
-        row["answer"] = int(bool(text.strip())
-                            and groups_ok(gold.get("key_any") or [])
-                            and (not options or any(groups_ok(o) for o in options))
-                            and (not gold.get("require") or bool(re.search(gold["require"], text, re.I | re.S)))
-                            and (paths is None or paths[0])
-                            and not any(re.search(p, text, re.I) for p in gold.get("forbid", [])))
+        def missing(groups):
+            return [grp for grp in groups if not any(key_in(k, text) for k in grp)]
+
+        reasons = []
+        if not text.strip():
+            reasons.append("빈 답")
+        absent = missing(gold.get("key_any") or [])
+        if absent:
+            reasons.append(f"key 없음 {absent[0][:3]}")
+        if gold.get("answer_options") and not any(not missing(o) for o in gold["answer_options"]):
+            reasons.append("대안 답의 조건 미충족")
+        if gold.get("require") and not re.search(gold["require"], text, re.I | re.S):
+            reasons.append("필수 동작 순서 또는 조건 미충족")
+        if paths is not None and not paths[0]:
+            reasons.append(paths[2])
+        for pattern in gold.get("forbid", []):
+            if re.search(pattern, text, re.I):
+                reasons.append(f"forbid {pattern}")
+                break
+        row["answer_reason"] = "; ".join(reasons)
+        row["answer"] = int(not reasons)
     elif qid in manual:
         row["answer"] = manual[qid]
     return row
@@ -237,6 +272,11 @@ def normalize_record(rec: dict) -> dict:
 
 def match_record(gold: dict, records: list[dict]) -> dict | None:
     qid = gold["question_id"]
+    if qid.startswith("B4-"):
+        return next((r for r in records
+                     if (r.get("question_id") == qid and
+                         ("question" not in r or r["question"] == gold["question"]))
+                     or (not r.get("question_id") and r.get("question") == gold["question"])), None)
     for test in (lambda r: r.get("question_id") == qid,
                  lambda r: (r.get("request_id") or "") == qid or (r.get("request_id") or "").endswith("-" + qid),
                  lambda r: r.get("question") == gold.get("question")):
@@ -246,11 +286,41 @@ def match_record(gold: dict, records: list[dict]) -> dict | None:
     return None
 
 
+def match_b400_run(gold_rows: list[dict], records: list[dict]) -> list[dict]:
+    """판본마다 질문이 다를 수 있다. 명시적 문항 ID 또는 유일하게 일치하는 원문으로만 매칭한다."""
+    by_id = {g["question_id"]: g for g in gold_rows}
+    if len(by_id) != len(gold_rows):
+        raise ValueError("정답표에 중복 ID가 있습니다.")
+    by_question = {}
+    for g in gold_rows:
+        by_question.setdefault(g["question"], []).append(g["question_id"])
+    matched = {}
+    for r in records:
+        qid = r.get("question_id")
+        if not qid:
+            options = by_question.get(r.get("question"), [])
+            if len(options) != 1:
+                raise ValueError("문항 ID가 없고 질문 원문으로 문항을 특정할 수 없습니다.")
+            qid = options[0]
+        if qid not in by_id or qid in matched:
+            raise ValueError(f"정답표에 없거나 중복된 응답 ID: {qid}")
+        if "question" in r and r["question"] != by_id[qid]["question"]:
+            raise ValueError(f"{qid}: 응답 질문 원문이 정답표와 다릅니다.")
+        matched[qid] = r
+    missing = by_id.keys() - matched.keys()
+    if missing:
+        raise ValueError(f"응답에 없는 ID: {sorted(missing)}")
+    return [matched[qid] for qid in by_id]
+
+
 def evaluate(gold_rows: list[dict], records: list[dict], meta: dict | None = None, manual: dict | None = None,
              price_in: float | None = None, price_out: float | None = None) -> tuple[dict, list[dict]]:
     """같은 문항 기록이 여러 번 있으면 마지막 기록을 쓴다."""
     records = [normalize_record(r) for r in records]
-    found = [match_record(g, records) for g in gold_rows]
+    if any(g["question_id"].startswith("B4-") for g in gold_rows):
+        found = match_b400_run(gold_rows, records)
+    else:
+        found = [match_record(g, records) for g in gold_rows]
     rows = [grade_one(g, rec, meta or {}, manual or {}) for g, rec in zip(gold_rows, found)]
     used = [rec for rec in found if rec is not None]
     return summarize(rows, price_in, price_out, used), rows

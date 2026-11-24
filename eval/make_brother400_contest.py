@@ -8,11 +8,16 @@ brother400_gold.jsonl은 PDF 독해 기준이라 범위 밖 형제 모델까지 
   묶음 안의 범위 밖 이름만 빼고, 묶음 전체가 범위 밖 이름이면 묶음을 뺀다. require 정규식도 같은 이름은 요구하지 않게 둔다.
 - 범위 밖 모델에만 해당하는 수치 key는 직접 뺀다 (VALUE_DROPS, 원문 쪽 표시)
 - 이름을 빼고 나면 대상 10종 기준 정답이 정의되지 않는 문항은 exclude_reason으로 점수에서 뺀다 (ML-V31)
-문항 ID·질문·근거 쪽은 같아서 같은 응답 파일을 두 정답표로 각각 채점할 수 있다.
+문항 ID와 순서를 유지한다. 대상 모델 수나 범위를 바꾼 대회 질문은 대회판 문구로 새로 실행한다.
 """
 import json
 import re
 from pathlib import Path
+import b400_repairs_mi_s
+import b400_repairs_ml_s
+import b400_repairs_ml_v
+import b400_repairs_qi
+import b400_repairs_ql
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "eval" / "brother400_gold.jsonl"
@@ -32,6 +37,7 @@ EVIDENCE_OVERRIDE = {
     "B4-ML-S46": [[{"document_id": "MAN-LASER-CVL2508", "pdf_page": 623}]],
 }
 NO_TARGET_ANSWER = {
+    **dict.fromkeys(("B4-ML-V45", "B4-ML-S28", "B4-ML-S30"), "인용된 기능의 관련 모델은 대회 범위 밖 MFC-L2920DW뿐입니다."),
     "B4-ML-V31": "Universal Print는 범위 밖 MFC-L2920DW만 지원(레이저 p82·83) — 대상 10종 기준 정답이 정의되지 않아 대회 기준 점수에서 제외",
 }
 
@@ -61,7 +67,7 @@ def contest_row(g: dict) -> dict:
         r["evidence_sets"] = EVIDENCE_OVERRIDE[qid]
     if qid in NO_TARGET_ANSWER:
         r["exclude_reason"] = NO_TARGET_ANSWER[qid]
-    elif not r["key_any"] and not r.get("answer_options"):
+    elif not r["key_any"] and not (r.get("answer_options") or r.get("answer_paths") or r.get("require")):
         raise SystemExit(f"{qid}: 범위 밖 이름을 빼니 key가 비었음 — NO_TARGET_ANSWER에 이유를 적어야 함")
     if json.dumps(r.get("key_any")) + json.dumps(r.get("answer_options")) != before:
         r["contest_note"] = "대회 기준: 범위 밖 모델 이름·전용 값은 요구하지 않음"
@@ -72,6 +78,10 @@ def main() -> None:
     src = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows = [contest_row(g) for g in src]
     assert len(rows) == 400
+    indexed = {r["question_id"]: r for r in rows}
+    for module in (b400_repairs_mi_s, b400_repairs_ml_s, b400_repairs_ml_v,
+                   b400_repairs_qi, b400_repairs_ql):
+        module.apply_contest(indexed)
     for qid in list(VALUE_DROPS) + list(NO_TARGET_ANSWER) + list(EVIDENCE_OVERRIDE):
         assert any(r["question_id"] == qid for r in rows), qid
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
