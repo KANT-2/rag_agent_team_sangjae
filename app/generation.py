@@ -32,6 +32,22 @@ FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
                      "required": ["parts"], "additionalProperties": False}}
 
 
+def _split_footnotes(chunks):
+    """원래 ref 번호를 보존하고, 출처 페이지가 명확한 각주만 별도 ref로 제공한다."""
+    rows, notes = [], []
+    for ref, chunk in enumerate(chunks, 1):
+        pages = chunk.get("footnote_pages") or []
+        text = chunk.get("quote_text") or chunk["text"]
+        marker = re.search(r"^각주\s+\d+\s*:", text, re.MULTILINE)
+        if (len(pages) == 1 and type(pages[0]) is int and pages[0] > 0
+                and pages[0] != chunk["pdf_page"] and marker):
+            rows.append(dict(chunk, quote_text=text[:marker.start()].rstrip()))
+            notes.append(dict(chunk, quote_text=text[marker.start():], pdf_page=pages[0], footnote_for=ref))
+        else:
+            rows.append(chunk)
+    return rows + notes
+
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -40,13 +56,19 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     ids = [c["chunk_id"] for c in chunks]
     response = {"answer": NO_EVIDENCE, "abstained": True, "evidence": [], "retrieved_chunk_ids": ids}
     result = {"response": response, "status": "NO_EVIDENCE", "calls": calls, "error": None}
-    context = chunks[:scope["context_limit"] if scope else 5]
-    if not context:
+    source_chunks = chunks[:scope["context_limit"] if scope else 5]
+    if not source_chunks:
         return result
+    context = _split_footnotes(source_chunks)
     excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if len(context) > len(source_chunks):
+        for excerpt, chunk in zip(excerpts[len(source_chunks):], context[len(source_chunks):]):
+            excerpt["footnote_for"] = chunk["footnote_for"]
+        instructions += ("\nfootnote_for는 이 각주가 붙은 표 행의 ref다. 답변에 각주의 조건을 사용하면 "
+                         "각주 발췌문의 ref도 인용한다. 표의 값만 답하면 표 행만 인용한다.")
     if any(re.search(r"(?:^|\n)\s*\d+\.\s*(?:을|를)\s*누", e["text"]) for e in excerpts):
         instructions += ("\n버튼 이름이 비어 있는 개별 단계에서만 이름을 추정하지 않는다. "
                          "같은 모델·단계의 다른 발췌문에도 이름이 없으면 인용한 그림을 안내한다.")
@@ -61,7 +83,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             if labels:
                 excerpt["conditions"] = labels
         if scope.get("source_rows"):
-            refs = {c["chunk_id"]: i for i, c in enumerate(context, 1)}
+            refs = {c["chunk_id"]: i for i, c in enumerate(source_chunks, 1)}
             inputs["device_capacity_sources"] = [
                 {"model": row["model"], "device": row["field"],
                  "refs": [refs[cid] for cid in row["ids"] if cid in refs]}
@@ -82,7 +104,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     answers, cited, supported = [], [], set()
     negative_refs = set()
     excluded_fields = {}
-    by_id = {c["chunk_id"]: c for c in context}
+    by_id = {c["chunk_id"]: c for c in source_chunks}
     for row in (scope or {}).get("exclusions", []):
         product, field = row["model"], row["field"]
         proof = by_id.get(row["id"])
@@ -110,6 +132,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if verify_specs and not (scope and scope.get("procedure")):
         parts = review_specs(parts, context, question, model, calls=calls,
                              timeout=timeout - (monotonic() - started))
+    used_footnotes = set()
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
         if product not in (remaining or [""]) or not answer or not refs:
@@ -120,9 +143,15 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if product and any(product not in c["applicable_models"] for c in sources):
             continue
         answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
-        cited.extend(sources)
+        for source in sources:
+            if "footnote_for" in source:
+                used_footnotes.add((source["chunk_id"], source["pdf_page"]))
+                cited.append(source_chunks[source["footnote_for"] - 1])
+            else:
+                cited.append(source)
         supported.add(product)
-    checked = check_citations(products, cited, retrieved_ids=ids, exclusions=negative_refs)
+    checked = check_citations(products, cited, retrieved_ids=ids, exclusions=negative_refs,
+                              used_footnotes=used_footnotes)
     if checked.evidence:
         answers.extend(f"{p}에 대해서는 설명서에서 근거를 찾지 못했습니다."
                        for p in products if p not in supported)

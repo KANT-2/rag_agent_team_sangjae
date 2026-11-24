@@ -47,7 +47,7 @@ def evidence_item(chunk: dict) -> dict:
 
 def check_citations(products: list[str] | None, cited: list[dict],
                     retrieved_ids: list[str] | set[str] | None = None,
-                    max_evidence: int = MAX_EVIDENCE, *, exclusions=()) -> CitationCheck:
+                    max_evidence: int = MAX_EVIDENCE, *, exclusions=(), used_footnotes=()) -> CitationCheck:
     """products: 질문의 대상 모델(extract_products().products). cited: 인용하려는 청크(우선순위 순).
     retrieved_ids: 이번 요청에서 검색된 chunk_id. None이면 검사하지 않음."""
     products = list(products or [])
@@ -81,5 +81,24 @@ def check_citations(products: list[str] | None, cited: list[dict],
         seen_pages.add(key)
         out.kept_chunk_ids.append(cid)
         out.evidence.append(evidence_item(c))
+    # 표의 모델별 주 근거를 먼저 보존한 뒤, 실제 사용한 각주의 PDF 쪽을 추가한다.
+    for c in cited:
+        if len(out.evidence) >= max_evidence:
+            break
+        cid = c.get("chunk_id")
+        if not used_footnotes or cid not in out.kept_chunk_ids:
+            continue
+        for page in c.get("footnote_pages") or []:
+            key = (c["document_id"], page)
+            if (cid, page) not in used_footnotes or key in seen_pages:
+                continue
+            item = evidence_item(c)
+            item["pdf_page"] = page
+            if item["url"]:
+                item["url"] = f"{item['url'].partition('#')[0]}#page={page}"
+            seen_pages.add(key)
+            out.evidence.append(item)
+            if len(out.evidence) >= max_evidence:
+                break
     out.uncovered = [p for p in products if not out.supports[p]]
     return out
