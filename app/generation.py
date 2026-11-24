@@ -66,6 +66,21 @@ def _quote_key(text):
     return re.sub(r"(?<!\d) | (?!\d)", "", " ".join(text.split()))
 
 
+def _connection_flow_rows(question, text):
+    """복원된 흐름도에서 질문한 연결 방식의 행을 공통 단계까지 그대로 보존한다."""
+    labels = [label for label, alias in (
+        ("무선", r"무선|와이파이|와파|wi[\s-]?fi"),
+        ("유선", r"유선|랜선|이더넷|ethernet"), ("USB", r"usb"),
+    ) if re.search(alias, question, re.I)]
+    rows = []
+    for line in text.splitlines():
+        header, sep, actions = line.partition(":")
+        if (header.startswith("■") and sep and "→" in actions
+                and any(label in header for label in labels)):
+            rows.append(line)
+    return rows
+
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -97,6 +112,15 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
                          "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "
                          "설치 중 표시되는 안내와 사용 중 유지보수는 구분한다. 시트 배치는 방향과 기준 표시를 함께 설명한다.")
+        flow = _connection_flow_rows(question, excerpts[0]["text"])
+        if flow:
+            excerpts[0]["text"] = "\n".join(flow)
+            instructions += ("\n연결 문제의 조치는 첫 발췌의 해당 행으로 답한다. 처음 무엇을 할지만 물으면 첫 조치로 마친다. "
+                             "해결 절차나 이후 조치도 물으면 화살표 순서대로 공통 단계, 단계 번호, 실패 조건까지 전달한다. "
+                             "행 밖의 사양·주의 사항·다른 방법은 사용자가 별도로 물은 경우에만 해당 발췌를 인용해 답한다.")
+        elif "펌웨어" in (excerpts[0]["title"] or ""):
+            instructions += ("\n알림 화면에서 지금 할 일부터 답한다. 펌웨어 업데이트 방법이나 필요성에 대해서는 "
+                             "사용자가 그 사항을 별도로 물었을 때만 다른 발췌를 사용한다. 알림 설정과 업데이트 실행을 구분한다.")
     if source_chunks[0].get("package_contents"):
         instructions += ("\n포장 안내에는 실제 제공품과 사용자가 별도로 준비할 품목이 함께 나온다. "
                          "구입해야 한다는 문장이 있으면 그 대상과 하위 항목에도 구매 조건을 적용한다. "

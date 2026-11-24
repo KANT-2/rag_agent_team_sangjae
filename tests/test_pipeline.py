@@ -6,6 +6,27 @@ import pytest
 from app import generation, pipeline, retrieval
 
 
+def test_flow_excerpt_keeps_matching_row_and_other_requested_evidence(monkeypatch):
+    wireless = "■ 무선 네트워크: 공유기를 점검 → 공통 조치 → 무선 설정"
+    wired = "■ 유선 네트워크 USB 연결: 케이블 점검 → 공통 조치 → 고객 지원"
+    flow = dict(chunk_id="flow", document_id="guide", pdf_page=1, applicable_models=["A"],
+                title="연결 점검", text="\n".join((wireless, wired)), setup_step=True)
+    spec = dict(chunk_id="usb", document_id="manual", pdf_page=4, applicable_models=["A"],
+                title="USB 사양", text="USB 케이블 길이")
+    seen = []
+
+    def respond(model, instructions, inputs, *args, **kwargs):
+        seen.append([excerpt["text"] for excerpt in inputs["excerpts"]])
+        return {"parts": []}
+
+    monkeypatch.setattr(generation, "structured_response", respond)
+    for question, expected in (("와이파이 연결 실패", wireless), ("USB 연결 실패와 케이블 길이", wired),
+                               ("Wi-Fi와 USB 연결이 둘 다 안 될 때", flow["text"])):
+        generation.generate(question, ["A"], [flow, spec], "gpt-6-luna")
+        assert seen[-1] == [expected, spec["text"]]
+    assert not generation._connection_flow_rows("USB 연결 실패", "USB 연결\n공통 조치")
+
+
 def test_setup_duration_context_needs_matching_operation_and_named_model(monkeypatch):
     guide = dict(chunk_id="setup", document_id="guide", pdf_page=1, document_type="quick_setup_guide",
                  applicable_models=["A"], text="초기 정렬에는 몇 분 정도 걸립니다.")
