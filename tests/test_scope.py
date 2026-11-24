@@ -268,5 +268,3 @@ def test_cable_action_requires_an_explicit_exclusion_in_the_same_manual():
     assert check(["wired"])["quote_text"] == actions
     mixed = check(["wired", "wireless-only"])
     assert mixed["quote_text"] == actions and mixed["cable_action_excluded"] == ["wireless-only"]
-
-

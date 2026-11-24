@@ -140,10 +140,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += "\nnetwork_cable_action_excluded_models에 속한 모델에는 제품의 네트워크 케이블 조치를 적용하지 않는다."
     if (not service and first.get("applicability_basis") in {"qsg_step_title", "qsg_model_box"}
             and re.search(r"(?:어느|어떤|무슨)\s*(?:모델|기종|제품)|(?:대상|해당|적용)\s*(?:모델|기종)|(?:모델|기종)용", question)):
-        excerpts[0]["step_models_in_dataset"] = first["applicable_models"]
-        instructions += ("\n어떤 모델을 위한 단계인지 물었다. 첫 발췌 제목·본문에 명시된 모델 그룹과 사용 조건을 먼저 답한다. "
-                         "step_models_in_dataset은 이 가이드 단계가 적용되는 평가 대상 모델 목록이다. "
-                         "질문 모델이 제외돼도 적용되는 평가 대상 모델을 함께 알려준다.")
+        excerpts[0]["supported_step_models"] = first["applicable_models"]
+        instructions += ("\n설치 안내서를 읽는 사용자에게 이 단계가 어느 모델용인지 답한다. "
+                         "첫 발췌의 그룹 이름과 supported_step_models의 해당 기종을 한 번만 안내한다. "
+                         "질문 모델이 제외되면 해당 기종과 구분한다. 원문에 언제 수행하거나 건너뛰는지 "
+                         "조건이 있으면 그 조건도 반드시 전달한다.")
     if source_chunks[0].get("setup_step") and not service:
         instructions += ("\n첫 발췌에서 질문한 화면·작업·증상에 맞는 단계를 찾아 인용한다. "
                          "연결 장애 표에서는 사용한 연결 방식의 첫 조치와 그 다음 조치 순서를 따른다. "
