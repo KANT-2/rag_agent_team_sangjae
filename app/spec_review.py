@@ -2,7 +2,6 @@
 import re
 
 from app.model_response import structured_response
-from app.products import without_model_codes
 
 
 def _object(properties):
@@ -11,8 +10,7 @@ def _object(properties):
 
 
 _SPAN = _object({"ref": {"type": "integer"}, "line": {"type": "integer"}})
-_PAPER_SIZE = re.compile(r"(?<![A-Z0-9])[AB](?:10|[0-9])(?![A-Z0-9])")
-_MEASUREMENT = re.compile(r"\d\s*(?:[%°×]|[x*]\s*\d|(?:mm|cm|kg|dpi|gsm|g/m2|dB|W|MB|GB)(?![a-z])|"
+_MEASUREMENT = re.compile(r"\d\s*(?:[%°℃㎜㎝㎏×]|[x*]\s*\d|(?:mm|cm|kg|dpi|gsm|g/m²|dB|W|MB|GB)\b|"
                           r"초|분|매|개|장|쪽|열|페이지|이상|이하|미만|초과)", re.I)
 _REVIEW = _object({"index": {"type": "integer"},
                    "decision": {"type": "string", "enum": ["keep", "quote", "abstain"]},
@@ -45,8 +43,7 @@ def review_specs(parts, context, question, model, *, calls, timeout):
             continue
         table = any(c.get("content_type") == "spec_row" or c.get("applicability_basis") == "table_row_models"
                     for c in cited)
-        values = _PAPER_SIZE.sub(" ", without_model_codes(part["answer"], part["model"]))
-        if (table and re.search(r"\d", values)) or (quantity_question and _MEASUREMENT.search(values)):
+        if (table and re.search(r"\d", part["answer"])) or (quantity_question and _MEASUREMENT.search(part["answer"])):
             drafts[i] = part
     if not drafts:
         return parts

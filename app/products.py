@@ -65,17 +65,6 @@ def normalize(text: str) -> str:
     return unicodedata.normalize("NFKC", text).translate(_DASHES).upper()
 
 
-def without_model_codes(text: str, model: str) -> str:
-    """수치 판정용으로 모델 표기를 지운다. 단위가 붙거나 홀로 쓰인 수치는 남긴다."""
-    text = _BARE_RE.sub(" ", _CODE_RE.sub(" ", normalize(text)))
-    code = _CODE_RE.fullmatch(normalize(model))
-    if code:
-        # '2805 모델', '2805에서는'처럼 해당 모델을 가리키는 번호만 처리한다.
-        text = re.sub(rf"(?<![A-Z0-9.]){code[3]}(?=\s*(?:모델|기종))|"
-                      rf"^\s*{code[3]}(?=에서|은|는)", " ", text)
-    return text
-
-
 def extract_products(question: str) -> ProductMatch:
     reg = registry()
     text = normalize(question)
