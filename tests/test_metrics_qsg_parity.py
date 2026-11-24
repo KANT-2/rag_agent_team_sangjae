@@ -69,3 +69,13 @@ def test_fields_used_by_named_questions():
     # QS43: 627쪽만 인용하면 근거 불통과
     _, rows = metrics.evaluate([by["QS43"]], [as_qsg("QS43", "카테고리 5 이상", [("MAN-LASER-CVL2508", 627)], False)])
     assert rows[0]["evidence"] == 0
+
+
+@pytest.mark.parametrize("text", ["Wi‑Fi 설정", "Wi–Fi 설정", "wi-fi 설정", "WI-FI 설정"])
+def test_special_hyphen_same_in_both(text):
+    """답의 특수 하이픈(U+2011·U+2013)·대소문자 차이를 두 채점기가 똑같이 정답으로 본다."""
+    g = {"question_id": "X1", "question": "?", "type": "answerable", "key_any": [["Wi-Fi"]],
+         "gold": [{"document_id": "QSG-INKJET-CVT830", "pdf_page": 6}]}
+    r = as_qsg("X1", text, [("QSG-INKJET-CVT830", 6)], False)
+    _, rows = metrics.evaluate([g], [r])
+    assert rows[0]["answer"] == 1 and grade_qsg.judge(g, r)[0] is True

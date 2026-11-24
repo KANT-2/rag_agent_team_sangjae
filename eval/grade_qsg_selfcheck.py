@@ -12,12 +12,12 @@
 - Hit@5: 검색 후보 상위 5개 쪽이 gold 쪽과 겹치는지 (생성과 무관한 검색 지표).
 """
 import json, sys, re
-import unicodedata
+from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 
-def norm(value):
-    return "".join(unicodedata.normalize("NFKC", value).casefold().split())
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from metrics import _norm as norm  # noqa: E402  표기 정규화는 metrics.py와 한 곳에서 (특수 하이픈 'Wi‑Fi' 등)
 
 
 def judge(g, r):
