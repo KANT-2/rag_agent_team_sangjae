@@ -8,7 +8,8 @@
 - Hit@5     정답형 문항만 분모. retrieved_chunk_ids 앞 5개 중 하나가 value 근거 페이지(또는 page_span)에 들면 1.
 - Evidence  정답형 문항만 분모. 답변 evidence 앞 5개의 (document_id, pdf_page)가 value 근거와 맞으면 1.
             model_list·footnote 근거만 인용하면 0이고 cited_roles에 따로 남긴다.
-- Answer    정답형 문항만 분모. 정답표에 key_any가 있으면 자동 채점(그룹마다 단어 하나 이상 포함),
+- Answer    정답형 문항만 분모. 정답표에 key_any가 있으면 자동 채점(그룹마다 단어 하나 이상 포함,
+            forbid 정규식이 하나라도 있으면 0 — '불가능합니다'가 '가능'에 걸리는 부정 뒤집기 방지),
             없으면 --manual 파일의 점수(1 / 0.5 / 0)를 쓰고, 둘 다 없으면 '미채점'으로 따로 센다.
 - Abstention 근거 없음·범위 밖 문항만 분모. 거부(abstained=true 또는 거부 문구)하면 1.
             정답형에서는 abstained=true만 거부로 본다 (일부 모델만 '근거를 찾지 못했다'는 부분 답변은 거부가 아님).
@@ -24,7 +25,16 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from pathlib import Path
+
+_DASHES = re.compile(r"[‐-―−﹘﹣－]")
+
+
+def _norm(s: str) -> str:
+    """key_any 비교용: NFKC, 여러 대시(‑ – — − 등)를 '-'로, 공백 제거, 대소문자 무시.
+    생성 답에 'Wi‑Fi'(U+2011)·'920W'/'920 W' 같은 표기 차이가 흔해 그대로 비교하면 맞는 답을 놓친다."""
+    return "".join(_DASHES.sub("-", unicodedata.normalize("NFKC", s)).casefold().split())
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHUNKS = ROOT / "data" / "chunks" / "chunks.jsonl"
@@ -110,7 +120,9 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
         row["answer"] = 0
     elif gold.get("key_any"):
         text = resp.get("answer") or ""
-        row["answer"] = int(all(any(k in text for k in grp) for grp in gold["key_any"]))
+        flat = _norm(text)
+        row["answer"] = int(all(any(_norm(k) in flat for k in grp) for grp in gold["key_any"])
+                            and not any(re.search(p, text) for p in gold.get("forbid", [])))
     elif qid in manual:
         row["answer"] = manual[qid]
     return row
