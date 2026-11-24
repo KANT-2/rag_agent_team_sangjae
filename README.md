@@ -108,18 +108,22 @@ ngrok http 8000
 
 ## 재현 절차
 
-공식 URL로 PDF 받기 → SHA-256 확인 → `build_chunks` → `build_index` → 서버 실행 → `run_eval`
+공식 URL로 PDF 받기 → SHA-256 확인 → `build_chunks` → 색인(BM25·pgvector) → 서버 실행 → `run_eval`
 
-데이터 단계(A)는 아래 명령으로 누구나 같은 결과를 만들 수 있어요. 같은 PDF·같은 커밋이면 `chunks.jsonl`의 sha256이 항상 같아요.
+같은 PDF와 같은 커밋이면 아래 값이 **항상 똑같이** 나와야 해요. 값이 다르면 다른 데이터로 실험하고 있는 거예요. 마지막 리허설 기록은 `experiments/rehearsal_log.md`에 있어요 (#30).
 
-```bash
-python scripts/fetch_sources.py        # PDF 2개 받기 + SHA-256 OK 2줄
-python scripts/build_chunks.py         # data/chunks/chunks.jsonl (+ build_report.json, sha256 출력)
-python scripts/build_bm25.py           # index/bm25.pkl
-python eval/compare_rewrite.py         # 리라이트 전후 BM25 Hit@5 (연습 질문셋)
-```
+| 단계 | 명령 | 키 필요 | 확인할 값 (main `6223c6c` 기준) |
+|---|---|---|---|
+| 1. PDF 받기·해시 | `python scripts/fetch_sources.py` | - | `OK` 4줄 (설명서 2 + 빠른 설정 가이드 2). 이미 받았으면 `--check` |
+| 2. 청크 | `python scripts/build_chunks.py` | - | 1,574청크 (잉크젯 639 · 레이저 898 · QSG 잉크젯 26 · QSG 레이저 11), sha256 `c9f6eb20…d97c`, errors `[]` |
+| 3. BM25 | `python scripts/build_bm25.py` | - | `n_chunks` 1574, `chunks_sha256`이 2단계와 같음, errors `[]` |
+| 4. 벡터 색인 | `python -m scripts.index_chunks init` → `python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.8-openai-1024` | `OPENAI_API_KEY`, `DATABASE_URL` | `.env`의 `INDEX_VERSION`과 같은 이름 |
+| 5. 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | 위와 같음 | `GET /health` → 200 `{"status":"ok"}` |
+| 6. 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "재현"` | - | `runs/<run_id>.report.md`, score_log 한 줄 |
+| 테스트 | `python -m pytest -q` | - | 모두 통과 (DB가 필요한 1개는 건너뜀) |
 
-검색·생성·서버 단계의 세부 명령은 각 단계가 구현되면 채웁니다 (#30).
+- 2단계 해시는 청크를 바꾸는 PR이 머지될 때마다 바뀌어요. 그때 이 표와 위 "공식 임베딩 벡터 색인" 절의 값을 같이 고쳐요.
+- `python eval/compare_rewrite.py`로 리라이트 전후 BM25 Hit@5를 볼 수 있어요 (연습 질문 기준 11/19 → 19/19).
 
 ## 인용 기준 (페이지)
 
