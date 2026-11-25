@@ -1,6 +1,6 @@
 # eval/
 
-현재 팀 회귀는 [254문항 답지](contest254_gold.md)와 별도로 집계하는 [표·그림 사용자형 50문항](table_figure_50_paraphrase_gold.jsonl)을 사용한다. v5 조건·실행 명령·11/25 결과는 [팀 인계](../experiments/2026-11-25/v5-mock/README.md)에 있다.
+현재 팀 회귀는 [284문항 답지와 실행 방법](contest284_gold.md)을 사용한다. 기존 254문항에 공식 제출 #44의 질문 30개와 팀이 검수한 PDF 정답을 추가했다. [표·그림 사용자형 50문항](table_figure_50_paraphrase_gold.jsonl)은 별도로 집계한다. 기존 254문항 실험은 [11/25 팀 인계](../experiments/2026-11-25/v5-mock/README.md)에 있다.
 
 | 파일 | 내용 |
 |---|---|
