@@ -1,0 +1,89 @@
+{
+  "question_id": "B4-ML-S20-M",
+  "question": "MFC-L2885DW에서 `[잘못된 토너 카트리지]`와 `[감지가 안됩니다.]` 및 `[토너 없음]` 오류 메시지의 원인 차이와 조치 방법은 무엇인가요?",
+  "queries": [
+    "토너 카트리지를 감지할 수 없을 때 조치 방법"
+  ],
+  "hits": {
+    "토너 카트리지를 감지할 수 없을 때 조치 방법": [
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p448#02",
+      "MAN-LASER-CVL2508#p516#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p447#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p446#01",
+    "MAN-LASER-CVL2508#p449#01",
+    "MAN-LASER-CVL2508#p448#02"
+  ],
+  "changed": false,
+  "response": {
+    "answer": "[잘못된 토너 카트리지]는 장착한 카트리지가 제품에 맞지 않는 경우입니다. 드럼 유니트에서 카트리지를 빼고, 공급 제품 코드가 올바른 토너 카트리지를 설치하십시오.\n[감지가 안됩니다.]는 제품이 토너 카트리지를 감지하지 못하는 경우입니다. 토너 카트리지와 드럼 유니트 어셈블리를 분리해 카트리지를 드럼 유니트에서 꺼낸 뒤 다시 장착하고, 어셈블리를 제품에 재설치하십시오.\n[토너 없음]은 토너 카트리지 또는 카트리지와 드럼 유니트 어셈블리가 올바로 설치되지 않은 경우입니다. 카트리지를 드럼 유니트에서 꺼내 다시 장착한 뒤 어셈블리를 제품에 재설치하십시오. 문제가 계속되면 토너 카트리지를 새것으로 교체하십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 446,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=446"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 449,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=449"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 448,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=448"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p448#02",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p448#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p489#01",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p441#01",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p488#02",
+      "MAN-LASER-CVL2508#p452#03",
+      "MAN-LASER-CVL2508#p516#01",
+      "MAN-LASER-CVL2508#p454#01",
+      "MAN-LASER-CVL2508#p510#01",
+      "MAN-LASER-CVL2508#p455#02"
+    ]
+  },
+  "extra_seconds": 8.281000000002678,
+  "elapsed": 12.078000000002678,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 3644,
+      "output_tokens": 254
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 4387,
+      "output_tokens": 195
+    }
+  ],
+  "status": "OK"
+}

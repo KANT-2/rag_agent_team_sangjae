@@ -1,0 +1,1188 @@
+{
+  "response": {
+    "answer": "HL-L2464DW: 2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nDCP-L2605DW: 2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nDCP-L2640DW: 2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nMFC-L2805DW: 2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nMFC-L2885DW에 대해서는 설명서에서 근거를 찾지 못했습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "일반 사양 > 액정 디스플레이 LCD",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p567#01",
+      "MAN-LASER-CVL2508#p622#05",
+      "MAN-LASER-CVL2508#p049#01",
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p624#17",
+      "MAN-LASER-CVL2508#p623#08",
+      "MAN-LASER-CVL2508#p622#06",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p623#09",
+      "MAN-LASER-CVL2508#p016#02",
+      "MAN-LASER-CVL2508#p627#05",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p016#01",
+      "QSG-LASER-CVL2480#p002#02",
+      "MAN-LASER-CVL2508#p501#02",
+      "MAN-LASER-CVL2508#p585#02",
+      "MAN-LASER-CVL2508#p021#01",
+      "MAN-LASER-CVL2508#p019#01",
+      "MAN-LASER-CVL2508#p560#01",
+      "MAN-LASER-CVL2508#p585#01"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1243,
+      "output_tokens": 668
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1361,
+      "output_tokens": 1516
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+  "elapsed": 20.875,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "설정 및 기능 표",
+            "text": "설정 테이블은 제품의 프로그램에 나오는 메뉴 선택 및 옵션을 이해하는 데 도움이 됩니다.\n• 설정 테이블 (2줄 LCD MFC 모델)\n• 설정 테이블 (2줄 LCD DCP 모델)\n• 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 설정 테이블(2.7\" 터치 패널 DCP 모델)\n• 기능 표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 기능 테이블(2.7 \" 터치 패널 DCP 모델)"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 액정 디스플레이 LCD",
+            "text": "항목: 액정 디스플레이 LCD\n값: (한국의 경우)\n10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄\n(한국 제외)\n16자 x 2줄"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "용지 크기 및 유형 변경",
+            "text": "용지함에 적재한 용지 크기 및 용지 유형을 변경하는 경우 LCD에서 용지 크기 및 용지 유형 설정도 변경해야 합\n니다."
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 폭",
+            "text": "항목: 문서 크기 / 스캐너 유리 폭\n값: 최대 215.9 mm"
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 길이",
+            "text": "항목: 문서 크기 / 스캐너 유리 길이\n값: 최대 300 mm"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "설정 및 기능 표",
+            "lines": {
+              "1": "설정 테이블은 제품의 프로그램에 나오는 메뉴 선택 및 옵션을 이해하는 데 도움이 됩니다.",
+              "2": "• 설정 테이블 (2줄 LCD MFC 모델)",
+              "3": "• 설정 테이블 (2줄 LCD DCP 모델)",
+              "4": "• 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+              "5": "• 설정 테이블(2.7\" 터치 패널 DCP 모델)",
+              "6": "• 기능 표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+              "7": "• 기능 테이블(2.7 \" 터치 패널 DCP 모델)"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 액정 디스플레이 LCD",
+            "lines": {
+              "1": "항목: 액정 디스플레이 LCD",
+              "2": "값: (한국의 경우)",
+              "3": "10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄",
+              "4": "(한국 제외)",
+              "5": "16자 x 2줄"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "용지 크기 및 유형 변경",
+            "lines": {
+              "1": "용지함에 적재한 용지 크기 및 용지 유형을 변경하는 경우 LCD에서 용지 크기 및 용지 유형 설정도 변경해야 합",
+              "2": "니다."
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 폭",
+            "lines": {
+              "1": "항목: 문서 크기 / 스캐너 유리 폭",
+              "2": "값: 최대 215.9 mm"
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 길이",
+            "lines": {
+              "1": "항목: 문서 크기 / 스캐너 유리 길이",
+              "2": "값: 최대 300 mm"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "HL-L2464DW",
+          "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "model": "DCP-L2605DW",
+          "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "model": "DCP-L2640DW",
+          "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            2
+          ]
+        },
+        {
+          "model": "MFC-L2805DW",
+          "answer": "2줄 LCD입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n설정 테이블은 제품의 프로그램에 나오는 메뉴 선택 및 옵션을 이해하는 데 도움이 됩니다.\n• 설정 테이블 (2줄 LCD MFC 모델)\n• 설정 테이블 (2줄 LCD DCP 모델)\n• 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 설정 테이블(2.7\" 터치 패널 DCP 모델)\n• 기능 표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 기능 테이블(2.7 \" 터치 패널 DCP 모델)",
+      "title": "설정 및 기능 표",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p567#01",
+      "pdf_page": 567,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0428",
+      "table_ids": [],
+      "quote_text": "설정 테이블은 제품의 프로그램에 나오는 메뉴 선택 및 옵션을 이해하는 데 도움이 됩니다.\n• 설정 테이블 (2줄 LCD MFC 모델)\n• 설정 테이블 (2줄 LCD DCP 모델)\n• 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 설정 테이블(2.7\" 터치 패널 DCP 모델)\n• 기능 표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n• 기능 테이블(2.7 \" 터치 패널 DCP 모델)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=567",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 560,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03125763125763126
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n항목: 액정 디스플레이 LCD\n값: (한국의 경우)\n10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄\n(한국 제외)\n16자 x 2줄",
+      "title": "일반 사양 > 액정 디스플레이 LCD",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#05",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 액정 디스플레이 LCD\n값: (한국의 경우)\n10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄\n(한국 제외)\n16자 x 2줄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.03009207275993712
+    },
+    {
+      "text": "[흑백 레이저 설명서] 페이지 프린트 방식 > 용지 설정 > 용지 크기 및 유형 변경\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n용지함에 적재한 용지 크기 및 용지 유형을 변경하는 경우 LCD에서 용지 크기 및 용지 유형 설정도 변경해야 합\n니다.",
+      "title": "용지 크기 및 유형 변경",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p049#01",
+      "pdf_page": 49,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0034",
+      "table_ids": [],
+      "quote_text": "용지함에 적재한 용지 크기 및 용지 유형을 변경하는 경우 LCD에서 용지 크기 및 용지 유형 설정도 변경해야 합\n니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=49",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 42,
+      "section_path": "Home > 페이지 프린트 방식 > 용지 설정 > 용지 크기 및 유형 변경",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.02817460317460317
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 문서 크기 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 문서 크기 / 스캐너 유리 폭\n값: 최대 215.9 mm",
+      "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 폭",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#16",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:문서 크기 사양"
+      ],
+      "quote_text": "항목: 문서 크기 / 스캐너 유리 폭\n값: 최대 215.9 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 문서 크기 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.027364110201042444
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 문서 크기 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 문서 크기 / 스캐너 유리 길이\n값: 최대 300 mm",
+      "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 길이",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#17",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:문서 크기 사양"
+      ],
+      "quote_text": "항목: 문서 크기 / 스캐너 유리 길이\n값: 최대 300 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 문서 크기 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.025657894736842105
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 크기 일반적인 개요 보기\n값: 단위: mm",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#08",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: 단위: mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.01639344262295082
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: MFC-L2885DW\n항목: 액정 디스플레이 LCD\n값: 2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1\n각주 1: 대각선 방향으로 측정.",
+      "title": "일반 사양 > 액정 디스플레이 LCD",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#06",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 액정 디스플레이 LCD\n값: 2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1\n각주 1: 대각선 방향으로 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.016129032258064516
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#10",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "low",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.016129032258064516
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW\n항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 272\n*** : 399",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#09",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 272\n*** : 399",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "low",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.015873015873015872
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 소개 > 제어판 개요\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n1 2 3\n4\n1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n제품이 팩스 모드이면 LCD에 다음 항목이 표시됩니다.\na. 날짜 및 시간\nb. 수신 모드\n복사를 누르면 LCD에서 다음을 표시합니다.\nc d\n:01\n(cid:27931)(cid:23858) (cid:24298)(cid:26398)\n□□■□□\n100%\n(cid:27798)(cid:22751)\ng f e\nc. 복사 유형\nd. 매수\ne. 품질\nf. 명암\ng. 복사 배율\n2. 메뉴 버튼\n삭제/뒤로\n입력한 데이터를 삭제하거나 현재 설정을 취소하려면 누릅니다.",
+      "title": "제어판 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p016#02",
+      "pdf_page": 16,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0015",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n1 2 3\n4\n1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n제품이 팩스 모드이면 LCD에 다음 항목이 표시됩니다.\na. 날짜 및 시간\nb. 수신 모드\n복사를 누르면 LCD에서 다음을 표시합니다.\nc d\n:01\n(cid:27931)(cid:23858) (cid:24298)(cid:26398)\n□□■□□\n100%\n(cid:27798)(cid:22751)\ng f e\nc. 복사 유형\nd. 매수\ne. 품질\nf. 명암\ng. 복사 배율\n2. 메뉴 버튼\n삭제/뒤로\n입력한 데이터를 삭제하거나 현재 설정을 취소하려면 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=16",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 9,
+      "section_path": "Home > 제품 소개 > 제어판 개요",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p017#01",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2800DW",
+        "MFC-L2805DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: Resolution 해상도\n값: 1200 x 1200 dpi 이하",
+      "title": "프린터 사양 > Resolution 해상도",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#05",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: Resolution 해상도\n값: 1200 x 1200 dpi 이하",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: MFC-L2885DW\n\n■ 오류 메시지: [크기 불일치] / 원인: 용지함의 용지 크기가 올바르지 않습니다. / 조치: 용지함에 올바른 크기의 용지를 넣고 해당 용지함에 맞게 용지 크기를 설정하십시오.\n■ 오류 메시지: [크기 오류] / 원인: 선택한 용지함이 프린터 드라이버에 지정된 용지 크기를 지원하지 않습니다. / 조치: 프린터 드라이버에서 선택한 용지 크기가 선택한 용지함에 넣은 용지 크기와 일치하도록 프린터 드라이버 설정 또는 제품의 용지함 설정을 변경하십시오.\n■ 오류 메시지: [터치스크린 초기화 실패] / 원인: 전원 켬 초기화가 완료되기 전에 터치스크린을 눌렀습니다. / 조치: 터치스크린 위에 무엇인가 닿거나 놓여있지 않은지 확인하십시오.\n■ 오류 메시지: [터치스크린 초기화 실패] / 원인: 터치스크린 하단부와 프레임 사이에 부스러기가 끼어 있을 수 있습니다. / 조치: 터치스크린 하단부와 프레임 사이에 빳빳한 종이를 넣고 앞뒤로 움직여 부스러기를 꺼내십시오.\n■ 오류 메시지: [토너 교체] / 원인: 토너 카트리지의 수명이 다 되었습니다. 모든 인쇄 작업이 중단됩니다. 메모리를 사용할 수 있으면 팩스가 메모리에 저장됩니다. / 조치: 토너 카트리지를 새로 교체하십시오. → 관련 정보: 토너 카트리지 교체\n■ 오류 메시지: [토너 부족] / 원인: LCD에 이 메시지가 표시되면 인쇄를 계속할 수 있습니다. 토너 카트리지의 수명이 거의 다 되었습니다. / 조치: LCD에 [토너 교체]가 표시될 경우 교체용 토너 카트리지를 사용할 수 있도록 지금 새 토너 카트리지를 주문하십시오.\n■ 오류 메시지: [토너 없음] / 원인: 토너 카트리지 또는 토너 카트리지 및 드럼 유니트 어셈블리가 올바로 설치되지 않았습니다. / 조치: 토너 카트리지 및 드럼 유니트 어셈블리를 분리하십시오. 드럼 유니트에서토너 카트리지를 분리하고, 드럼 유니트에 토너 카트리지를 다시 설치하십시오. 토너 카트리지 및 드럼 유니트 어셈블리를 제품에 다시 설치하십시오. 문제가 지속되면 토너 카트리지를 새로 교체하십시오. → 관련 정보: 토너 카트리지 교체",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p449#01",
+      "pdf_page": 449,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0348",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p442#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [크기 불일치] / 원인: 용지함의 용지 크기가 올바르지 않습니다. / 조치: 용지함에 올바른 크기의 용지를 넣고 해당 용지함에 맞게 용지 크기를 설정하십시오.\n■ 오류 메시지: [크기 오류] / 원인: 선택한 용지함이 프린터 드라이버에 지정된 용지 크기를 지원하지 않습니다. / 조치: 프린터 드라이버에서 선택한 용지 크기가 선택한 용지함에 넣은 용지 크기와 일치하도록 프린터 드라이버 설정 또는 제품의 용지함 설정을 변경하십시오.\n■ 오류 메시지: [터치스크린 초기화 실패] / 원인: 전원 켬 초기화가 완료되기 전에 터치스크린을 눌렀습니다. / 조치: 터치스크린 위에 무엇인가 닿거나 놓여있지 않은지 확인하십시오.\n■ 오류 메시지: [터치스크린 초기화 실패] / 원인: 터치스크린 하단부와 프레임 사이에 부스러기가 끼어 있을 수 있습니다. / 조치: 터치스크린 하단부와 프레임 사이에 빳빳한 종이를 넣고 앞뒤로 움직여 부스러기를 꺼내십시오.\n■ 오류 메시지: [토너 교체] / 원인: 토너 카트리지의 수명이 다 되었습니다. 모든 인쇄 작업이 중단됩니다. 메모리를 사용할 수 있으면 팩스가 메모리에 저장됩니다. / 조치: 토너 카트리지를 새로 교체하십시오. → 관련 정보: 토너 카트리지 교체\n■ 오류 메시지: [토너 부족] / 원인: LCD에 이 메시지가 표시되면 인쇄를 계속할 수 있습니다. 토너 카트리지의 수명이 거의 다 되었습니다. / 조치: LCD에 [토너 교체]가 표시될 경우 교체용 토너 카트리지를 사용할 수 있도록 지금 새 토너 카트리지를 주문하십시오.\n■ 오류 메시지: [토너 없음] / 원인: 토너 카트리지 또는 토너 카트리지 및 드럼 유니트 어셈블리가 올바로 설치되지 않았습니다. / 조치: 토너 카트리지 및 드럼 유니트 어셈블리를 분리하십시오. 드럼 유니트에서토너 카트리지를 분리하고, 드럼 유니트에 토너 카트리지를 다시 설치하십시오. 토너 카트리지 및 드럼 유니트 어셈블리를 제품에 다시 설치하십시오. 문제가 지속되면 토너 카트리지를 새로 교체하십시오. → 관련 정보: 토너 카트리지 교체",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=449",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 442,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p449#02",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p448#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 소개 > 제어판 개요\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n\n제어판은 모델에 따라 다를 수 있습니다.",
+      "title": "제어판 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p016#01",
+      "pdf_page": 16,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0015",
+      "table_ids": [],
+      "quote_text": "제어판은 모델에 따라 다를 수 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=16",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 9,
+      "section_path": "Home > 제품 소개 > 제어판 개요",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2800DW",
+        "MFC-L2805DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 빠른 설정 가이드] 5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW\n적용 모델: MFC-L2885DW\n5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW\n■ 터치스크린 모델의 경우:\n제품의 터치스크린에서\n[설정] >\n[모든 설정] >\n[초기 설정] >\n[사용 언어] 를 누릅니다.\n1. 사용하는 언어를 누릅니다.\n2. [홈]를 누릅니다.",
+      "title": "5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "QSG-LASER-CVL2480#p002#02",
+      "pdf_page": 2,
+      "page_span": null,
+      "parent_id": "QSG-LASER-CVL2480#step-5",
+      "table_ids": [],
+      "quote_text": "5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW\n■ 터치스크린 모델의 경우:\n제품의 터치스크린에서\n[설정] >\n[모든 설정] >\n[초기 설정] >\n[사용 언어] 를 누릅니다.\n1. 사용하는 언어를 누릅니다.\n2. [홈]를 누릅니다.",
+      "source_url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=2",
+      "document_id": "QSG-LASER-CVL2480",
+      "file_sha256": "46ae3f930e39901434c11ebaf7dd18d31102f2bff567b783cf2aa074eb1ee43b",
+      "collected_at": "2026-11-23T19:00:00+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 2,
+      "section_path": "빠른 설정 가이드 > 5. 언어를 선택합니다 (필요한 경우) — MFC-L2885DW",
+      "document_type": "quick_setup_guide",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "qsg_model_box",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 제품 정보 확인\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n\nHL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [기기 정보] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 다음 옵션 중 하나를 선택합니다.\n[일련 번호] 제품의 일련 번호를 검사합니다.\n[버전] 제품의 펌웨어 버전을 검사합니다.\n[페이지 카운터] 제품이 인쇄한 전체 페이지 수를 확인합니다.\n[부품 수명] 사용 가능한 남은 비품 수명을 확인합니다.\n4. OK을 누릅니다.\n5. 중지/나가기을 누릅니다.",
+      "title": "제품 정보 확인",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p501#02",
+      "pdf_page": 501,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0380",
+      "table_ids": [],
+      "quote_text": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [기기 정보] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 다음 옵션 중 하나를 선택합니다.\n[일련 번호] 제품의 일련 번호를 검사합니다.\n[버전] 제품의 펌웨어 버전을 검사합니다.\n[페이지 카운터] 제품이 인쇄한 전체 페이지 수를 확인합니다.\n[부품 수명] 사용 가능한 남은 비품 수명을 확인합니다.\n4. OK을 누릅니다.\n5. 중지/나가기을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=501",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 494,
+      "section_path": "Home > 문제 해결 > 제품 정보 확인",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n적용 모델: MFC-L2885DW\n\n■ 레벨 3: [용지함 설정] / 레벨 4: [인쇄 위치] / 레벨 5: [Y 오프셋] / 설명: 인쇄 시작 위치(페이지의 왼쪽 위 모서리 기준)를 세로로 -500(위쪽)에서 +500(아래쪽) 도트로 300dpi씩 이동합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 확인] / 레벨 5: - / 설명: 제품에 적재된 용지 크기와 용지 종류 및 제품의 용지 크기와 용지 종류 설정이 일치하는지 확인하라는 메시지를 표시할지 여부를 선택합니다.\n■ 레벨 3: [볼륨] / 레벨 4: [벨소리] / 레벨 5: - / 설명: 벨소리 볼륨을 조정합니다.\n■ 레벨 3: [볼륨] / 레벨 4: [신호음] / 레벨 5: - / 설명: 비퍼 볼륨을 조정합니다.",
+      "title": "설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p585#02",
+      "pdf_page": 585,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0431",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p585#t2"
+      ],
+      "quote_text": "■ 레벨 3: [용지함 설정] / 레벨 4: [인쇄 위치] / 레벨 5: [Y 오프셋] / 설명: 인쇄 시작 위치(페이지의 왼쪽 위 모서리 기준)를 세로로 -500(위쪽)에서 +500(아래쪽) 도트로 300dpi씩 이동합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 확인] / 레벨 5: - / 설명: 제품에 적재된 용지 크기와 용지 종류 및 제품의 용지 크기와 용지 종류 설정이 일치하는지 확인하라는 메시지를 표시할지 여부를 선택합니다.\n■ 레벨 3: [볼륨] / 레벨 4: [벨소리] / 레벨 5: - / 설명: 벨소리 볼륨을 조정합니다.\n■ 레벨 3: [볼륨] / 레벨 4: [신호음] / 레벨 5: - / 설명: 비퍼 볼륨을 조정합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=585",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 578,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p586#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p585#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 소개 > 제어판 개요\n적용 모델: MFC-L2885DW\n\n제어판은 모델에 따라 다를 수 있습니다.\n1 2 3 4 5\n1. 터치스크린 LCD(Liquid Crystal Display)\n터치스크린을 눌러 메뉴와 옵션에 액세스합니다.\n2. 터치패널\n(뒤로)\n누르면 이전 메뉴로 돌아갑니다.\n(홈)\n홈 화면으로 돌아가려면 누릅니다.\n(취소)\n작동을 취소하려면 누릅니다.\n3. LED 전원 인디케이터\n제품의 전원 상태에 따라서 LED가 점등됩니다.\n4. 전원 On/Off\n• [전원]을 눌러 제품을 켭니다.\n• [전원]를 길게 눌러 제품을 끕니다. 꺼지기 전에 몇 초 동안 터치스크린 LCD에 [시스템 종료 중]이 표시\n됩니다. 외선 전화 또는 TAD에 연결된 경우 항상 사용할 수 있습니다.\n5. Near Field Communication(NFC) (MFC-L2885DW/MFC-L2920DW)\n해당하는 경우 기기의 NFC 기호에 집적 회로 카드(IC 카드)를 터치하여 카드 인증을 사용합니다.\n관련 정보\n• 제품 소개",
+      "title": "제어판 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p021#01",
+      "pdf_page": 21,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0016",
+      "table_ids": [],
+      "quote_text": "제어판은 모델에 따라 다를 수 있습니다.\n1 2 3 4 5\n1. 터치스크린 LCD(Liquid Crystal Display)\n터치스크린을 눌러 메뉴와 옵션에 액세스합니다.\n2. 터치패널\n(뒤로)\n누르면 이전 메뉴로 돌아갑니다.\n(홈)\n홈 화면으로 돌아가려면 누릅니다.\n(취소)\n작동을 취소하려면 누릅니다.\n3. LED 전원 인디케이터\n제품의 전원 상태에 따라서 LED가 점등됩니다.\n4. 전원 On/Off\n• [전원]을 눌러 제품을 켭니다.\n• [전원]를 길게 눌러 제품을 끕니다. 꺼지기 전에 몇 초 동안 터치스크린 LCD에 [시스템 종료 중]이 표시\n됩니다. 외선 전화 또는 TAD에 연결된 경우 항상 사용할 수 있습니다.\n5. Near Field Communication(NFC) (MFC-L2885DW/MFC-L2920DW)\n해당하는 경우 기기의 NFC 기호에 집적 회로 카드(IC 카드)를 터치하여 카드 인증을 사용합니다.\n관련 정보\n• 제품 소개",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=21",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 14,
+      "section_path": "Home > 제품 소개 > 제어판 개요",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "HL-L2480DW",
+        "DCP-L2680DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 소개 > 제어판 개요\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW\n\n1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n제품이 대기 모드이거나 복사 모드이면 LCD에 다음 항목이 표시됩니다.\na b\n:01\n(cid:27931)(cid:23858) (cid:24298)(cid:26398)\n□□■□□\n100%\n(cid:27798)(cid:22751)\ne d c\na. 복사 유형\nb. 매수\nc. 품질\nd. 명암\ne. 복사 배율\n2. 메뉴 버튼\n메뉴\n제품 설정 프로그래밍 메뉴에 액세스하려면 누릅니다.\n삭제/뒤로\n• 입력한 데이터를 삭제하려면 누릅니다.\n• 현재 설정을 취소하려면 누릅니다.\nOK\n제품의 설정을 저장하려면 누릅니다.\n▲ 또는 ▼\n메뉴 및 옵션을 위아래로 스크롤하려면 누릅니다.\n3. 기능 버튼\n복사/스캔 옵션\n스캔 또는 복사용 임시 설정에 액세스하려면 누릅니다.\nWi-Fi (무선 모델의 경우)\nWi-Fi 버튼을 길게 누르고 컴퓨터에서 무선 설치 프로그램을 실행합니다. 화면 지침에 따라 제품과 네트\n워크 간에 무선 연결을 설정합니다.\nWi-Fi 조명이 켜지면 제품이 무선 액세스 포인트에 연결된 것입니다. Wi-Fi 조명이 깜박이면 무선 연결이\n끊기거나 제품이 무선 액세스 포인트에 연결 중입니다.\n스캔\n제품을 스캔 모드로 전환하려면 누릅니다.\n신분증(ID)복사\nID 카드의 양면을 단일 페이지에 복사하려면 누릅니다.\n자동양면 (특정 모델만 해당)\n용지의 양면에 복사하려면 누릅니다.",
+      "title": "제어판 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p019#01",
+      "pdf_page": 19,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0015",
+      "table_ids": [],
+      "quote_text": "1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n제품이 대기 모드이거나 복사 모드이면 LCD에 다음 항목이 표시됩니다.\na b\n:01\n(cid:27931)(cid:23858) (cid:24298)(cid:26398)\n□□■□□\n100%\n(cid:27798)(cid:22751)\ne d c\na. 복사 유형\nb. 매수\nc. 품질\nd. 명암\ne. 복사 배율\n2. 메뉴 버튼\n메뉴\n제품 설정 프로그래밍 메뉴에 액세스하려면 누릅니다.\n삭제/뒤로\n• 입력한 데이터를 삭제하려면 누릅니다.\n• 현재 설정을 취소하려면 누릅니다.\nOK\n제품의 설정을 저장하려면 누릅니다.\n▲ 또는 ▼\n메뉴 및 옵션을 위아래로 스크롤하려면 누릅니다.\n3. 기능 버튼\n복사/스캔 옵션\n스캔 또는 복사용 임시 설정에 액세스하려면 누릅니다.\nWi-Fi (무선 모델의 경우)\nWi-Fi 버튼을 길게 누르고 컴퓨터에서 무선 설치 프로그램을 실행합니다. 화면 지침에 따라 제품과 네트\n워크 간에 무선 연결을 설정합니다.\nWi-Fi 조명이 켜지면 제품이 무선 액세스 포인트에 연결된 것입니다. Wi-Fi 조명이 깜박이면 무선 연결이\n끊기거나 제품이 무선 액세스 포인트에 연결 중입니다.\n스캔\n제품을 스캔 모드로 전환하려면 누릅니다.\n신분증(ID)복사\nID 카드의 양면을 단일 페이지에 복사하려면 누릅니다.\n자동양면 (특정 모델만 해당)\n용지의 양면에 복사하려면 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=19",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 12,
+      "section_path": "Home > 제품 소개 > 제어판 개요",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p020#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p018#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "related_models_raw": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2800DW",
+        "MFC-L2805DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > LCD에서 언어 변경\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n필요에 따라 LCD 언어를 변경합니다.\n일부 국가에서는 이 기능을 사용할 수 없습니다.",
+      "title": "LCD에서 언어 변경",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p560#01",
+      "pdf_page": 560,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0421",
+      "table_ids": [],
+      "quote_text": "필요에 따라 LCD 언어를 변경합니다.\n일부 국가에서는 이 기능을 사용할 수 없습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=560",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 553,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > LCD에서 언어 변경",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n적용 모델: MFC-L2885DW\n\n>> [설정]\n>> [일반 설정]\n>> [바로가기 설정]\n>> [팩스]\n>> [프린터]\n>> [네트워크]\n>> [보고서 인쇄]\n>> [기기 정보]\n>> [초기 설정]\n[설정]\n[설정]\n■ 레벨 1: ([날짜 및 시간]) / 레벨 2: - / 설명: 날짜 및 시간 설정 메뉴에 액세스합니다.\n■ 레벨 1: [토너] / 레벨 2: [토너 수명] / 설명: 대략적으로 남은 토너 수명을 확인합니다.\n■ 레벨 1: [토너] / 레벨 2: [시험 인쇄] / 설명: 테스트 페이지를 인쇄합니다.\n■ 레벨 1: [토너] / 레벨 2: [토너 카트리지 확인] / 설명: 예를 들어 토너 카트리지가 정품인 경우 LCD에서 설치된 토너 카트리지 정보를 확인합니다.\n■ 레벨 1: [네트워크] / 레벨 2: [유선 LAN] / 설명: 유선 LAN 설정 메뉴에 액세스합니다.\n■ 레벨 1: [네트워크] / 레벨 2: [WLAN(Wi-Fi)] (무선 모델의 경우) / 설명: WLAN 설정 메뉴에 액세스합니다.\n■ 레벨 1: [팩스 미리보기] / 레벨 2: - / 설명: 수신된 팩스를 LCD에서 보기\n■ 레벨 1: [용지함 설정] / 레벨 2: - / 설명: 용지함 설정 메뉴에 액세스합니다.\n■ 레벨 1: [에코 모드] / 레벨 2: - / 설명: 친환경 모드 설정 메뉴에 액세스합니다.\n■ 레벨 1: [모든 설정] / 레벨 2: - / 설명: 세부 설정을 구성합니다.\n[일반 설정]\n[모든 설정] > [일반 설정]\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 종류] / 레벨 5: - / 설명: 용지함의 용지 종류를 설정합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 크기] / 레벨 5: - / 설명: 용지함의 용지 크기를 설정합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [인쇄 위치] / 레벨 5: [X 오프셋] / 설명: 인쇄 시작 위치(페이지의 왼쪽 위 모서리 기준)를 가로로 -500(왼쪽)에서 +500(오른쪽) 도트로 300dpi씩 이동합니다.",
+      "title": "설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p585#01",
+      "pdf_page": 585,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0431",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p585#t1",
+        "MAN-LASER-CVL2508#p585#t2"
+      ],
+      "quote_text": ">> [설정]\n>> [일반 설정]\n>> [바로가기 설정]\n>> [팩스]\n>> [프린터]\n>> [네트워크]\n>> [보고서 인쇄]\n>> [기기 정보]\n>> [초기 설정]\n[설정]\n[설정]\n■ 레벨 1: ([날짜 및 시간]) / 레벨 2: - / 설명: 날짜 및 시간 설정 메뉴에 액세스합니다.\n■ 레벨 1: [토너] / 레벨 2: [토너 수명] / 설명: 대략적으로 남은 토너 수명을 확인합니다.\n■ 레벨 1: [토너] / 레벨 2: [시험 인쇄] / 설명: 테스트 페이지를 인쇄합니다.\n■ 레벨 1: [토너] / 레벨 2: [토너 카트리지 확인] / 설명: 예를 들어 토너 카트리지가 정품인 경우 LCD에서 설치된 토너 카트리지 정보를 확인합니다.\n■ 레벨 1: [네트워크] / 레벨 2: [유선 LAN] / 설명: 유선 LAN 설정 메뉴에 액세스합니다.\n■ 레벨 1: [네트워크] / 레벨 2: [WLAN(Wi-Fi)] (무선 모델의 경우) / 설명: WLAN 설정 메뉴에 액세스합니다.\n■ 레벨 1: [팩스 미리보기] / 레벨 2: - / 설명: 수신된 팩스를 LCD에서 보기\n■ 레벨 1: [용지함 설정] / 레벨 2: - / 설명: 용지함 설정 메뉴에 액세스합니다.\n■ 레벨 1: [에코 모드] / 레벨 2: - / 설명: 친환경 모드 설정 메뉴에 액세스합니다.\n■ 레벨 1: [모든 설정] / 레벨 2: - / 설명: 세부 설정을 구성합니다.\n[일반 설정]\n[모든 설정] > [일반 설정]\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 종류] / 레벨 5: - / 설명: 용지함의 용지 종류를 설정합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [용지 크기] / 레벨 5: - / 설명: 용지함의 용지 크기를 설정합니다.\n■ 레벨 3: [용지함 설정] / 레벨 4: [인쇄 위치] / 레벨 5: [X 오프셋] / 설명: 인쇄 시작 위치(페이지의 왼쪽 위 모서리 기준)를 가로로 -500(왼쪽)에서 +500(오른쪽) 도트로 300dpi씩 이동합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=585",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 578,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p585#02",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.014285714285714285
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "require; key 없음 ['2.7']"
+  }
+}

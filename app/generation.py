@@ -3,6 +3,7 @@ import re
 from time import monotonic
 from app.citations import check_citations
 from app.model_response import structured_response
+from app.rerank import missing_evidence
 from app.spec_review import review_specs
 
 NO_EVIDENCE = "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다."
@@ -26,6 +27,16 @@ PROMPT = """Brother 설명서에 근거해 원래 질문에 한국어로 간결�
 관련 없는 가격·출시일·기능 등에 대한 추측과 외부 지식은 사용하지 않는다.
 단계에 적힌 [버튼 이름]은 그대로 안내한다. 답한 값·설정에 직접 딸린 중요·참고 또는
 권장 조치가 인용한 원문에 있으면 한 문장으로 덧붙인다. 관련 없는 참고 사항은 생략한다.
+질문이 가리키는 대상과 상황에 직접 맞는 근거로 답한다. 관련된 다른 절의 조작을 반드시
+함께 안내할 필요는 없다. 다른 조작을 덧붙일 때도 질문과 원문에 그 필요성이 있어야 한다.
+조치는 적용 조건과 한 묶음으로 설명한다. 표의 원인·문제 열, 같은 행의 조건·예외,
+본문의 '경우', '그렇지 않으면', '실패하면' 등이 어느 조치에 붙는지 보존한다.
+글머리표나 서로 다른 조건의 조치를 연속 실행 단계로 바꾸지 않는다. '그렇지 않으면'을
+근거 없이 '삭제 후에도 남으면', '문제가 계속되면', '작업을 찾을 수 없으면' 등으로 해석하지 않는다.
+조건의 뜻이 불명확하면 그 구절을 원문대로 인용하거나 명확히 지지되는 조치까지만 안내한다.
+설명을 줄이거나 서로 다른 절의 단계를 합쳐도 원래 없던 실행 조건이나 순서를 만들지 않는다.
+개별 대상에 대한 요청을 전체 대상에 영향을 주는 조작으로 대체하지 않는다. 더 넓은 범위의
+조작을 안내할 때는 그 적용 조건과 영향 범위를 함께 명시한다. 모델 제한과 실행 시점도 유지한다.
 표의 각주 번호는 항목명에서 떼고 수치·조건의 이하/미만/초과/이상은 원문의 경계를 보존한다.
 사양을 답할 때 질문에서 조건을 지정하면 그 조건의 값과 직접 딸린 제한을 답한다.
 조건을 지정하지 않았고 같은 사양의 값이 조건에 따라 달라지면 같은 표 행 안의 값도 조건·단위별로 구분한다.
@@ -33,6 +44,8 @@ PROMPT = """Brother 설명서에 근거해 원래 질문에 한국어로 간결�
 같은 경계를 다르게 쓰면 한쪽을 다른 쪽 표현으로 바꾸지 말고 필요한 경우 두 출처를 명시한다.
 근거가 없는 경우 parts는 빈 배열이다. 질문 모델이 있으면 근거가 있는 모델마다
 별도의 part를 만들고 model에 그 모델만 쓴다. 모델 지정이 없으면 model은 빈 문자열이다.
+한 모델에 독립적인 사실을 여러 개 물으면 사실별로 part를 나눈다. 다만 하나의 값과 그 값의
+적용 조건·예외·각주는 같은 part에 함께 쓴다. 일부 사실의 근거 부족 때문에 다른 사실을 버리지 않는다.
 각 part의 answer에는 질문에 답하는 값과 조건 또는 절차만 쓰고, refs에는 해당 답을
 직접 지지하는 발췌문의 번호만 넣는다. 비교 질문에서는 각 모델의 근거를 독립적으로 확인한다."""
 
@@ -124,6 +137,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                                r"다운로드|단계.{0,6}(?:내용|방법)|그리고|함께|둘\s*다", question, re.I)
         if (flow or firmware_notice) and not additional:
             source_chunks = source_chunks[:1]
+    extra = []
+    if verify_specs and not scope and not service and len(source_chunks) == 5:
+        extra = missing_evidence(question, products, chunks, calls=calls, timeout=timeout)
+        source_chunks += extra
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
     context = _split_footnotes([
         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
@@ -133,6 +150,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                  "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if extra:
+        instructions += ("\n각 모델·항목별로 직접 근거가 있는 값·단계와 그 조건을 한 번씩 답한다. "
+                         "기종 공통 운영체제 표에 나열된 기능은 그 기능을 갖춘 모델에서의 범위다. "
+                         "해당 모델의 별도 근거 없이 모든 포트나 팩스를 그 기종이 지원한다고 단정하지 않는다. "
+                         "인터페이스를 묻지 않으면 포트를 나열하지 않는다.")
     if any("케이블" in e["text"] and re.search(r"\d\s*(?:m|cm|mm|미터)\s*(?:이하|미만|이상|초과)", e["text"], re.I)
            for e in excerpts):
         instructions += ("\n케이블 길이를 답할 때는 해당 모델에 명시된 경계와 사용 지침을 먼저 밝힌다. "
@@ -174,6 +196,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if any(c.get("exclusion_claim") for c in context):
         instructions += ("\n명시된 적용 제외는 그 단계나 인터페이스에 한정한다. "
                          "질문과 같은 항목이면 해당하지 않는다고 답하고 그 근거를 인용한다. "
+                         "사용자가 다른 연결 방식이나 적용 기종도 물으면 각각의 근거와 조치까지 답한다. "
+                         "특정 기종 전용 원문은 그 기종의 절차로만 안내한다. "
                          "제외 사실이 질문의 배경에만 해당하고 실제로 묻는 사실의 근거가 없으면 "
                          "parts는 빈 배열이다. 묻지 않은 다음 절차를 덧붙이지 않는다.")
     if len(context) > len(source_chunks):
@@ -201,7 +225,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += ("\n같은 모델·용지 경로·부품의 절차를 원래 순서로 정리한다. 분리, 재장착, 커버 닫기 등 "
                          "완료에 필요한 단계를 빠뜨리지 말고 각 단계가 실린 발췌문을 인용한다. 용지함이 지정되지 "
                          "않으면 안내하는 용지함의 조건을 첫 문장에 밝힌다. 다른 용지함의 단계를 끼워 넣지 않는다.")
-    elif scope:
+    elif scope and not scope.get("selective_supplement"):
         inputs["conditions_to_check"] = scope["conditions"]
         for excerpt, chunk in zip(excerpts, context):
             labels = scope.get("row_conditions", {}).get(chunk["chunk_id"])
@@ -253,9 +277,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         inputs["already_answered"] = answers.copy()
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
     parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
-                                 calls=calls, timeout=timeout)["parts"] if remaining or not products else [])
+                                 calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
     if verify_specs and not service and not (scope and scope.get("procedure")):
-        parts = review_specs(parts, context, question, model, calls=calls,
+        parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
     for part in parts:

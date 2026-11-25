@@ -1,0 +1,61 @@
+{
+  "question_id": "B4-ML-S24-M",
+  "question": "DCP-L2605DW가 지원하는 프린터 에뮬레이션 3종(PCL6, BR-Script3, PDF 버전 1.7)과 BR-Script3 드라이버의 용도는 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "지원 에뮬레이션은 PCL6, BR-Script3, PDF 버전 1.7입니다. BR-Script3 프린터 드라이버는 PostScript® 데이터를 더욱 선명하게 인쇄하는 데 사용합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "프린터 사양 > 에뮬레이션",
+        "section": "Home > 부록 > 사양 > 프린터 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 70,
+        "title": "BR-Script3 프린터 드라이버를 사용하여 문서 인쇄(PostScript® 3™ 언어 에",
+        "section": "Home > 인쇄 > 컴퓨터에서 인쇄(Windows) > BR-Script3 프린터 드라이버를 사용하여 문서 인쇄(PostScript® 3™ 언어 에뮬레이션)(Windows)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=70"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#04",
+      "MAN-LASER-CVL2508#p070#01",
+      "MAN-LASER-CVL2508#p579#01",
+      "MAN-LASER-CVL2508#p499#01",
+      "MAN-LASER-CVL2508#p580#01",
+      "MAN-LASER-CVL2508#p058#01",
+      "MAN-LASER-CVL2508#p055#01",
+      "MAN-LASER-CVL2508#p622#02",
+      "MAN-LASER-CVL2508#p627#07",
+      "MAN-LASER-CVL2508#p583#01",
+      "MAN-LASER-CVL2508#p584#01",
+      "MAN-LASER-CVL2508#p628#06",
+      "MAN-LASER-CVL2508#p370#02",
+      "MAN-LASER-CVL2508#p627#03",
+      "MAN-LASER-CVL2508#p579#02",
+      "MAN-LASER-CVL2508#p580#02",
+      "MAN-LASER-CVL2508#p013#01",
+      "MAN-LASER-CVL2508#p581#01",
+      "MAN-LASER-CVL2508#p582#01",
+      "MAN-LASER-CVL2508#p501#01"
+    ]
+  },
+  "extra_seconds": 1.9679999999934807,
+  "elapsed": 7.827999999993481,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 971,
+      "output_tokens": 44
+    }
+  ],
+  "status": "OK"
+}

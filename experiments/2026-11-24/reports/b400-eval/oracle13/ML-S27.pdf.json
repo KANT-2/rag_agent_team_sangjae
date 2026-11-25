@@ -1,0 +1,156 @@
+{
+  "response": {
+    "answer": "**Secure Function Lock 3.0 설정:** 웹 브라우저에서 제품의 IP 주소로 접속하고 로그인한 뒤, `Administrator (관리자) > User Restriction Function (사용자 제한 기능)` 또는 `Restriction Management (제한 관리)`로 이동합니다. `Secure Function Lock (보안 기능 잠금)`을 선택하고 `Submit (전송)`을 누릅니다. `Restricted Functions (제한된 기능)`에서 사용자나 그룹별 기능 허용 여부와 필요한 경우 페이지 제한을 설정한 뒤 `Submit (전송)`을 누릅니다. `User List (사용자 목록)`에서 사용자 이름과 암호를 입력하고, 카드 ID를 등록하려면 `Card ID (NFC ID) (카드 ID(NFC ID))` 필드에 카드 번호를 입력합니다. 각 사용자의 제한 기능을 지정하고 `Submit (전송)`을 누릅니다.\n\n**공개 모드 설정:** 같은 보안 기능 잠금 화면의 `Restricted Functions (제한된 기능)`에서 `Public Mode (공개 모드)` 행의 확인란으로 허용하거나 제한할 기능을 정하고 `Submit (전송)`을 누릅니다. 공개 모드에서 제공하도록 설정한 기능은 공용 사용자가 암호 없이 이용할 수 있습니다.\n\n**제어판에서 새 ID 카드 등록:** 등록된 IC 카드를 제품의 NFC 기호에 터치하고 사용자 ID를 터치한 다음 `[카드 등록]`을 누릅니다. 새 IC 카드를 NFC 로고에 터치하고 `[OK]`을 누릅니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 387,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 389,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 391,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p387#oracle",
+      "MAN-LASER-CVL2508#p389#oracle",
+      "MAN-LASER-CVL2508#p391#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1671,
+      "output_tokens": 368
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-L2885DW의 Secure Function Lock 3.0과 공개 모드를 설정하고 제어판에서 새 ID 카드를 등록하려면 어떻게 하나요?",
+  "elapsed": 3.4530000000086147,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2885DW의 Secure Function Lock 3.0과 공개 모드를 설정하고 제어판에서 새 ID 카드를 등록하려면 어떻게 하나요?",
+        "models": [
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n관련 모델: MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. User List / Restricted Functions (사용자 목록/제한된 기능) 필드에 그룹 이름이나 사용자 이름을 입력합니\n다.\n9. Print (인쇄) 및 기타 열에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을 취소\n합니다.\n10.최대 페이지 수를 구성하려면 Page Limit (페이지 제한) 열에서 On (켜짐) 확인란을 선택한 다음 Max.\nPages (최대 페이지 수) 필드에 최대 수를 입력합니다.\n11.Submit (전송)을 클릭합니다.\n12.User List (사용자 목록) 메뉴를 클릭합니다.\n13.User List (사용자 목록) 필드에 사용자 이름을 입력합니다.\n14.Password (암호) 필드에 암호를 입력합니다.\n설정할 수 있는 문자 수는 모델에 따라 다릅니다.\n15.(MFC-L2920DW) E-mail Address (이메일 주소) 필드에 사용자의 이메일 주소를 입력합니다.\n16.사용자의 카드 ID를 등록하려면 Card ID (NFC ID) (카드 ID(NFC ID)) 필드 (특정 모델의 경우에만 사용 가\n능)에 카드 번호를 입력합니다.\n17.각 사용자에 대해 드롭다운 목록에서 User List / Restricted Functions (사용자 목록/제한된 기능)을 선택합\n니다.\n18.Submit (전송)을 클릭합니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "Secure Function Lock 3.0의 일반 사용자 모드 구성\n관련 모델: MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\nSecure Function Lock 화면을 사용하여 일반 사용자에게 제공되는 기능을 제한하는 일반 사용자 모드를 설정합\n니다. 공용 사용자는 암호를 입력하지 않고도 일반 사용자 모드 설정을 통해 제공되는 기능에 액세스할 수 있습\n니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. Public Mode (공개 모드) 행에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을\n취소합니다.\n9. Submit (전송)을 클릭합니다."
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "제품의 제어판을 사용하여 새 ID 카드 등록\n관련 모델: MFC-L2885DW/MFC-L2920DW\n1. 등록된 집적 회로 카드(IC 카드)를 사용하여 제품에 있는 NFC(Near-Field Communication) 기호를 터치합\n니다.\n2. 제품에서 사용자 ID를 터치합니다.\n3. [카드 등록]을 누릅니다.\n4. 새 IC 카드를 NFC 로고에 터치합니다.\n새 IC 카드의 번호가 제품에 등록되어 있습니다.\n5. [OK]을 누릅니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2885DW",
+            "answer": "**Secure Function Lock 3.0 설정:** 웹 브라우저에서 제품의 IP 주소로 접속하고 로그인한 뒤, `Administrator (관리자) > User Restriction Function (사용자 제한 기능)` 또는 `Restriction Management (제한 관리)`로 이동합니다. `Secure Function Lock (보안 기능 잠금)`을 선택하고 `Submit (전송)`을 누릅니다. `Restricted Functions (제한된 기능)`에서 사용자나 그룹별 기능 허용 여부와 필요한 경우 페이지 제한을 설정한 뒤 `Submit (전송)`을 누릅니다. `User List (사용자 목록)`에서 사용자 이름과 암호를 입력하고, 카드 ID를 등록하려면 `Card ID (NFC ID) (카드 ID(NFC ID))` 필드에 카드 번호를 입력합니다. 각 사용자의 제한 기능을 지정하고 `Submit (전송)`을 누릅니다.\n\n**공개 모드 설정:** 같은 보안 기능 잠금 화면의 `Restricted Functions (제한된 기능)`에서 `Public Mode (공개 모드)` 행의 확인란으로 허용하거나 제한할 기능을 정하고 `Submit (전송)`을 누릅니다. 공개 모드에서 제공하도록 설정한 기능은 공용 사용자가 암호 없이 이용할 수 있습니다.\n\n**제어판에서 새 ID 카드 등록:** 등록된 IC 카드를 제품의 NFC 기호에 터치하고 사용자 ID를 터치한 다음 `[카드 등록]`을 누릅니다. 새 IC 카드를 NFC 로고에 터치하고 `[OK]`을 누릅니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2885DW",
+          "answer": "**Secure Function Lock 3.0 설정:** 웹 브라우저에서 제품의 IP 주소로 접속하고 로그인한 뒤, `Administrator (관리자) > User Restriction Function (사용자 제한 기능)` 또는 `Restriction Management (제한 관리)`로 이동합니다. `Secure Function Lock (보안 기능 잠금)`을 선택하고 `Submit (전송)`을 누릅니다. `Restricted Functions (제한된 기능)`에서 사용자나 그룹별 기능 허용 여부와 필요한 경우 페이지 제한을 설정한 뒤 `Submit (전송)`을 누릅니다. `User List (사용자 목록)`에서 사용자 이름과 암호를 입력하고, 카드 ID를 등록하려면 `Card ID (NFC ID) (카드 ID(NFC ID))` 필드에 카드 번호를 입력합니다. 각 사용자의 제한 기능을 지정하고 `Submit (전송)`을 누릅니다.\n\n**공개 모드 설정:** 같은 보안 기능 잠금 화면의 `Restricted Functions (제한된 기능)`에서 `Public Mode (공개 모드)` 행의 확인란으로 허용하거나 제한할 기능을 정하고 `Submit (전송)`을 누릅니다. 공개 모드에서 제공하도록 설정한 기능은 공용 사용자가 암호 없이 이용할 수 있습니다.\n\n**제어판에서 새 ID 카드 등록:** 등록된 IC 카드를 제품의 NFC 기호에 터치하고 사용자 ID를 터치한 다음 `[카드 등록]`을 누릅니다. 새 IC 카드를 NFC 로고에 터치하고 `[OK]`을 누릅니다.",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p387#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 387,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "text",
+      "text": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n관련 모델: MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. User List / Restricted Functions (사용자 목록/제한된 기능) 필드에 그룹 이름이나 사용자 이름을 입력합니\n다.\n9. Print (인쇄) 및 기타 열에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을 취소\n합니다.\n10.최대 페이지 수를 구성하려면 Page Limit (페이지 제한) 열에서 On (켜짐) 확인란을 선택한 다음 Max.\nPages (최대 페이지 수) 필드에 최대 수를 입력합니다.\n11.Submit (전송)을 클릭합니다.\n12.User List (사용자 목록) 메뉴를 클릭합니다.\n13.User List (사용자 목록) 필드에 사용자 이름을 입력합니다.\n14.Password (암호) 필드에 암호를 입력합니다.\n설정할 수 있는 문자 수는 모델에 따라 다릅니다.\n15.(MFC-L2920DW) E-mail Address (이메일 주소) 필드에 사용자의 이메일 주소를 입력합니다.\n16.사용자의 카드 ID를 등록하려면 Card ID (NFC ID) (카드 ID(NFC ID)) 필드 (특정 모델의 경우에만 사용 가\n능)에 카드 번호를 입력합니다.\n17.각 사용자에 대해 드롭다운 목록에서 User List / Restricted Functions (사용자 목록/제한된 기능)을 선택합\n니다.\n18.Submit (전송)을 클릭합니다."
+    },
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p389#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 389,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "text",
+      "text": "Secure Function Lock 3.0의 일반 사용자 모드 구성\n관련 모델: MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\nSecure Function Lock 화면을 사용하여 일반 사용자에게 제공되는 기능을 제한하는 일반 사용자 모드를 설정합\n니다. 공용 사용자는 암호를 입력하지 않고도 일반 사용자 모드 설정을 통해 제공되는 기능에 액세스할 수 있습\n니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. Public Mode (공개 모드) 행에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을\n취소합니다.\n9. Submit (전송)을 클릭합니다."
+    },
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p391#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 391,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "text",
+      "text": "제품의 제어판을 사용하여 새 ID 카드 등록\n관련 모델: MFC-L2885DW/MFC-L2920DW\n1. 등록된 집적 회로 카드(IC 카드)를 사용하여 제품에 있는 NFC(Near-Field Communication) 기호를 터치합\n니다.\n2. 제품에서 사용자 ID를 터치합니다.\n3. [카드 등록]을 누릅니다.\n4. 새 IC 카드를 NFC 로고에 터치합니다.\n새 IC 카드의 번호가 제품에 등록되어 있습니다.\n5. [OK]을 누릅니다."
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "question": "MFC-L2885DW에서 지정된 시간에 팩스를 보내는 '지연 팩스'와 인터넷을 통해 팩스를 송수신하는 'I-Fax', 그리고 '서버로 팩스 전송' 기능의 차이는 무엇인가요?",
+  "stages": [
+    {
+      "stage": "bm25",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p308#01",
+          "rank": 1,
+          "score": 41.7663
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p309#01",
+          "rank": 2,
+          "score": 40.952
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#01",
+          "rank": 3,
+          "score": 36.5992
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#03",
+          "rank": 4,
+          "score": 36.5594
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p315#01",
+          "rank": 5,
+          "score": 34.6501
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p310#01",
+          "rank": 6,
+          "score": 34.5899
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p323#01",
+          "rank": 7,
+          "score": 33.7556
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p317#02",
+          "rank": 8,
+          "score": 33.6755
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p327#02",
+          "rank": 9,
+          "score": 33.6016
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p321#01",
+          "rank": 10,
+          "score": 33.4118
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p311#01",
+          "rank": 11,
+          "score": 32.0924
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p326#01",
+          "rank": 12,
+          "score": 32.0395
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p330#01",
+          "rank": 13,
+          "score": 31.4352
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#01",
+          "rank": 14,
+          "score": 30.8091
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p313#01",
+          "rank": 15,
+          "score": 30.7132
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p325#02",
+          "rank": 16,
+          "score": 30.6527
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#03",
+          "rank": 17,
+          "score": 29.5883
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p323#03",
+          "rank": 18,
+          "score": 29.512
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p314#01",
+          "rank": 19,
+          "score": 28.6073
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p331#01",
+          "rank": 20,
+          "score": 27.438
+        }
+      ],
+      "latency_ms": 0.0
+    },
+    {
+      "stage": "vector",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p309#01",
+          "rank": 1,
+          "score": 0.7350955042442163
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#03",
+          "rank": 2,
+          "score": 0.7330280693872319
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p308#01",
+          "rank": 3,
+          "score": 0.7282073907575012
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#01",
+          "rank": 4,
+          "score": 0.7267628181943528
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#01",
+          "rank": 5,
+          "score": 0.7253004839796101
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#03",
+          "rank": 6,
+          "score": 0.7201273869046975
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p317#02",
+          "rank": 7,
+          "score": 0.7186076949116325
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p313#01",
+          "rank": 8,
+          "score": 0.7155956044805039
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p327#02",
+          "rank": 9,
+          "score": 0.7064425048941593
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p315#01",
+          "rank": 10,
+          "score": 0.7020475997891727
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p328#02",
+          "rank": 11,
+          "score": 0.6907424079618686
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p310#01",
+          "rank": 12,
+          "score": 0.6891917821277721
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p321#01",
+          "rank": 13,
+          "score": 0.6882332720409067
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p192#03",
+          "rank": 14,
+          "score": 0.687518263968086
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p323#01",
+          "rank": 15,
+          "score": 0.6791748300820208
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p326#01",
+          "rank": 16,
+          "score": 0.6751379089476809
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p325#01",
+          "rank": 17,
+          "score": 0.6740574563282463
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p314#01",
+          "rank": 18,
+          "score": 0.6735606113711574
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p334#02",
+          "rank": 19,
+          "score": 0.666497897630121
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p194#03",
+          "rank": 20,
+          "score": 0.6634538748392023
+        }
+      ],
+      "latency_ms": 453.0
+    },
+    {
+      "stage": "rrf",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p309#01",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p308#01",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#03",
+          "rank": 3,
+          "score": 0.031754032258064516
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#01",
+          "rank": 4,
+          "score": 0.03125763125763126
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p315#01",
+          "rank": 5,
+          "score": 0.02967032967032967
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p317#02",
+          "rank": 6,
+          "score": 0.029631255487269532
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#01",
+          "rank": 7,
+          "score": 0.029138513513513514
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p310#01",
+          "rank": 8,
+          "score": 0.02904040404040404
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p327#02",
+          "rank": 9,
+          "score": 0.028985507246376812
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p323#01",
+          "rank": 10,
+          "score": 0.028258706467661692
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#03",
+          "rank": 11,
+          "score": 0.02813852813852814
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p313#01",
+          "rank": 12,
+          "score": 0.02803921568627451
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p321#01",
+          "rank": 13,
+          "score": 0.027984344422700584
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p326#01",
+          "rank": 14,
+          "score": 0.027046783625730993
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p314#01",
+          "rank": 15,
+          "score": 0.025478740668614087
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p311#01",
+          "rank": 16,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p328#02",
+          "rank": 17,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p330#01",
+          "rank": 18,
+          "score": 0.0136986301369863
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p192#03",
+          "rank": 19,
+          "score": 0.013513513513513514
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p325#02",
+          "rank": 20,
+          "score": 0.013157894736842105
+        }
+      ],
+      "latency_ms": 0.0
+    }
+  ],
+  "scope": null,
+  "chunk_ids": [
+    "MAN-LASER-CVL2508#p309#01",
+    "MAN-LASER-CVL2508#p308#01",
+    "MAN-LASER-CVL2508#p316#03",
+    "MAN-LASER-CVL2508#p316#01",
+    "MAN-LASER-CVL2508#p315#01",
+    "MAN-LASER-CVL2508#p317#02",
+    "MAN-LASER-CVL2508#p319#01",
+    "MAN-LASER-CVL2508#p310#01",
+    "MAN-LASER-CVL2508#p327#02",
+    "MAN-LASER-CVL2508#p323#01",
+    "MAN-LASER-CVL2508#p319#03",
+    "MAN-LASER-CVL2508#p313#01",
+    "MAN-LASER-CVL2508#p321#01",
+    "MAN-LASER-CVL2508#p326#01",
+    "MAN-LASER-CVL2508#p314#01",
+    "MAN-LASER-CVL2508#p311#01",
+    "MAN-LASER-CVL2508#p328#02",
+    "MAN-LASER-CVL2508#p330#01",
+    "MAN-LASER-CVL2508#p192#03",
+    "MAN-LASER-CVL2508#p325#02"
+  ],
+  "events": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2885DW에서 지정된 시간에 팩스를 보내는 '지연 팩스'와 인터넷을 통해 팩스를 송수신하는 'I-Fax', 그리고 '서버로 팩스 전송' 기능의 차이는 무엇인가요?",
+        "models": [
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "인터넷 팩스(I-Fax)에 대한 중요 정보",
+            "text": "LAN의 I-Fax 통신은 이메일을 사용하는 통신과 매우 유사하지만 표준 전화선을 사용하는 팩스 통신과는 다릅니\n다. I-Fax 사용에 대한 다음 정보를 반드시 읽어보십시오.\n• 수신자 위치, LAN 구조, 회로(예: 인터넷) 접속량 등의 요인으로 인해 시스템에서 오류 메일을 전송하는 데\n평소보다 더 오래 걸릴 수 있습니다.\n• 기밀 문서를 송신하는 경우 인터넷의 낮은 보안 레벨로 인해 인터넷 대신 표준 전화 회선을 사용하는 것이 좋\n습니다.\n• 수신자의 메일 시스템이 MIME와 호환되지 않는 경우 I-Fax를 사용하여 문서를 전송할 수 없습니다. 가능한\n경우 이를 미리 확인합니다. 일부 서버는 오류 응답을 보내지 않습니다.\n• 문서가 너무 커서 I-Fax를 통해 전송할 수 없는 경우 수신자에게 도달하지 못할 수 있습니다.\n• 수신된 인터넷 메일의 텍스트 글꼴이나 크기를 변경할 수 없습니다.\n관련 정보\n• 인터넷을 사용하여 팩스 송수신(I-Fax)"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "인터넷을 사용하여 팩스 송수신(I-Fax)",
+            "text": "인터넷 팩스(I-Fax)를 사용하면 인터넷을 사용하여 팩스 문서를 송수신할 수 있습니다. 문서는 이메일 메시지에\n첨부된 TIFF-F 파일로 전송됩니다. 컴퓨터에 TIFF-F 파일을 만들고 볼 수 있는 응용 프로그램이 있으면 문서를\n송수신할 수 있습니다. 모든 TIFF-F 뷰어 응용 프로그램을 사용할 수 있습니다. 제품을 통해 전송된 문서는\nTIFF-F 형식으로 자동 변환됩니다. 사용 중인 컴퓨터와 구입하신 제품 간에 메시지를 송수신하려면 해당 컴퓨터\n의 이메일 응용 프로그램이 MIME(Multipurpose Internet Mail Extensions)를 지원해야 합니다.\n1\n4\n2\n4\n4\n3\n3\n1. 발신자\n2. 인터넷\n3. 수신자\n4. 이메일 서버\nI-Fax는 Letter 또는 A4 형식의 흑백 문서 송수신만 지원합니다.\n관련 정보\n• 네트워크 기능\n• 인터넷 팩스(I-Fax)에 대한 중요 정보\n• 이메일 또는 인터넷 팩스(I-Fax)에 맞게 Brother 제품 구성\n• 인터넷 팩스(I-Fax) 송신\n• 서버 수동 폴링\n• I-Fax 옵션\n관련 내용:\n• 수신된 이메일 및 팩스 메시지 전달"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "인터넷 팩스(I-Fax) 송신",
+            "text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. 문서를 로드합니다.\n2. 다음 중 하나를 수행합니다.\n• 팩스 미리보기가 [해제]로 설정된 경우 [팩스]를 누릅니다.\n• 팩스 미리보기가 [설정]으로 설정된 경우 [팩스]를 누르고 [팩스 전송 중]을 누릅니다.\n3. 팩스 송신 설정을 변경하려면 [옵션]을 누릅니다.\n4. ▲ 또는 ▼를 눌러 팩스 설정을 스크롤합니다. 원하는 설정이 표시되면 해당 설정을 누르고 기본 설정을 선택\n합니다. 설정 변경이 완료되면 [OK]를 누릅니다.\n5. 다음 중 하나를 수행합니다.\n• 를 누르고 이메일 주소를 입력한 다음 [OK]를 누릅니다.\n• [주소록]을 누르고 수신자의 이메일 주소를 선택한 다음 [적용]을 누릅니다.\n6. [팩스 시작]을 누릅니다.\n제품이 스캔을 시작합니다. 문서가 스캔된 후 SMTP 서버를 통해 수신자에게 전송됩니다. 스캔하는 동안\n[취소]를 눌러 송신 작업을 취소할 수 있습니다. 전송이 완료되면 대기 모드로 전환됩니다.\n관련 정보\n• 인터넷을 사용하여 팩스 송수신(I-Fax)"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "인터넷 팩스(I-Fax) 송신",
+            "text": "I-Fax 송신은 일반 팩스 송신과 유사합니다. 수신자의 정보는 이메일 주소록에 저장되고 I-Fax로 보낼 문서는\n구입하신 Brother 제품으로 로드됩니다.\n• 문서를 전송할 컴퓨터에서 Windows Server 2012/2012 R2/2016/2019/2022, Windows 10 또는\nWindows 11을 실행하지 않는 경우 해당 컴퓨터 소유자에게 TIFF 파일을 볼 수 있는 소프트웨어를 설\n치하도록 요청하십시오.\n• 여러 페이지를 전송하려면 ADF를 사용합니다."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "수신된 I-Fax가 컴퓨터에 나타나는 방법",
+            "text": "컴퓨터가 I-Fax 문서를 수신하면 해당 문서는 제목 필드에서 이메일 서버가 I-Fax를 수신했음을 알려주는 이메\n일 메시지에 첨부됩니다. Brother 제품이 이메일 서버를 폴링할 때까지 기다리거나 이메일 서버를 수동으로 폴\n링하여 수신 데이터를 수신할 수 있습니다.\n관련 정보\n• 이메일 또는 인터넷 팩스(I-Fax)에 맞게 Brother 제품 구성\n관련 내용:\n• Brother 제품이 인터넷 팩스(I-Fax)를 수신하는 방법"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2885DW",
+            "answer": "I-Fax는 인터넷을 통해 팩스 문서를 이메일에 첨부된 TIFF-F 파일로 송수신하며, 송신 시 SMTP 서버를 통해 전달됩니다. 흑백 Letter 또는 A4 문서만 지원합니다. 제공된 발췌문에는 ‘지연 팩스’와 ‘서버로 팩스 전송’의 동작 설명이 없어 두 기능과의 차이는 확인할 수 없습니다.",
+            "refs": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "seconds": 3.86
+    }
+  ],
+  "final": {
+    "answer": "I-Fax는 인터넷을 통해 팩스 문서를 이메일에 첨부된 TIFF-F 파일로 송수신하며, 송신 시 SMTP 서버를 통해 전달됩니다. 흑백 Letter 또는 A4 문서만 지원합니다. 제공된 발췌문에는 ‘지연 팩스’와 ‘서버로 팩스 전송’의 동작 설명이 없어 두 기능과의 차이는 확인할 수 없습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 308,
+        "title": "인터넷을 사용하여 팩스 송수신(I-Fax)",
+        "section": "Home > 네트워크 > 네트워크 기능 > 인터넷을 사용하여 팩스 송수신(I-Fax)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=308"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 316,
+        "title": "인터넷 팩스(I-Fax) 송신",
+        "section": "Home > 네트워크 > 네트워크 기능 > 인터넷을 사용하여 팩스 송수신(I-Fax) > 인터넷 팩스(I-Fax) 송신",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=316"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p309#01",
+      "MAN-LASER-CVL2508#p308#01",
+      "MAN-LASER-CVL2508#p316#03",
+      "MAN-LASER-CVL2508#p316#01",
+      "MAN-LASER-CVL2508#p315#01",
+      "MAN-LASER-CVL2508#p317#02",
+      "MAN-LASER-CVL2508#p319#01",
+      "MAN-LASER-CVL2508#p310#01",
+      "MAN-LASER-CVL2508#p327#02",
+      "MAN-LASER-CVL2508#p323#01",
+      "MAN-LASER-CVL2508#p319#03",
+      "MAN-LASER-CVL2508#p313#01",
+      "MAN-LASER-CVL2508#p321#01",
+      "MAN-LASER-CVL2508#p326#01",
+      "MAN-LASER-CVL2508#p314#01",
+      "MAN-LASER-CVL2508#p311#01",
+      "MAN-LASER-CVL2508#p328#02",
+      "MAN-LASER-CVL2508#p330#01",
+      "MAN-LASER-CVL2508#p192#03",
+      "MAN-LASER-CVL2508#p325#02"
+    ]
+  }
+}

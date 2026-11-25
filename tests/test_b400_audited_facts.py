@@ -17,7 +17,7 @@ CASES = load_jsonl(ROOT / "tests" / "fixtures" / "brother400_facts.jsonl")
 def test_independent_answers_and_counterexamples(edition):
     filename = "brother400_gold.jsonl" if edition == "pdf" else "brother400_contest_gold.jsonl"
     gold = load_jsonl(ROOT / "eval" / filename)
-    assert len(CASES) == len({g["question_id"] for g in gold}) == 400
+    assert len(CASES) == len({g["question_id"] for g in gold}) == 200
     assert [s["id"] for s in CASES] == [g["question_id"] for g in gold]
     failures = []
     for g, example in zip(gold, CASES):

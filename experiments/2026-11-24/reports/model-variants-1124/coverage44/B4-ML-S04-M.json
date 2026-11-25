@@ -1,0 +1,75 @@
+{
+  "question_id": "B4-ML-S04-M",
+  "question": "MFC-L2805DW와 MFC-L2885DW 중 ADF를 통한 자동 양면 스캔·복사·팩스 송신을 모두 지원하는 모델은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "MFC-L2885DW: ADF를 통한 자동 양면 스캔·복사·팩스 송신을 모두 지원합니다. 양면 팩스 송신 전에는 문서 방향에 맞춰 [양면 스캔: 긴쪽] 또는 [양면 스캔: 짧은쪽]을 선택해야 합니다.\nMFC-L2805DW에 대해서는 설명서에서 근거를 찾지 못했습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "복사 사양 > 자동 양면 복사",
+        "section": "Home > 부록 > 사양 > 복사 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "스캐너 사양 > 자동 양면 스캔",
+        "section": "Home > 부록 > 사양 > 스캐너 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "팩스 사양 > 자동 양면 송신",
+        "section": "Home > 부록 > 사양 > 팩스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 154,
+        "title": "ADF에서 양면 팩스 송신",
+        "section": "Home > 팩스 > 팩스 송신 > ADF에서 양면 팩스 송신",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=154"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p626#11",
+      "MAN-LASER-CVL2508#p627#02",
+      "MAN-LASER-CVL2508#p625#15",
+      "MAN-LASER-CVL2508#p625#16",
+      "MAN-LASER-CVL2508#p154#01",
+      "MAN-LASER-CVL2508#p150#01",
+      "MAN-LASER-CVL2508#p136#01",
+      "MAN-LASER-CVL2508#p626#05",
+      "MAN-LASER-CVL2508#p135#01",
+      "MAN-LASER-CVL2508#p152#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p155#01",
+      "MAN-LASER-CVL2508#p168#02",
+      "MAN-LASER-CVL2508#p160#01",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p018#01",
+      "MAN-LASER-CVL2508#p136#02",
+      "MAN-LASER-CVL2508#p624#14",
+      "MAN-LASER-CVL2508#p094#01",
+      "MAN-LASER-CVL2508#p178#01"
+    ]
+  },
+  "extra_seconds": 2.5310000000026776,
+  "elapsed": 6.6560000000026776,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 902,
+      "output_tokens": 103
+    }
+  ],
+  "status": "OK"
+}

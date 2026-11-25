@@ -1,0 +1,1089 @@
+{
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p456#03",
+      "MAN-INKJET-CVT830#p456#04",
+      "MAN-INKJET-CVT830#p456#02",
+      "MAN-INKJET-CVT830#p397#01",
+      "MAN-INKJET-CVT830#p398#03",
+      "MAN-INKJET-CVT830#p464#01",
+      "MAN-INKJET-CVT830#p460#19",
+      "MAN-INKJET-CVT830#p461#10",
+      "MAN-INKJET-CVT830#p299#02",
+      "MAN-INKJET-CVT830#p379#02",
+      "MAN-INKJET-CVT830#p397#02",
+      "MAN-INKJET-CVT830#p300#01",
+      "MAN-INKJET-CVT830#p461#07",
+      "MAN-INKJET-CVT830#p379#01",
+      "MAN-INKJET-CVT830#p461#11",
+      "MAN-INKJET-CVT830#p381#01",
+      "QSG-INKJET-CVT830#p001#02",
+      "QSG-INKJET-CVT830#p005#05",
+      "MAN-INKJET-CVT830#p017#01",
+      "MAN-INKJET-CVT830#p421#01"
+    ]
+  },
+  "status": "NO_EVIDENCE",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1315,
+      "output_tokens": 86
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1323,
+      "output_tokens": 616
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+  "elapsed": 10.5,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "models": [
+          "DCP-T530DW",
+          "DCP-T730DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 70 노즐 x 3 포함"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 210 노즐 x 3 포함"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 흑백",
+            "text": "항목: 프린트 헤드 / 흑백\n값: 피에조, 210 노즐 x 1 포함"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "text": "출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막\n혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "text": "DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n■ 패턴\n■ 인쇄 품질 / [None (없음)] / [A Few (조금)] / [About Half (약 절반)] / [Many (많음)]\n7. 다음 중 하나를 수행합니다.\n• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.\n• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.\n프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.\n프린트 헤드 노즐을 청소하면 가로줄이 사라집니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "DCP-T530DW",
+            "answer": "컬러 노즐은 70개 × 3입니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-T730DW",
+            "answer": "컬러 노즐은 210개 × 3으로, DCP-T530DW보다 헤드당 140개 더 많습니다.",
+            "refs": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "DCP-T530DW",
+            "answer": "컬러 노즐은 70개 × 3입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 컬러",
+              "2": "값: 피에조, 70 노즐 x 3 포함"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 컬러",
+              "2": "값: 피에조, 210 노즐 x 3 포함"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 흑백",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 흑백",
+              "2": "값: 피에조, 210 노즐 x 1 포함"
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "lines": {
+              "1": "출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막",
+              "2": "혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오."
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "lines": {
+              "1": "DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW",
+              "2": "■ 패턴",
+              "3": "■ 인쇄 품질",
+              "4": "[None (없음)]",
+              "5": "[A Few (조금)]",
+              "6": "[About Half (약 절반)]",
+              "7": "[Many (많음)]",
+              "8": "7. 다음 중 하나를 수행합니다.",
+              "9": "• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.",
+              "10": "• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.",
+              "11": "8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.",
+              "12": "인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.",
+              "13": "프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보",
+              "14": "중요",
+              "15": "프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하",
+              "16": "게 될 수도 있습니다.",
+              "17": "프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.",
+              "18": "프린트 헤드 노즐을 청소하면 가로줄이 사라집니다."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "DCP-T730DW",
+          "answer": "컬러 노즐은 210개 × 3으로, DCP-T530DW보다 헤드당 140개 더 많습니다.",
+          "refs": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-T530DW\n항목: 프린트 헤드 / 컬러\n값: 피에조, 70 노즐 x 3 포함",
+      "title": "일반 사양 > 프린트 헤드 > 컬러",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p456#03",
+      "pdf_page": 456,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:일반 사양"
+      ],
+      "quote_text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 70 노즐 x 3 포함",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=456",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 450,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 프린트 헤드 / 컬러\n값: 피에조, 210 노즐 x 3 포함",
+      "title": "일반 사양 > 프린트 헤드 > 컬러",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p456#04",
+      "pdf_page": 456,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:일반 사양"
+      ],
+      "quote_text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 210 노즐 x 3 포함",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=456",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 450,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 프린트 헤드 / 흑백\n값: 피에조, 210 노즐 x 1 포함",
+      "title": "일반 사양 > 프린트 헤드 > 흑백",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p456#02",
+      "pdf_page": 456,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:일반 사양"
+      ],
+      "quote_text": "항목: 프린트 헤드 / 흑백\n값: 피에조, 210 노즐 x 1 포함",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=456",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 450,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.03149801587301587
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\n출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막\n혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오.",
+      "title": "인쇄 품질 확인",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p397#01",
+      "pdf_page": 397,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0278",
+      "table_ids": [],
+      "quote_text": "출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막\n혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=397",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 391,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.030309988518943745
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인\n적용 모델: DCP-T730DW, DCP-T830DW, DCP-T835DW\n\nDCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n■ 패턴\n■ 인쇄 품질 / [None (없음)] / [A Few (조금)] / [About Half (약 절반)] / [Many (많음)]\n7. 다음 중 하나를 수행합니다.\n• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.\n• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.\n프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.\n프린트 헤드 노즐을 청소하면 가로줄이 사라집니다.",
+      "title": "인쇄 품질 확인",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p398#03",
+      "pdf_page": 398,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0278",
+      "table_ids": [
+        "MAN-INKJET-CVT830#p398#t2"
+      ],
+      "quote_text": "DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n■ 패턴\n■ 인쇄 품질 / [None (없음)] / [A Few (조금)] / [About Half (약 절반)] / [Many (많음)]\n7. 다음 중 하나를 수행합니다.\n• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.\n• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.\n프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.\n프린트 헤드 노즐을 청소하면 가로줄이 사라집니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=398",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 392,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "applicable_models": [
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.029386529386529386
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 소모품 사양 > 소모품 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 잉크\n값: 구입하신 제품에는 프린트 헤드 어셈블리에서 분리되는 개별 검정, 노랑, 청색 및 적색 잉크 탱크가 사용\n됩니다.",
+      "title": "소모품 사양 > 잉크",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p464#01",
+      "pdf_page": 464,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:소모품 사양"
+      ],
+      "quote_text": "항목: 잉크\n값: 구입하신 제품에는 프린트 헤드 어셈블리에서 분리되는 개별 검정, 노랑, 청색 및 적색 잉크 탱크가 사용\n됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=464",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 458,
+      "section_path": "Home > 부록 > 소모품 사양 > 소모품 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.027984344422700584
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 복사 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 컬러 흑백\n값: 예/예",
+      "title": "복사 사양 > 컬러 흑백",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#19",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:복사 사양"
+      ],
+      "quote_text": "항목: 컬러 흑백\n값: 예/예",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 복사 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.027425373134328357
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 스캐너 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 색 심도\n값: 30비트 컬러 처리(입력)\n24비트 컬러 처리(출력)",
+      "title": "스캐너 사양 > 색 심도",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#10",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:스캐너 사양"
+      ],
+      "quote_text": "항목: 색 심도\n값: 30비트 컬러 처리(입력)\n24비트 컬러 처리(출력)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > 스캐너 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.015625
+    },
+    {
+      "text": "[잉크젯 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지가 부족하거나 용지를 용지함에 제대로 넣지 않았습니다. / 조치: 다음 중 하나를 수행합니다. • 용지함에 용지를 다시 채우고 흑백 시작 또는 컬러 시작를 누릅니다. • 용지를 제거한 다음 다시 넣고 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지가 수동 급지 슬롯의 가운데에 들어가지 않았습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 용지를 꺼냈다가 수동 급지 슬롯의 가운데에 다시 삽입하고 나서, LCD 지침을 따릅니다. → 관련 정보: 수동 공급 슬롯에 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 수동 급지 슬롯의 용지가 똑바로 급지되지않습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 양손으로 수동 급지 슬롯 용지 조정대를 조정하여 수동 급지 슬롯 용지 조정대와용지 사이에 틈이 없도록 한 다음 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 수동 공급 슬롯에 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지 걸림 해제 커버가 올바르게 닫히지 않았습니다. / 조치: 용지 걸림 해제 커버가 완전히 닫혔는지 확인합니다. → 관련 정보: 프린터 용지 걸림 또는 용지 걸림",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p299#02",
+      "pdf_page": 299,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0230",
+      "table_ids": [
+        "MAN-INKJET-CVT830#p297#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지가 부족하거나 용지를 용지함에 제대로 넣지 않았습니다. / 조치: 다음 중 하나를 수행합니다. • 용지함에 용지를 다시 채우고 흑백 시작 또는 컬러 시작를 누릅니다. • 용지를 제거한 다음 다시 넣고 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지가 수동 급지 슬롯의 가운데에 들어가지 않았습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 용지를 꺼냈다가 수동 급지 슬롯의 가운데에 다시 삽입하고 나서, LCD 지침을 따릅니다. → 관련 정보: 수동 공급 슬롯에 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 수동 급지 슬롯의 용지가 똑바로 급지되지않습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 양손으로 수동 급지 슬롯 용지 조정대를 조정하여 수동 급지 슬롯 용지 조정대와용지 사이에 틈이 없도록 한 다음 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 수동 공급 슬롯에 용지 적재\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지 걸림 해제 커버가 올바르게 닫히지 않았습니다. / 조치: 용지 걸림 해제 커버가 완전히 닫혔는지 확인합니다. → 관련 정보: 프린터 용지 걸림 또는 용지 걸림",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=299",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 293,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p300#01",
+      "prev_chunk_id": "MAN-INKJET-CVT830#p299#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n\nDCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 선택합니다.\na. [Maintenance (유지 관리)]을 선택합니다. OK를 누릅니다.\nb. [Cleaning (청소 중)]를 선택합니다. OK를 누릅니다.\nc. [Black (검정)], [Colour (컬러)] 또는 [All (모두)]를 선택합니다. OK를 누릅니다.\nd. [Normal (표준)], [Strong (강함)] 또는 [Strongest (가장 강하게)]를 선택합니다. OK를 누릅\n니다.\n3. 흑백 시작 또는 컬러 시작를 누릅니다.\n제품이 청소를 시작합니다.\n참고\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하여 프린트 헤드를 더\n세게 청소합니다.\n1. 이 방법은 많은 양의 잉크를 소모하므로 모든 잉크 탱크가 절반 이상 채워져있는지 확인하십시오.\n2. 메뉴을 누릅니다.\n3. ▲ 또는 ▼를 눌러 [Maintenance (유지 관리)] > [Cleaning (청소 중)]을 선택한 다음 OK를 누릅\n니다.\n4. 메뉴 및 OK를 동시에 누릅니다.\n제품이 청소를 시작합니다.\n• 이전에 프린트 헤드를 여러 번 청소했지만 인쇄 품질이 개선되지 않은 경우에만 특수 청소 방법을 사용\n합니다.\n• 잉크 양이 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있습니다. 청소를 시작하기 전에 각 잉크\n탱크 레벨을 확인하고 필요에 따라 각 잉크 탱크를 리필합니다.\n• 컴퓨터에서 프린트 헤드를 청소할 수도 있습니다.",
+      "title": "Brother 제품에서 프린트 헤드 청소",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p379#02",
+      "pdf_page": 379,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0268",
+      "table_ids": [],
+      "quote_text": "DCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 선택합니다.\na. [Maintenance (유지 관리)]을 선택합니다. OK를 누릅니다.\nb. [Cleaning (청소 중)]를 선택합니다. OK를 누릅니다.\nc. [Black (검정)], [Colour (컬러)] 또는 [All (모두)]를 선택합니다. OK를 누릅니다.\nd. [Normal (표준)], [Strong (강함)] 또는 [Strongest (가장 강하게)]를 선택합니다. OK를 누릅\n니다.\n3. 흑백 시작 또는 컬러 시작를 누릅니다.\n제품이 청소를 시작합니다.\n참고\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하여 프린트 헤드를 더\n세게 청소합니다.\n1. 이 방법은 많은 양의 잉크를 소모하므로 모든 잉크 탱크가 절반 이상 채워져있는지 확인하십시오.\n2. 메뉴을 누릅니다.\n3. ▲ 또는 ▼를 눌러 [Maintenance (유지 관리)] > [Cleaning (청소 중)]을 선택한 다음 OK를 누릅\n니다.\n4. 메뉴 및 OK를 동시에 누릅니다.\n제품이 청소를 시작합니다.\n• 이전에 프린트 헤드를 여러 번 청소했지만 인쇄 품질이 개선되지 않은 경우에만 특수 청소 방법을 사용\n합니다.\n• 잉크 양이 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있습니다. 청소를 시작하기 전에 각 잉크\n탱크 레벨을 확인하고 필요에 따라 각 잉크 탱크를 리필합니다.\n• 컴퓨터에서 프린트 헤드를 청소할 수도 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=379",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 373,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n\nDCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 선택합니다.\na. [Maintenance (유지 관리)]을 선택합니다. OK를 누릅니다.\nb. [ImproveQuality (품질 향상)]를 선택합니다. OK를 누릅니다.\nc. [Check Quality (품질 확인)]를 선택합니다. OK를 누릅니다.\n3. 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 인쇄됩니다.\n4. 시트에서 네 가지 색상 블록의 품질을 확인합니다.\n5. 인쇄 품질을 확인하라는 LCD 메시지가 표시되면 다음 중 하나를 수행합니다.\n• 모든 선이 선명하게 표시되면 ▲를 눌러 [Yes (예)]를 선택합니다.\n중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n• 누락된 선이 있으면(아래의 불량 참조) ▼를 눌러 [No (아니오)]를 선택합니다.\n확인(DCP-T530DW/DCP-T535DW/DCP-T536DW)\n불량(DCP-T530DW/DCP-T535DW/DCP-T536DW)\n확인(DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW)\n불량(DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW)\n6. 각 색상의 인쇄 품질을 확인하라는 LCD 메시지가 표시되면 ▲ 또는 ▼를 눌러 인쇄 결과와 가장 일치하는 패턴\n을 선택합니다. OK을 누릅니다.",
+      "title": "인쇄 품질 확인",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p397#02",
+      "pdf_page": 397,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0278",
+      "table_ids": [],
+      "quote_text": "DCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 선택합니다.\na. [Maintenance (유지 관리)]을 선택합니다. OK를 누릅니다.\nb. [ImproveQuality (품질 향상)]를 선택합니다. OK를 누릅니다.\nc. [Check Quality (품질 확인)]를 선택합니다. OK를 누릅니다.\n3. 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 인쇄됩니다.\n4. 시트에서 네 가지 색상 블록의 품질을 확인합니다.\n5. 인쇄 품질을 확인하라는 LCD 메시지가 표시되면 다음 중 하나를 수행합니다.\n• 모든 선이 선명하게 표시되면 ▲를 눌러 [Yes (예)]를 선택합니다.\n중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n• 누락된 선이 있으면(아래의 불량 참조) ▼를 눌러 [No (아니오)]를 선택합니다.\n확인(DCP-T530DW/DCP-T535DW/DCP-T536DW)\n불량(DCP-T530DW/DCP-T535DW/DCP-T536DW)\n확인(DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW)\n불량(DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW)\n6. 각 색상의 인쇄 품질을 확인하라는 LCD 메시지가 표시되면 ▲ 또는 ▼를 눌러 인쇄 결과와 가장 일치하는 패턴\n을 선택합니다. OK을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=397",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 391,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 점검 > 인쇄 품질 확인",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p398#01",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[잉크젯 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n\n■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지 픽업 롤러 표면에 종이 가루가 쌓였습니다. / 조치: 용지 픽업 롤러를 청소하십시오. → 관련 정보: 용지 픽업 롤러 청소\n■ 오류 메시지: [No Paper MP (MP 용지 없음)] / 원인: 용지가 부족하거나 용지를 다용도 용지함에 제대로 넣지 않았습니다. / 조치: 다음 중 하나를 수행합니다. • 다용도 용지함에 용지를 다시 채우고 흑백 시작 또는 컬러 시작을 누릅니다. • 용지를 제거한 다음 다시 넣고 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 다용도 용지함에 용지 적재\n■ 오류 메시지: [Out of Memory (메모리 부족)] / 원인: 제품의 메모리가 꽉 찼습니다. / 조치: 복사 작업이 진행 중인 경우: • 중지/나가기를 누르고 진행 중인 다른 작업이 끝날 때까지 기다린 다음 다시 시도하십시오. • 흑백 시작 또는 컬러 시작를 눌러 지금까지 스캔된 페이지를 복사합니다.\n■ 오류 메시지: [Paper Jam (용지 걸림)] / 원인: 제품 내부에 용지가 걸렸습니다. / 조치: 걸린 용지를 조심스럽게 제거한 다음 중지/나가기를 누릅니다. → 관련 정보: 프린터 용지 걸림 또는 용지 걸림 용지 조정대가 올바른 용지 크기로 설정되어 있는지 확인합니다. A5 이하 크기의 용지를 적재할 때는 용지 함을 확장하지 마십시오.\n■ 오류 메시지: [Paper Jam (용지 걸림)] / 원인: 수동 급지 슬롯에 2매 이상의 용지가 있습니다. -또는- LCD에 [Place one sheet at a time. (한 번에 한 장씩 놓으세요.)] 가 표시되기 전에 또 다른 용지가 수동 급지 슬롯에 들어갔습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 수동 급지 슬롯에는 용지를 한 번에 두 장 이상씩 넣지 마십시오. LCD에 또 다른 용지를 넣으라는 메시지가 표시될 때까지 기다렸다가 수동 급지 슬롯에 다음 용지를 급지합니다.",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p300#01",
+      "pdf_page": 300,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0230",
+      "table_ids": [
+        "MAN-INKJET-CVT830#p297#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [No Paper Fed (급지된용지 없음)] [No Paper T1 (T1 용지 없음)] / 원인: 용지 픽업 롤러 표면에 종이 가루가 쌓였습니다. / 조치: 용지 픽업 롤러를 청소하십시오. → 관련 정보: 용지 픽업 롤러 청소\n■ 오류 메시지: [No Paper MP (MP 용지 없음)] / 원인: 용지가 부족하거나 용지를 다용도 용지함에 제대로 넣지 않았습니다. / 조치: 다음 중 하나를 수행합니다. • 다용도 용지함에 용지를 다시 채우고 흑백 시작 또는 컬러 시작을 누릅니다. • 용지를 제거한 다음 다시 넣고 흑백 시작 또는 컬러 시작를 누릅니다. → 관련 정보: 다용도 용지함에 용지 적재\n■ 오류 메시지: [Out of Memory (메모리 부족)] / 원인: 제품의 메모리가 꽉 찼습니다. / 조치: 복사 작업이 진행 중인 경우: • 중지/나가기를 누르고 진행 중인 다른 작업이 끝날 때까지 기다린 다음 다시 시도하십시오. • 흑백 시작 또는 컬러 시작를 눌러 지금까지 스캔된 페이지를 복사합니다.\n■ 오류 메시지: [Paper Jam (용지 걸림)] / 원인: 제품 내부에 용지가 걸렸습니다. / 조치: 걸린 용지를 조심스럽게 제거한 다음 중지/나가기를 누릅니다. → 관련 정보: 프린터 용지 걸림 또는 용지 걸림 용지 조정대가 올바른 용지 크기로 설정되어 있는지 확인합니다. A5 이하 크기의 용지를 적재할 때는 용지 함을 확장하지 마십시오.\n■ 오류 메시지: [Paper Jam (용지 걸림)] / 원인: 수동 급지 슬롯에 2매 이상의 용지가 있습니다. -또는- LCD에 [Place one sheet at a time. (한 번에 한 장씩 놓으세요.)] 가 표시되기 전에 또 다른 용지가 수동 급지 슬롯에 들어갔습니다. (DCP-T530DW/DCP-T535DW/ DCP-T536DW/DCP-T730DW/ DCP-T735DW) / 조치: 수동 급지 슬롯에는 용지를 한 번에 두 장 이상씩 넣지 마십시오. LCD에 또 다른 용지를 넣으라는 메시지가 표시될 때까지 기다렸다가 수동 급지 슬롯에 다음 용지를 급지합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=300",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 294,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p300#02",
+      "prev_chunk_id": "MAN-INKJET-CVT830#p299#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 스캐너 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 컬러 흑백\n값: 예/예",
+      "title": "스캐너 사양 > 컬러 흑백",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#07",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:스캐너 사양"
+      ],
+      "quote_text": "항목: 컬러 흑백\n값: 예/예",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > 스캐너 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\n우수한 인쇄 품질을 유지하기 위해 필요한 경우 제품이 자동으로 인쇄 헤드를 청소합니다. 인쇄 품질에 문제가\n있으면 수동으로 청소 프로세스를 시작하십시오.\n• 텍스트 또는 그래픽에 가로줄이 나타나거나 인쇄된 페이지에 빈 텍스트가 나타나면 프린트 헤드를 청소하십\n시오. 문제 색상에 따라 검정만 청소하거나 세 가지 색상을 한 번에 청소하거나(노랑/청색/적색) 네 가지 색\n상을 모두 한 번에 청소하도록 선택합니다.\n• 프린트 헤드 청소 시 잉크가 소모됩니다.\n• 너무 자주 청소하면 잉크가 불필요하게 사용됩니다.\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.",
+      "title": "Brother 제품에서 프린트 헤드 청소",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p379#01",
+      "pdf_page": 379,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0268",
+      "table_ids": [],
+      "quote_text": "우수한 인쇄 품질을 유지하기 위해 필요한 경우 제품이 자동으로 인쇄 헤드를 청소합니다. 인쇄 품질에 문제가\n있으면 수동으로 청소 프로세스를 시작하십시오.\n• 텍스트 또는 그래픽에 가로줄이 나타나거나 인쇄된 페이지에 빈 텍스트가 나타나면 프린트 헤드를 청소하십\n시오. 문제 색상에 따라 검정만 청소하거나 세 가지 색상을 한 번에 청소하거나(노랑/청색/적색) 네 가지 색\n상을 모두 한 번에 청소하도록 선택합니다.\n• 프린트 헤드 청소 시 잉크가 소모됩니다.\n• 너무 자주 청소하면 잉크가 불필요하게 사용됩니다.\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=379",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 373,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 스캐너 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 회색조\n값: 10비트 컬러 처리(입력)\n8비트 컬러 처리(출력)",
+      "title": "스캐너 사양 > 회색조",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#11",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:스캐너 사양"
+      ],
+      "quote_text": "항목: 회색조\n값: 10비트 컬러 처리(입력)\n8비트 컬러 처리(출력)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > 스캐너 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[잉크젯 설명서] 일반 유지보수 > Brother 제품 청소 > 웹 기반 관리를 사용하여 프린트 헤드 청소\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\n우수한 인쇄 품질을 유지하기 위해 필요한 경우 제품이 자동으로 인쇄 헤드를 청소합니다. 인쇄 품질에 문제가\n있으면 수동으로 청소 프로세스를 시작하십시오.\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n네트워크 구성 보고서에서 제품의 IP 주소를 확인합니다.\n→ 네트워크 구성 보고서 인쇄\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경하십시오.\n4. 왼쪽 탐색 표시줄에서 General (일반) > 프린트 헤드 청소를 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않는 경우 에서 탐색을 시작합니다.\n5. 원하는 청소 세기에 맞게 표준, 강력 또는 초강력 옵션을 선택합니다. 특수 옵션은 프린트 헤드 청소 시 가장\n많은 전력을 사용할 뿐만 아니라 가장 많은 잉크를 소모합니다.\n6. 시작을 클릭합니다.\n• 특수 옵션을 사용하면 프린트 헤드를 청소하는 데 많은 양의 잉크가 필요합니다. 프린트 헤드 청소를 시\n작하기 전에 모든 잉크 탱크 레벨을 절반 이상으로 리필합니다.\n• 이전에 초강력 옵션을 사용했지만 인쇄 품질이 개선되지 않은 경우에만 특수 옵션을 사용합니다.\n• 잉크 양이 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있습니다. 청소를 시작하기 전에 각 잉크\n탱크 레벨을 확인하고 필요에 따라 각 잉크 탱크를 리필합니다.\n7. 예을 클릭합니다.\n제품이 청소를 시작합니다.\n(Windows) 프린터 드라이버를 사용하여 프린트 헤드를 청소할 수도 있습니다.\n관련 정보\n• Brother 제품 청소\n관련 내용:\n• Brother 제품에서 프린트 헤드 청소\n• 컴퓨터에서 인쇄 헤드 청소(Windows)\n• 인쇄 품질 문제\n• 웹 기반 관리 액세스",
+      "title": "웹 기반 관리를 사용하여 프린트 헤드 청소",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p381#01",
+      "pdf_page": 381,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0269",
+      "table_ids": [],
+      "quote_text": "우수한 인쇄 품질을 유지하기 위해 필요한 경우 제품이 자동으로 인쇄 헤드를 청소합니다. 인쇄 품질에 문제가\n있으면 수동으로 청소 프로세스를 시작하십시오.\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n네트워크 구성 보고서에서 제품의 IP 주소를 확인합니다.\n→ 네트워크 구성 보고서 인쇄\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경하십시오.\n4. 왼쪽 탐색 표시줄에서 General (일반) > 프린트 헤드 청소를 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않는 경우 에서 탐색을 시작합니다.\n5. 원하는 청소 세기에 맞게 표준, 강력 또는 초강력 옵션을 선택합니다. 특수 옵션은 프린트 헤드 청소 시 가장\n많은 전력을 사용할 뿐만 아니라 가장 많은 잉크를 소모합니다.\n6. 시작을 클릭합니다.\n• 특수 옵션을 사용하면 프린트 헤드를 청소하는 데 많은 양의 잉크가 필요합니다. 프린트 헤드 청소를 시\n작하기 전에 모든 잉크 탱크 레벨을 절반 이상으로 리필합니다.\n• 이전에 초강력 옵션을 사용했지만 인쇄 품질이 개선되지 않은 경우에만 특수 옵션을 사용합니다.\n• 잉크 양이 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있습니다. 청소를 시작하기 전에 각 잉크\n탱크 레벨을 확인하고 필요에 따라 각 잉크 탱크를 리필합니다.\n7. 예을 클릭합니다.\n제품이 청소를 시작합니다.\n(Windows) 프린터 드라이버를 사용하여 프린트 헤드를 청소할 수도 있습니다.\n관련 정보\n• Brother 제품 청소\n관련 내용:\n• Brother 제품에서 프린트 헤드 청소\n• 컴퓨터에서 인쇄 헤드 청소(Windows)\n• 인쇄 품질 문제\n• 웹 기반 관리 액세스",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=381",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 375,
+      "section_path": "Home > 일반 유지보수 > Brother 제품 청소 > 웹 기반 관리를 사용하여 프린트 헤드 청소",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[잉크젯 빠른 설정 가이드] 1. 제품 포장 풀기 및 구성품 점검\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n1. 제품 포장 풀기 및 구성품 점검\nDCP-T530DW / DCP-T535DW / DCP-T536DW\n→ 2-A\nDCP-T730DW / DCP-T735DW\nDCP-T830DW / DCP-T835DW\nMFC-T930DW / MFC-T935DW\n→ 2-B\n2-A\n제품을 덮고 있는 보호 테이프와 필름을 제거하십\n시오 .\n참고\n• 이 가이드의 그림은 사용 중인 모델과 정확히 일치하지 않을\n수 있지만 단계는 각 모델마다 동일합니다 . 위 그림은\nMFC-T930DW 입니다 .\n• 구성품은 국가에 따라 다를 수 있습니다 .\n• 구입하신 제품을 운반할 경우에 대비하여 모든 포장재와 상\n자를 보관해 두십시오 .\n• 국가에 따라 전화선 코드가 포함되지 않을 수 있습니다 . 이 제\n품을 팩스 용도로 사용할 경우 별도로 코드를 구입해야 합니\n다 .\n• 2m 이하의 USB 2.0 케이블 ( 유형 A/B) 을 사용하는 것이 좋습\n니다 ( 일부 국가의 경우 포함 ).\n• 10BASE-T 또는 100BASE-TX 고속 이더넷 네트워크용의 직선\n(Straight-through) 범주 5 이상의 이중 나선 케이블 ( 포함되\n지 않음 ) 을 사용하십시오 . (DCP-T830DW / DCP-T835DW /\nMFC-T930DW / MFC-T935DW)",
+      "title": "1. 제품 포장 풀기 및 구성품 점검",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "QSG-INKJET-CVT830#p001#02",
+      "pdf_page": 1,
+      "page_span": null,
+      "parent_id": "QSG-INKJET-CVT830#step-1",
+      "table_ids": [],
+      "quote_text": "1. 제품 포장 풀기 및 구성품 점검\nDCP-T530DW / DCP-T535DW / DCP-T536DW\n→ 2-A\nDCP-T730DW / DCP-T735DW\nDCP-T830DW / DCP-T835DW\nMFC-T930DW / MFC-T935DW\n→ 2-B\n2-A\n제품을 덮고 있는 보호 테이프와 필름을 제거하십\n시오 .\n참고\n• 이 가이드의 그림은 사용 중인 모델과 정확히 일치하지 않을\n수 있지만 단계는 각 모델마다 동일합니다 . 위 그림은\nMFC-T930DW 입니다 .\n• 구성품은 국가에 따라 다를 수 있습니다 .\n• 구입하신 제품을 운반할 경우에 대비하여 모든 포장재와 상\n자를 보관해 두십시오 .\n• 국가에 따라 전화선 코드가 포함되지 않을 수 있습니다 . 이 제\n품을 팩스 용도로 사용할 경우 별도로 코드를 구입해야 합니\n다 .\n• 2m 이하의 USB 2.0 케이블 ( 유형 A/B) 을 사용하는 것이 좋습\n니다 ( 일부 국가의 경우 포함 ).\n• 10BASE-T 또는 100BASE-TX 고속 이더넷 네트워크용의 직선\n(Straight-through) 범주 5 이상의 이중 나선 케이블 ( 포함되\n지 않음 ) 을 사용하십시오 . (DCP-T830DW / DCP-T835DW /\nMFC-T930DW / MFC-T935DW)",
+      "source_url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=1",
+      "document_id": "QSG-INKJET-CVT830",
+      "file_sha256": "9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10",
+      "collected_at": "2026-11-23T19:00:00+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 1,
+      "section_path": "빠른 설정 가이드 > 1. 제품 포장 풀기 및 구성품 점검",
+      "document_type": "quick_setup_guide",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "qsg_document",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[잉크젯 빠른 설정 가이드] 11. 인쇄 정렬 조정 ( 권장 ) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n11. 인쇄 정렬 조정 ( 권장 ) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW\n제품을 사용하기 전에 인쇄 정렬을 조정하려면 조\n정 시트를 인쇄하십시오 .\nDCP-T530DW / DCP-T535DW / DCP-T536DW\nDCP-T730DW / DCP-T735DW / DCP-T830DW\nDCP-T835DW\n정렬 확인 메시지가 표시되면 ▲을 누르고 LCD 지\n침을 따르십시오 .\n시트의 왼쪽 상단 모서리에 검은색 동그라미가 있\n습니다 .",
+      "title": "11. 인쇄 정렬 조정 ( 권장 ) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "QSG-INKJET-CVT830#p005#05",
+      "pdf_page": 5,
+      "page_span": null,
+      "parent_id": "QSG-INKJET-CVT830#step-11",
+      "table_ids": [],
+      "quote_text": "11. 인쇄 정렬 조정 ( 권장 ) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW\n제품을 사용하기 전에 인쇄 정렬을 조정하려면 조\n정 시트를 인쇄하십시오 .\nDCP-T530DW / DCP-T535DW / DCP-T536DW\nDCP-T730DW / DCP-T735DW / DCP-T830DW\nDCP-T835DW\n정렬 확인 메시지가 표시되면 ▲을 누르고 LCD 지\n침을 따르십시오 .\n시트의 왼쪽 상단 모서리에 검은색 동그라미가 있\n습니다 .",
+      "source_url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=5",
+      "document_id": "QSG-INKJET-CVT830",
+      "file_sha256": "9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10",
+      "collected_at": "2026-11-23T19:00:00+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 5,
+      "section_path": "빠른 설정 가이드 > 11. 인쇄 정렬 조정 ( 권장 ) — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+      "document_type": "quick_setup_guide",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "qsg_model_box",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[잉크젯 설명서] 제품 소개 > 제어판 개요\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW\n\nDCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n이 사용자 설명서에서 설명을 위해 표시된 제어판과 버튼의 색상은 모델에 따라 다를 수 있습니다.\n1 2 3 4 5\n9 8 7 6\n1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n2. 경고 LED\nLCD에 오류가 표시되거나 중요한 상태 메시지가 표시되면 주황색으로 깜박입니다.\n3. Wi-Fi\n제품이 공전 상태 동안 무선 설정을 구성하려면 누릅니다.\n4. 스캔\n제품을 스캔 모드로 전환하려면 누릅니다.\n5. 전원 On/Off\n[전원]를 누르면 제품이 켜집니다.\n[전원]를 길게 눌러 제품을 끕니다.LCD가 자체적으로 꺼지기 전에 몇 초 동안 [Shutting Down (시스템 종\n료 중)]이 표시됩니다.\n[전원]를 사용하여 제품을 끈 경우 주기적으로 프린트 헤드를 청소하여 인쇄 품질을 유지하십시오. 프린트 헤\n드 수명을 늘리고 잉크 효율성을 높이며 인쇄 품질을 유지하려면 항상 제품을 전원에 연결된 상태로 유지해\n야 합니다.\n6. 시작 버튼\n흑백 시작\n• 복사를 흑백으로 시작하려면 누릅니다.\n• 문서를 스캔하려면 누릅니다(스캔 설정에 따라 컬러 또는 흑백).\n컬러 시작\n• 풀 컬러로 복사하려면 누릅니다.\n• 문서를 스캔하려면 누릅니다(스캔 설정에 따라 컬러 또는 흑백).\n7. 중지/나가기\n• 작동을 중지하려면 누릅니다.\n• 메뉴를 종료하려면 누릅니다.",
+      "title": "제어판 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p017#01",
+      "pdf_page": 17,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0014",
+      "table_ids": [],
+      "quote_text": "DCP-T530DW/DCP-T535DW/DCP-T536DW/DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n이 사용자 설명서에서 설명을 위해 표시된 제어판과 버튼의 색상은 모델에 따라 다를 수 있습니다.\n1 2 3 4 5\n9 8 7 6\n1. 액정 디스플레이(LCD)\n제품의 설정 및 사용에 도움이 되는 메시지가 표시됩니다.\n2. 경고 LED\nLCD에 오류가 표시되거나 중요한 상태 메시지가 표시되면 주황색으로 깜박입니다.\n3. Wi-Fi\n제품이 공전 상태 동안 무선 설정을 구성하려면 누릅니다.\n4. 스캔\n제품을 스캔 모드로 전환하려면 누릅니다.\n5. 전원 On/Off\n[전원]를 누르면 제품이 켜집니다.\n[전원]를 길게 눌러 제품을 끕니다.LCD가 자체적으로 꺼지기 전에 몇 초 동안 [Shutting Down (시스템 종\n료 중)]이 표시됩니다.\n[전원]를 사용하여 제품을 끈 경우 주기적으로 프린트 헤드를 청소하여 인쇄 품질을 유지하십시오. 프린트 헤\n드 수명을 늘리고 잉크 효율성을 높이며 인쇄 품질을 유지하려면 항상 제품을 전원에 연결된 상태로 유지해\n야 합니다.\n6. 시작 버튼\n흑백 시작\n• 복사를 흑백으로 시작하려면 누릅니다.\n• 문서를 스캔하려면 누릅니다(스캔 설정에 따라 컬러 또는 흑백).\n컬러 시작\n• 풀 컬러로 복사하려면 누릅니다.\n• 문서를 스캔하려면 누릅니다(스캔 설정에 따라 컬러 또는 흑백).\n7. 중지/나가기\n• 작동을 중지하려면 누릅니다.\n• 메뉴를 종료하려면 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=17",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 11,
+      "section_path": "Home > 제품 소개 > 제어판 개요",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p018#01",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.013888888888888888
+    },
+    {
+      "text": "[잉크젯 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > LCD 백라이트 밝기 조정\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\nLCD 화면이 보기 불편한 경우 밝기 설정을 변경해 보십시오.",
+      "title": "LCD 백라이트 밝기 조정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p421#01",
+      "pdf_page": 421,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0294",
+      "table_ids": [],
+      "quote_text": "LCD 화면이 보기 불편한 경우 밝기 설정을 변경해 보십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=421",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 415,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > LCD 백라이트 밝기 조정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.013888888888888888
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": true,
+    "why": "거부; require; key 없음 ['70']"
+  }
+}

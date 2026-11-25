@@ -1,0 +1,23 @@
+[
+  {
+    "id": "D2-I",
+    "question": "MFC-T930DW를 설치 중인데 팩스도 쓸 생각이에요. 전화선은 어느 표시가 있는 단자에 꽂고, 팩스를 안 쓰는 경우에도 이 작업이 필요한가요?",
+    "document_id": "QSG-INKJET-CVT830",
+    "pdf_page": 2,
+    "expected": "LINE 단자, 팩스로 사용할 때만 연결"
+  },
+  {
+    "id": "D2-L",
+    "question": "DCP-L2640DW를 개봉했는데 드럼과 토너를 넣기 전에 어떤 색깔 부품을 빼야 하나요?",
+    "document_id": "QSG-LASER-CVL2480",
+    "pdf_page": 1,
+    "expected": "토너·드럼 어셈블리 설치 시 주황색 부품 제거"
+  },
+  {
+    "id": "D2-M",
+    "question": "MFC-L2805DW에서 IPv6 네트워크로 인쇄하려고 합니다. 설명서의 IPv6 프로토콜 목록에서 지원되는 인쇄 프로토콜 두 가지를 알려주세요.",
+    "document_id": "MAN-LASER-CVL2508",
+    "pdf_page": 628,
+    "expected": "IPv6 목록에 실제로 열거된 인쇄 프로토콜 두 가지"
+  }
+]

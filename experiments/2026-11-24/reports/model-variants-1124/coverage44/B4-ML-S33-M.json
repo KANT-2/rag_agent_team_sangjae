@@ -1,0 +1,96 @@
+{
+  "question_id": "B4-ML-S33-M",
+  "question": "MFC-L2805DW의 팩스 사양 중 모뎀 속도(bps), 코딩 체계, 주소록 용량, 그룹 수, 동보 전송 위치 수는 어떻게 되나요?",
+  "queries": [
+    "MFC-L2805DW 팩스 사양 주소록 용량 위치 수"
+  ],
+  "hits": {
+    "MFC-L2805DW 팩스 사양 주소록 용량 위치 수": [
+      "MAN-LASER-CVL2508#p625#22",
+      "MAN-LASER-CVL2508#p622#04",
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p626#01",
+      "MAN-LASER-CVL2508#p626#03"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p625#14",
+    "MAN-LASER-CVL2508#p625#13",
+    "MAN-LASER-CVL2508#p626#03",
+    "MAN-LASER-CVL2508#p625#22",
+    "MAN-LASER-CVL2508#p626#02"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH / MR / MMR / JBIG, 주소록은 200 위치, 그룹은 최대 20개, 동보 전송은 260 위치입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "팩스 사양 > 모뎀 속도",
+        "section": "Home > 부록 > 사양 > 팩스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "팩스 사양 > 동보 전송",
+        "section": "Home > 부록 > 사양 > 팩스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p625#13",
+      "MAN-LASER-CVL2508#p626#03",
+      "MAN-LASER-CVL2508#p625#22",
+      "MAN-LASER-CVL2508#p626#02",
+      "MAN-LASER-CVL2508#p223#01",
+      "MAN-LASER-CVL2508#p157#02",
+      "MAN-LASER-CVL2508#p157#01",
+      "MAN-LASER-CVL2508#p223#02",
+      "MAN-LASER-CVL2508#p627#08",
+      "MAN-LASER-CVL2508#p227#01",
+      "MAN-LASER-CVL2508#p225#01",
+      "MAN-LASER-CVL2508#p626#06",
+      "MAN-LASER-CVL2508#p168#01",
+      "MAN-LASER-CVL2508#p484#02",
+      "MAN-LASER-CVL2508#p228#01",
+      "MAN-LASER-CVL2508#p625#18",
+      "MAN-LASER-CVL2508#p334#01",
+      "MAN-LASER-CVL2508#p254#01",
+      "MAN-LASER-CVL2508#p626#08"
+    ]
+  },
+  "extra_seconds": 10.202999999994063,
+  "elapsed": 19.21899999999406,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1330,
+      "output_tokens": 89
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 1785,
+      "output_tokens": 73
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 871,
+      "output_tokens": 94
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 892,
+      "output_tokens": 192
+    }
+  ],
+  "status": "OK"
+}

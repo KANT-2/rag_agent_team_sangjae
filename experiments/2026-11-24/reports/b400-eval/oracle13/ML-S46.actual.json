@@ -1,0 +1,1091 @@
+{
+  "response": {
+    "answer": "MFC-L2805DW: 비품 포함 무게는 11.6 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.\nMFC-L2885DW: 비품 포함 무게는 11.8 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 623,
+        "title": "일반 사양 > 중량 비품 포함",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p623#13",
+      "MAN-LASER-CVL2508#p623#14",
+      "MAN-LASER-CVL2508#p625#18",
+      "MAN-LASER-CVL2508#p625#17",
+      "MAN-LASER-CVL2508#p624#14",
+      "MAN-LASER-CVL2508#p625#11",
+      "MAN-LASER-CVL2508#p625#01",
+      "MAN-LASER-CVL2508#p625#05",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p624#15",
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p623#08",
+      "MAN-LASER-CVL2508#p625#21",
+      "MAN-LASER-CVL2508#p626#05",
+      "MAN-LASER-CVL2508#p625#13",
+      "MAN-LASER-CVL2508#p626#10",
+      "MAN-LASER-CVL2508#p627#01",
+      "MAN-LASER-CVL2508#p052#01"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 901,
+      "output_tokens": 271
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 937,
+      "output_tokens": 589
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+  "elapsed": 11.421999999991385,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 중량 비품 포함",
+            "text": "항목: 중량 비품 포함\n값: 11.6 kg"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 중량 비품 포함",
+            "text": "항목: 중량 비품 포함\n값: 11.8 kg"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "팩스 사양 > 인쇄 너비",
+            "text": "항목: 인쇄 너비\n값: 최대 207.4 mm"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "팩스 사양 > 스캔 너비",
+            "text": "항목: 스캔 너비\n값: 최대 208 mm"
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > ADF 폭 1",
+            "text": "항목: 문서 크기 / ADF 폭 1\n값: 105~215.9 mm\n각주 1: ADF 모델에만 해당"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2805DW",
+            "answer": "비품 포함 무게는 11.6 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "비품 포함 무게는 11.8 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-L2805DW",
+            "answer": "비품 포함 무게는 11.6 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "MFC-L2885DW",
+            "answer": "비품 포함 무게는 11.8 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 중량 비품 포함",
+            "lines": {
+              "1": "항목: 중량 비품 포함",
+              "2": "값: 11.6 kg"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 중량 비품 포함",
+            "lines": {
+              "1": "항목: 중량 비품 포함",
+              "2": "값: 11.8 kg"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "팩스 사양 > 인쇄 너비",
+            "lines": {
+              "1": "항목: 인쇄 너비",
+              "2": "값: 최대 207.4 mm"
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "팩스 사양 > 스캔 너비",
+            "lines": {
+              "1": "항목: 스캔 너비",
+              "2": "값: 최대 208 mm"
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 크기 사양 > 문서 크기 > ADF 폭 1",
+            "lines": {
+              "1": "항목: 문서 크기 / ADF 폭 1",
+              "2": "값: 105~215.9 mm",
+              "3": "각주 1: ADF 모델에만 해당"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2805DW",
+          "answer": "비품 포함 무게는 11.6 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "비품 포함 무게는 11.8 kg입니다. 발췌문에는 폭·깊이·높이 치수가 없습니다.",
+          "refs": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: MFC-L2805DW\n항목: 중량 비품 포함\n값: 11.6 kg",
+      "title": "일반 사양 > 중량 비품 포함",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#13",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 중량 비품 포함\n값: 11.6 kg",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: MFC-L2885DW\n항목: 중량 비품 포함\n값: 11.8 kg",
+      "title": "일반 사양 > 중량 비품 포함",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#14",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 중량 비품 포함\n값: 11.8 kg",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.03200204813108039
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 인쇄 너비\n값: 최대 207.4 mm",
+      "title": "팩스 사양 > 인쇄 너비",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#18",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 인쇄 너비\n값: 최대 207.4 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 3,
+      "score": 0.030330882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 스캔 너비\n값: 최대 208 mm",
+      "title": "팩스 사양 > 스캔 너비",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#17",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 스캔 너비\n값: 최대 208 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 4,
+      "score": 0.030309988518943745
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 문서 크기 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 문서 크기 / ADF 폭 1\n값: 105~215.9 mm\n각주 1: ADF 모델에만 해당",
+      "title": "문서 크기 사양 > 문서 크기 > ADF 폭 1",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#14",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:문서 크기 사양"
+      ],
+      "quote_text": "항목: 문서 크기 / ADF 폭 1\n값: 105~215.9 mm\n각주 1: ADF 모델에만 해당",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 문서 크기 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW"
+      ],
+      "rank": 5,
+      "score": 0.02976190476190476
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인쇄 용지 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 양면 / 자동 양면 인쇄 / 용지 무게\n값: 60 - 105 g/m²",
+      "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 무게",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#11",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인쇄 용지 사양"
+      ],
+      "quote_text": "항목: 양면 / 자동 양면 인쇄 / 용지 무게\n값: 60 - 105 g/m²",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 인쇄 용지 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.028850145288501453
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인쇄 용지 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 용지 입력 / 용지함 (표준) / 용지 무게\n값: 60 - 163 g/m² 1",
+      "title": "인쇄 용지 사양 > 용지 입력 > 용지함 (표준) / 용지 무게",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#01",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인쇄 용지 사양"
+      ],
+      "quote_text": "항목: 용지 입력 / 용지함 (표준) / 용지 무게\n값: 60 - 163 g/m² 1",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 인쇄 용지 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.02715098147128967
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인쇄 용지 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 용지 입력 / 수동 급지 슬롯 / 용지 무게\n값: 60 - 230 g/m²",
+      "title": "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 용지 무게",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#05",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인쇄 용지 사양"
+      ],
+      "quote_text": "항목: 용지 입력 / 수동 급지 슬롯 / 용지 무게\n값: 60 - 230 g/m²",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 인쇄 용지 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.027106227106227107
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#10",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "low",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.01639344262295082
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 문서 크기 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 문서 크기 / 스캐너 유리 폭\n값: 최대 215.9 mm",
+      "title": "문서 크기 사양 > 문서 크기 > 스캐너 유리 폭",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#16",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:문서 크기 사양"
+      ],
+      "quote_text": "항목: 문서 크기 / 스캐너 유리 폭\n값: 최대 215.9 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 문서 크기 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 페이지 프린트 방식 > 문서 공급 > 스캐너 유리에 문서 적재\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n스캐너 유리를 사용하여 한 번에 한 페이지씩 팩스 전송, 복사 또는 스캔합니다.\n지원되는 문서 크기\n■ 길이:: 너비: / 최대 300 mm: 최대 215.9 mm\n■ 길이:: 무게: / 최대 300 mm: 최대 2 kg\n참고\n(ADF 모델의 경우) 스캐너 유리를 사용하려면 ADF가 비어 있어야 합니다.\n1. 문서 커버를 들어 올립니다.\n2. 스캐너 유리에 문서가 아래로 향하도록 올려 놓습니다.\n3. 페이지 모서리를 스캐너 유리의 왼쪽 상단 모서리에 놓습니다.\n4. 문서 커버를 닫습니다.\n문서가 책이거나 두꺼운 경우 문서 커버를 살짝 누릅니다.\n관련 정보\n• 문서 공급",
+      "title": "스캐너 유리에 문서 적재",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p054#01",
+      "pdf_page": 54,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0038",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p054#t1"
+      ],
+      "quote_text": "스캐너 유리를 사용하여 한 번에 한 페이지씩 팩스 전송, 복사 또는 스캔합니다.\n지원되는 문서 크기\n■ 길이:: 너비: / 최대 300 mm: 최대 215.9 mm\n■ 길이:: 무게: / 최대 300 mm: 최대 2 kg\n참고\n(ADF 모델의 경우) 스캐너 유리를 사용하려면 ADF가 비어 있어야 합니다.\n1. 문서 커버를 들어 올립니다.\n2. 스캐너 유리에 문서가 아래로 향하도록 올려 놓습니다.\n3. 페이지 모서리를 스캐너 유리의 왼쪽 상단 모서리에 놓습니다.\n4. 문서 커버를 닫습니다.\n문서가 책이거나 두꺼운 경우 문서 커버를 살짝 누릅니다.\n관련 정보\n• 문서 공급",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=54",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 47,
+      "section_path": "Home > 페이지 프린트 방식 > 문서 공급 > 스캐너 유리에 문서 적재",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 문서 크기 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 문서 크기 / ADF 길이 1\n값: 147.3~355.6 mm\n각주 1: ADF 모델에만 해당",
+      "title": "문서 크기 사양 > 문서 크기 > ADF 길이 1",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#15",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:문서 크기 사양"
+      ],
+      "quote_text": "항목: 문서 크기 / ADF 길이 1\n값: 147.3~355.6 mm\n각주 1: ADF 모델에만 해당",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 문서 크기 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW"
+      ],
+      "rank": 12,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 모뎀 속도\n값: 33,600 bps(자동 폴백)",
+      "title": "팩스 사양 > 모뎀 속도",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#14",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 모뎀 속도\n값: 33,600 bps(자동 폴백)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 13,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 크기 일반적인 개요 보기\n값: 단위: mm",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#08",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: 단위: mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 해상도 / 세로\n값: 표준: 98 dpi\n정밀: 196 dpi\n초정밀: 392 dpi\n사진: 196 dpi",
+      "title": "팩스 사양 > 해상도 > 세로",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#21",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 해상도 / 세로\n값: 표준: 98 dpi\n정밀: 196 dpi\n초정밀: 392 dpi\n사진: 196 dpi",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 15,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 자동 재다이얼\n값: 5분 간격으로 3번",
+      "title": "팩스 사양 > 자동 재다이얼",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p626#05",
+      "pdf_page": 626,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 자동 재다이얼\n값: 5분 간격으로 3번",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 619,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 16,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-L2805DW, MFC-L2885DW\n항목: 코딩 체계\n값: MH / MR / MMR / JBIG",
+      "title": "팩스 사양 > 코딩 체계",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#13",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 코딩 체계\n값: MH / MR / MMR / JBIG",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW"
+      ],
+      "rank": 17,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 복사 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 복사 너비\n값: 최대 210 mm",
+      "title": "복사 사양 > 복사 너비",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p626#10",
+      "pdf_page": 626,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:복사 사양"
+      ],
+      "quote_text": "항목: 복사 너비\n값: 최대 210 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 619,
+      "section_path": "Home > 부록 > 사양 > 복사 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 스캐너 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 스캔 너비\n값: 최대 210 mm",
+      "title": "스캐너 사양 > 스캔 너비",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#01",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:스캐너 사양"
+      ],
+      "quote_text": "항목: 스캔 너비\n값: 최대 210 mm",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 스캐너 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.013888888888888888
+    },
+    {
+      "text": "[흑백 레이저 설명서] 페이지 프린트 방식 > 문서 공급 > 자동 문서 공급장치(ADF)에 문서를 넣습니다.\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n여러 페이지의 표준 크기 문서를 복사 또는 스캔하는 경우 ADF를 사용합니다.\n• ADF는 다음 페이지를 담을 수 있고 각각 낱장으로 공급합니다.\n최대 50매\n• 표준 80 g/m² 용지를 사용합니다.\n• 수정액을 사용하거나 잉크로 쓴 문서가 완전히 말랐는지 확인하십시오.\n중요\n• 스캐너 유리에 두꺼운 문서를 올려놓지 마십시오. 그럴 경우 ADF에 용지가 걸릴 수 있습니다.\n• 말려 있거나, 주름이 잡혔거나, 접혀 있거나, 찢어졌거나, 스테이플이 박혀있거나, 클립을 끼웠거나, 풀이\n나 테이프로 붙인 용지는 사용하지 마십시오.\n• 판지, 신문지 또는 직물을 사용하지 마십시오.\n• ADF를 사용하는 동안 제품의 손상을 방지하려면 문서가 공급되는 도중에 문서를 잡아당기지 마십시오.\n지원되는 문서 크기\n■ 길이:: 너비: / 147.3에서 355.6 mm: 105에서 215.9 mm\n■ 길이:: 무게: / 147.3에서 355.6 mm: 60 에서 105 g/m²\n1. ADF 문서 출력 지지 플랩을 폅니다.\n2. 용지를 훑습니다.\n3. 그림에 나오는 것처럼 문서의 페이지를 엇갈리게 배치하고 인쇄면이 위로 향하고 위쪽 가장자리가 먼저 나오\n도록 ADF에 넣습니다.\n4. 문서 너비에 맞게 용지 조정대를 조절합니다.",
+      "title": "자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p052#01",
+      "pdf_page": 52,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0037",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p052#t1"
+      ],
+      "quote_text": "여러 페이지의 표준 크기 문서를 복사 또는 스캔하는 경우 ADF를 사용합니다.\n• ADF는 다음 페이지를 담을 수 있고 각각 낱장으로 공급합니다.\n최대 50매\n• 표준 80 g/m² 용지를 사용합니다.\n• 수정액을 사용하거나 잉크로 쓴 문서가 완전히 말랐는지 확인하십시오.\n중요\n• 스캐너 유리에 두꺼운 문서를 올려놓지 마십시오. 그럴 경우 ADF에 용지가 걸릴 수 있습니다.\n• 말려 있거나, 주름이 잡혔거나, 접혀 있거나, 찢어졌거나, 스테이플이 박혀있거나, 클립을 끼웠거나, 풀이\n나 테이프로 붙인 용지는 사용하지 마십시오.\n• 판지, 신문지 또는 직물을 사용하지 마십시오.\n• ADF를 사용하는 동안 제품의 손상을 방지하려면 문서가 공급되는 도중에 문서를 잡아당기지 마십시오.\n지원되는 문서 크기\n■ 길이:: 너비: / 147.3에서 355.6 mm: 105에서 215.9 mm\n■ 길이:: 무게: / 147.3에서 355.6 mm: 60 에서 105 g/m²\n1. ADF 문서 출력 지지 플랩을 폅니다.\n2. 용지를 훑습니다.\n3. 그림에 나오는 것처럼 문서의 페이지를 엇갈리게 배치하고 인쇄면이 위로 향하고 위쪽 가장자리가 먼저 나오\n도록 ADF에 넣습니다.\n4. 문서 너비에 맞게 용지 조정대를 조절합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=52",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 45,
+      "section_path": "Home > 페이지 프린트 방식 > 문서 공급 > 자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "DCP-L2640DW",
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.0136986301369863
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "require; key 없음 ['410']"
+  }
+}

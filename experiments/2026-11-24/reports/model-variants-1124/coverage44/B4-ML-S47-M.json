@@ -1,0 +1,103 @@
+{
+  "question_id": "B4-ML-S47-M",
+  "question": "MFC-L2805DW의 평균 소비 전력(피크, 대기, 절전, 최대 절전, 전원 Off)은 어떻게 되나요?",
+  "queries": [
+    "대기 소비 전력 값"
+  ],
+  "hits": {
+    "대기 소비 전력 값": [
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p622#08",
+      "MAN-LASER-CVL2508#p623#07",
+      "MAN-LASER-CVL2508#p622#10",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p623#04"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p623#05",
+    "MAN-LASER-CVL2508#p623#04",
+    "MAN-LASER-CVL2508#p623#07",
+    "MAN-LASER-CVL2508#p622#08",
+    "MAN-LASER-CVL2508#p623#03"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "평균 소비 전력은 피크 약 920 W, 대기(25 °C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 각주가 붙은 항목은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결에서 측정했으며, 전원 Off는 IEC 62301 Edition 2.0에 따라 측정했고 사용 환경에 따라 소비 전력이 달라질 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "일반 사양 > 소비 전력 평균 > 피크",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 623,
+        "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 624,
+        "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p623#05",
+      "MAN-LASER-CVL2508#p623#04",
+      "MAN-LASER-CVL2508#p623#07",
+      "MAN-LASER-CVL2508#p622#08",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p542#01",
+      "MAN-LASER-CVL2508#p541#01",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p622#10",
+      "MAN-LASER-CVL2508#p543#01",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p541#02",
+      "MAN-LASER-CVL2508#p568#02",
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p624#11",
+      "MAN-LASER-CVL2508#p627#11",
+      "MAN-LASER-CVL2508#p069#01",
+      "MAN-LASER-CVL2508#p543#02",
+      "MAN-LASER-CVL2508#p627#08"
+    ]
+  },
+  "extra_seconds": 10.875,
+  "elapsed": 23.609,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1323,
+      "output_tokens": 127
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 1697,
+      "output_tokens": 72
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1575,
+      "output_tokens": 161
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1640,
+      "output_tokens": 422
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,1102 @@
+{
+  "response": {
+    "answer": "주소록 저장: 40개 번호, 그룹: 최대 6개, 동보 전송: 최대 90개(주소록 40개/수동 전화 걸기 50개), 메모리 전송: 최대 170매(ITU-T 테스트 차트 #1, 표준 해상도, MMR 코드 기준)입니다. 제공된 발췌문에는 모뎀 속도와 용지 부족 시 수신 최대 매수가 기재되어 있지 않습니다.\nMFC-T935DW은 지원 대상 모델 범위 밖입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 460,
+        "title": "팩스 사양 > 주소록",
+        "section": "Home > 부록 > 사양 > 팩스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p460#13",
+      "MAN-INKJET-CVT830#p460#14",
+      "MAN-INKJET-CVT830#p460#15",
+      "MAN-INKJET-CVT830#p460#17",
+      "MAN-INKJET-CVT830#p195#01",
+      "MAN-INKJET-CVT830#p460#18",
+      "MAN-INKJET-CVT830#p368#01",
+      "MAN-INKJET-CVT830#p184#01",
+      "MAN-INKJET-CVT830#p309#01",
+      "MAN-INKJET-CVT830#p198#01",
+      "MAN-INKJET-CVT830#p166#01",
+      "MAN-INKJET-CVT830#p460#04",
+      "MAN-INKJET-CVT830#p192#01",
+      "MAN-INKJET-CVT830#p219#01",
+      "MAN-INKJET-CVT830#p196#01",
+      "MAN-INKJET-CVT830#p456#05",
+      "MAN-INKJET-CVT830#p197#01",
+      "MAN-INKJET-CVT830#p370#01",
+      "MAN-INKJET-CVT830#p021#01",
+      "MAN-INKJET-CVT830#p460#03"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1579,
+      "output_tokens": 315
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1464,
+      "output_tokens": 1480
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+  "elapsed": 20.296999999991385,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 주소록",
+            "text": "항목: 주소록\n값: 40개 번호",
+            "conditions": [
+              "주소록"
+            ]
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 그룹",
+            "text": "항목: 그룹\n값: 최대 6",
+            "conditions": [
+              "그룹"
+            ]
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 동보 전송",
+            "text": "항목: 동보 전송\n값: 90(40 주소록/50 수동 전화 걸기)",
+            "conditions": [
+              "동보전송"
+            ]
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 메모리 전송",
+            "text": "항목: 메모리 전송\n값: 최대 170매 1\n각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다.",
+            "conditions": [
+              "메모리전송"
+            ]
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "동보 전송 그룹 설정",
+            "text": "주소록에 저장할 수 있는 그룹을 만들어 이 그룹으로 전송할 경우 여러 팩스 번호로 동일한 팩스 메시지를 전송\n하거나 동보 전송할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n마다 단축 다이얼 번호를 다 씁니다. 최대 6개의 그룹을 저장하거나 큰 그룹에 최대 39개의 번호를 할당할 수\n있습니다.\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [그룹 설정]를 선택합니다. OK를 누릅니다.\nb. 그룹에 할당할 2자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.\nc. [이름]을 선택하고 OK를 누릅니다.\nd. 다이얼 패드를 사용하여 새 그룹의 이름(최대 16자)을 입력합니다. OK을 누릅니다.\ne. 그룹에 번호를 추가하려면 다음 단계를 반복합니다.\ni. [추가/삭제]을 선택합니다. OK를 누릅니다.\nii. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.\niii. ▲ 또는 ▼을 눌러 목록에서 번호를 선택합니다.\niv. ◀ 또는 ▶를 눌러 단축 다이얼 번호가 표시된 확인란을 선택합니다. OK를 누릅니다.\n3. [OK]을 선택한 다음 OK을 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 음성 작동 및 팩스 번호\n• 동보 전송 그룹 이름 변경\n• 동보 전송 그룹 삭제\n• 동보 전송 그룹 구성원 추가 또는 삭제\n관련 내용:\n• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n• 주소록 번호 저장"
+          }
+        ],
+        "conditions_to_check": [
+          "주소록",
+          "그룹",
+          "동보전송",
+          "메모리전송"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-T930DW",
+            "answer": "주소록 저장: 40개 번호, 그룹: 최대 6개, 동보 전송: 최대 90개(주소록 40개/수동 전화 걸기 50개), 메모리 전송: 최대 170매(ITU-T 테스트 차트 #1, 표준 해상도, MMR 코드 기준)입니다. 제공된 발췌문에는 모뎀 속도와 용지 부족 시 수신 최대 매수가 기재되어 있지 않습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-T930DW",
+            "answer": "주소록 저장: 40개 번호, 그룹: 최대 6개, 동보 전송: 최대 90개(주소록 40개/수동 전화 걸기 50개), 메모리 전송: 최대 170매(ITU-T 테스트 차트 #1, 표준 해상도, MMR 코드 기준)입니다. 제공된 발췌문에는 모뎀 속도와 용지 부족 시 수신 최대 매수가 기재되어 있지 않습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 주소록",
+            "lines": {
+              "1": "항목: 주소록",
+              "2": "값: 40개 번호"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 그룹",
+            "lines": {
+              "1": "항목: 그룹",
+              "2": "값: 최대 6"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 동보 전송",
+            "lines": {
+              "1": "항목: 동보 전송",
+              "2": "값: 90(40 주소록/50 수동 전화 걸기)"
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "팩스 사양 > 메모리 전송",
+            "lines": {
+              "1": "항목: 메모리 전송",
+              "2": "값: 최대 170매 1",
+              "3": "각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다."
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "동보 전송 그룹 설정",
+            "lines": {
+              "1": "주소록에 저장할 수 있는 그룹을 만들어 이 그룹으로 전송할 경우 여러 팩스 번호로 동일한 팩스 메시지를 전송",
+              "2": "하거나 동보 전송할 수 있습니다.",
+              "3": "먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹",
+              "4": "마다 단축 다이얼 번호를 다 씁니다. 최대 6개의 그룹을 저장하거나 큰 그룹에 최대 39개의 번호를 할당할 수",
+              "5": "있습니다.",
+              "6": "1. (주소록)을 누릅니다.",
+              "7": "2. ▲ 또는 ▼을 눌러 다음을 선택합니다.",
+              "8": "a. [그룹 설정]를 선택합니다. OK를 누릅니다.",
+              "9": "b. 그룹에 할당할 2자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.",
+              "10": "c. [이름]을 선택하고 OK를 누릅니다.",
+              "11": "d. 다이얼 패드를 사용하여 새 그룹의 이름(최대 16자)을 입력합니다. OK을 누릅니다.",
+              "12": "e. 그룹에 번호를 추가하려면 다음 단계를 반복합니다.",
+              "13": "i. [추가/삭제]을 선택합니다. OK를 누릅니다.",
+              "14": "ii. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.",
+              "15": "iii. ▲ 또는 ▼을 눌러 목록에서 번호를 선택합니다.",
+              "16": "iv. ◀ 또는 ▶를 눌러 단축 다이얼 번호가 표시된 확인란을 선택합니다. OK를 누릅니다.",
+              "17": "3. [OK]을 선택한 다음 OK을 누릅니다.",
+              "18": "4. 중지/나가기을 누릅니다.",
+              "19": "관련 정보",
+              "20": "• 음성 작동 및 팩스 번호",
+              "21": "• 동보 전송 그룹 이름 변경",
+              "22": "• 동보 전송 그룹 삭제",
+              "23": "• 동보 전송 그룹 구성원 추가 또는 삭제",
+              "24": "관련 내용:",
+              "25": "• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+              "26": "• 주소록 번호 저장"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-T930DW",
+          "answer": "주소록 저장: 40개 번호, 그룹: 최대 6개, 동보 전송: 최대 90개(주소록 40개/수동 전화 걸기 50개), 메모리 전송: 최대 170매(ITU-T 테스트 차트 #1, 표준 해상도, MMR 코드 기준)입니다. 제공된 발췌문에는 모뎀 속도와 용지 부족 시 수신 최대 매수가 기재되어 있지 않습니다.",
+          "refs": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 주소록\n값: 40개 번호",
+      "title": "팩스 사양 > 주소록",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#13",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 주소록\n값: 40개 번호",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ]
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 그룹\n값: 최대 6",
+      "title": "팩스 사양 > 그룹",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#14",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 그룹\n값: 최대 6",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 13,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 동보 전송\n값: 90(40 주소록/50 수동 전화 걸기)",
+      "title": "팩스 사양 > 동보 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#15",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 동보 전송\n값: 90(40 주소록/50 수동 전화 걸기)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 1,
+      "score": 0.03200204813108039
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 메모리 전송\n값: 최대 170매 1\n각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다.",
+      "title": "팩스 사양 > 메모리 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#17",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 메모리 전송\n값: 최대 170매 1\n각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        460
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 3,
+      "score": 0.030679156908665108
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정\n적용 모델: MFC-T930DW\n\n주소록에 저장할 수 있는 그룹을 만들어 이 그룹으로 전송할 경우 여러 팩스 번호로 동일한 팩스 메시지를 전송\n하거나 동보 전송할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n마다 단축 다이얼 번호를 다 씁니다. 최대 6개의 그룹을 저장하거나 큰 그룹에 최대 39개의 번호를 할당할 수\n있습니다.\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [그룹 설정]를 선택합니다. OK를 누릅니다.\nb. 그룹에 할당할 2자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.\nc. [이름]을 선택하고 OK를 누릅니다.\nd. 다이얼 패드를 사용하여 새 그룹의 이름(최대 16자)을 입력합니다. OK을 누릅니다.\ne. 그룹에 번호를 추가하려면 다음 단계를 반복합니다.\ni. [추가/삭제]을 선택합니다. OK를 누릅니다.\nii. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.\niii. ▲ 또는 ▼을 눌러 목록에서 번호를 선택합니다.\niv. ◀ 또는 ▶를 눌러 단축 다이얼 번호가 표시된 확인란을 선택합니다. OK를 누릅니다.\n3. [OK]을 선택한 다음 OK을 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 음성 작동 및 팩스 번호\n• 동보 전송 그룹 이름 변경\n• 동보 전송 그룹 삭제\n• 동보 전송 그룹 구성원 추가 또는 삭제\n관련 내용:\n• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n• 주소록 번호 저장",
+      "title": "동보 전송 그룹 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p195#01",
+      "pdf_page": 195,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0140",
+      "table_ids": [],
+      "quote_text": "주소록에 저장할 수 있는 그룹을 만들어 이 그룹으로 전송할 경우 여러 팩스 번호로 동일한 팩스 메시지를 전송\n하거나 동보 전송할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n마다 단축 다이얼 번호를 다 씁니다. 최대 6개의 그룹을 저장하거나 큰 그룹에 최대 39개의 번호를 할당할 수\n있습니다.\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [그룹 설정]를 선택합니다. OK를 누릅니다.\nb. 그룹에 할당할 2자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.\nc. [이름]을 선택하고 OK를 누릅니다.\nd. 다이얼 패드를 사용하여 새 그룹의 이름(최대 16자)을 입력합니다. OK을 누릅니다.\ne. 그룹에 번호를 추가하려면 다음 단계를 반복합니다.\ni. [추가/삭제]을 선택합니다. OK를 누릅니다.\nii. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.\niii. ▲ 또는 ▼을 눌러 목록에서 번호를 선택합니다.\niv. ◀ 또는 ▶를 눌러 단축 다이얼 번호가 표시된 확인란을 선택합니다. OK를 누릅니다.\n3. [OK]을 선택한 다음 OK을 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 음성 작동 및 팩스 번호\n• 동보 전송 그룹 이름 변경\n• 동보 전송 그룹 삭제\n• 동보 전송 그룹 구성원 추가 또는 삭제\n관련 내용:\n• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n• 주소록 번호 저장",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=195",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 189,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.031544957774465976
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 용지 부족 수신\n값: 최대 170매 1\n각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다.",
+      "title": "팩스 사양 > 용지 부족 수신",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#18",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 용지 부족 수신\n값: 최대 170매 1\n각주 1: '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        460
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 4,
+      "score": 0.028782894736842105
+    },
+    {
+      "text": "[잉크젯 설명서] 문제 해결 > 제품 재설정 > 재설정 기능 개요\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\n중요\n(MFC-T930DW/MFC-T935DW)\n제품을 재설정하는 경우 제품 메모리에 저장된 팩스가 삭제될 수 있습니다. 제품을 재설정하기 전에 팩스를\n사용자 컴퓨터 또는 다른 팩스 기기로 전송하면 중요한 메시지를 분실하지 않을 수 있습니다.\n다음 재설정 기능을 사용할 수 있습니다.\n1. [기기 재설정]\n날짜 및 시간 등의 변경한 모든 설정을 재설정할 수 있습니다.\n주소록, 팩스 데이터 및\n• 통화 이력이 유지됩니다. (팩스 기능이 있는 모델의 경우)\n• 관리자 암호\n• 네트워크 설정\n2. [네트워크]\n인쇄 서버를 출하 시 기본 설정으로 재설정합니다(관리자 암호를 제외한 모든 IP 주소 정보 포함).\n[모든 설정] 재설정 옵션을 사용하여 관리자 암호를 재설정할 수 있습니다.\n3. [주소록 및 팩스] (팩스 기능이 있는 모델의 경우)\n주소록 및 팩스는 다음을 재설정합니다.\n• 주소록 및 설정 그룹\n• 기지국 ID\n이름 및 번호\n• 리포트\n송신 확인 리포트, 주소록 및 팩스 저널\n• 기록\n송신 전화\n• 메모리에 있는 팩스\n4. [저장된 팩스 데이터] (팩스 기능이 있는 모델의 경우)\n저장된 팩스 데이터는 다음을 재설정합니다.\n• 기록\n송신 전화\n• 메모리에 있는 팩스\n5. [모든 설정]\n이 재설정 기능을 사용하여 제품의 모든 설정을 출고 시 기본 설정으로 재설정하십시오.\n제품을 폐기할 때 이 작업을 수행하는 것이 좋습니다.\n(DCP-T830DW/DCP-T835DW/MFC-T930DW/MFC-T935DW)\n[네트워크] 또는 [모든 설정]을 선택하기 전에 인터페이스 케이블을 분리합니다.\n관련 정보\n• 제품 재설정\n관련 내용:\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송",
+      "title": "재설정 기능 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p368#01",
+      "pdf_page": 368,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0262",
+      "table_ids": [],
+      "quote_text": "중요\n(MFC-T930DW/MFC-T935DW)\n제품을 재설정하는 경우 제품 메모리에 저장된 팩스가 삭제될 수 있습니다. 제품을 재설정하기 전에 팩스를\n사용자 컴퓨터 또는 다른 팩스 기기로 전송하면 중요한 메시지를 분실하지 않을 수 있습니다.\n다음 재설정 기능을 사용할 수 있습니다.\n1. [기기 재설정]\n날짜 및 시간 등의 변경한 모든 설정을 재설정할 수 있습니다.\n주소록, 팩스 데이터 및\n• 통화 이력이 유지됩니다. (팩스 기능이 있는 모델의 경우)\n• 관리자 암호\n• 네트워크 설정\n2. [네트워크]\n인쇄 서버를 출하 시 기본 설정으로 재설정합니다(관리자 암호를 제외한 모든 IP 주소 정보 포함).\n[모든 설정] 재설정 옵션을 사용하여 관리자 암호를 재설정할 수 있습니다.\n3. [주소록 및 팩스] (팩스 기능이 있는 모델의 경우)\n주소록 및 팩스는 다음을 재설정합니다.\n• 주소록 및 설정 그룹\n• 기지국 ID\n이름 및 번호\n• 리포트\n송신 확인 리포트, 주소록 및 팩스 저널\n• 기록\n송신 전화\n• 메모리에 있는 팩스\n4. [저장된 팩스 데이터] (팩스 기능이 있는 모델의 경우)\n저장된 팩스 데이터는 다음을 재설정합니다.\n• 기록\n송신 전화\n• 메모리에 있는 팩스\n5. [모든 설정]\n이 재설정 기능을 사용하여 제품의 모든 설정을 출고 시 기본 설정으로 재설정하십시오.\n제품을 폐기할 때 이 작업을 수행하는 것이 좋습니다.\n(DCP-T830DW/DCP-T835DW/MFC-T930DW/MFC-T935DW)\n[네트워크] 또는 [모든 설정]을 선택하기 전에 인터페이스 케이블을 분리합니다.\n관련 정보\n• 제품 재설정\n관련 내용:\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=368",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 362,
+      "section_path": "Home > 문제 해결 > 제품 재설정 > 재설정 기능 개요",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.028438886647841874
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 팩스 수신 > 메모리 수신 옵션\n적용 모델: MFC-T930DW\n\n제품에서 떨어져 있는 동안 메모리 수신 옵션을 사용하여 수신 팩스를 제어합니다. 한 번에 하나의 메모리 수신\n옵션만 사용할 수 있습니다.\n메모리 수신을 다음으로 설정할 수 있습니다.\n• PC Fax 수신\n• 해제\n• PC-FAX 수신 기능을 사용하여 수신한 팩스를 컴퓨터로 전송(Windows만 해당)\n• 제품의 메모리에 저장된 팩스 인쇄",
+      "title": "메모리 수신 옵션",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p184#01",
+      "pdf_page": 184,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0129",
+      "table_ids": [],
+      "quote_text": "제품에서 떨어져 있는 동안 메모리 수신 옵션을 사용하여 수신 팩스를 제어합니다. 한 번에 하나의 메모리 수신\n옵션만 사용할 수 있습니다.\n메모리 수신을 다음으로 설정할 수 있습니다.\n• PC Fax 수신\n• 해제\n• PC-FAX 수신 기능을 사용하여 수신한 팩스를 컴퓨터로 전송(Windows만 해당)\n• 제품의 메모리에 저장된 팩스 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=184",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 178,
+      "section_path": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.027106227106227107
+    },
+    {
+      "text": "[잉크젯 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 컴퓨터로 팩스 전송\n적용 모델: MFC-T930DW\n\n제품 메모리에서 컴퓨터로 팩스를 전송할 수 있습니다.\n1. 중지/나가기를 눌러 오류를 일시적으로 제거합니다.\n2. 컴퓨터에 Brother 소프트웨어와 드라이버를 설치했는지 확인한 다음 컴퓨터에서 PC-FAX 수신을 켭니다.\n3. (Brother Utilities)를 시작한 다음 드롭다운 목록을 클릭하여 구입하신 모델 이름을 선택합니다(아직 선\n택하지 않은 경우).\n4. 왼쪽 탐색 표시줄에서 PC-FAX를 클릭한 다음 수신를 클릭합니다.\n5. 컴퓨터의 지침을 읽고 확인합니다.\n제품의 메모리에 저장된 팩스가 컴퓨터로 자동 전송됩니다.\n제품의 메모리에 저장된 팩스가 컴퓨터로 자동 전송되지 않는 경우:\n제품에 [PC 팩스 수신]를 설정했는지 확인합니다.\n▲ 또는 ▼을 눌러 [백업 인쇄: 설정] 또는 [백업 인쇄: 해제]을 선택합니다. OK를 누릅니다.\nPC-FAX 수신을 설정할 때 제품의 메모리에 팩스가 저장되어 있으면 팩스를 컴퓨터로 전송할 것인지 묻는\nLCD 메시지가 표시됩니다.\n메모리의 모든 팩스를 컴퓨터로 전송하려면 ▶를 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• PC-FAX 수신 기능을 사용하여 수신한 팩스를 컴퓨터로 전송(Windows만 해당)",
+      "title": "컴퓨터로 팩스 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p309#01",
+      "pdf_page": 309,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0233",
+      "table_ids": [],
+      "quote_text": "제품 메모리에서 컴퓨터로 팩스를 전송할 수 있습니다.\n1. 중지/나가기를 눌러 오류를 일시적으로 제거합니다.\n2. 컴퓨터에 Brother 소프트웨어와 드라이버를 설치했는지 확인한 다음 컴퓨터에서 PC-FAX 수신을 켭니다.\n3. (Brother Utilities)를 시작한 다음 드롭다운 목록을 클릭하여 구입하신 모델 이름을 선택합니다(아직 선\n택하지 않은 경우).\n4. 왼쪽 탐색 표시줄에서 PC-FAX를 클릭한 다음 수신를 클릭합니다.\n5. 컴퓨터의 지침을 읽고 확인합니다.\n제품의 메모리에 저장된 팩스가 컴퓨터로 자동 전송됩니다.\n제품의 메모리에 저장된 팩스가 컴퓨터로 자동 전송되지 않는 경우:\n제품에 [PC 팩스 수신]를 설정했는지 확인합니다.\n▲ 또는 ▼을 눌러 [백업 인쇄: 설정] 또는 [백업 인쇄: 해제]을 선택합니다. OK를 누릅니다.\nPC-FAX 수신을 설정할 때 제품의 메모리에 팩스가 저장되어 있으면 팩스를 컴퓨터로 전송할 것인지 묻는\nLCD 메시지가 표시됩니다.\n메모리의 모든 팩스를 컴퓨터로 전송하려면 ▶를 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• PC-FAX 수신 기능을 사용하여 수신한 팩스를 컴퓨터로 전송(Windows만 해당)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=309",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 303,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 컴퓨터로 팩스 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.026875901875901876
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 구성원 추가 또는 삭제\n적용 모델: MFC-T930DW\n\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [변경]를 선택합니다. OK를 누릅니다.\nb. 변경할 그룹을 선택합니다. OK를 누릅니다.\nc. [추가/삭제]를 선택합니다. OK를 누릅니다.\nd. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.\n3. 다음 중 하나를 수행합니다.\n• 단축 다이얼 번호를 사용하여 구성원을 추가하려면 ▲ 또는 ▼를 눌러 단축 다이얼 번호를 선택한 다음 ◀\n또는 ▶를 눌러 확인란을 선택합니다.\n• 단축 다이얼 번호를 사용하여 구성원을 삭제하려면 ▲ 또는 ▼를 눌러 단축 다이얼 번호를 선택한 다음 ◀\n또는 ▶를 눌러 확인란을 선택 취소합니다.\n원하는 모든 팩스 번호를 추가 또는 삭제할 때까지 이 단계를 반복합니다.\n4. OK를 누릅니다.\n5. [OK]을 선택한 다음 OK을 누릅니다.\n6. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정",
+      "title": "동보 전송 그룹 구성원 추가 또는 삭제",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p198#01",
+      "pdf_page": 198,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0143",
+      "table_ids": [],
+      "quote_text": "1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [변경]를 선택합니다. OK를 누릅니다.\nb. 변경할 그룹을 선택합니다. OK를 누릅니다.\nc. [추가/삭제]를 선택합니다. OK를 누릅니다.\nd. [문자순] 또는 [숫자순]를 선택합니다. OK를 누릅니다.\n3. 다음 중 하나를 수행합니다.\n• 단축 다이얼 번호를 사용하여 구성원을 추가하려면 ▲ 또는 ▼를 눌러 단축 다이얼 번호를 선택한 다음 ◀\n또는 ▶를 눌러 확인란을 선택합니다.\n• 단축 다이얼 번호를 사용하여 구성원을 삭제하려면 ▲ 또는 ▼를 눌러 단축 다이얼 번호를 선택한 다음 ◀\n또는 ▶를 눌러 확인란을 선택 취소합니다.\n원하는 모든 팩스 번호를 추가 또는 삭제할 때까지 이 단계를 반복합니다.\n4. OK를 누릅니다.\n5. [OK]을 선택한 다음 OK을 누릅니다.\n6. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=198",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 192,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 구성원 추가 또는 삭제",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.026709401709401708
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n적용 모델: MFC-T930DW\n\n동보전송 기능을 사용하여 동일한 팩스를 여러 팩스 번호로 동시에 송신합니다.\n• 이 기능은 흑백 팩스에서만 사용할 수 있습니다.\n• 주소록 번호를 동보 전송에 사용하려면 먼저 제품의 메모리에 저장해야 합니다.\n• 그룹 번호도 동보 전송에 사용하려면 먼저 제품의 메모리에 저장해야 합니다. 그룹 번호에 많은 저장된 주\n소록 번호가 포함되어 있으므로 손쉽게 전화를 걸 수 있습니다.\n그룹, 주소록 번호 및 최대 50개의 수동으로 전화를 건 번호를 동일한 동보 전송에 포함할 수 있습니다.\n그룹에 사용할 주소록 번호를 다 쓰지 않은 경우 팩스를 무려 90개나 되는 번호로 동보 전송할 수 있습니다.\n1. 문서를 로드합니다.\n2. (팩스)를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [브로드캐스팅]를 선택한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [번호 추가]를 선택한 다음 OK를 누릅니다.\n5. 다음과 같은 방식으로 브로드캐스트에 번호를 추가할 수 있습니다.\n• 다이얼 패드를 사용하여 번호를 입력합니다.\na. ▲ 또는 ▼를 눌러 [번호 추가]를 선택한 다음 OK를 누릅니다.\nb. 다이얼 패드를 사용하여 번호를 입력한 다음 OK를 누릅니다.\n• 주소록에서 번호를 선택합니다.\na. ▲ 또는 ▼를 눌러 [주소록에서추가]를 선택한 다음 OK를 누릅니다.\nb. ▲ 또는 ▼를 눌러 [문자순] 또는 [숫자순]을 선택한 다음 OK를 누릅니다.\nc. ▲ 또는 ▼를 눌러 원하는 단축 다이얼 이름이나 번호를 선택합니다.\nd. ◀ 또는 ▶를 눌러 단축 다이얼 이름이나 번호가 표시된 확인란을 선택한 다음 OK를 누릅니다.\n• 주소록에서 번호를 검색합니다.\na. ▲ 또는 ▼를 눌러 [주소록에서검색]을 선택한 다음 OK를 누릅니다.\nb. 다이얼 패드를 사용하여 이름의 첫 번째 문자를 입력한 다음 OK를 누릅니다.\nc. ▲ 또는 ▼를 눌러 이름을 선택한 다음 OK를 누릅니다.\nd. OK를 다시 누릅니다.",
+      "title": "둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p166#01",
+      "pdf_page": 166,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0112",
+      "table_ids": [],
+      "quote_text": "동보전송 기능을 사용하여 동일한 팩스를 여러 팩스 번호로 동시에 송신합니다.\n• 이 기능은 흑백 팩스에서만 사용할 수 있습니다.\n• 주소록 번호를 동보 전송에 사용하려면 먼저 제품의 메모리에 저장해야 합니다.\n• 그룹 번호도 동보 전송에 사용하려면 먼저 제품의 메모리에 저장해야 합니다. 그룹 번호에 많은 저장된 주\n소록 번호가 포함되어 있으므로 손쉽게 전화를 걸 수 있습니다.\n그룹, 주소록 번호 및 최대 50개의 수동으로 전화를 건 번호를 동일한 동보 전송에 포함할 수 있습니다.\n그룹에 사용할 주소록 번호를 다 쓰지 않은 경우 팩스를 무려 90개나 되는 번호로 동보 전송할 수 있습니다.\n1. 문서를 로드합니다.\n2. (팩스)를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [브로드캐스팅]를 선택한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [번호 추가]를 선택한 다음 OK를 누릅니다.\n5. 다음과 같은 방식으로 브로드캐스트에 번호를 추가할 수 있습니다.\n• 다이얼 패드를 사용하여 번호를 입력합니다.\na. ▲ 또는 ▼를 눌러 [번호 추가]를 선택한 다음 OK를 누릅니다.\nb. 다이얼 패드를 사용하여 번호를 입력한 다음 OK를 누릅니다.\n• 주소록에서 번호를 선택합니다.\na. ▲ 또는 ▼를 눌러 [주소록에서추가]를 선택한 다음 OK를 누릅니다.\nb. ▲ 또는 ▼를 눌러 [문자순] 또는 [숫자순]을 선택한 다음 OK를 누릅니다.\nc. ▲ 또는 ▼를 눌러 원하는 단축 다이얼 이름이나 번호를 선택합니다.\nd. ◀ 또는 ▶를 눌러 단축 다이얼 이름이나 번호가 표시된 확인란을 선택한 다음 OK를 누릅니다.\n• 주소록에서 번호를 검색합니다.\na. ▲ 또는 ▼를 눌러 [주소록에서검색]을 선택한 다음 OK를 누릅니다.\nb. 다이얼 패드를 사용하여 이름의 첫 번째 문자를 입력한 다음 OK를 누릅니다.\nc. ▲ 또는 ▼를 눌러 이름을 선택한 다음 OK를 누릅니다.\nd. OK를 다시 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=166",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 160,
+      "section_path": "Home > 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p166#02",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.016129032258064516
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 모뎀 속도\n값: 자동 폴백: 14,400bps",
+      "title": "팩스 사양 > 모뎀 속도",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#04",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 모뎀 속도\n값: 자동 폴백: 14,400bps",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 10,
+      "score": 0.015873015873015872
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 음성 작동 및 팩스 번호 > 팩스 번호 저장 > 주소록 번호 저장\n적용 모델: MFC-T930DW\n\n최대 40개의 주소록 번호를 두 자리 단축 다이얼 번호로 저장하고 각 번호에 이름을 지정할 수 있습니다.\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [단축다이얼설정]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. 번호를 저장할 두 자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.\nb. [이름]를 선택합니다. OK를 누릅니다.\nc. 다이얼 패드를 사용하여 이름(최대 16자)을 입력합니다.OK를 누릅니다.\nd. [팩스전화]를 선택합니다. OK를 누릅니다.\ne. 팩스 또는 전화 번호(최대 20자)를 입력합니다.OK를 누릅니다.\n번호 사이에 포즈를 삽입하려면 재다이얼/일시정지를 누릅니다. 필요한 횟수만큼 재다이얼/일시정지를 눌\n러 포즈 길이를 늘릴 수 있습니다.\nf. [OK]을 선택한 다음 OK을 누릅니다.\n다른 단축 다이얼 번호를 저장하려면 다음 단계를 반복합니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 팩스 번호 저장\n관련 내용:\n• 동보 전송 그룹 설정",
+      "title": "주소록 번호 저장",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p192#01",
+      "pdf_page": 192,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0137",
+      "table_ids": [],
+      "quote_text": "최대 40개의 주소록 번호를 두 자리 단축 다이얼 번호로 저장하고 각 번호에 이름을 지정할 수 있습니다.\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [단축다이얼설정]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. 번호를 저장할 두 자리 단축 다이얼 번호를 선택합니다. OK를 누릅니다.\nb. [이름]를 선택합니다. OK를 누릅니다.\nc. 다이얼 패드를 사용하여 이름(최대 16자)을 입력합니다.OK를 누릅니다.\nd. [팩스전화]를 선택합니다. OK를 누릅니다.\ne. 팩스 또는 전화 번호(최대 20자)를 입력합니다.OK를 누릅니다.\n번호 사이에 포즈를 삽입하려면 재다이얼/일시정지를 누릅니다. 필요한 횟수만큼 재다이얼/일시정지를 눌\n러 포즈 길이를 늘릴 수 있습니다.\nf. [OK]을 선택한 다음 OK을 누릅니다.\n다른 단축 다이얼 번호를 저장하려면 다음 단계를 반복합니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 팩스 번호 저장\n관련 내용:\n• 동보 전송 그룹 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=192",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 186,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 팩스 번호 저장 > 주소록 번호 저장",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015625
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > PC-FAX > Windows용 PC-FAX > PC-FAX 개요(Windows) > PC-FAX 주소록 구성(Windows) > PC-FAX 주소록에서 그룹 생성(Windows)\n적용 모델: MFC-T930DW\n\n그룹을 만들어 여러 명의 수신자에게 동일한 PC-FAX를 한 번에 동보 전송합니다.\n1. (Brother Utilities)를 시작한 다음 드롭다운 목록을 클릭하여 구입하신 모델 이름을 선택합니다(아직 선\n택하지 않은 경우).\n2. 왼쪽 탐색 표시줄에서 PC-FAX을 클릭한 다음 주소록(보내기)을 클릭합니다.\n주소록 대화 상자가 나타납니다.\n3. 을 클릭하여 새 그룹을 추가합니다.\n주소록 그룹 설정 대화 상자가 나타납니다.\n4. 그룹 이름 필드에 새 그룹의 이름을 입력합니다.\n5. 사용 가능한 이름 필드에서 그룹에 포함할 각 이름을 선택한 다음 추가 >>를 클릭합니다.\n그룹에 추가된 구성원이 그룹 구성원 상자에 나타납니다.\n6. 완료되면 확인을 클릭합니다.\n각 그룹마다 최대 50명의 구성원을 포함할 수 있습니다.\n관련 정보\n• PC-FAX 주소록 구성(Windows)",
+      "title": "PC-FAX 주소록에서 그룹 생성(Windows)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p219#01",
+      "pdf_page": 219,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0164",
+      "table_ids": [],
+      "quote_text": "그룹을 만들어 여러 명의 수신자에게 동일한 PC-FAX를 한 번에 동보 전송합니다.\n1. (Brother Utilities)를 시작한 다음 드롭다운 목록을 클릭하여 구입하신 모델 이름을 선택합니다(아직 선\n택하지 않은 경우).\n2. 왼쪽 탐색 표시줄에서 PC-FAX을 클릭한 다음 주소록(보내기)을 클릭합니다.\n주소록 대화 상자가 나타납니다.\n3. 을 클릭하여 새 그룹을 추가합니다.\n주소록 그룹 설정 대화 상자가 나타납니다.\n4. 그룹 이름 필드에 새 그룹의 이름을 입력합니다.\n5. 사용 가능한 이름 필드에서 그룹에 포함할 각 이름을 선택한 다음 추가 >>를 클릭합니다.\n그룹에 추가된 구성원이 그룹 구성원 상자에 나타납니다.\n6. 완료되면 확인을 클릭합니다.\n각 그룹마다 최대 50명의 구성원을 포함할 수 있습니다.\n관련 정보\n• PC-FAX 주소록 구성(Windows)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=219",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 213,
+      "section_path": "Home > 팩스 > PC-FAX > Windows용 PC-FAX > PC-FAX 개요(Windows) > PC-FAX 주소록 구성(Windows) > PC-FAX 주소록에서 그룹 생성(Windows)",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 이름 변경\n적용 모델: MFC-T930DW\n\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [변경]를 선택합니다. OK를 누릅니다.\nb. 변경할 그룹을 선택합니다. OK를 누릅니다.\nc. [이름]을 선택한 다음 OK을 누릅니다. 다이얼 패드를 사용하여 새 그룹 이름(최대 16자)을 입력한 다음\nOK를 누릅니다.\n그룹 이름에서 문자를 변경하려면 ▲, ▼, ◀ 또는 ▶를 눌러 또는 를 선택합니다. OK를 여러 번 눌러\n강조 표시를 잘못된 문자로 이동합니다. 그런 다음 ▲, ▼, ◀ 또는 ▶를 눌러 [삭제]를 선택한 다음 OK를 누릅니\n다. 올바른 문자를 다시 입력합니다.\n3. [OK]을 선택한 다음 OK을 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정\n관련 내용:\n• Brother 제품에서 텍스트 입력",
+      "title": "동보 전송 그룹 이름 변경",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p196#01",
+      "pdf_page": 196,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0141",
+      "table_ids": [],
+      "quote_text": "1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [변경]를 선택합니다. OK를 누릅니다.\nb. 변경할 그룹을 선택합니다. OK를 누릅니다.\nc. [이름]을 선택한 다음 OK을 누릅니다. 다이얼 패드를 사용하여 새 그룹 이름(최대 16자)을 입력한 다음\nOK를 누릅니다.\n그룹 이름에서 문자를 변경하려면 ▲, ▼, ◀ 또는 ▶를 눌러 또는 를 선택합니다. OK를 여러 번 눌러\n강조 표시를 잘못된 문자로 이동합니다. 그런 다음 ▲, ▼, ◀ 또는 ▶를 눌러 [삭제]를 선택한 다음 OK를 누릅니\n다. 올바른 문자를 다시 입력합니다.\n3. [OK]을 선택한 다음 OK을 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정\n관련 내용:\n• Brother 제품에서 텍스트 입력",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=196",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 190,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 이름 변경",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n항목: 메모리 용량\n값: 128MB",
+      "title": "일반 사양 > 메모리 용량",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p456#05",
+      "pdf_page": 456,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:일반 사양"
+      ],
+      "quote_text": "항목: 메모리 용량\n값: 128MB",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=456",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 450,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[잉크젯 설명서] 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 삭제\n적용 모델: MFC-T930DW\n\n1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [삭제]를 선택합니다. OK를 누릅니다.\n3. 다음 단계를 수행합니다:\na. ▲ 또는 ▼을 눌러 삭제할 그룹을 선택합니다.\nb. ◀ 또는 ▶를 눌러 그룹 이름으로 표시된 확인란을 선택합니다. OK를 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정",
+      "title": "동보 전송 그룹 삭제",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p197#01",
+      "pdf_page": 197,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0142",
+      "table_ids": [],
+      "quote_text": "1. (주소록)을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [삭제]를 선택합니다. OK를 누릅니다.\n3. 다음 단계를 수행합니다:\na. ▲ 또는 ▼을 눌러 삭제할 그룹을 선택합니다.\nb. ◀ 또는 ▶를 눌러 그룹 이름으로 표시된 확인란을 선택합니다. OK를 누릅니다.\n4. 중지/나가기을 누릅니다.\n관련 정보\n• 동보 전송 그룹 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=197",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 191,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정 > 동보 전송 그룹 삭제",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[잉크젯 설명서] 문제 해결 > 제품 재설정 > 제품 재설정\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n\n중요\n(MFC-T930DW/MFC-T935DW)\n제품을 재설정하는 경우 제품 메모리에 저장된 팩스가 삭제될 수 있습니다. 제품을 재설정하기 전에 팩스를\n사용자 컴퓨터 또는 다른 팩스 기기로 전송하면 중요한 메시지를 분실하지 않을 수 있습니다.",
+      "title": "제품 재설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p370#01",
+      "pdf_page": 370,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0263",
+      "table_ids": [],
+      "quote_text": "중요\n(MFC-T930DW/MFC-T935DW)\n제품을 재설정하는 경우 제품 메모리에 저장된 팩스가 삭제될 수 있습니다. 제품을 재설정하기 전에 팩스를\n사용자 컴퓨터 또는 다른 팩스 기기로 전송하면 중요한 메시지를 분실하지 않을 수 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=370",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 364,
+      "section_path": "Home > 문제 해결 > 제품 재설정 > 제품 재설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "MFC-T930DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[잉크젯 설명서] 제품 소개 > Brother 제품에서 텍스트 입력\n적용 모델: MFC-T930DW\n\n특수 문자 및 기호\n원하는 특수 문자 또는 기호가 보일 때까지 또는 #를 반복해서 누릅니다.\n를 누릅니다.\n#를 누릅니다.\n관련 정보\n• 제품 소개\n관련 내용:\n• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n• 주소록에 송신 호출 번호 저장\n• 동보 전송 그룹 이름 변경\n• 기지국 ID 설정",
+      "title": "Brother 제품에서 텍스트 입력",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p021#01",
+      "pdf_page": 21,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0016",
+      "table_ids": [],
+      "quote_text": "특수 문자 및 기호\n원하는 특수 문자 또는 기호가 보일 때까지 또는 #를 반복해서 누릅니다.\n를 누릅니다.\n#를 누릅니다.\n관련 정보\n• 제품 소개\n관련 내용:\n• 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n• 주소록에 송신 호출 번호 저장\n• 동보 전송 그룹 이름 변경\n• 기지국 ID 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=21",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 15,
+      "section_path": "Home > 제품 소개 > Brother 제품에서 텍스트 입력",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": "MAN-INKJET-CVT830#p020#03",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > 팩스 사양\n적용 모델: MFC-T930DW\n항목: 호환성\n값: ITU-T 그룹 3",
+      "title": "팩스 사양 > 호환성",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p460#03",
+      "pdf_page": 460,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:팩스 사양"
+      ],
+      "quote_text": "항목: 호환성\n값: ITU-T 그룹 3",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=460",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 454,
+      "section_path": "Home > 부록 > 사양 > 팩스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 19,
+      "score": 0.014492753623188406
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "주소록",
+      "그룹",
+      "동보전송",
+      "메모리전송"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {
+      "MAN-INKJET-CVT830#p460#13": [
+        "주소록"
+      ],
+      "MAN-INKJET-CVT830#p460#14": [
+        "그룹"
+      ],
+      "MAN-INKJET-CVT830#p460#15": [
+        "동보전송"
+      ],
+      "MAN-INKJET-CVT830#p460#17": [
+        "메모리전송"
+      ]
+    }
+  },
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "key 없음 ['14400', '14,400']"
+  }
+}

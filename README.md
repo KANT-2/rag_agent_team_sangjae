@@ -106,6 +106,31 @@ ngrok http 8000
 3. 확인이 끝날 때까지 서버·터널을 켜 두고, 서버 로그에 요청이 찍혔는지 봅니다. PC 절전 모드를 끕니다.
 4. Vercel 계정을 받으면 Vercel 배포 주소로 바꿉니다. 배포 보호(Deployment Protection)가 켜져 있으면 `/health`에 로그인 화면이 뜨므로 꺼야 합니다.
 
+### Vercel 배포 (Supabase 색인 사용)
+
+저장소가 조직 비공개 저장소라 Vercel Hobby의 Git 연결 대신 **CLI로 묶음을 올립니다.** BM25 색인(`index/bm25.pkl`)은 Git에 없어서 묶음에 같이 넣습니다.
+
+1. 준비: Supabase에 같은 청크로 색인을 적재해 둡니다 (위 "공식 임베딩 벡터 색인", `DB_SCHEMA`). 로컬 `index/bm25.pkl`도 같은 청크로 만든 것이어야 합니다.
+2. 묶음 만들기: `python scripts/vercel_bundle.py` → `build/vercel/` (커밋된 `app/` + `index/bm25.pkl` + `deploy/vercel/`의 `index.py`·`vercel.json`·서버용 `requirements.txt`). 출력되는 커밋·청크 sha를 확인합니다.
+3. 처음 한 번: `cd build/vercel` → `npx vercel login` → `npx vercel link --yes --project brother-rag-agent`
+4. 프로젝트 환경변수 (Production):
+
+   | 이름 | 값 | 종류 |
+   |---|---|---|
+   | `OPENAI_API_KEY` | OpenAI 키 | Secret (대시보드에서 직접) |
+   | `DATABASE_URL` | Supabase Session pooler 주소 (`?sslmode=require`, 비밀번호 특수문자 %인코딩) | Secret (대시보드에서 직접) |
+   | `DB_SCHEMA` | 예: `p3_sangjae_rag` | Config |
+   | `INDEX_VERSION` | 예: `v4.10-openai-1024` (Supabase에 적재한 이름) | Config |
+   | `RUNS_DIR` | `/tmp/runs` (Vercel은 `/tmp`만 쓰기 가능) | Config |
+   | `GIT_COMMIT` | 2단계에서 출력된 커밋 | Config |
+   | `PIPELINE_MODE` | `hybrid` | Config |
+   | `ANSWER_CACHE` | `off` (공식 제출 서버) | Config |
+5. Settings → **Deployment Protection** → Vercel Authentication(Require Log In) 끄기.
+6. 배포: `npx vercel deploy --prod --yes` (함수 리전 `bom1` = Supabase와 같은 뭄바이, 최대 60초).
+7. 확인: `https://<프로젝트>.vercel.app/health` → `{"status":"ok"}`, 그다음 `python eval/run_eval.py --base-url https://<프로젝트>.vercel.app --questions eval/dev_gold.jsonl --run-id vercel-dev-<커밋> --no-score-log`.
+   - 쉬던 함수의 **첫 요청은 20초 이상**(한국어 형태소 분석기 로드). 제출 직전에 `/health`와 질문 1개로 깨워 둡니다.
+   - 11/24 기준(#128·#129 코드, v4.10): DEV·확인용·연습 44문항 Hit@5·Evidence·Answer 39/39, 거부 4/4, P50 4.0초 / P95 9.6초.
+
 > Windows에서 `curl`로 한글 질문을 보내면 UTF-8이 아닌 인코딩으로 전송돼 오류 응답이 납니다. 직접 시험할 때는 Python(`httpx`)이나 Postman을 쓰세요.
 
 ## 재현 절차

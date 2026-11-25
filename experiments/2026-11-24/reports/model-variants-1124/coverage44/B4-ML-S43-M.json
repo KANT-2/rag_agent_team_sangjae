@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S43-M",
+  "question": "HL-L2464DW에서 `[냉각 중]` 메시지 표시 중 냉각 팬이 돌아가지 않을 때 권장되는 조치 방법은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "제품 전원을 몇 분 동안 분리한 다음 다시 연결하십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 442,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=442"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p442#02",
+      "MAN-LASER-CVL2508#p468#01",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p470#01",
+      "MAN-LASER-CVL2508#p466#01",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p443#02",
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p487#02",
+      "MAN-LASER-CVL2508#p442#03",
+      "MAN-LASER-CVL2508#p624#08",
+      "MAN-LASER-CVL2508#p487#01",
+      "MAN-LASER-CVL2508#p495#02",
+      "MAN-LASER-CVL2508#p553#01",
+      "MAN-LASER-CVL2508#p300#01",
+      "MAN-LASER-CVL2508#p627#11",
+      "MAN-LASER-CVL2508#p282#01",
+      "MAN-LASER-CVL2508#p559#01",
+      "MAN-LASER-CVL2508#p494#01"
+    ]
+  },
+  "extra_seconds": 1.3910000000032596,
+  "elapsed": 3.45400000000326,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1298,
+      "output_tokens": 33
+    }
+  ],
+  "status": "OK"
+}

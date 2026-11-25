@@ -1,0 +1,73 @@
+{
+  "question_id": "P17",
+  "question": "MFC-L2805DW 인쇄 대기열에 걸린 작업을 지우고 싶어요",
+  "type": "answerable",
+  "products": [
+    "MFC-L2805DW"
+  ],
+  "gold": [
+    {
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 496
+    },
+    {
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 78
+    }
+  ],
+  "key_facts": [
+    "인쇄 작업 취소"
+  ],
+  "labeled_by": "kixxuya",
+  "checked_by": [
+    "kixxuya 11/24: key_any·forbid를 정답 쪽 PDF 원문으로 확인 (eval/add_dev_gold_keys.py)"
+  ],
+  "key_any": [],
+  "answer_paths": [
+    {
+      "label": "PC 대기열",
+      "required": true,
+      "key_any": [
+        [
+          "컴퓨터",
+          "PC",
+          "Windows",
+          "Mac",
+          "윈도우",
+          "control printers"
+        ],
+        [
+          "삭제",
+          "취소",
+          "지우",
+          "지워"
+        ]
+      ],
+      "evidence_sets": [
+        [
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 496
+          }
+        ]
+      ]
+    },
+    {
+      "label": "본체",
+      "key_any": [
+        [
+          "중지/나가기",
+          "Stop/Exit"
+        ]
+      ],
+      "evidence_sets": [
+        [
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 78
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "response": {
+    "answer": "MFC-L2805DW: [메뉴] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.\nMFC-L2885DW: [설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [팩스 시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 452,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p452#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1079,
+      "output_tokens": 346
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-L2805DW와 MFC-L2885DW에서 인쇄·스캔 불가 시 저장된 팩스를 다른 팩스 기기로 전송하는 메뉴 경로는 각각 어떻게 되나요?",
+  "elapsed": 3.2809999999881256,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW에서 인쇄·스캔 불가 시 저장된 팩스를 다른 팩스 기기로 전송하는 메뉴 경로는 각각 어떻게 되나요?",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "다른 팩스 기기로 팩스 전송\n관련 모델: MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW\n다른 팩스 기기로 팩스를 전송하기 전에 기지국 ID를 설정해야 합니다.\n>> MFC-L2800DW/MFC-L2805DW\n>> MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\nMFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. a 또는 b를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. a 또는 b를 눌러 [팩스 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. 중지/나가기을 누\n릅니다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다. 시작을 누릅니다.\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]를 누릅니다.\n2. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. [닫기]을 누릅니\n다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2805DW",
+            "answer": "[메뉴] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "[설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [팩스 시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2805DW",
+          "answer": "[메뉴] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "[설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]을 선택하고 대상 팩스 번호를 입력한 뒤 [팩스 시작]을 누릅니다. 전송 전에 기지국 ID를 설정해야 합니다.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p452#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 452,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "text",
+      "text": "다른 팩스 기기로 팩스 전송\n관련 모델: MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW\n다른 팩스 기기로 팩스를 전송하기 전에 기지국 ID를 설정해야 합니다.\n>> MFC-L2800DW/MFC-L2805DW\n>> MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\nMFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. a 또는 b를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. a 또는 b를 눌러 [팩스 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. 중지/나가기을 누\n릅니다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다. 시작을 누릅니다.\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]를 누릅니다.\n2. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. [닫기]을 누릅니\n다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다."
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

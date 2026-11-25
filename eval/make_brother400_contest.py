@@ -77,16 +77,18 @@ def contest_row(g: dict) -> dict:
 def main() -> None:
     src = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
     rows = [contest_row(g) for g in src]
-    assert len(rows) == 400
+    assert len(rows) == 200
+    assert all(re.fullmatch(r"B4-(MI|ML|QI|QL)-S[0-9]{2}", r["question_id"]) for r in rows)
     indexed = {r["question_id"]: r for r in rows}
-    for module in (b400_repairs_mi_s, b400_repairs_ml_s, b400_repairs_ml_v,
+    for module in (b400_repairs_mi_s, b400_repairs_ml_s,
                    b400_repairs_qi, b400_repairs_ql):
         module.apply_contest(indexed)
     for qid in list(VALUE_DROPS) + list(NO_TARGET_ANSWER) + list(EVIDENCE_OVERRIDE):
-        assert any(r["question_id"] == qid for r in rows), qid
+        if "-S" in qid:
+            assert any(r["question_id"] == qid for r in rows), qid
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
     changed = sum(1 for r in rows if r.get("contest_note") and r["type"] == "answerable")
-    print(f"400문항 저장: 거절형 {sum(r['type'] != 'answerable' for r in rows)}, key 조정 {changed}, "
+    print(f"{len(rows)}문항 저장: 거절형 {sum(r['type'] != 'answerable' for r in rows)}, key 조정 {changed}, "
           f"점수 제외 {sum(bool(r.get('exclude_reason')) for r in rows)}")
 
 

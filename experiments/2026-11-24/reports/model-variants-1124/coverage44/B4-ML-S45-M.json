@@ -1,0 +1,87 @@
+{
+  "question_id": "B4-ML-S45-M",
+  "question": "MFC-L2885DW에서 `[팩스 메모리 부족]` 발생 시 팩스 미리보기 사용 중일 때의 조치와 제어판에서 메모리에 저장된 팩스를 인쇄하는 메뉴 경로(`[설정] > [모든 설정] > [팩스] > [팩스 인쇄]`)는 무엇인가요?",
+  "queries": [
+    "[팩스 메모리 부족] 팩스 미리보기 사용 중 조치"
+  ],
+  "hits": {
+    "[팩스 메모리 부족] 팩스 미리보기 사용 중 조치": [
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p158#01",
+      "MAN-LASER-CVL2508#p323#03",
+      "MAN-LASER-CVL2508#p152#01",
+      "MAN-LASER-CVL2508#p155#03"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p200#03",
+    "MAN-LASER-CVL2508#p449#02"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "팩스 미리보기를 사용 중이라면 수신된 팩스 데이터 중 불필요한 데이터를 삭제하십시오. 메모리에 저장된 팩스를 인쇄하려면 제어판에서 `[설정] > [모든 설정] > [팩스] > [팩스 인쇄]`를 누른 다음 `[예]`를 누릅니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 200,
+        "title": "제품의 메모리에 저장된 팩스 인쇄",
+        "section": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션 > 제품의 메모리에 저장된 팩스 인쇄",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=200"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 449,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=449"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p200#03",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p196#03",
+      "MAN-LASER-CVL2508#p197#02",
+      "MAN-LASER-CVL2508#p200#01",
+      "MAN-LASER-CVL2508#p196#01",
+      "MAN-LASER-CVL2508#p587#01",
+      "MAN-LASER-CVL2508#p191#01",
+      "MAN-LASER-CVL2508#p554#01",
+      "MAN-LASER-CVL2508#p194#03",
+      "MAN-LASER-CVL2508#p246#03",
+      "MAN-LASER-CVL2508#p192#03",
+      "MAN-LASER-CVL2508#p534#01",
+      "MAN-LASER-CVL2508#p199#03",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p198#01",
+      "MAN-LASER-CVL2508#p160#01",
+      "MAN-LASER-CVL2508#p199#01",
+      "MAN-LASER-CVL2508#p482#01",
+      "MAN-LASER-CVL2508#p192#01"
+    ]
+  },
+  "extra_seconds": 7.60899999999674,
+  "elapsed": 10.748999999996741,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 583,
+      "output_tokens": 138
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 3279,
+      "output_tokens": 127
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1193,
+      "output_tokens": 108
+    }
+  ],
+  "status": "OK"
+}
