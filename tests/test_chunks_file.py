@@ -107,7 +107,7 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.13: 표 세로 병합(조치·설명)·상위 메뉴·각주로 길어진 청크 분할(+26), 그림 속 가짜 치수 표·머리글 행 제거(-6)
     # v4.13.1: 메뉴 표 행의 모델 범위 복원으로 행 모델별 청크가 다시 나뉨(+6)
     version = chunks[0]["version"].rsplit("chunker-", 1)[-1]
-    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569, "v4.13.2": 1569, "v4.13.3": 1569}.get(version, 1537)
+    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569, "v4.13.2": 1569, "v4.13.3": 1569, "v5": 1576}.get(version, 1537)
     assert sum(c["document_id"].startswith("MAN-") for c in chunks) == expected_manual
     # v4.13부터 글꼴 경계 공백이 빠져 '연결 ( 필요한 경우 )' → '연결(필요한 경우)'(원문 추출과 같음). 공백을 지운 제목으로 찾는다
     ink_by = {re.sub(r"\s+", "", c["title"]): c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
@@ -255,13 +255,35 @@ def test_v4133_pdf_audit_fixes(chunks):
 def test_no_leftover_icon_gaps_or_trailing_items(chunks):
     """같은 유형이 다시 생기면 잡는다: 문장 끝 '다.' 뒤에 붙은 [항목], 목록 첫머리의 빈 ', '·'또는',
     줄이 조사로 끝나고 다음 줄이 '를 누릅니다'로 시작하는 아이콘 빈자리, 값 첫 줄에 홀로 남은 각주 번호."""
-    allowed = {"MAN-LASER-CVL2508#p214#01"}  # '를 입력한 후 를 누릅니다.[OK]' — 빈자리 둘, 위치 불확실해 두었다
     bad = []
     for c in chunks:
-        if c["chunk_id"] in allowed:
-            continue
         t = c["text"]
         if (re.search(r"다\.\[[^\]\n]{1,30}\]$", t, re.M) or re.search(r"^(?:\d{1,2}\.|•) (?:, |또는 [^\[▲▼◀▶])", t, re.M)
                 or re.search(r"(?:에서|화면에)\n?[를을가] (?:누릅니다|나타납니다)", t) or re.search(r"^값: \d{1,2}$", t, re.M)):
             bad.append(c["chunk_id"])
     assert not bad, bad
+
+
+def test_v5_full_audit_fixes(chunks):
+    """11/25 전수 검수(글자·아이콘·각주·사양 안내)에서 찾은 것 (v5)."""
+    by = {c["chunk_id"]: c["text"] for c in chunks}
+    texts = "\n".join(by.values())
+    I, L, QL = "MAN-INKJET-CVT830", "MAN-LASER-CVL2508", "QSG-LASER-CVL2480"
+    # 그림 버튼·아이콘 (조사 '키·에·부·이·의·와·아·>' 앞, 윗줄 끝 그림)
+    assert "컴퓨터 키보드에서 키를" not in texts and texts.count("[Windows] 키를 길게 누른 상태에서 [R] 키를") >= 15
+    assert "보이지 않을 경우 부터" not in texts and "보이지 않는 경우 에서" not in texts
+    assert "[구성원 추가]을 클릭하여" in by[f"{I}#p218#01"] and "[표지 편집]를 클릭하여" in by[f"{L}#p260#01"]
+    assert "잠금 아이콘 [잠금]이" in by[f"{L}#p023#01"] and "0, # 및 [*]의 버튼은" in by[f"{I}#p020#03"]
+    assert "[Status Monitor] 아이콘을" in by[f"{L}#p071#01"] and "누르거나 [주소록]와 3자리" in by[f"{L}#p194#02"]
+    assert "[7] 단계로 이동합니다" in by[f"{QL}#p002#03"]
+    assert "를 입력한 후 [OK]를 누릅니다." in by[f"{L}#p214#01"]
+    # 다른 쪽에 있는 각주 정의
+    assert "[MAC 주소] (※ Wi-Fi® 연결을 구성한 후에 사용할 수 있습니다.)" in by[f"{L}#p609#01"]
+    assert "(※1)" not in texts
+    # 사양 장 안내 문장 (지금까지 버려짐)
+    notes = [c for c in chunks if c["title"].endswith("> 안내")]
+    dcp = next(c for c in notes if "네트워크 인쇄 및 네트워크 스캔을 위해" in c["text"])
+    mfc = next(c for c in notes if "PC-Fax 송신 및 PC-Fax 수신" in c["text"])
+    assert "MFC-T930DW" not in dcp["applicable_models"] and mfc["applicable_models"] == ["MFC-T930DW"]
+    assert any("모델에 따라 다릅니다" in c["text"] for c in notes)
+    assert any("support.brother.com/downloads" in c["text"] for c in notes)

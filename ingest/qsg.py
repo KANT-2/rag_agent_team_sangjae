@@ -265,7 +265,7 @@ def _icons(page) -> list[dict]:
     out = []
     chars = page.chars
     for i, ch in enumerate(chars):
-        if ch["text"] not in ("을", "를", "로"):
+        if ch["text"] not in ("을", "를", "로", "단"):  # 단: 레이저 가이드 2쪽 '[7]단계로 이동' (v5)
             continue
         prev = chars[i - 1] if i else None
         if prev and abs(prev["top"] - ch["top"]) < 2 and ch["x0"] - prev["x1"] < 1.5 and prev["text"].strip():

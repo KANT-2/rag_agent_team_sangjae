@@ -36,7 +36,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.13.3"
+CHUNKER_VERSION = "chunker-v5"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -247,6 +247,14 @@ def fix_trailing_items(text: str) -> str:
         if not m:
             continue
         tail = m.group(1).strip()
+        # 줄 첫 '를/을'이 윗줄 낱말에서 넘어온 조사면(윗줄이 문장 끝이 아님) 그 조사를 빼고 빈자리를 센다 (v5).
+        # 레이저 214쪽 '… 이메일 주소⏎를 입력한 후 를 누릅니다.[OK]' → 남은 빈자리 하나 → '를 입력한 후 [OK]를 누릅니다.'
+        if tail.startswith("[") and re.match(r"[을를] ", ln) and i > 0 and not _SENT_END.search(lines[i - 1].rstrip()):
+            body = ln[:m.start()]
+            gaps = [g.start() + 3 for g in re.finditer(r" (?=[을를] )", body[2:])]
+            if len(gaps) == 1:
+                lines[i] = body[:gaps[0]] + tail + body[gaps[0]:]
+                continue
         start = i  # 문장 첫 줄: 위로 올라가며 목록 표시로 시작하거나 바로 위 줄이 문장 끝인 줄
         while start > 0 and i - start < 3 and not _LIST_HEAD.match(lines[start]) \
                 and not _SENT_END.search(lines[start - 1].rstrip()) and not lines[start - 1].startswith(ROW_MARK):
@@ -278,7 +286,8 @@ def header(doc_id: str, crumb: str, models: list[str]) -> str:
 
 # ── 사양표 ────────────────────────────────────────────────────
 
-def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict], list[dict]]:
+def spec_rows(pdf, pages: list[int], crumbs: dict[int, str],
+              notes_out: list[dict] | None = None) -> tuple[list[dict], list[dict]]:
     """사양 장 페이지들의 표 행과 각주 정의를 페이지 순서대로 모은다.
     페이지를 넘어 이어지는 행(값 칸 이어짐·값 없는 마지막 그룹)은 앞 행에 합친다."""
     rows: list[dict] = []
@@ -289,6 +298,8 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     matrix_header = None
     matrix_section = None
     matrix_last = None  # 요구 사항 표의 마지막 행 (쪽 넘김 병합 칸·윗선 없는 이어짐용)
+    notes: list[dict] = notes_out if notes_out is not None else []  # 표·각주·하위 표 제목이 아닌 안내 문장 (v5)
+    in_related = False
 
     def matrix_row(label, values, columns, p):
         value = format_values(columns, values)
@@ -336,7 +347,9 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     if text.isdigit():
                         continue  # 쪽 번호
                     if free["label_x"] is None and not free["items"] and text.endswith("."):
-                        continue  # 제목 아래 안내 문장 ('… 모델에 따라 다릅니다.')
+                        # 제목 아래 안내 문장 ('… 모델에 따라 다릅니다.') — 목록 항목은 아니지만 버리지 않는다 (v5)
+                        _collect_note(notes, f"{free['heading']}: {text}", p, subsection, crumbs[p])
+                        continue
                     if free["label_x"] is None or x0 <= free["label_x"] + 4:
                         free["label_x"] = free["label_x"] or x0
                         free["items"].append({"label": text, "value": [], "page": p})
@@ -360,8 +373,11 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
                     # v4.8: 각주보다 큰 글자 줄(다음 절 제목·본문)에서 각주가 끝난다
                     # (레이저 628쪽 각주 3 뒤 '지원되는 프로토콜 및 보안 기능' 12.5pt가 각주에 붙던 문제)
                     last_was_footdef = False
+                    _collect_note(notes, text, p, subsection, crumbs[p])  # 그 줄 자체는 안내 문장 (v5: '최신 드라이버 …')
                 elif last_was_footdef and not text.startswith((">>", "Home >")) and not text.isdigit():
                     footdefs[-1]["text"] += " " + text  # 여러 줄 각주
+                else:
+                    _collect_note(notes, text, p, subsection, crumbs[p])
                 continue
             last_was_footdef = False
             if free is not None:
@@ -427,6 +443,70 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     _flush_free(free, rows, crumbs)
     _join_split_model_lists(rows)
     return rows, footdefs
+
+
+_NOTE_SKIP = re.compile(r"^(?:Home >|>>|관련 정보$|•\s*(?:사양|부록|[^(].{0,25})$|\d{1,3}$)")
+
+
+def _collect_note(notes: list[dict], text: str, p: int, subsection: str | None, crumb: str) -> None:
+    """사양 장에서 표·각주·하위 표 제목·적용 범위 문장이 아닌 줄을 안내 문장으로 모은다 (v5 전수 검수).
+    지금까지 버려졌던 것: 잉크젯 462쪽 '네트워크 사양' 머리의 모델별 안내(DCP 모델은 네트워크 인쇄·스캔,
+    MFC-T930DW는 PC-Fax 송수신까지), 레이저 628쪽 '지원되는 프로토콜 및 보안 기능은 모델에 따라 다릅니다.',
+    사양 끝 '최신 드라이버/지원 OS는 support.brother.com/…' 안내. '관련 정보' 아래 링크 목록과 쪽 번호는 뺀다."""
+    if text.startswith("관련 정보"):
+        notes.append({"stop": True, "page": p})
+        return
+    if notes and notes[-1].get("stop") and notes[-1]["page"] == p:
+        return  # 관련 정보 링크 목록
+    if not text or _NOTE_SKIP.match(text) and not re.search(r"\((?:DCP|MFC|HL)-", text):
+        return
+    last = notes[-1] if notes and not notes[-1].get("stop") else None
+    if last and last["page"] in (p, p - 1) and last["subsection"] == subsection:
+        last["lines"].append(text)
+    else:
+        notes.append({"page": p, "subsection": subsection, "crumb": crumb, "lines": [text]})
+
+
+def spec_note_chunks(doc_id: str, notes: list[dict]) -> list[dict]:
+    """안내 문장 묶음 → 텍스트 청크. '• (모델 목록)' 머리로 나뉜 부분은 그 모델만, 나머지는 하위 표 기본 범위."""
+    out = []
+    for n in notes:
+        if n.get("stop") or not n["lines"]:
+            continue
+        parts: list[tuple[list[str] | None, list[str]]] = [(None, [])]
+        buf = ""
+        for ln in n["lines"]:
+            head = buf + ln if buf else ln
+            if re.match(r"^•\s*\(", head) and MODEL_RE.search(head):
+                if ")" not in head:
+                    buf = head + " "  # 모델 목록이 다음 줄로 이어짐
+                    continue
+                buf = ""
+                parts.append(([m for m in MODEL_RE.findall(head) if m in TARGETS[doc_id]], [head]))
+                continue
+            buf = ""
+            parts[-1][1].append(ln)
+        base = subsection_default(doc_id, n["subsection"])
+        for models, lines in parts:
+            body = chr(10).join(lines).strip()
+            if not body or (models is not None and len(lines) < 2):
+                continue
+            ms = [m for m in base if m in models] if models is not None else base
+            if not ms:
+                continue
+            path = n["crumb"] + (f" > {n['subsection']}" if n["subsection"] else "")
+            out.append({
+                "pdf_page": n["page"], "page_span": None, "printed_page": None,
+                "applicable_models": ms,
+                # 하위 표 자체가 일부 모델 전용(팩스 사양 = MFC)이면 나머지 대상 모델은 해당 없음. 모델 머리 부분은 비움
+                "not_applicable_models": [t for t in TARGETS[doc_id] if t not in base] if models is None else [],
+                "applicability_basis": "inline_model_block" if models is not None else "spec_capability_rule",
+                "label_confidence": "high" if models is not None else "medium",
+                "related_models_raw": None, "title": f"{n['subsection'] or '사양'} > 안내", "section_path": path,
+                "content_type": "text", "footnote_ids": [], "footnote_pages": [], "_note": True,
+                "text": header(doc_id, path, ms) + chr(10) * 2 + body, "quote_text": body, "table_ids": [],
+            })
+    return out
 
 
 def _flush_free(free: dict | None, rows: list[dict], crumbs: dict[int, str]) -> None:
@@ -652,6 +732,35 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
 
 # ── 문서 전체 ─────────────────────────────────────────────────
 
+def resolve_cross_page_footnotes(pdf, chunks: list[dict]) -> None:
+    """표 칸 각주 번호의 정의가 다른 쪽에 있는 경우 (v5 전수 검수). page_text는 같은 쪽 정의만 보므로
+    '(※1)'로 남았다: 레이저 609쪽 기능 표 '[MAC 주소] (※1)'의 정의는 표가 시작한 608쪽, 415쪽 '이미지 다운로드 및 인쇄 (※1)'은
+    표가 끝나는 416쪽에 있다. 앞 쪽 → 뒤 쪽 → 두 쪽 앞 → 두 쪽 뒤 순서로 같은 번호 정의를 찾아 채운다."""
+    cache: dict[int, dict[int, str]] = {}
+
+    def defs_on(q: int) -> dict[int, str]:
+        if q not in cache:
+            if not 1 <= q <= len(pdf.pages):
+                cache[q] = {}
+            else:
+                page = pdf.pages[q - 1]
+                boxes = [t.bbox for t in page.find_tables()]
+                cache[q] = footnote_defs(page, boxes)
+        return cache[q]
+
+    for c in chunks:
+        if "(※" not in c["text"]:
+            continue
+        for n in sorted({int(x) for x in re.findall(r"\(※(\d+)\)", c["text"])}):
+            p = c["pdf_page"]
+            hit = next(((q, defs_on(q)[n]) for q in (p - 1, p + 1, p - 2, p + 2) if n in defs_on(q)), None)
+            if hit:
+                q, text = hit
+                for key in ("text", "quote_text"):
+                    c[key] = c[key].replace(f"(※{n})", f"(※ {text})")
+                c["footnote_pages"] = sorted(set(c.get("footnote_pages") or []) | {q})
+
+
 def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
     chunks: list[dict] = []
     ancestors: dict[str, list[str]] = {}
@@ -735,15 +844,18 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                             "table_ids": sorted({f"{doc_id}#{carry['line_table'][ln]}"
                                                  for ln in piece.splitlines() if ln in carry.get("line_table", {})}),
                         })
+        resolve_cross_page_footnotes(pdf, chunks)
         if spec_pages:
-            rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs)
-            for c in spec_chunks(doc_id, rows, footdefs, adf_models):
+            notes: list[dict] = []
+            rows, footdefs = spec_rows(pdf, spec_pages, spec_crumbs, notes)
+            for c in spec_note_chunks(doc_id, notes) + spec_chunks(doc_id, rows, footdefs, adf_models):
                 c["printed_page"] = c["pdf_page"] - (spec_pages[0] - _printed_offset(pdf, spec_pages[0]))
                 c["related_models_raw"] = None
                 chunks.append(c)
 
     # chunk_id: 페이지 안 순서대로 번호. 같은 입력이면 항상 같은 번호.
-    chunks.sort(key=lambda c: (c["pdf_page"], c["content_type"] != "text"))
+    # 사양 안내 청크(v5)는 그 쪽 사양 행 뒤에 둔다 → 기존 사양 행 chunk_id가 밀리지 않는다
+    chunks.sort(key=lambda c: (c["pdf_page"], 2 if c.get("_note") else c["content_type"] != "text"))
     per_page: Counter = Counter()
     final = []
     for c in chunks:
