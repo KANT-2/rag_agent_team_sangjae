@@ -62,5 +62,7 @@ def test_root_vercel_config_matches_entrypoint():
     # 프로젝트 프리셋이 Other여도 FastAPI로 빌드하고, 서버용 패키지만 설치한다 (streamlit 등 포함 시 500MB 초과)
     assert vercel["framework"] == "fastapi"
     assert vercel["installCommand"] == "pip install -r deploy/vercel/requirements.txt"
-    slim = (ROOT / "deploy/vercel/requirements.txt").read_text(encoding="utf-8")
-    assert "streamlit" not in slim and "pdfplumber" not in slim
+    slim = {line.split("==")[0].split("[")[0].strip() for line in
+            (ROOT / "deploy/vercel/requirements.txt").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")}
+    assert {"fastapi", "psycopg", "kiwipiepy"} <= slim and not {"streamlit", "pdfplumber"} & slim
