@@ -45,10 +45,10 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 
 ```bash
 python -m scripts.index_chunks init
-python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.10-openai-1024
+python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.13-openai-1024
 ```
 
-현재 main의 청크는 `chunker-v4.10`(1,575청크 = 설명서 1,537 + 빠른 설정 가이드 38, sha256 `b85f9625…59aa`, `docs/chunking_v4.md` 15절, Day-2 BROTHER10-PUBLIC-v2)예요. 청크를 다시 만들면 색인 버전 이름도 바꾸고 서버 `.env`의 `INDEX_VERSION`을 같은 이름으로 맞춰요. `app/config.py`의 기본값(`v4.1-openai-1024`)은 `.env`에 `INDEX_VERSION`이 없을 때만 쓰여요.
+현재 main의 청크는 `chunker-v4.13`(1,601청크 = 설명서 1,563 + 빠른 설정 가이드 38, sha256 `16209357…5410`, 11/24 2차 공식 제출 #39와 같은 청크, Day-2 BROTHER10-PUBLIC-v2)예요. 청크를 다시 만들면 색인 버전 이름도 바꾸고 서버 `.env`의 `INDEX_VERSION`을 같은 이름으로 맞춰요. `app/config.py`의 기본값(`v4.1-openai-1024`)은 `.env`에 `INDEX_VERSION`이 없을 때만 쓰여요.
 
 `rag.embeddings`는 모델명·리비전·본문으로 만든 키마다 정규화된 1024차원 벡터를 저장한다. 같은 본문은 재실행하거나 새 색인 버전을 만들 때도 재사용한다. `rag.chunks`에는 원래 청크 전체와 모델 필터용 `applicable_models` GIN 인덱스가 있다. 같은 색인 버전·청크 ID는 갱신하고, 입력에 없는 기존 청크는 유지한다. 청크 삭제를 반영한 전체 색인은 새 버전명으로 적재한다. 검색은 버전과 모델을 먼저 제한하고 코사인 거리로 정확 검색한다.
 
@@ -111,8 +111,8 @@ ngrok http 8000
 저장소가 조직 비공개 저장소라 Vercel Hobby의 Git 연결 대신 **CLI로 묶음을 올립니다.** BM25 색인(`index/bm25.pkl`)은 Git에 없어서 묶음에 같이 넣습니다.
 
 1. 준비: Supabase에 같은 청크로 색인을 적재해 둡니다 (위 "공식 임베딩 벡터 색인", `DB_SCHEMA`). 로컬 `index/bm25.pkl`도 같은 청크로 만든 것이어야 합니다.
-2. 묶음 만들기: `python scripts/vercel_bundle.py` → `build/vercel/` (커밋된 `app/` + `index/bm25.pkl` + `deploy/vercel/`의 `index.py`·`vercel.json`·서버용 `requirements.txt`). 출력되는 커밋·청크 sha를 확인합니다.
-3. 처음 한 번: `cd build/vercel` → `npx vercel login` → `npx vercel link --yes --project brother-rag-agent`
+2. 묶음 만들기: `python scripts/vercel_bundle.py` → `%TEMP%/brother-rag-vercel/` (git 저장소 밖) (커밋된 `app/` + `index/bm25.pkl` + `deploy/vercel/`의 `index.py`·`vercel.json`·서버용 `requirements.txt`). 출력되는 커밋·청크 sha를 확인합니다.
+3. 처음 한 번: `cd %TEMP%/brother-rag-vercel` → `npx vercel login` → `npx vercel link --yes --project brother-rag-agent`
 4. 프로젝트 환경변수 (Production):
 
    | 이름 | 값 | 종류 |
@@ -120,7 +120,7 @@ ngrok http 8000
    | `OPENAI_API_KEY` | OpenAI 키 | Secret (대시보드에서 직접) |
    | `DATABASE_URL` | Supabase Session pooler 주소 (`?sslmode=require`, 비밀번호 특수문자 %인코딩) | Secret (대시보드에서 직접) |
    | `DB_SCHEMA` | 예: `p3_sangjae_rag` | Config |
-   | `INDEX_VERSION` | 예: `v4.10-openai-1024` (Supabase에 적재한 이름) | Config |
+   | `INDEX_VERSION` | 예: `v4.13-openai-1024` (Supabase에 적재한 이름) | Config |
    | `RUNS_DIR` | `/tmp/runs` (Vercel은 `/tmp`만 쓰기 가능) | Config |
    | `GIT_COMMIT` | 2단계에서 출력된 커밋 | Config |
    | `PIPELINE_MODE` | `hybrid` | Config |
@@ -129,7 +129,9 @@ ngrok http 8000
 6. 배포: `npx vercel deploy --prod --yes` (함수 리전 `bom1` = Supabase와 같은 뭄바이, 최대 60초).
 7. 확인: `https://<프로젝트>.vercel.app/health` → `{"status":"ok"}`, 그다음 `python eval/run_eval.py --base-url https://<프로젝트>.vercel.app --questions eval/dev_gold.jsonl --run-id vercel-dev-<커밋> --no-score-log`.
    - 쉬던 함수의 **첫 요청은 20초 이상**(한국어 형태소 분석기 로드). 제출 직전에 `/health`와 질문 1개로 깨워 둡니다.
-   - 11/24 기준(#128·#129 코드, v4.10): DEV·확인용·연습 44문항 Hit@5·Evidence·Answer 39/39, 거부 4/4, P50 4.0초 / P95 9.6초.
+   - 11/25 기준(main `b7f577c`, v4.13, Supabase 뭄바이): DEV·확인용·연습 44문항 Hit@5 39/39, Answer 38/39, Evidence 37/39, 거부 4/4, P50 3.2초 / P95 6.4초. 놓친 2건은 P17(정답표가 합의 전 기준, #141에서 갱신)과 P12(실행마다 인용이 흔들리는 문항).
+   - 설정값(`INDEX_VERSION`·`GIT_COMMIT`)을 바꾼 뒤에는 **다시 배포해야 적용**돼요. 바꾸지 않으면 BM25(새 청크)와 pgvector(옛 색인)가 어긋나 "BM25와 pgvector 색인의 청크가 일치하지 않습니다" 오류가 나요.
+   - 배포 폴더는 git 저장소 밖에 있어야 해요(스크립트 기본값이 저장소 밖). 저장소 안에서 올리면 Hobby 요금제가 커밋 작성자를 확인해 배포를 막아요.
 
 > Windows에서 `curl`로 한글 질문을 보내면 UTF-8이 아닌 인코딩으로 전송돼 오류 응답이 납니다. 직접 시험할 때는 Python(`httpx`)이나 Postman을 쓰세요.
 
@@ -142,9 +144,9 @@ ngrok http 8000
 | 단계 | 명령 | 키 필요 | 확인할 값 (청크 v4.9 기준) |
 |---|---|---|---|
 | 1. PDF 받기·해시 | `python scripts/fetch_sources.py` | - | `OK` 4줄 (설명서 2 + 빠른 설정 가이드 2). 이미 받았으면 `--check` |
-| 2. 청크 | `python scripts/build_chunks.py` | - | 1,575청크 (잉크젯 639 · 레이저 898 · QSG 잉크젯 26 · QSG 레이저 12), sha256 `b85f9625…59aa` (chunker-v4.10), errors `[]` |
-| 3. BM25 | `python scripts/build_bm25.py` | - | `n_chunks` 1575, `chunks_sha256`이 2단계와 같음, errors `[]` |
-| 4. 벡터 색인 | `python -m scripts.index_chunks init` → `python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.10-openai-1024` | `OPENAI_API_KEY`, `DATABASE_URL` | 처음이면 DB `brother_rag`와 `create extension vector`를 먼저 만들어요. 1,575개 적재, `.env`의 `INDEX_VERSION`과 같은 이름 |
+| 2. 청크 | `python scripts/build_chunks.py` | - | 1,601청크 (잉크젯 638 · 레이저 925 · QSG 잉크젯 26 · QSG 레이저 12), sha256 `16209357…5410` (chunker-v4.13), errors `[]` |
+| 3. BM25 | `python scripts/build_bm25.py` | - | `n_chunks` 1601, `chunks_sha256`이 2단계와 같음, errors `[]` |
+| 4. 벡터 색인 | `python -m scripts.index_chunks init` → `python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.13-openai-1024` | `OPENAI_API_KEY`, `DATABASE_URL` | 처음이면 DB `brother_rag`와 `create extension vector`를 먼저 만들어요. 1,601개 적재, `.env`의 `INDEX_VERSION`과 같은 이름 |
 | 5. 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | 위와 같음 | `GET /health` → 200 `{"status":"ok"}` |
 | 6. 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "재현"` | - | 공개 DEV: Hit@5 8/8 · Evidence 8/8 · Answer 8/8 · 거부 2/2 (11/24 리허설) |
 | 테스트 | `python -m pytest -q` | - | 모두 통과 (DB가 필요한 1개는 건너뜀) |

@@ -1,4 +1,4 @@
-"""Vercel 배포 묶음 만들기: python scripts/vercel_bundle.py [--out build/vercel]
+"""Vercel 배포 묶음 만들기: python scripts/vercel_bundle.py [--out <폴더>]
 
 저장소는 KANT-2 조직의 비공개 저장소라 Vercel Hobby의 Git 연결을 쓸 수 없고, BM25 색인(index/bm25.pkl)은
 Git에 없다. 그래서 서버 코드와 색인을 한 폴더에 묶어 Vercel CLI로 올린다.
@@ -6,9 +6,9 @@ Git에 없다. 그래서 서버 코드와 색인을 한 폴더에 묶어 Vercel 
 묶음 = app/ (커밋된 내용, git archive) + index/bm25.pkl + deploy/vercel/의 index.py·vercel.json·requirements.txt·.vercelignore
 .env·PDF·청크 원본·실행 로그는 넣지 않는다. 비밀(OPENAI_API_KEY, DATABASE_URL)은 Vercel 프로젝트 환경변수에 둔다.
 
-배포:
-    python scripts/vercel_bundle.py
-    cd build/vercel
+배포 (묶음은 git 저장소 밖에 만든다. 저장소 안에서 올리면 Vercel Hobby가 커밋 작성자를 확인해 배포를 막는다):
+    python scripts/vercel_bundle.py                       # 기본: %TEMP%/brother-rag-vercel
+    cd %TEMP%/brother-rag-vercel
     npx vercel link --yes --project brother-rag-agent     # 처음 한 번 (이후 .vercel 폴더를 묶음 재생성 때도 보존)
     npx vercel deploy --prod --yes
 """
@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +67,8 @@ def build(out: Path, ref: str = "HEAD", bm25: Path = BM25) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--out", type=Path, default=ROOT / "build" / "vercel")
+    parser.add_argument("--out", type=Path, default=Path(tempfile.gettempdir()) / "brother-rag-vercel",
+                        help="묶음 폴더 (git 저장소 밖이어야 Vercel Hobby가 배포를 막지 않음)")
     parser.add_argument("--ref", default="HEAD", help="묶을 커밋 (기본 HEAD). 커밋 안 된 app/ 변경은 들어가지 않는다")
     args = parser.parse_args()
     if git("status", "--porcelain", "--", "app"):
