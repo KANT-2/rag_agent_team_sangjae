@@ -26,7 +26,8 @@ def answer_ok(qid, text):
 
 def test_every_answerable_has_keys():
     for qid, g in GOLD.items():
-        assert bool(g.get("key_any")) == (g["type"] == "answerable"), qid
+        # 답 경로별 짝 채점(answer_paths)을 쓰는 문항은 key_any가 비어 있어도 된다 (P17, QSG와 같은 방식)
+        assert bool(g.get("key_any") or g.get("answer_paths")) == (g["type"] == "answerable"), qid
 
 
 WRONG = [

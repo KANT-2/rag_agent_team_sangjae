@@ -18,6 +18,12 @@ W = lambda n: [f"{n} W", f"{n}W"]          # 원문 '약 920 W' / '약 16W' 표�
 KG = lambda n: [f"{n} kg", f"{n}kg"]
 MB = lambda n: [f"{n} MB", f"{n}MB"]
 SHEETS = lambda n: [f"{n}매", f"{n} 매", f"{n}장", f"{n} 장"]
+# answer_paths·gold용 근거 쪽 (gold에는 role=value, evidence_sets에는 문서·쪽만)
+def _LASER(page, ref=False):
+    d = {"document_id": "MAN-LASER-CVL2508", "pdf_page": page}
+    return d if ref else {**d, "role": "value"}
+
+
 YES_FORBID = [r"불가능", r"지원하지 않", r"지원되지 않", r"되지 않습니다", r"할 수 없"]
 
 KEYS = {
@@ -69,7 +75,16 @@ KEYS = {
     "P13": {"key_any": [KG("11.8")]},                                                # p623
     "P14": {"key_any": [SHEETS(20)]},                                                # 잉크젯 p458 ADF 최대 20매
     "P16": {"key_any": [["베이스 패드"], ["청소", "닦"]]},                            # 잉크젯 p393 "청소합니다" / "닦아서"
-    "P17": {"key_any": [["중지/나가기", "Stop/Exit"]]},                              # 레이저 p78 중지/나가기 (4초 길게 = 여러 작업)
+    # 11/24 상재님 제안·팀 합의(#126 논의): '인쇄 대기열에 걸린 작업'은 PC 대기열 삭제가 기본 정답(레이저 p496
+    # '실패한 인쇄 작업이 컴퓨터의 인쇄 대기열에 남아 있을 경우 삭제'). 본체 [중지/나가기](p78)만 안내하면 부분 답.
+    # 두 방법을 모두 설명하면 각 설명에 맞는 쪽을 함께 인용해야 근거 통과.
+    "P17": {"key_any": [], "gold": [_LASER(78), _LASER(496)], "answer_paths": [
+        {"label": "PC 인쇄 대기열에서 삭제", "required": True,
+         "key_any": [["컴퓨터", "PC", "Windows", "윈도우", "Mac", "control printers", "장치 및 프린터", "프린터 및 스캐너"],
+                     ["삭제", "취소"]],
+         "evidence_sets": [[_LASER(496, ref=True)]]},
+        {"label": "본체 [중지/나가기]", "key_any": [["중지/나가기", "Stop/Exit"]],
+         "evidence_sets": [[_LASER(78, ref=True)]]}]},
     "P18": {"key_any": [["뒷면"], ["Pwd"]]},                                         # 레이저 p532·619
     "P19": {"key_any": [["기계"], ["다시 켜", "껐다", "끄고", "재시작"]]},             # 레이저 p443·444 [스캔 불가] 기계적 문제 → 껐다 켜기
     "P20": {"key_any": [["뒷면 커버"], ["양면 용지함"]]},                             # 레이저 p444 [양면 비활성화]
@@ -92,6 +107,13 @@ for name in ("dev", "holdout", "practice"):
             r["forbid"] = k["forbid"]
         else:
             r.pop("forbid", None)
+        for field in ("answer_paths",):  # 답 경로별 근거 짝 채점 (metrics.answer_paths_verdict)
+            if field in k:
+                r[field] = k[field]
+            else:
+                r.pop(field, None)
+        if "gold" in k:  # 허용 근거 쪽을 바꾸는 문항만 (기존 gold의 다른 필드는 유지)
+            r["gold"] = k["gold"]
         r["checked_by"] = [c for c in r.get("checked_by", []) if "eval/add_dev_gold_keys.py" not in c] + [NOTE]
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
 assert seen == set(KEYS), set(KEYS) - seen
