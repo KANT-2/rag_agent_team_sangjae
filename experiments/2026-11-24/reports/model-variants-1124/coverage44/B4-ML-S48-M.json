@@ -1,0 +1,88 @@
+{
+  "question_id": "B4-ML-S48-M",
+  "question": "MFC-L2805DW의 작동 온도·습도 범위(10~32.5°C, 20~80%)와 보관 온도·습도 범위(0~40°C, 35~85%)는 각각 얼마인가요?",
+  "queries": [
+    "작동 시 습도 범위"
+  ],
+  "hits": {
+    "작동 시 습도 범위": [
+      "MAN-LASER-CVL2508#p624#11",
+      "MAN-LASER-CVL2508#p624#12",
+      "MAN-LASER-CVL2508#p624#09",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p138#02"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p624#09",
+    "MAN-LASER-CVL2508#p624#10",
+    "MAN-LASER-CVL2508#p624#12",
+    "MAN-LASER-CVL2508#p624#11"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "작동 범위는 온도 10~32.5°C, 습도 20~80%(결로 현상 없음)입니다. 보관 범위는 온도 0~40°C, 습도 35~85%(결로 현상 없음)입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 624,
+        "title": "일반 사양 > 온도 > 작동 시",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p624#09",
+      "MAN-LASER-CVL2508#p624#10",
+      "MAN-LASER-CVL2508#p624#12",
+      "MAN-LASER-CVL2508#p624#11",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p627#11",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p622#10",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p626#15",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p478#01",
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p626#03",
+      "MAN-LASER-CVL2508#p625#21",
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p473#01"
+    ]
+  },
+  "extra_seconds": 9.921999999991385,
+  "elapsed": 16.890999999991386,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 782,
+      "output_tokens": 91
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 1820,
+      "output_tokens": 61
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 958,
+      "output_tokens": 94
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 970,
+      "output_tokens": 198
+    }
+  ],
+  "status": "OK"
+}

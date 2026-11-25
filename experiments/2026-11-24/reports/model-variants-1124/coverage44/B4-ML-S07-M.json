@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S07-M",
+  "question": "새 드럼 유니트 교체 후 드럼 카운터를 재설정하는 절차가 MFC-L2805DW와 MFC-L2885DW에서 각각 어떻게 다른가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "MFC-L2805DW: 제품이 켜져 있고 커버가 닫혀 있는지 확인한 뒤, [OK]와 [▲]를 동시에 누릅니다. [OK]를 눌러 [드럼]을 선택하고, [▲]를 눌러 카운터를 재설정합니다. 드럼 유니트를 교체한 경우에만 재설정하십시오.\nMFC-L2885DW: 제품이 켜져 있고 전면 커버가 닫혀 있는지 확인합니다. [취소]를 눌러 오류를 지운 다음, 터치 스크린 메시지가 바뀔 때까지 (토너)를 누르고 [드럼], [예]를 차례로 누릅니다. 드럼 유니트를 교체한 경우에만 재설정하십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 515,
+        "title": "드럼 카운터 재설정",
+        "section": "Home > 일반 유지보수 > 비품 교체 > 드럼 카운터 재설정",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=515"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p515#01",
+      "MAN-LASER-CVL2508#p515#03",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p515#02",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p524#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p555#02",
+      "MAN-LASER-CVL2508#p523#02",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p555#03",
+      "MAN-LASER-CVL2508#p476#02",
+      "MAN-LASER-CVL2508#p521#02",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p553#03",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p604#02",
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p445#02"
+    ]
+  },
+  "extra_seconds": 1.875,
+  "elapsed": 5.281000000000001,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 910,
+      "output_tokens": 42
+    }
+  ],
+  "status": "OK"
+}

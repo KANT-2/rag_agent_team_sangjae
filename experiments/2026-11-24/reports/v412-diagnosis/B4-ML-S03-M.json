@@ -1,0 +1,488 @@
+{
+  "question": "MFC-L2885DW는 NFC와 Microsoft 범용 인쇄(Universal Print)를 지원하나요?",
+  "stages": [
+    {
+      "stage": "bm25",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p386#01",
+          "rank": 1,
+          "score": 15.2697
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p390#01",
+          "rank": 2,
+          "score": 10.8624
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#01",
+          "rank": 3,
+          "score": 10.2069
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p076#01",
+          "rank": 4,
+          "score": 9.2991
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p439#01",
+          "rank": 5,
+          "score": 9.2798
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p010#01",
+          "rank": 6,
+          "score": 8.4703
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p391#01",
+          "rank": 7,
+          "score": 8.3245
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p305#01",
+          "rank": 8,
+          "score": 7.9535
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p387#01",
+          "rank": 9,
+          "score": 7.7229
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p021#01",
+          "rank": 10,
+          "score": 7.3716
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p615#01",
+          "rank": 11,
+          "score": 7.0191
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p361#01",
+          "rank": 12,
+          "score": 6.7415
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p375#01",
+          "rank": 13,
+          "score": 6.5801
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p608#01",
+          "rank": 14,
+          "score": 5.8437
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p586#02",
+          "rank": 15,
+          "score": 5.8114
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p488#02",
+          "rank": 16,
+          "score": 5.6085
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p336#01",
+          "rank": 17,
+          "score": 5.2619
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p591#02",
+          "rank": 18,
+          "score": 5.234
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p313#01",
+          "rank": 19,
+          "score": 5.1303
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p366#01",
+          "rank": 20,
+          "score": 5.1165
+        }
+      ],
+      "latency_ms": 0.0
+    },
+    {
+      "stage": "vector",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#01",
+          "rank": 1,
+          "score": 0.6508959951799689
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p021#01",
+          "rank": 2,
+          "score": 0.6049203659625098
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#15",
+          "rank": 3,
+          "score": 0.5895231983381056
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#13",
+          "rank": 4,
+          "score": 0.587369542884771
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#03",
+          "rank": 5,
+          "score": 0.5818334789025318
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#03",
+          "rank": 6,
+          "score": 0.5790864584184623
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#12",
+          "rank": 7,
+          "score": 0.5785466159597494
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#16",
+          "rank": 8,
+          "score": 0.5768781887883442
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p386#01",
+          "rank": 9,
+          "score": 0.5716431816569166
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p192#03",
+          "rank": 10,
+          "score": 0.5713441678158027
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p432#01",
+          "rank": 11,
+          "score": 0.5698854080756364
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p317#02",
+          "rank": 12,
+          "score": 0.5663647975258216
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#01",
+          "rank": 13,
+          "score": 0.565409075125219
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p334#02",
+          "rank": 14,
+          "score": 0.565378921271846
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p588#03",
+          "rank": 15,
+          "score": 0.5623535607776893
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p238#01",
+          "rank": 16,
+          "score": 0.5614424683915668
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p438#01",
+          "rank": 17,
+          "score": 0.5598664489930788
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p242#03",
+          "rank": 18,
+          "score": 0.5592659041824082
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p204#03",
+          "rank": 19,
+          "score": 0.5580599999007378
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p427#01",
+          "rank": 20,
+          "score": 0.5573791999267816
+        }
+      ],
+      "latency_ms": 453.0
+    },
+    {
+      "stage": "rrf",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#01",
+          "rank": 1,
+          "score": 0.032266458495966696
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p386#01",
+          "rank": 2,
+          "score": 0.030886196246139225
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p021#01",
+          "rank": 3,
+          "score": 0.0304147465437788
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p390#01",
+          "rank": 4,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#15",
+          "rank": 5,
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p076#01",
+          "rank": 6,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#13",
+          "rank": 7,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p316#03",
+          "rank": 8,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p439#01",
+          "rank": 9,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p010#01",
+          "rank": 10,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p319#03",
+          "rank": 11,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p391#01",
+          "rank": 12,
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#12",
+          "rank": 13,
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p305#01",
+          "rank": 14,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p625#16",
+          "rank": 15,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p387#01",
+          "rank": 16,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p192#03",
+          "rank": 17,
+          "score": 0.014285714285714285
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p432#01",
+          "rank": 18,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p615#01",
+          "rank": 19,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p317#02",
+          "rank": 20,
+          "score": 0.013888888888888888
+        }
+      ],
+      "latency_ms": 0.0
+    },
+    {
+      "stage": "scope",
+      "products": [
+        "MFC-L2885DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#01",
+          "rank": 1,
+          "score": 1
+        }
+      ],
+      "items": [
+        "NFC"
+      ],
+      "missing_before": 0,
+      "added": 0,
+      "unresolved": [],
+      "fallback": null,
+      "latency_ms": 0.0
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "NFC"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {}
+  },
+  "chunk_ids": [
+    "MAN-LASER-CVL2508#p628#01",
+    "MAN-LASER-CVL2508#p386#01",
+    "MAN-LASER-CVL2508#p021#01",
+    "MAN-LASER-CVL2508#p390#01",
+    "MAN-LASER-CVL2508#p625#15",
+    "MAN-LASER-CVL2508#p076#01",
+    "MAN-LASER-CVL2508#p625#13",
+    "MAN-LASER-CVL2508#p316#03",
+    "MAN-LASER-CVL2508#p439#01",
+    "MAN-LASER-CVL2508#p010#01",
+    "MAN-LASER-CVL2508#p319#03",
+    "MAN-LASER-CVL2508#p391#01",
+    "MAN-LASER-CVL2508#p625#12",
+    "MAN-LASER-CVL2508#p305#01",
+    "MAN-LASER-CVL2508#p625#16",
+    "MAN-LASER-CVL2508#p387#01",
+    "MAN-LASER-CVL2508#p192#03",
+    "MAN-LASER-CVL2508#p432#01",
+    "MAN-LASER-CVL2508#p615#01",
+    "MAN-LASER-CVL2508#p317#02"
+  ],
+  "events": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2885DW는 NFC와 Microsoft 범용 인쇄(Universal Print)를 지원하나요?",
+        "models": [
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "인터페이스 사양 > NFC",
+            "text": "항목: NFC\n값: 예"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "Secure Function Lock 3.0을 사용하기 전에",
+            "text": "Secure Function Lock을 사용하여 암호를 구성하고 특정 사용자 페이지 한도를 설정하고 여기에 나열된 기능\n중 일부 또는 모두에 대한 액세스 권한을 부여할 수 있습니다.\n웹 기반 관리를 사용하여 다음과 같은 Secure Function Lock 3.0 설정을 구성하고 변경할 수 있습니다.\n• Print (인쇄)\n인쇄에는 AirPrint, Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되어 있\n습니다.\n사용자 로그인 이름을 미리 등록하면 사용자가 인쇄 기능을 사용할 때 암호를 입력할 필요가 없습니다.\n• Copy (복사)\n• Scan (스캔)\n스캔에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 스캔 작업이 포함되어 있습니다.\n• Send (보내기)(지원되는 모델만 해당)\n• Receive (수신)(지원되는 모델만 해당)\n• Web Connect (웹 연결)(지원되는 모델만 해당)\n• Apps (앱)(지원되는 모델만 해당)\n• Page Limit (페이지 제한)\n• Page Counters (페이지 카운터)\n• Card ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\n사용자의 카드 ID를 미리 등록하는 경우 등록된 사용자는 등록된 카드를 제품의 NFC 기호에 터치하여 제품\n을 작동시킬 수 있습니다.\n터치스크린 LCD 모델:\nSecure Function Lock이 실행되면 제품은 일반 사용자 모드로 자동 전환되고 제품의 일부 기능은 인증된\n사용자로만 제한됩니다. 제한된 제품 기능에 액세스하려면 을 누르고 사용자 이름을 선택한 다음 암호\n를 입력합니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "제어판 개요",
+            "text": "제어판은 모델에 따라 다를 수 있습니다.\n1 2 3 4 5\n1. 터치스크린 LCD(Liquid Crystal Display)\n터치스크린을 눌러 메뉴와 옵션에 액세스합니다.\n2. 터치패널\n(뒤로)\n누르면 이전 메뉴로 돌아갑니다.\n(홈)\n홈 화면으로 돌아가려면 누릅니다.\n(취소)\n작동을 취소하려면 누릅니다.\n3. LED 전원 인디케이터\n제품의 전원 상태에 따라서 LED가 점등됩니다.\n4. 전원 On/Off\n• [전원]을 눌러 제품을 켭니다.\n• [전원]를 길게 눌러 제품을 끕니다. 꺼지기 전에 몇 초 동안 터치스크린 LCD에 [시스템 종료 중]이 표시\n됩니다. 외선 전화 또는 TAD에 연결된 경우 항상 사용할 수 있습니다.\n5. Near Field Communication(NFC) (MFC-L2885DW/MFC-L2920DW)\n해당하는 경우 기기의 NFC 기호에 집적 회로 카드(IC 카드)를 터치하여 카드 인증을 사용합니다.\n관련 정보\n• 제품 소개"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "추가 Secure Function Lock 3.0 기능",
+            "text": "Secure Function Lock 화면에서 다음 기능을 구성합니다.\nAll Counter Reset (모든 카운터 재설정)\n열에서 All Counter Reset (모든 카운터 재설정)을 클릭하여 페이지 카운터를 재설정합니다.Page Counters\n(페이지 카운터)\nExport to CSV file (CSV 파일로 내보내기)\nExport to CSV file (CSV 파일로 내보내기)을 클릭하여 User List / Restricted Functions (사용자 목록/제한\n된 기능) 정보를 포함한 현재 및 마지막 페이지 카운터를 CSV 파일로 내보냅니다.\nCard ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\nUser List (사용자 목록) 메뉴를 클릭한 다음 Card ID (NFC ID) (카드 ID(NFC ID)) 필드에 사용자의 카드 ID를\n입력합니다. 인증을 위해 IC 카드를 사용할 수 있습니다.\nLast Counter Record (마지막 카운터 레코드)\n카운터가 재설정된 후 페이지 수를 제품에 저장하려면 Last Counter Record (마지막 카운터 레코드)를 클릭\n합니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "팩스 사양 > 양면 인쇄 수신",
+            "text": "항목: 양면 인쇄 수신\n값: Yes (예)"
+          }
+        ],
+        "conditions_to_check": [
+          "NFC"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2885DW",
+            "answer": "NFC를 지원합니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      },
+      "seconds": 4.063
+    }
+  ],
+  "final": {
+    "answer": "NFC를 지원합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 628,
+        "title": "인터페이스 사양 > NFC",
+        "section": "Home > 부록 > 사양 > 인터페이스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p628#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p021#01",
+      "MAN-LASER-CVL2508#p390#01",
+      "MAN-LASER-CVL2508#p625#15",
+      "MAN-LASER-CVL2508#p076#01",
+      "MAN-LASER-CVL2508#p625#13",
+      "MAN-LASER-CVL2508#p316#03",
+      "MAN-LASER-CVL2508#p439#01",
+      "MAN-LASER-CVL2508#p010#01",
+      "MAN-LASER-CVL2508#p319#03",
+      "MAN-LASER-CVL2508#p391#01",
+      "MAN-LASER-CVL2508#p625#12",
+      "MAN-LASER-CVL2508#p305#01",
+      "MAN-LASER-CVL2508#p625#16",
+      "MAN-LASER-CVL2508#p387#01",
+      "MAN-LASER-CVL2508#p192#03",
+      "MAN-LASER-CVL2508#p432#01",
+      "MAN-LASER-CVL2508#p615#01",
+      "MAN-LASER-CVL2508#p317#02"
+    ]
+  }
+}

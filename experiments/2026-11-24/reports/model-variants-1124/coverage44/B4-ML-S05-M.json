@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S05-M",
+  "question": "HL-L2464DW에서 지역별(호주/뉴질랜드, 인도, 기타 국가) 표준·대용량·초대용량 토너 카트리지 제품 코드(TN2530/TN2560/TN2570 계열)와 ISO/IEC 19752 기준 출력 매수는 각각 얼마인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "호주·뉴질랜드: 표준 TN2530 약 1,200페이지, 대용량 TN2530XL 약 3,000페이지입니다. 초대용량 TN2530XXL은 HL-L2464DW 적용 모델로 기재되어 있지 않습니다. 인도·기타 국가용 TN2570/TN2560 계열은 해당 발췌문의 적용 모델 목록에 HL-L2464DW가 없어 이 모델의 값으로 확인할 수 없습니다. 출력량은 ISO/IEC 19752 기준이며 A4/Letter 단면 페이지 기준입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 630,
+        "title": "비품",
+        "section": "Home > 부록 > 비품",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p630#02",
+      "MAN-LASER-CVL2508#p630#01",
+      "MAN-LASER-CVL2508#p631#01",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p625#07",
+      "MAN-LASER-CVL2508#p630#03",
+      "MAN-LASER-CVL2508#p627#06",
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p622#05",
+      "MAN-LASER-CVL2508#p508#01",
+      "MAN-LASER-CVL2508#p622#03",
+      "MAN-LASER-CVL2508#p624#06",
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p623#09",
+      "MAN-LASER-CVL2508#p579#02",
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p622#09",
+      "MAN-LASER-CVL2508#p510#01",
+      "MAN-LASER-CVL2508#p624#18"
+    ]
+  },
+  "extra_seconds": 6.3439999999973224,
+  "elapsed": 20.062999999997324,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1691,
+      "output_tokens": 456
+    }
+  ],
+  "status": "OK"
+}

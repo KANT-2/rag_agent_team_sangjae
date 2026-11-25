@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S23-M",
+  "question": "MFC-L2805DW에서 웹 기반 관리 접속 시 IP 주소 외에 DNS/NetBIOS 이름(예: `https://SharedPrinter`)이나 노드 이름(예: `https://brn123456abcdef`)을 사용하는 방법과 확인 위치는 어디인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "웹 브라우저 주소 표시줄에서 IP 주소 대신 DNS를 사용하거나 NetBIOS 이름을 실행한 경우 `https://SharedPrinter`처럼 입력할 수 있습니다. NetBIOS 이름을 실행했다면 노드 이름도 사용할 수 있습니다(예: `https://brn123456abcdef`). NetBIOS 이름은 네트워크 구성 보고서에서 확인할 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 617,
+        "title": "웹 기반 관리 액세스",
+        "section": "Home > 제품 설정 > 웹 기반 관리를 사용하여 제품 설정 변경 > 웹 기반 관리 액세스",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=617"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p617#02",
+      "MAN-LASER-CVL2508#p620#01",
+      "MAN-LASER-CVL2508#p617#01",
+      "MAN-LASER-CVL2508#p307#01",
+      "MAN-LASER-CVL2508#p373#01",
+      "MAN-LASER-CVL2508#p618#01",
+      "MAN-LASER-CVL2508#p357#01",
+      "MAN-LASER-CVL2508#p366#01",
+      "MAN-LASER-CVL2508#p572#03",
+      "MAN-LASER-CVL2508#p364#01",
+      "MAN-LASER-CVL2508#p572#01",
+      "MAN-LASER-CVL2508#p356#01",
+      "MAN-LASER-CVL2508#p432#01",
+      "MAN-LASER-CVL2508#p619#01",
+      "MAN-LASER-CVL2508#p347#01",
+      "MAN-LASER-CVL2508#p440#01",
+      "MAN-LASER-CVL2508#p230#01",
+      "MAN-LASER-CVL2508#p368#01",
+      "MAN-LASER-CVL2508#p353#01",
+      "MAN-LASER-CVL2508#p495#01"
+    ]
+  },
+  "extra_seconds": 3.2039999999979045,
+  "elapsed": 5.938999999997904,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1203,
+      "output_tokens": 218
+    }
+  ],
+  "status": "OK"
+}

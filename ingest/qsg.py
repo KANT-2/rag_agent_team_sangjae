@@ -94,6 +94,17 @@ def _word_text(w: dict) -> str:
     return step_no(w["text"]) if "BrotherNum" in w.get("fontname", "") else w["text"]
 
 
+def _join_row(row: list[dict]) -> str:
+    """한 줄의 낱말을 잇는다. extract_words(extra_attrs=fontname)는 글꼴이 바뀌는 곳(한글 맑은 고딕 ↔ 마침표·괄호·영문
+    Arial)에서 간격 0인데도 낱말을 끊어 '켜집니다 .', '( 특정', 'LCD 의'가 됐다 (v4.13). 실제 간격이 없으면 붙인다."""
+    out = ""
+    for i, w in enumerate(row):
+        if i and not (w["x0"] - row[i - 1]["x1"] < 0.5 and w.get("fontname") != row[i - 1].get("fontname")):
+            out += " "
+        out += _word_text(w)
+    return out
+
+
 def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     """(종류, 글자, 글자 크기) 목록을 읽는 순서로. 종류: 'step'(단계 표시) | 'line'."""
     ws = page.extract_words(extra_attrs=["size", "fontname"])
@@ -111,7 +122,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
             if row[0]["text"] == ARROW:
                 items.append(("break", ARROW, 0.0, row[0]))
                 continue
-            text = " ".join(_word_text(w) for w in row).replace("(cid:171)", "→").replace("\x84", "■").strip()
+            text = _join_row(row).replace("(cid:171)", "→").replace("\x84", "■").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             text = re.sub(rf"([{BUTTONS}]) (?=을|를|로|으로)", r"\1", text)  # '◀ 을' → '◀을'
             text = re.sub(r"(\[(?:\d|홈)\]) (?=을|를|로|으로)", r"\1", text)   # '[7] 로' → '[7]로' (v4.10 아이콘)

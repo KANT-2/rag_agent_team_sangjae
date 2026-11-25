@@ -8,6 +8,17 @@ def row(cid, title, product="TEST"):
     return {"chunk_id": cid, "applicable_models": [product], "content_type": "spec_row", "title": title}
 
 
+def test_unsupported_port_does_not_hide_supported_recovery_procedure():
+    proof = dict(row("lan", "LAN", product="OTHER"), exclusion_claim="TEST는 유선 LAN 미지원")
+    guide = dict(row("usb", "초기 연결"), document_type="quick_setup_guide",
+                 quote_text="USB 연결: 케이블을 분리하고 제품을 재시작합니다.")
+    other = dict(guide, chunk_id="other", applicable_models=["OTHER"])
+    ordered, scope = retrieval.complete_scope("TEST 유선 네트워크 또는 USB 연결이 실패하면?",
+                                              ["TEST"], [proof, other, guide], [], seconds_left=40)
+    assert [c["chunk_id"] for c in ordered[:scope["context_limit"]]] == ["lan", "usb"]
+    assert scope["procedure"]
+
+
 def test_narrow_reuses_candidate_outside_generation_window(monkeypatch):
     monkeypatch.setattr(retrieval.psycopg, "connect", lambda *a, **k: (_ for _ in ()).throw(AssertionError()))
     target = row("target", "소음 레벨 > 음압 5 / 인쇄 (저소음 모드)")

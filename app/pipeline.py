@@ -7,6 +7,7 @@ from app.products import extract_products
 from app.procedures import procedure_context
 from app.retrieval import complete_scope, retrieve
 from app.rewrite import rewrite
+from app.supplement import supplement_context
 
 
 class RetrievalError(Exception):
@@ -38,6 +39,8 @@ def answer(question: str, request_id: str) -> dict:
                 procedure = procedure_context(rewritten.query, match.products, chunks, stages, remaining)
                 chunks, scope = procedure or complete_scope(question, match.products, chunks, stages,
                                                            seconds_left=remaining)
+                if config.PIPELINE_CONFIG.get("selective_supplement", False):
+                    chunks, scope = supplement_context(question, match.products, chunks, scope, stages)
     except Exception as exc:
         error = RetrievalError(str(exc))
         error.calls, error.info = calls, info

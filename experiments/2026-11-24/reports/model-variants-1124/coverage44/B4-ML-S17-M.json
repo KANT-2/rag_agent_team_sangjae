@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S17-M",
+  "question": "MFC-L2885DW에서 `[양면 비활성화]` 또는 `[양면 사용 안 함]` 오류가 표시되는 두 가지 원인과 해결 방법은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "[양면 사용 안 함] 오류의 원인과 해결 방법은 다음 두 가지입니다.\n- 제품 뒷면 커버가 제대로 닫히지 않음: 커버가 닫힘 위치에서 딸깍하고 고정될 때까지 닫습니다.\n- 양면 용지함이 완전히 장착되지 않음: 양면 용지함을 제품에 단단히 장착합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 448,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=448"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p448#01",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p061#01",
+      "MAN-LASER-CVL2508#p503#02",
+      "MAN-LASER-CVL2508#p455#01",
+      "MAN-LASER-CVL2508#p501#03",
+      "MAN-LASER-CVL2508#p452#03",
+      "MAN-LASER-CVL2508#p456#01",
+      "MAN-LASER-CVL2508#p178#01",
+      "MAN-LASER-CVL2508#p441#01",
+      "MAN-LASER-CVL2508#p453#02",
+      "MAN-LASER-CVL2508#p456#02",
+      "MAN-LASER-CVL2508#p135#01",
+      "MAN-LASER-CVL2508#p481#03",
+      "MAN-LASER-CVL2508#p472#02"
+    ]
+  },
+  "extra_seconds": 1.6089999999967404,
+  "elapsed": 4.389999999996741,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1000,
+      "output_tokens": 36
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,151 @@
+{
+  "before": {
+    "QSG 150": {
+      "n": 150,
+      "answerable_n": 135,
+      "negative_n": 15,
+      "by_status": {
+        "OK": 134,
+        "NO_EVIDENCE": 16
+      },
+      "hit5": 124,
+      "evidence": 116,
+      "answer": 119,
+      "answer_graded_n": 135,
+      "answer_ungraded_n": 0,
+      "false_abstention": 2,
+      "abstention": 14,
+      "false_answer": 1,
+      "p50_ms": 3169.8,
+      "p95_ms": 6969.0,
+      "completed_n": 150,
+      "tokens_total": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null
+    },
+    "기존 44": {
+      "n": 44,
+      "answerable_n": 39,
+      "negative_n": 5,
+      "by_status": {
+        "OK": 39,
+        "NO_EVIDENCE": 5
+      },
+      "hit5": 39,
+      "evidence": 39,
+      "answer": 37,
+      "answer_graded_n": 39,
+      "answer_ungraded_n": 0,
+      "false_abstention": 0,
+      "abstention": 5,
+      "false_answer": 0,
+      "p50_ms": 4213.7,
+      "p95_ms": 8023.2,
+      "completed_n": 44,
+      "tokens_total": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null
+    }
+  },
+  "after": {
+    "QSG 150": {
+      "n": 150,
+      "answerable_n": 135,
+      "negative_n": 15,
+      "by_status": {
+        "OK": 136,
+        "NO_EVIDENCE": 14
+      },
+      "hit5": 125,
+      "evidence": 121,
+      "answer": 123,
+      "answer_graded_n": 135,
+      "answer_ungraded_n": 0,
+      "false_abstention": 0,
+      "abstention": 14,
+      "false_answer": 1,
+      "p50_ms": 3734.2,
+      "p95_ms": 8124.7,
+      "completed_n": 150,
+      "tokens_total": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null
+    },
+    "기존 44": {
+      "n": 44,
+      "answerable_n": 39,
+      "negative_n": 5,
+      "by_status": {
+        "OK": 39,
+        "NO_EVIDENCE": 5
+      },
+      "hit5": 39,
+      "evidence": 39,
+      "answer": 39,
+      "answer_graded_n": 39,
+      "answer_ungraded_n": 0,
+      "false_abstention": 0,
+      "abstention": 5,
+      "false_answer": 0,
+      "p50_ms": 4216.2,
+      "p95_ms": 8489.9,
+      "completed_n": 44,
+      "tokens_total": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd": null
+    }
+  },
+  "delta": {
+    "answer": {
+      "up": [
+        "QG07",
+        "QG09",
+        "QG38",
+        "QG50",
+        "QS08",
+        "QV21",
+        "P08",
+        "H09"
+      ],
+      "down": [
+        "QG27",
+        "QV02"
+      ]
+    },
+    "evidence": {
+      "up": [
+        "QG02",
+        "QG07",
+        "QG09",
+        "QG12",
+        "QG50",
+        "QS08",
+        "QV21"
+      ],
+      "down": [
+        "QV02",
+        "QV10"
+      ]
+    },
+    "hit5": {
+      "up": [
+        "QG09"
+      ],
+      "down": []
+    },
+    "abstention_ok": {
+      "up": [],
+      "down": []
+    }
+  },
+  "activated": [
+    "QG07",
+    "QG09",
+    "QG35",
+    "QG50"
+  ]
+}

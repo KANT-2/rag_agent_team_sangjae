@@ -10,11 +10,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
 ICONS_PATH = Path(__file__).with_name("icons.json")
 PARTICLES = {"을", "를"}
+# '아이콘 또는 아이콘를'처럼 조사 대신 '또는'이 붙는 자리 (잉크젯 p20 '[<] 또는 [>]를', p21 '[*] 또는 #를', v4.13)
+CONJUNCTION = ("또", "는")
 KINDS = ("rect", "curve", "image", "line")
 
 
@@ -64,16 +67,31 @@ def icon_marks(page) -> list[tuple[dict, str]]:
     chars = page.chars
     marks = []
     for i, ch in enumerate(chars):
-        if ch["text"] not in PARTICLES:
+        conj = ch["text"] == CONJUNCTION[0] and i + 1 < len(chars) and chars[i + 1]["text"] == CONJUNCTION[1]
+        if ch["text"] not in PARTICLES and not conj:
             continue
         prev = chars[i - 1] if i else None
         if prev and abs(prev["top"] - ch["top"]) < 2 and ch["x0"] - prev["x1"] < 1.5 and prev["text"].strip():
             continue
         objs = icon_objects(page, ch)
         name = names.get(signature(objs)) if objs else None
+        if name in ("<", ">"):
+            name = _chevron(objs) or name
         if name:
             marks.append((ch, name))
     return marks
+
+
+def _chevron(objs) -> str | None:
+    """화면 화살표 '<'·'>'는 서명이 같다(꺾쇠 크기 동일). 꺾쇠 곡선의 세로 가운데 점이 왼쪽이면 '<', 오른쪽이면 '>'."""
+    for kind, o in objs:
+        pts = o.get("pts") or []
+        if kind != "curve" or round(o["x1"] - o["x0"]) != 6 or len(pts) < 3:
+            continue
+        mid_y = (o["top"] + o["bottom"]) / 2
+        tip = min(pts, key=lambda pt: abs(pt[1] - mid_y))
+        return "<" if tip[0] - o["x0"] < (o["x1"] - o["x0"]) / 2 else ">"
+    return None
 
 
 # 설명서는 방향 버튼을 Brother 기호 글꼴(BSymbolFont)의 a·b·c·d 글자로 찍는다. 텍스트로 뽑으면
@@ -84,13 +102,35 @@ SYMBOL_FONT = "BSymbolFont"
 SYMBOL_BUTTONS = {"a": "▲", "b": "▼", "c": "▶", "d": "◀"}
 
 
+GLYPHS_PATH = Path(__file__).with_name("glyphs.json")
+_CID = re.compile(r"^\(cid:(\d+)\)$")
+
+
+@lru_cache(maxsize=1)
+def glyph_names() -> dict[str, str]:
+    return json.loads(GLYPHS_PATH.read_text(encoding="utf-8"))["glyphs"]
+
+
+def _glyph_key(fontname: str, cid: str) -> str:
+    base = re.sub(r"^[A-Z]{6}\+", "", fontname)  # 부분 글꼴 접두어 'EQHLFW+' 제거
+    return f"{base.split('-')[0]}:{cid}"
+
+
 def fix_symbol_chars(page) -> int:
-    """페이지 글자 중 기호 글꼴 a~d를 ▲▼▶◀로 바꾼다 (제자리, 여러 번 불러도 같음). 바꾼 글자 수."""
+    """페이지 글자 중 기호 글꼴 a~d를 ▲▼▶◀로, 유니코드 없는 그림 속 글자 '(cid:N)'을 글리프 사전 값으로
+    바꾼다 (제자리, 여러 번 불러도 같음). 바꾼 글자 수. 사전에 없는 '(cid:N)'은 그대로 둔다."""
     n = 0
+    glyphs = None
     for c in page.chars:
         if SYMBOL_FONT in c.get("fontname", "") and c["text"] in SYMBOL_BUTTONS:
             c["text"] = SYMBOL_BUTTONS[c["text"]]
             n += 1
+        elif c["text"].startswith("(cid:") and (m := _CID.match(c["text"])):
+            glyphs = glyphs if glyphs is not None else glyph_names()
+            value = glyphs.get(_glyph_key(c.get("fontname", ""), m.group(1)))
+            if value is not None:
+                c["text"] = value
+                n += 1
     return n
 
 
@@ -110,6 +150,39 @@ def annotate_lines(lines: list[dict], marks: list[tuple[dict, str]]) -> list[str
             for _ in range(nth + 1):
                 pos = text.find(part, pos + 1)
             if pos >= 0:
-                text = text[:pos] + f"[{name}]" + text[pos:]
+                text = text[:pos] + f"[{name}]" + (" " if part == CONJUNCTION[0] else "") + text[pos:]
         out.append(text)
+    return out
+
+
+def annotate_table(table, raw: list[list[str | None]], marks: list[tuple[dict, str]]) -> list[list[str | None]]:
+    """표 칸 안 버튼 아이콘 이름 복원 (v4.13). annotate_lines는 본문 줄에만 적용돼, 오류 표의 '조치' 칸
+    ('• [전원]을 길게 눌러 제품을 끄고', 레이저 448쪽)처럼 표 안의 아이콘은 이름이 빠진 채 남았다.
+    조사 글자가 든 칸을 좌표로 찾고, 칸 글자에서 몇 번째 같은 조사인지 세어 그 앞에 '[이름]'을 넣는다."""
+    rows = getattr(table, "rows", None)
+    if not marks or not rows or len(rows) != len(raw):
+        return raw
+    out = [list(r) for r in raw]
+    hits: dict[tuple[int, int], list[tuple[int, str, str]]] = {}
+    for ch, name in marks:
+        cx, cy = (ch["x0"] + ch["x1"]) / 2, (ch["top"] + ch["bottom"]) / 2
+        for i, g in enumerate(rows):
+            for j, box in enumerate(g.cells):
+                if box and box[0] <= cx <= box[2] and box[1] <= cy <= box[3] and out[i][j]:
+                    # 칸 안 글자 순서(줄 위→아래, 왼→오)에서 이 조사 앞에 같은 글자가 몇 개 있는지
+                    same = [c for c in table.page.chars if c["text"] == ch["text"]
+                            and box[0] <= (c["x0"] + c["x1"]) / 2 <= box[2] and box[1] <= (c["top"] + c["bottom"]) / 2 <= box[3]]
+                    same.sort(key=lambda c: (round(c["top"]), c["x0"]))
+                    nth = next((k for k, c in enumerate(same) if abs(c["x0"] - ch["x0"]) < 0.1 and abs(c["top"] - ch["top"]) < 0.1), None)
+                    if nth is not None:
+                        hits.setdefault((i, j), []).append((nth, ch["text"], name))
+    for (i, j), items in hits.items():
+        text = out[i][j]
+        for nth, part, name in sorted(items, reverse=True):
+            pos = -1
+            for _ in range(nth + 1):
+                pos = text.find(part, pos + 1)
+            if pos >= 0:
+                text = text[:pos] + f"[{name}]" + (" " if part == CONJUNCTION[0] else "") + text[pos:]
+        out[i][j] = text
     return out

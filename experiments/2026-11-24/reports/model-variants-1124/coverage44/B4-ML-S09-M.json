@@ -1,0 +1,75 @@
+{
+  "question_id": "B4-ML-S09-M",
+  "question": "MFC-L2885DW에서 출력물에 94mm 간격으로 점이나 반복 표식이 찍힐 때 `[드럼 도트 인쇄]` 확인 용지를 출력해 드럼 유니트 표면의 이물질을 찾아 청소하는 절차는 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "1. 제품이 대기 모드인지 확인합니다.\n2. [설정] > [모든 설정] > [보고서 인쇄] > [드럼 도트 인쇄]를 누른 다음 [예]를 누릅니다. 확인 용지가 인쇄됩니다.\n3. [홈]을 누르고 [전원]을 길게 눌러 제품을 끕니다.\n4. 전면 커버를 열고 토너 카트리지와 드럼 유니트 어셈블리를 꺼냅니다. 녹색 잠금 레버를 눌러 토너 카트리지를 분리한 뒤, 드럼 유니트 기어가 왼쪽에 오도록 드럼 유니트를 돌립니다.\n5. 확인 용지의 숫자 표시를 참고해 해당 드럼 부위의 마크를 찾습니다. 드럼 유니트 모서리를 앞쪽으로 돌려 표면을 살피고, 마른 면봉으로 표시나 이물질이 없어질 때까지 살살 닦습니다.\n6. 토너 카트리지를 드럼 유니트에 단단히 밀어 장착하고, 어셈블리를 제품에 다시 넣은 뒤 전면 커버를 닫습니다. [전원]을 눌러 제품을 켭니다.\n중요: 끝에 있는 휠을 제외하고 드럼 표면을 만지지 마십시오. 뾰족한 물체나 액체로 감광성 드럼 표면을 닦지 마십시오. 토너 카트리지가 제대로 장착되지 않으면 드럼 유니트에서 분리될 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 525,
+        "title": "드럼 유니트 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 드럼 유니트 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=525"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 523,
+        "title": "드럼 유니트 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 드럼 유니트 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=523"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 526,
+        "title": "드럼 유니트 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 드럼 유니트 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=526"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 524,
+        "title": "드럼 유니트 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 드럼 유니트 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=524"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p521#01",
+      "MAN-LASER-CVL2508#p525#01",
+      "MAN-LASER-CVL2508#p523#02",
+      "MAN-LASER-CVL2508#p526#01",
+      "MAN-LASER-CVL2508#p524#01",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p476#02",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p516#01",
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p515#03",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p520#01",
+      "MAN-LASER-CVL2508#p465#01",
+      "MAN-LASER-CVL2508#p511#01"
+    ]
+  },
+  "extra_seconds": 2.625,
+  "elapsed": 6.922,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1320,
+      "output_tokens": 133
+    }
+  ],
+  "status": "OK"
+}

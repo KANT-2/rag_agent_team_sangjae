@@ -1,0 +1,102 @@
+{
+  "seconds": 40.544984599997406,
+  "sha": "2121727335dc422cdd7a7d17714da07a4058c507cd91078e565115b8a53b8d1b",
+  "documents": {
+    "MAN-INKJET-CVT830": {
+      "seconds": 19.661899899991113,
+      "chunks": 639,
+      "timers": {
+        "Page.extract_text": [
+          571,
+          0.40662719997635577
+        ],
+        "scripts.build_chunks.icon_marks": [
+          466,
+          0.018114800099283457
+        ],
+        "Page.find_tables": [
+          489,
+          0.6542027000396047
+        ],
+        "scripts.build_chunks.page_text": [
+          466,
+          19.470083500084
+        ],
+        "scripts.build_chunks.superscript_marks": [
+          100,
+          0.027269199927104637
+        ],
+        "Page.extract_text_lines": [
+          137,
+          0.10179730004165322
+        ],
+        "scripts.build_chunks.spec_rows": [
+          1,
+          0.061459099990315735
+        ],
+        "scripts.build_chunks.spec_chunks": [
+          1,
+          0.002842899993993342
+        ]
+      }
+    },
+    "MAN-LASER-CVL2508": {
+      "seconds": 19.159401599987177,
+      "chunks": 904,
+      "timers": {
+        "Page.extract_text": [
+          764,
+          0.5172376999544213
+        ],
+        "scripts.build_chunks.icon_marks": [
+          633,
+          0.07840639995993115
+        ],
+        "Page.find_tables": [
+          662,
+          0.46783290010353085
+        ],
+        "scripts.build_chunks.page_text": [
+          633,
+          18.915313899997273
+        ],
+        "scripts.build_chunks.superscript_marks": [
+          159,
+          0.04512369993608445
+        ],
+        "Page.extract_text_lines": [
+          305,
+          0.17959050004719757
+        ],
+        "scripts.build_chunks.spec_rows": [
+          1,
+          0.07021869999880437
+        ],
+        "scripts.build_chunks.spec_chunks": [
+          1,
+          0.0023710000095888972
+        ]
+      }
+    },
+    "QSG-INKJET-CVT830": {
+      "seconds": 1.3054886999889277,
+      "chunks": 26,
+      "timers": {
+        "scripts.build_chunks.qsg_chunks": [
+          1,
+          1.3029935999948066
+        ]
+      }
+    },
+    "QSG-LASER-CVL2480": {
+      "seconds": 0.39433700000518,
+      "chunks": 12,
+      "timers": {
+        "scripts.build_chunks.qsg_chunks": [
+          1,
+          0.3925753999938024
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "B4-ML-S32-M",
+  "question": "MFC-L2805DW에서 웹 기반 관리에서 SNTP 서버와 제품 시간을 동기화하는 기능은 어느 섹션에서 어떻게 설정하나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "SNTP 서버 동기화는 웹 기반 관리의 **Administrator (관리자) > Date&Time (날짜 및 시간)** 섹션에서 설정합니다. 로그인한 뒤 **Time Zone (시간대)**을 확인하고 **Synchronize with SNTP server (SNTP 서버와 동기화)** 확인란을 선택한 다음 **Submit (전송)**을 클릭하세요. SNTP 프로토콜 설정은 별도로 **Network (네트워크) > Network (네트워크) > Protocol (프로토콜)**에서 SNTP를 활성화하고 **Advanced Settings (고급 설정)**을 구성합니다. 이 기능은 일부 국가에서 사용할 수 없으며, 동기화되는 시간은 LCD에 표시되는 시간이 아닙니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 336,
+        "title": "웹 기반 관리를 사용하여 날짜 및 시간 구성",
+        "section": "Home > 네트워크 > 네트워크 기능 > 웹 기반 관리를 사용하여 시간을 SNTP 서버와 동기화 > 웹 기반 관리를 사용하여 날짜 및 시간 구성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=336"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 335,
+        "title": "웹 기반 관리를 사용하여 시간을 SNTP 서버와 동기화",
+        "section": "Home > 네트워크 > 네트워크 기능 > 웹 기반 관리를 사용하여 시간을 SNTP 서버와 동기화",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=335"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 337,
+        "title": "웹 기반 관리를 사용하여 SNTP 프로토콜 구성",
+        "section": "Home > 네트워크 > 네트워크 기능 > 웹 기반 관리를 사용하여 시간을 SNTP 서버와 동기화 > 웹 기반 관리를 사용하여 SNTP 프로토콜 구성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=337"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p336#01",
+      "MAN-LASER-CVL2508#p335#01",
+      "MAN-LASER-CVL2508#p337#01",
+      "MAN-LASER-CVL2508#p337#02",
+      "MAN-LASER-CVL2508#p487#03",
+      "MAN-LASER-CVL2508#p620#01",
+      "MAN-LASER-CVL2508#p546#01",
+      "MAN-LASER-CVL2508#p374#01",
+      "MAN-LASER-CVL2508#p546#02",
+      "MAN-LASER-CVL2508#p097#01",
+      "MAN-LASER-CVL2508#p544#01",
+      "MAN-LASER-CVL2508#p614#01",
+      "MAN-LASER-CVL2508#p549#01",
+      "MAN-LASER-CVL2508#p617#02",
+      "MAN-LASER-CVL2508#p373#01",
+      "MAN-LASER-CVL2508#p540#02",
+      "MAN-LASER-CVL2508#p373#02",
+      "MAN-LASER-CVL2508#p540#01",
+      "MAN-LASER-CVL2508#p130#01",
+      "MAN-LASER-CVL2508#p404#01"
+    ]
+  },
+  "extra_seconds": 2.5,
+  "elapsed": 5.702999999999999,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1798,
+      "output_tokens": 70
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "B4-ML-S27-M",
+  "question": "MFC-L2885DW에서 Secure Function Lock 3.0의 구성 방법, 일반 사용자 모드, 그리고 제어판을 이용한 새 ID 카드 등록 기능은 어떻게 활용하나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "**구성:** 웹 브라우저에서 제품 IP 주소로 웹 기반 관리에 접속해 로그인한 다음, **Administrator (관리자) > User Restriction Function (사용자 제한 기능)** 또는 **Restriction Management (제한 관리)**에서 **Secure Function Lock (보안 기능 잠금)**을 선택하고 **Submit (전송)**을 누릅니다. **Restricted Functions (제한된 기능)**에서 그룹·사용자별 허용 기능과 페이지 한도를 설정하고, **User List (사용자 목록)**에서 사용자 이름과 암호, 필요한 경우 카드 ID를 등록한 뒤 **Submit (전송)**을 누릅니다. 인쇄·복사·스캔 등의 기능과 페이지 제한을 설정할 수 있습니다.\n**일반 사용자 모드:** Secure Function Lock이 실행되면 제품이 자동으로 일반 사용자 모드로 전환되어 일부 기능은 인증된 사용자만 사용할 수 있습니다. 제한된 기능을 사용하려면 사용자 이름을 선택하고 암호를 입력합니다.\n**제어판에서 새 ID 카드 등록:** 등록된 IC 카드를 제품의 NFC 기호에 터치하고, 제품에서 사용자 ID를 선택한 뒤 **[카드 등록]**을 누릅니다. 새 IC 카드를 NFC 로고에 터치하고 **[OK]**을 누르면 카드 번호가 등록됩니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 386,
+        "title": "Secure Function Lock 3.0을 사용하기 전에",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하기 전에",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=386"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 391,
+        "title": "제품의 제어판을 사용하여 새 ID 카드 등록",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > 제품의 제어판을 사용하여 새 ID 카드 등록",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=391"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 387,
+        "title": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=387"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p385#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p391#01",
+      "MAN-LASER-CVL2508#p390#01",
+      "MAN-LASER-CVL2508#p387#01",
+      "MAN-LASER-CVL2508#p389#01",
+      "MAN-LASER-CVL2508#p388#01",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p021#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p628#01",
+      "MAN-LASER-CVL2508#p064#01",
+      "MAN-LASER-CVL2508#p426#01",
+      "MAN-LASER-CVL2508#p404#01",
+      "MAN-LASER-CVL2508#p481#03",
+      "MAN-LASER-CVL2508#p291#02",
+      "MAN-LASER-CVL2508#p406#02",
+      "MAN-LASER-CVL2508#p204#01",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p204#03"
+    ]
+  },
+  "extra_seconds": 2.625,
+  "elapsed": 6.937,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1744,
+      "output_tokens": 49
+    }
+  ],
+  "status": "OK"
+}

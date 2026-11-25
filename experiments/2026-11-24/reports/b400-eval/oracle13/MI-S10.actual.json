@@ -1,0 +1,862 @@
+{
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p001#02",
+      "MAN-INKJET-CVT830#p099#01",
+      "MAN-INKJET-CVT830#p461#05",
+      "MAN-INKJET-CVT830#p461#01",
+      "MAN-INKJET-CVT830#p098#01",
+      "MAN-INKJET-CVT830#p461#06",
+      "MAN-INKJET-CVT830#p120#01",
+      "MAN-INKJET-CVT830#p102#01",
+      "MAN-INKJET-CVT830#p101#01",
+      "MAN-INKJET-CVT830#p097#01",
+      "MAN-INKJET-CVT830#p105#01",
+      "MAN-INKJET-CVT830#p461#04",
+      "MAN-INKJET-CVT830#p461#03",
+      "MAN-INKJET-CVT830#p461#02",
+      "MAN-INKJET-CVT830#p104#01",
+      "MAN-INKJET-CVT830#p103#01",
+      "MAN-INKJET-CVT830#p107#01",
+      "MAN-INKJET-CVT830#p106#01",
+      "MAN-INKJET-CVT830#p118#01",
+      "MAN-INKJET-CVT830#p444#02"
+    ]
+  },
+  "status": "NO_EVIDENCE",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1187,
+      "output_tokens": 35
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "MFC-T930DW/MFC-T935DW에서 USB 플래시 드라이브 직접 사진 인쇄 시 지원하는 파일 시스템 형식(FAT 등)과 파일 확장자, 최대 인식 가능 파일 수(폴더 포함)는 무엇인가요?",
+  "elapsed": 1.6560000000026776,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW에서 USB 플래시 드라이브 직접 사진 인쇄 시 지원하는 파일 시스템 형식(FAT 등)과 파일 확장자, 최대 인식 가능 파일 수(폴더 포함)는 무엇인가요?",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "1. 제품 포장 풀기 및 구성품 점검",
+            "text": "1. 제품 포장 풀기 및 구성품 점검\nDCP-T530DW / DCP-T535DW / DCP-T536DW\n→ 2-A\nDCP-T730DW / DCP-T735DW\nDCP-T830DW / DCP-T835DW\nMFC-T930DW / MFC-T935DW\n→ 2-B\n2-A\n제품을 덮고 있는 보호 테이프와 필름을 제거하십\n시오 .\n참고\n• 이 가이드의 그림은 사용 중인 모델과 정확히 일치하지 않을\n수 있지만 단계는 각 모델마다 동일합니다 . 위 그림은\nMFC-T930DW 입니다 .\n• 구성품은 국가에 따라 다를 수 있습니다 .\n• 구입하신 제품을 운반할 경우에 대비하여 모든 포장재와 상\n자를 보관해 두십시오 .\n• 국가에 따라 전화선 코드가 포함되지 않을 수 있습니다 . 이 제\n품을 팩스 용도로 사용할 경우 별도로 코드를 구입해야 합니\n다 .\n• 2m 이하의 USB 2.0 케이블 ( 유형 A/B) 을 사용하는 것이 좋습\n니다 ( 일부 국가의 경우 포함 ).\n• 10BASE-T 또는 100BASE-TX 고속 이더넷 네트워크용의 직선\n(Straight-through) 범주 5 이상의 이중 나선 케이블 ( 포함되\n지 않음 ) 을 사용하십시오 . (DCP-T830DW / DCP-T835DW /\nMFC-T930DW / MFC-T935DW)"
+          }
+        ]
+      },
+      "output": {
+        "parts": []
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": []
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[잉크젯 빠른 설정 가이드] 1. 제품 포장 풀기 및 구성품 점검\n적용 모델: DCP-T530DW, DCP-T730DW, DCP-T830DW, DCP-T835DW, MFC-T930DW\n1. 제품 포장 풀기 및 구성품 점검\nDCP-T530DW / DCP-T535DW / DCP-T536DW\n→ 2-A\nDCP-T730DW / DCP-T735DW\nDCP-T830DW / DCP-T835DW\nMFC-T930DW / MFC-T935DW\n→ 2-B\n2-A\n제품을 덮고 있는 보호 테이프와 필름을 제거하십\n시오 .\n참고\n• 이 가이드의 그림은 사용 중인 모델과 정확히 일치하지 않을\n수 있지만 단계는 각 모델마다 동일합니다 . 위 그림은\nMFC-T930DW 입니다 .\n• 구성품은 국가에 따라 다를 수 있습니다 .\n• 구입하신 제품을 운반할 경우에 대비하여 모든 포장재와 상\n자를 보관해 두십시오 .\n• 국가에 따라 전화선 코드가 포함되지 않을 수 있습니다 . 이 제\n품을 팩스 용도로 사용할 경우 별도로 코드를 구입해야 합니\n다 .\n• 2m 이하의 USB 2.0 케이블 ( 유형 A/B) 을 사용하는 것이 좋습\n니다 ( 일부 국가의 경우 포함 ).\n• 10BASE-T 또는 100BASE-TX 고속 이더넷 네트워크용의 직선\n(Straight-through) 범주 5 이상의 이중 나선 케이블 ( 포함되\n지 않음 ) 을 사용하십시오 . (DCP-T830DW / DCP-T835DW /\nMFC-T930DW / MFC-T935DW)",
+      "title": "1. 제품 포장 풀기 및 구성품 점검",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "QSG-INKJET-CVT830#p001#02",
+      "pdf_page": 1,
+      "page_span": null,
+      "parent_id": "QSG-INKJET-CVT830#step-1",
+      "table_ids": [],
+      "quote_text": "1. 제품 포장 풀기 및 구성품 점검\nDCP-T530DW / DCP-T535DW / DCP-T536DW\n→ 2-A\nDCP-T730DW / DCP-T735DW\nDCP-T830DW / DCP-T835DW\nMFC-T930DW / MFC-T935DW\n→ 2-B\n2-A\n제품을 덮고 있는 보호 테이프와 필름을 제거하십\n시오 .\n참고\n• 이 가이드의 그림은 사용 중인 모델과 정확히 일치하지 않을\n수 있지만 단계는 각 모델마다 동일합니다 . 위 그림은\nMFC-T930DW 입니다 .\n• 구성품은 국가에 따라 다를 수 있습니다 .\n• 구입하신 제품을 운반할 경우에 대비하여 모든 포장재와 상\n자를 보관해 두십시오 .\n• 국가에 따라 전화선 코드가 포함되지 않을 수 있습니다 . 이 제\n품을 팩스 용도로 사용할 경우 별도로 코드를 구입해야 합니\n다 .\n• 2m 이하의 USB 2.0 케이블 ( 유형 A/B) 을 사용하는 것이 좋습\n니다 ( 일부 국가의 경우 포함 ).\n• 10BASE-T 또는 100BASE-TX 고속 이더넷 네트워크용의 직선\n(Straight-through) 범주 5 이상의 이중 나선 케이블 ( 포함되\n지 않음 ) 을 사용하십시오 . (DCP-T830DW / DCP-T835DW /\nMFC-T930DW / MFC-T935DW)",
+      "source_url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=1",
+      "document_id": "QSG-INKJET-CVT830",
+      "file_sha256": "9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10",
+      "collected_at": "2026-11-23T19:00:00+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 1,
+      "section_path": "빠른 설정 가이드 > 1. 제품 포장 풀기 및 구성품 점검",
+      "document_type": "quick_setup_guide",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW",
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "qsg_document",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "package_contents": true
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > 사진 인쇄에 대한 중요 정보\n적용 모델: MFC-T930DW\n\n구입하신 제품은 최신 디지털 카메라 이미지 파일 및 USB 플래시 드라이브와 호환되도록 설계되었습니다. 사진\n인쇄 문제를 방지하려면 아래 사항을 읽으십시오.\n• 이미지 파일 확장자는 .JPG여야 합니다(.JPEG, .TIF, .GIF 등의 다른 이미지 파일 확장자는 인식되지 않음).\n• 컴퓨터를 사용한 사진 인쇄 작업과는 별도로 직접 사진 인쇄를 수행해야 합니다. (동시 작업은 사용할 수 없\n습니다.)\n• 제품에서는 USB 플래시 드라이브에 저장된 1 파일을 최대 999개까지 읽을 수 있습니다.\n다음 사항에 유의하십시오.\n• 색인 시트 또는 이미지를 인쇄하는 경우 이 제품은 하나 이상의 이미지가 손상되었더라도 유효한 이미지를\n모두 인쇄합니다. 손상된 이미지는 인쇄되지 않습니다.\n• 이 제품은 Windows에서 포맷팅된 USB 플래시 드라이브를 지원합니다.\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n1 USB 플래시 드라이브 내의 폴더도 계산에 포함됩니다.",
+      "title": "사진 인쇄에 대한 중요 정보",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p099#01",
+      "pdf_page": 99,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0067",
+      "table_ids": [],
+      "quote_text": "구입하신 제품은 최신 디지털 카메라 이미지 파일 및 USB 플래시 드라이브와 호환되도록 설계되었습니다. 사진\n인쇄 문제를 방지하려면 아래 사항을 읽으십시오.\n• 이미지 파일 확장자는 .JPG여야 합니다(.JPEG, .TIF, .GIF 등의 다른 이미지 파일 확장자는 인식되지 않음).\n• 컴퓨터를 사용한 사진 인쇄 작업과는 별도로 직접 사진 인쇄를 수행해야 합니다. (동시 작업은 사용할 수 없\n습니다.)\n• 제품에서는 USB 플래시 드라이브에 저장된 1 파일을 최대 999개까지 읽을 수 있습니다.\n다음 사항에 유의하십시오.\n• 색인 시트 또는 이미지를 인쇄하는 경우 이 제품은 하나 이상의 이미지가 손상되었더라도 유효한 이미지를\n모두 인쇄합니다. 손상된 이미지는 인쇄되지 않습니다.\n• 이 제품은 Windows에서 포맷팅된 USB 플래시 드라이브를 지원합니다.\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n1 USB 플래시 드라이브 내의 폴더도 계산에 포함됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=99",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 93,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > 사진 인쇄에 대한 중요 정보",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.032266458495966696
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 사진 / 파일 형식\n값: JPEG(Progressive JPEG 형식은 지원되지 않음)",
+      "title": "USB 플래시 드라이브 사양 > 사진 > 파일 형식",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#05",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 사진 / 파일 형식\n값: JPEG(Progressive JPEG 형식은 지원되지 않음)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 2,
+      "score": 0.032266458495966696
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 호환 가능 미디어 1\n값: USB 플래시 드라이브 2\n각주 1: USB 플래시 드라이브는 제품과 함께 제공되지 않습니다.\n각주 2: 고속 USB 2.0. USB 대용량 저장소 표준. 지원 형식: FAT12/FAT16/FAT32/exFAT",
+      "title": "USB 플래시 드라이브 사양 > 호환 가능 미디어 1",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#01",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 호환 가능 미디어 1\n값: USB 플래시 드라이브 2\n각주 1: USB 플래시 드라이브는 제품과 함께 제공되지 않습니다.\n각주 2: 고속 USB 2.0. USB 대용량 저장소 표준. 지원 형식: FAT12/FAT16/FAT32/exFAT",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2
+      ],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        461
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 3,
+      "score": 0.03225806451612903
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > 호환 가능한 USB 플래시 드라이브\n적용 모델: MFC-T930DW\n\nBrother 제품에는 일반 데이터 저장장치를 사용하기 위한 미디어 드라이브(슬롯)가 있습니다.\n중요\nUSB 다이렉트 인터페이스는 USB 대용량 저장소 표준이 있는 USB 플래시 드라이브 및 USB 장치만 지원합\n니다. 기타 USB 장치는 지원되지 않습니다.\n호환 미디어\nUSB 플래시 드라이브\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n• 스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "title": "호환 가능한 USB 플래시 드라이브",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p098#01",
+      "pdf_page": 98,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0066",
+      "table_ids": [],
+      "quote_text": "Brother 제품에는 일반 데이터 저장장치를 사용하기 위한 미디어 드라이브(슬롯)가 있습니다.\n중요\nUSB 다이렉트 인터페이스는 USB 대용량 저장소 표준이 있는 USB 플래시 드라이브 및 USB 장치만 지원합\n니다. 기타 USB 장치는 지원되지 않습니다.\n호환 미디어\nUSB 플래시 드라이브\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n• 스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=98",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 92,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > 호환 가능한 USB 플래시 드라이브",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.031009615384615385
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 미디어로 스캔 / 파일 형식\n값: JPEG, PDF(컬러, 회색조)\nTIFF, PDF(흑백)",
+      "title": "USB 플래시 드라이브 사양 > 미디어로 스캔 > 파일 형식",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#06",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 미디어로 스캔 / 파일 형식\n값: JPEG, PDF(컬러, 회색조)\nTIFF, PDF(흑백)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 5,
+      "score": 0.03055037313432836
+    },
+    {
+      "text": "[잉크젯 설명서] 스캔 > 제품의 스캔 버튼을 사용하여 스캔 > 스캔한 데이터를 USB 플래시 드라이브에 저장 > 호환 가능한 USB 플래시 드라이브\n적용 모델: MFC-T930DW\n\nBrother 제품에는 일반 데이터 저장장치를 사용하기 위한 미디어 드라이브(슬롯)가 있습니다.\n중요\nUSB 다이렉트 인터페이스는 USB 대용량 저장소 표준이 있는 USB 플래시 드라이브 및 USB 장치만 지원합\n니다. 기타 USB 장치는 지원되지 않습니다.\n호환 미디어\nUSB 플래시 드라이브\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n• 스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "title": "호환 가능한 USB 플래시 드라이브",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p120#01",
+      "pdf_page": 120,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0083",
+      "table_ids": [],
+      "quote_text": "Brother 제품에는 일반 데이터 저장장치를 사용하기 위한 미디어 드라이브(슬롯)가 있습니다.\n중요\nUSB 다이렉트 인터페이스는 USB 대용량 저장소 표준이 있는 USB 플래시 드라이브 및 USB 장치만 지원합\n니다. 기타 USB 장치는 지원되지 않습니다.\n호환 미디어\nUSB 플래시 드라이브\n관련 정보\n• USB 플래시 드라이브에서 직접 사진 인쇄\n• 스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=120",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 114,
+      "section_path": "Home > 스캔 > 제품의 스캔 버튼을 사용하여 스캔 > 스캔한 데이터를 USB 플래시 드라이브에 저장 > 호환 가능한 USB 플래시 드라이브",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.030536130536130537
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브의 사진 색인 시트(썸네일) 인쇄\n적용 모델: MFC-T930DW\n\n사진 색인 시트를 인쇄하여 USB 플래시 드라이브에 있는 모든 사진의 작은 미리보기 버전을 볼 수 있습니다.\n• 제품에서는 이미지에 번호(1번, 2번, 3번 등)를 할당합니다.\n제품에서는 디지털 카메라 또는 컴퓨터가 사진을 식별하는 데 사용한 기타 번호 또는 파일 이름을 인식\n하지 않습니다.\n• 20자 이하의 파일 이름만 색인 용지에 올바르게 인쇄됩니다.\n• 파일 이름에 영숫자 이외 문자가 포함된 경우 제대로 인쇄할 수 없지만 영숫자 이외 문자가 사진 인쇄\n설정에는 영향을 주지 않습니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [색인 인쇄]을 선택합니다. OK를 누릅니다.\nb. [인덱스 시트 인쇄]을 선택합니다. OK를 누릅니다.\n4. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n[용지 종류] 용지 유형을 선택합니다.\n[용지 크기] 용지 크기를 선택합니다.\n5. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 이미지 번호별로 사진 인쇄",
+      "title": "USB 플래시 드라이브의 사진 색인 시트(썸네일) 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p102#01",
+      "pdf_page": 102,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0070",
+      "table_ids": [],
+      "quote_text": "사진 색인 시트를 인쇄하여 USB 플래시 드라이브에 있는 모든 사진의 작은 미리보기 버전을 볼 수 있습니다.\n• 제품에서는 이미지에 번호(1번, 2번, 3번 등)를 할당합니다.\n제품에서는 디지털 카메라 또는 컴퓨터가 사진을 식별하는 데 사용한 기타 번호 또는 파일 이름을 인식\n하지 않습니다.\n• 20자 이하의 파일 이름만 색인 용지에 올바르게 인쇄됩니다.\n• 파일 이름에 영숫자 이외 문자가 포함된 경우 제대로 인쇄할 수 없지만 영숫자 이외 문자가 사진 인쇄\n설정에는 영향을 주지 않습니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [색인 인쇄]을 선택합니다. OK를 누릅니다.\nb. [인덱스 시트 인쇄]을 선택합니다. OK를 누릅니다.\n4. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n[용지 종류] 용지 유형을 선택합니다.\n[용지 크기] 용지 크기를 선택합니다.\n5. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 이미지 번호별로 사진 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=102",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 96,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브의 사진 색인 시트(썸네일) 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.028850145288501453
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브에서 사진 미리보기 및 인쇄\n적용 모델: MFC-T930DW\n\n인쇄 전에 LCD에서 사진을 미리보거나 USB 플래시 드라이브에 저장된 이미지를 인쇄할 수 있습니다.\n사진이 큰 파일인 경우 각 사진이 표시되기 전에 지연이 발생할 수 있습니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n모든 사진을 인쇄하려면 ▲ 또는 ▼를 눌러 [모두인쇄]를 선택한 다음 OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. 인쇄할 사진을 모두 선택할 때까지 및 마지막 2개 단계를 반복합니다.\n삭제/뒤로를 눌러 이전 레벨로 돌아갑니다.\n7. OK를 누릅니다.\n8. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n9. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 사진 인쇄 설정",
+      "title": "USB 플래시 드라이브에서 사진 미리보기 및 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p101#01",
+      "pdf_page": 101,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0069",
+      "table_ids": [],
+      "quote_text": "인쇄 전에 LCD에서 사진을 미리보거나 USB 플래시 드라이브에 저장된 이미지를 인쇄할 수 있습니다.\n사진이 큰 파일인 경우 각 사진이 표시되기 전에 지연이 발생할 수 있습니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n모든 사진을 인쇄하려면 ▲ 또는 ▼를 눌러 [모두인쇄]를 선택한 다음 OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. 인쇄할 사진을 모두 선택할 때까지 및 마지막 2개 단계를 반복합니다.\n삭제/뒤로를 눌러 이전 레벨로 돌아갑니다.\n7. OK를 누릅니다.\n8. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n9. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 사진 인쇄 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=101",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 95,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브에서 사진 미리보기 및 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.028790389395194696
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄\n적용 모델: MFC-T930DW\n\n제품이 컴퓨터에 연결되어 있지 않더라도 USB 플래시 메모리 드라이브에서 직접 사진을 인쇄할 수 있습니다.\n• 호환 가능한 USB 플래시 드라이브\n• 사진 인쇄에 대한 중요 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄",
+      "title": "USB 플래시 드라이브에서 직접 사진 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p097#01",
+      "pdf_page": 97,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0065",
+      "table_ids": [],
+      "quote_text": "제품이 컴퓨터에 연결되어 있지 않더라도 USB 플래시 메모리 드라이브에서 직접 사진을 인쇄할 수 있습니다.\n• 호환 가능한 USB 플래시 드라이브\n• 사진 인쇄에 대한 중요 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=97",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 91,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.02877846790890269
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브에서 여백 없는 사진 인쇄\n적용 모델: MFC-T930DW\n\n이 기능은 인쇄 가능 영역을 용지 가장자리까지 확장합니다. 인쇄 시간이 더 걸립니다.\n1. USB 슬롯에 USB 플래시 드라이브를 꽂습니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [여백 없음]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 기타 문제",
+      "title": "USB 플래시 드라이브에서 여백 없는 사진 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p105#01",
+      "pdf_page": 105,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0073",
+      "table_ids": [],
+      "quote_text": "이 기능은 인쇄 가능 영역을 용지 가장자리까지 확장합니다. 인쇄 시간이 더 걸립니다.\n1. USB 슬롯에 USB 플래시 드라이브를 꽂습니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [여백 없음]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 기타 문제",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=105",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 99,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > USB 플래시 드라이브에서 여백 없는 사진 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.02797339593114241
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 사진 / 용지 크기\n값: A4, Letter, Photo(10 x 15cm), Photo 2L(13 x 18cm)",
+      "title": "USB 플래시 드라이브 사양 > 사진 > 용지 크기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#04",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 사진 / 용지 크기\n값: A4, Letter, Photo(10 x 15cm), Photo 2L(13 x 18cm)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 11,
+      "score": 0.027583600982429624
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 사진 / 용지 종류\n값: 일반 용지, 잉크젯 용지(코팅지), 광택지",
+      "title": "USB 플래시 드라이브 사양 > 사진 > 용지 종류",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#03",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 사진 / 용지 종류\n값: 일반 용지, 잉크젯 용지(코팅지), 광택지",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 12,
+      "score": 0.027526395173453996
+    },
+    {
+      "text": "[잉크젯 설명서] 부록 > 사양 > USB 플래시 드라이브 사양\n적용 모델: MFC-T930DW\n항목: 사진 / Resolution(해상도)\n값: 최대 1200 x 6000dpi",
+      "title": "USB 플래시 드라이브 사양 > 사진 > Resolution(해상도)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p461#02",
+      "pdf_page": 461,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-INKJET-CVT830#spec:USB 플래시 드라이브 사양"
+      ],
+      "quote_text": "항목: 사진 / Resolution(해상도)\n값: 최대 1200 x 6000dpi",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=461",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 455,
+      "section_path": "Home > 부록 > 사양 > USB 플래시 드라이브 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_capability_rule",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW",
+        "DCP-T830DW",
+        "DCP-T835DW"
+      ],
+      "rank": 13,
+      "score": 0.027272727272727275
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 자동 자르기를 사용하여 사진 인쇄\n적용 모델: MFC-T930DW\n\n사진이 너무 길거나 너무 넓어 레이아웃 공간에 맞지 않으면 이미지의 일부가 잘립니다.\n• 기본 설정은 On입니다. 전체 이미지를 인쇄하려면 이 설정을 Off로 변경합니다.\n• [잘라내기] 설정을 Off로 설정하는 경우 [여백 없음] 설정도 Off로 설정합니다.\n자르기: On\n자르기: Off\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [잘라내기]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 기타 문제",
+      "title": "자동 자르기를 사용하여 사진 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p104#01",
+      "pdf_page": 104,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0072",
+      "table_ids": [],
+      "quote_text": "사진이 너무 길거나 너무 넓어 레이아웃 공간에 맞지 않으면 이미지의 일부가 잘립니다.\n• 기본 설정은 On입니다. 전체 이미지를 인쇄하려면 이 설정을 Off로 변경합니다.\n• [잘라내기] 설정을 Off로 설정하는 경우 [여백 없음] 설정도 Off로 설정합니다.\n자르기: On\n자르기: Off\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [잘라내기]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• 기타 문제",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=104",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 98,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 자동 자르기를 사용하여 사진 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.027212143650499815
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 이미지 번호별로 사진 인쇄\n적용 모델: MFC-T930DW\n\n개별 이미지를 인쇄하려면 먼저 사진 색인 시트(썸네일)를 인쇄하여 이미지 번호를 알아야 합니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [색인 인쇄]을 선택합니다. OK를 누릅니다.\nb. [사진 인쇄]을 선택합니다. OK를 누릅니다.\n4. 다이얼 패드를 사용하여 인쇄할 이미지 번호를 입력합니다. 이미지 번호를 선택한 OK을 누릅니다.\n• 하이픈의 경우 * 키 또는 쉼표의 경우 # 키를 사용하여 한 번에 여러 번호를 입력합니다. 예를 들어 이\n미지 No.1 ~ No.5를 인쇄하려면 1, *, 5를 입력합니다. 이미지 No.1, No.3 및 No.6을 인쇄하려면 1,\n#, 3, #, 6을 입력합니다.\n• 인쇄할 이미지 번호로 최대 12자(쉼표 및 하이픈 포함)를 입력합니다.\n5. 다이얼 패드를 사용하여 원하는 매수를 입력합니다.\n6. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n7. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• USB 플래시 드라이브의 사진 색인 시트(썸네일) 인쇄\n• 사진 인쇄 설정",
+      "title": "이미지 번호별로 사진 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p103#01",
+      "pdf_page": 103,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0071",
+      "table_ids": [],
+      "quote_text": "개별 이미지를 인쇄하려면 먼저 사진 색인 시트(썸네일)를 인쇄하여 이미지 번호를 알아야 합니다.\n1. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [색인 인쇄]을 선택합니다. OK를 누릅니다.\nb. [사진 인쇄]을 선택합니다. OK를 누릅니다.\n4. 다이얼 패드를 사용하여 인쇄할 이미지 번호를 입력합니다. 이미지 번호를 선택한 OK을 누릅니다.\n• 하이픈의 경우 * 키 또는 쉼표의 경우 # 키를 사용하여 한 번에 여러 번호를 입력합니다. 예를 들어 이\n미지 No.1 ~ No.5를 인쇄하려면 1, *, 5를 입력합니다. 이미지 No.1, No.3 및 No.6을 인쇄하려면 1,\n#, 3, #, 6을 입력합니다.\n• 인쇄할 이미지 번호로 최대 12자(쉼표 및 하이픈 포함)를 입력합니다.\n5. 다이얼 패드를 사용하여 원하는 매수를 입력합니다.\n6. 인쇄 설정을 변경하려면 ▲ 또는 ▼를 눌러 변경할 설정을 선택한 다음 OK를 누릅니다. ▲ 또는 ▼를 눌러 원하\n는 옵션을 선택한 다음, OK를 누릅니다.\n7. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• USB 플래시 드라이브의 사진 색인 시트(썸네일) 인쇄\n• 사진 인쇄 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=103",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 97,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 이미지 번호별로 사진 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.02667140825035562
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 사진 인쇄 설정\n적용 모델: MFC-T930DW\n\n■ 옵션: [인쇄 품질] / 설명: 문서 유형에 맞게 인쇄 해상도를 선택합니다. [용지 종류] 설정의 [잉크젯 용지] 옵션을 선택하는 경우 [고품질]만 선택할 수 있습니다.\n■ 옵션: [용지함 선택] / 설명: 용지함을 선택합니다.\n■ 옵션: [용지 종류] / 설명: 용지 유형을 선택합니다.\n■ 옵션: [용지 크기] / 설명: 용지 크기를 선택합니다.\n■ 옵션: [레이아웃 인쇄] / 설명: 인쇄 레이아웃을 선택합니다.\n■ 옵션: [밝기] / 설명: 밝기를 조정합니다.\n■ 옵션: [명암] / 설명: 명암을 조정합니다. 명암을 증가하면 이미지가 더욱 선명하고 생생하게 보입니다.\n■ 옵션: [잘라내기] / 설명: 여백을 중심으로 이미지를 잘라내어 용지 크기 또는 인쇄 크기를 맞춥니다. 전체 이미지를 인쇄하거나 원치 않는 잘라내기를 방지하려면 이 기능을 해제합니다.\n■ 옵션: [여백 없음] / 설명: 인쇄 가능 영역을 확장하여 용지 가장자리를 맞춥니다.\n■ 옵션: [날짜 인쇄] / 설명: 사진에 날짜를 인쇄합니다.\n■ 옵션: [새 기본값 설정] / 설명: 자주 사용하는 인쇄 설정을 기본값으로 설정하여 저장합니다.\n■ 옵션: [설정 초기화] / 설명: 변경된 인쇄 설정을 출고 시 초기 설정으로 복원합니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• USB 플래시 드라이브에서 사진 미리보기 및 인쇄\n• 이미지 번호별로 사진 인쇄",
+      "title": "사진 인쇄 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p107#01",
+      "pdf_page": 107,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0075",
+      "table_ids": [
+        "MAN-INKJET-CVT830#p107#t1"
+      ],
+      "quote_text": "■ 옵션: [인쇄 품질] / 설명: 문서 유형에 맞게 인쇄 해상도를 선택합니다. [용지 종류] 설정의 [잉크젯 용지] 옵션을 선택하는 경우 [고품질]만 선택할 수 있습니다.\n■ 옵션: [용지함 선택] / 설명: 용지함을 선택합니다.\n■ 옵션: [용지 종류] / 설명: 용지 유형을 선택합니다.\n■ 옵션: [용지 크기] / 설명: 용지 크기를 선택합니다.\n■ 옵션: [레이아웃 인쇄] / 설명: 인쇄 레이아웃을 선택합니다.\n■ 옵션: [밝기] / 설명: 밝기를 조정합니다.\n■ 옵션: [명암] / 설명: 명암을 조정합니다. 명암을 증가하면 이미지가 더욱 선명하고 생생하게 보입니다.\n■ 옵션: [잘라내기] / 설명: 여백을 중심으로 이미지를 잘라내어 용지 크기 또는 인쇄 크기를 맞춥니다. 전체 이미지를 인쇄하거나 원치 않는 잘라내기를 방지하려면 이 기능을 해제합니다.\n■ 옵션: [여백 없음] / 설명: 인쇄 가능 영역을 확장하여 용지 가장자리를 맞춥니다.\n■ 옵션: [날짜 인쇄] / 설명: 사진에 날짜를 인쇄합니다.\n■ 옵션: [새 기본값 설정] / 설명: 자주 사용하는 인쇄 설정을 기본값으로 설정하여 저장합니다.\n■ 옵션: [설정 초기화] / 설명: 변경된 인쇄 설정을 출고 시 초기 설정으로 복원합니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄\n관련 내용:\n• USB 플래시 드라이브에서 사진 미리보기 및 인쇄\n• 이미지 번호별로 사진 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=107",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 101,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 사진 인쇄 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.02666666666666667
+    },
+    {
+      "text": "[잉크젯 설명서] 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 사진 데이터에서 날짜 인쇄\n적용 모델: MFC-T930DW\n\n이미 사진 정보에 있는 경우 날짜를 인쇄합니다. 날짜는 오른쪽 하단 모서리에 인쇄됩니다. 이 설정을 사용하려\n면 사진 데이터에 날짜가 포함되어야 합니다.\n1. USB 슬롯에 USB 플래시 드라이브를 꽂습니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [날짜 인쇄]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄",
+      "title": "사진 데이터에서 날짜 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p106#01",
+      "pdf_page": 106,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0074",
+      "table_ids": [],
+      "quote_text": "이미 사진 정보에 있는 경우 날짜를 인쇄합니다. 날짜는 오른쪽 하단 모서리에 인쇄됩니다. 이 설정을 사용하려\n면 사진 데이터에 날짜가 포함되어야 합니다.\n1. USB 슬롯에 USB 플래시 드라이브를 꽂습니다.\n2. ▲ 또는 ▼를 눌러 [JPEG 인쇄]를 선택합니다. OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [파일 선택]를 선택합니다. OK를 누릅니다.\n4. ◀ 또는 ▶를 눌러 인쇄할 사진을 표시합니다.\n5. 다이얼 패드를 사용하여 매수를 입력합니다.\n6. OK를 누릅니다.\n7. ▲ 또는 ▼을 눌러 다음을 선택합니다.\na. [날짜 인쇄]을 선택합니다. OK를 누릅니다.\nb. [설정](또는 [해제])를 선택합니다. OK를 누릅니다.\n8. 컬러 시작을 누릅니다.\n관련 정보\n• Brother 제품의 USB 플래시 드라이브에서 사진 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=106",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 100,
+      "section_path": "Home > 인쇄 > USB 플래시 드라이브에서 직접 사진 인쇄 > Brother 제품의 USB 플래시 드라이브에서 사진 인쇄 > 사진 데이터에서 날짜 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.02638888888888889
+    },
+    {
+      "text": "[잉크젯 설명서] 스캔 > 제품의 스캔 버튼을 사용하여 스캔 > 스캔한 데이터를 USB 플래시 드라이브에 저장\n적용 모델: MFC-T930DW\n\n문서를 스캔한 다음 컴퓨터를 사용하지 않고 USB 플래시 드라이브에 직접 저장합니다.\n1. 문서를 로드합니다.\n2. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n3. ▲ 또는 ▼를 눌러 [미디어로 스캔]를 선택한 다음 OK를 누릅니다.\n4. 다음 중 하나를 수행합니다.\n• 설정을 변경하려면 다음 단계로 이동합니다.\n• 기본 설정을 사용하려면 흑백 시작 또는 컬러 시작을 누릅니다.\n[색 설정] 옵션은 기본 설정에 따라 달라집니다. 흑백 시작 또는 컬러 시작을 누르면 컬러 설정이 변경되\n지 않습니다.\n5. 변경하려는 스캔 설정을 선택한 다음 OK를 누릅니다.\n[색 설정] 스캔한 문서의 컬러를 선택합니다.\n[해상도] 문서의 스캔 해상도를 선택합니다.\n[파일 형식] 문서의 파일 형식을 선택합니다.\n[문서 크기] 문서 크기를 선택합니다.\n[밝기] 밝기 레벨을 선택합니다.\n[명암] 명암 레벨을 선택합니다.\n[파일 이름] 파일 이름을 변경합니다.\n[파일 이름 스타일] 날짜, 카운터 번호 및 기타 항목을 파일 이름에 표시되는 순서대로 선택합니다.\n[자동 디스큐] 기울어진 문서는 스캔할 때 수정합니다.\n[배경 제거] 제거되는 배경색의 양을 변경합니다.\n[여백 설정] 문서의 여백을 조정합니다.\n6. 스캔을 시작하려면 흑백 시작 또는 컬러 시작을 누릅니다.\n[색 설정] 옵션은 선택한 설정에 따라 달라집니다. 흑백 시작 또는 컬러 시작을 누르면 컬러 설정이 변경\n되지 않습니다.\n관련 정보\n• 제품의 스캔 버튼을 사용하여 스캔",
+      "title": "스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p118#01",
+      "pdf_page": 118,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0082",
+      "table_ids": [],
+      "quote_text": "문서를 스캔한 다음 컴퓨터를 사용하지 않고 USB 플래시 드라이브에 직접 저장합니다.\n1. 문서를 로드합니다.\n2. USB 슬롯에 USB 플래시 드라이브를 삽입합니다.\n3. ▲ 또는 ▼를 눌러 [미디어로 스캔]를 선택한 다음 OK를 누릅니다.\n4. 다음 중 하나를 수행합니다.\n• 설정을 변경하려면 다음 단계로 이동합니다.\n• 기본 설정을 사용하려면 흑백 시작 또는 컬러 시작을 누릅니다.\n[색 설정] 옵션은 기본 설정에 따라 달라집니다. 흑백 시작 또는 컬러 시작을 누르면 컬러 설정이 변경되\n지 않습니다.\n5. 변경하려는 스캔 설정을 선택한 다음 OK를 누릅니다.\n[색 설정] 스캔한 문서의 컬러를 선택합니다.\n[해상도] 문서의 스캔 해상도를 선택합니다.\n[파일 형식] 문서의 파일 형식을 선택합니다.\n[문서 크기] 문서 크기를 선택합니다.\n[밝기] 밝기 레벨을 선택합니다.\n[명암] 명암 레벨을 선택합니다.\n[파일 이름] 파일 이름을 변경합니다.\n[파일 이름 스타일] 날짜, 카운터 번호 및 기타 항목을 파일 이름에 표시되는 순서대로 선택합니다.\n[자동 디스큐] 기울어진 문서는 스캔할 때 수정합니다.\n[배경 제거] 제거되는 배경색의 양을 변경합니다.\n[여백 설정] 문서의 여백을 조정합니다.\n6. 스캔을 시작하려면 흑백 시작 또는 컬러 시작을 누릅니다.\n[색 설정] 옵션은 선택한 설정에 따라 달라집니다. 흑백 시작 또는 컬러 시작을 누르면 컬러 설정이 변경\n되지 않습니다.\n관련 정보\n• 제품의 스캔 버튼을 사용하여 스캔",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=118",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 112,
+      "section_path": "Home > 스캔 > 제품의 스캔 버튼을 사용하여 스캔 > 스캔한 데이터를 USB 플래시 드라이브에 저장",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[잉크젯 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 기능 테이블 (4.5cm(1.8인치) 컬러 LCD)\n적용 모델: MFC-T930DW\n\n■ 레벨 3: [미디어로] (USB 플래시 드라이브를 삽입한 경우) / 레벨 4: - / 설명: 문서를 스캔한 다음 컴퓨터를 사용하지 않고 USB 플래시 드라이브에 직접 저장합니다.\n■ 레벨 3: [PC로] / 레벨 4: [파일로] / 설명: 문서를 스캔하고 컴퓨터의 폴더에 저장합니다.\n■ 레벨 3: [PC로] / 레벨 4: [OCR로] / 설명: 스캔한 문서를 편집 가능한 텍스트 파일로 변환합니다.\n■ 레벨 3: [PC로] / 레벨 4: [이미지로] / 설명: 사진 또는 그래픽을 그래픽 응용 프로그램에 스캔합니다.\n■ 레벨 3: [PC로] / 레벨 4: [전자 메일로] / 설명: 스캔한 문서를 이메일 첨부 파일로 전송합니다.\n■ 레벨 3: [웹으로] / 레벨 4: - / 설명: 인터넷 서비스로 스캔한 데이터를 업로드합니다.\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [스캔] / 설명: 웹 서비스 프로토콜을 사용하여 데이터를 스캔합니다.\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [전자 메일 스캔]\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [팩스 스캔]\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [인쇄물 스캔]",
+      "title": "기능 테이블 (4.5cm(1.8인치) 컬러 LCD)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-INKJET-CVT830#p444#02",
+      "pdf_page": 444,
+      "page_span": null,
+      "parent_id": "MAN-INKJET-CVT830#sec0307",
+      "table_ids": [
+        "MAN-INKJET-CVT830#p444#t1"
+      ],
+      "quote_text": "■ 레벨 3: [미디어로] (USB 플래시 드라이브를 삽입한 경우) / 레벨 4: - / 설명: 문서를 스캔한 다음 컴퓨터를 사용하지 않고 USB 플래시 드라이브에 직접 저장합니다.\n■ 레벨 3: [PC로] / 레벨 4: [파일로] / 설명: 문서를 스캔하고 컴퓨터의 폴더에 저장합니다.\n■ 레벨 3: [PC로] / 레벨 4: [OCR로] / 설명: 스캔한 문서를 편집 가능한 텍스트 파일로 변환합니다.\n■ 레벨 3: [PC로] / 레벨 4: [이미지로] / 설명: 사진 또는 그래픽을 그래픽 응용 프로그램에 스캔합니다.\n■ 레벨 3: [PC로] / 레벨 4: [전자 메일로] / 설명: 스캔한 문서를 이메일 첨부 파일로 전송합니다.\n■ 레벨 3: [웹으로] / 레벨 4: - / 설명: 인터넷 서비스로 스캔한 데이터를 업로드합니다.\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [스캔] / 설명: 웹 서비스 프로토콜을 사용하여 데이터를 스캔합니다.\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [전자 메일 스캔]\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [팩스 스캔]\n■ 레벨 3: [WS 스캔] (웹 서비스 스캐너를 설치할 때 나타납니다.) / 레벨 4: [인쇄물 스캔]",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=444",
+      "document_id": "MAN-INKJET-CVT830",
+      "file_sha256": "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
+      "collected_at": "2026-11-20T17:47:17+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 438,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 기능 테이블 (4.5cm(1.8인치) 컬러 LCD)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-INKJET-CVT830#p445#01",
+      "prev_chunk_id": "MAN-INKJET-CVT830#p444#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "related_models_raw": [
+        "MFC-T930DW",
+        "MFC-T935DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.013157894736842105
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": true,
+    "why": "거부; key 없음 ['FAT12']"
+  }
+}

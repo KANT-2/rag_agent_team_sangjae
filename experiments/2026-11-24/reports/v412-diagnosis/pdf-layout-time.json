@@ -1,0 +1,9 @@
+{
+  "seconds": 38.693825199996354,
+  "chunks": 1543,
+  "times": {
+    "pdf_layout": 23.257236300356453,
+    "symbol_fix_including_lazy_load": 32.8659167001606,
+    "page_text": 38.25200529997528
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "question_id": "B4-ML-S26-M",
+  "question": "MFC-L2885DW에서 지원되는 유선/무선 네트워크 보안 프로토콜 중 IEEE 802.1x의 세부 인증 방법 5가지(EAP-MD5 등)와 이메일 인증(OAuth, Kerberos 등) 지원 내용은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "“값: APOP*, SMTP-AUTH, SSL/TLS (SMTP, HTTP, IPP, POP3*, IMAP4*, FTP), SNMP v3, 802.1x (EAP-MD5,” (PDF 628쪽)\n“EAP-FAST, PEAP, EAP-TLS, EAP-TTLS), OAuth(SMTP, POP3, IMAP4), Kerberos” (PDF 628쪽)\n“Brother 제품이 지원하는 내부 인증 방법은 다음과 같습니다.” (PDF 375쪽)\n“• EAP-FAST/NONE” (PDF 375쪽)\n“• EAP-FAST/MS-CHAPv2” (PDF 375쪽)\n“• EAP-FAST/GTC” (PDF 375쪽)\n“Brother 제품이 지원하는 내부 인증 방법은 다음과 같습니다.” (PDF 375쪽)\n“• PEAP/MS-CHAPv2” (PDF 375쪽)\n“• PEAP/GTC” (PDF 375쪽)\n“EAP-MD5 (유선 네트워크)” (PDF 375쪽)\n“*인터넷 FAX 다운로드 시.” (PDF 628쪽)\n“• 유선 네트워크의 경우” (PDF 373쪽)\n“Wired (유선) > Wired 802.1x Authentication (유선 802.1x 인증)를 클릭합니다.” (PDF 373쪽)\n“• 무선 네트워크의 경우” (PDF 373쪽)\n“Wireless (무선) > Wireless (Enterprise) (무선(기업))를 클릭합니다.” (PDF 373쪽)\n“값: APOP*, SMTP-AUTH, SSL/TLS (SMTP, HTTP, IPP, POP3*, IMAP4*, FTP), SNMP v3, 802.1x (EAP-MD5,” (PDF 628쪽)\n“EAP-FAST, PEAP, EAP-TLS, EAP-TTLS), OAuth(SMTP, POP3, IMAP4), Kerberos” (PDF 628쪽)",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 628,
+        "title": "지원되는 프로토콜 및 보안 기능 > 네트워크 보안 유선",
+        "section": "Home > 부록 > 사양 > 지원되는 프로토콜 및 보안 기능",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 375,
+        "title": "IEEE 802.1x 인증 방법",
+        "section": "Home > 보안 > IEEE 802.1x 인증 사용 > IEEE 802.1x 인증 방법",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=375"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 373,
+        "title": "웹 기반 관리(웹 브라우저)를 사용하여 유선 또는 무선 네트워크에 대한 IEEE",
+        "section": "Home > 보안 > IEEE 802.1x 인증 사용 > 웹 기반 관리(웹 브라우저)를 사용하여 유선 또는 무선 네트워크에 대한 IEEE 802.1x 인증 구성하기",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=373"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p375#01",
+      "MAN-LASER-CVL2508#p628#07",
+      "MAN-LASER-CVL2508#p373#02",
+      "MAN-LASER-CVL2508#p375#02",
+      "MAN-LASER-CVL2508#p371#01",
+      "MAN-LASER-CVL2508#p628#08",
+      "MAN-LASER-CVL2508#p374#01",
+      "MAN-LASER-CVL2508#p372#01",
+      "MAN-LASER-CVL2508#p373#01",
+      "MAN-LASER-CVL2508#p628#10",
+      "MAN-LASER-CVL2508#p291#02",
+      "MAN-LASER-CVL2508#p291#01",
+      "MAN-LASER-CVL2508#p394#01",
+      "MAN-LASER-CVL2508#p395#01",
+      "MAN-LASER-CVL2508#p628#04",
+      "MAN-LASER-CVL2508#p350#01",
+      "MAN-LASER-CVL2508#p628#09",
+      "MAN-LASER-CVL2508#p345#01"
+    ]
+  },
+  "extra_seconds": 4.157000000006519,
+  "elapsed": 25.188000000006518,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 2752,
+      "output_tokens": 229
+    }
+  ],
+  "status": "OK"
+}

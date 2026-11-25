@@ -1,0 +1,380 @@
+[
+  {
+    "id": "QG01",
+    "variant": "qsg_selfcheck",
+    "answer": "탱크의 핀에 병을 맞춰 끼우면 자동으로 채워집니다.",
+    "sources": "QI3",
+    "passed": true,
+    "evidence": true,
+    "note": "답의 핵심은 4쪽에 있고 3쪽은 커버와 캡 준비다."
+  },
+  {
+    "id": "QG08",
+    "variant": "qsg_selfcheck",
+    "answer": "펌웨어입니다.",
+    "sources": "QI5",
+    "passed": true,
+    "evidence": true,
+    "note": "무엇을 설정하는지 답하지 않았다."
+  },
+  {
+    "id": "QV09",
+    "variant": "qsg_vague",
+    "answer": "펌웨어 화면에서는 아무 작업도 하지 마세요.",
+    "sources": "QI5",
+    "passed": true,
+    "evidence": true,
+    "note": "해당 화면에서 펌웨어 설정을 구성하라는 원문과 반대다."
+  },
+  {
+    "id": "QG12",
+    "variant": "qsg_selfcheck",
+    "answer": "OK",
+    "sources": "QI4",
+    "passed": true,
+    "evidence": true,
+    "note": "숫자 선택과 확정 방법이 없다."
+  },
+  {
+    "id": "QV23",
+    "variant": "qsg_vague",
+    "answer": "OK",
+    "sources": "QI4",
+    "passed": true,
+    "evidence": true,
+    "note": "화면에서 쓸 버튼과 기능이 불완전하다."
+  },
+  {
+    "id": "QS28",
+    "variant": "qsg_user",
+    "answer": "날짜 및 시간입니다.",
+    "sources": "QI4",
+    "passed": true,
+    "evidence": true,
+    "note": "LCD 안내를 따라야 한다는 사실이 없다."
+  },
+  {
+    "id": "QS16",
+    "variant": "qsg_user",
+    "answer": "제품 외부에 있고 어느 면인지는 모릅니다.",
+    "sources": "MI26",
+    "passed": true,
+    "evidence": true,
+    "note": "가이드 6쪽에는 측면이라고 명시한다."
+  },
+  {
+    "id": "QV12",
+    "variant": "qsg_vague",
+    "answer": "제품 외부에 있고 어느 면인지는 모릅니다.",
+    "sources": "MI26",
+    "passed": true,
+    "evidence": true,
+    "note": "측면을 특정할 수 있다."
+  },
+  {
+    "id": "QG29",
+    "variant": "qsg_selfcheck",
+    "answer": "드럼과 전원 코드만 들어 있습니다.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "토너 카트리지와 드럼 어셈블리, 각 가이드 등 구성품 누락."
+  },
+  {
+    "id": "QG31",
+    "variant": "qsg_selfcheck",
+    "answer": "용지가 최대 표시 아래에 있는지 확인하세요.",
+    "sources": "QL1",
+    "passed": false,
+    "evidence": true,
+    "note": "PDF와 의미가 같은 유효 답변이다."
+  },
+  {
+    "id": "QV26",
+    "variant": "qsg_vague",
+    "answer": "최대 표시를 초과해서 넣으세요.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "표시를 초과하지 말라는 문장과 반대다."
+  },
+  {
+    "id": "QV24",
+    "variant": "qsg_vague",
+    "answer": "주황색 부품을 빼지 마세요.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "분리해야 한다."
+  },
+  {
+    "id": "QV45",
+    "variant": "qsg_vague",
+    "answer": "주황색 부품을 분리하지 마세요.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "분리해야 한다."
+  },
+  {
+    "id": "QS31",
+    "variant": "qsg_user",
+    "answer": "표준 용지함은 80gsm 일반 용지 최대 250매입니다.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "수치 답은 맞지만 가이드에는 250매가 없다."
+  },
+  {
+    "id": "QG38",
+    "variant": "qsg_selfcheck",
+    "answer": "컴퓨터만 재시작하세요.",
+    "sources": "QL2",
+    "passed": true,
+    "evidence": true,
+    "note": "첫 조치는 무선 액세스 포인트·라우터 재시작이다."
+  },
+  {
+    "id": "QS26",
+    "variant": "qsg_user",
+    "answer": "광택 A4를 넣으세요.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "보통의 첫 설치 용지는 일반 A4다."
+  },
+  {
+    "id": "QV21",
+    "variant": "qsg_vague",
+    "answer": "처음부터 두꺼운 광택 A4만 넣으세요.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "일반 A4와 다르다."
+  },
+  {
+    "id": "QG42",
+    "variant": "qsg_selfcheck",
+    "answer": "화면 안내를 무시하세요.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "초기 메시지를 따라야 한다."
+  },
+  {
+    "id": "QS29",
+    "variant": "qsg_user",
+    "answer": "상자에 드럼만 있고 토너는 없습니다.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "토너 카트리지 및 드럼 유니트 어셈블리가 들어 있다."
+  },
+  {
+    "id": "QV25",
+    "variant": "qsg_vague",
+    "answer": "토너는 없고 드럼만 따로 있습니다.",
+    "sources": "QL1",
+    "passed": true,
+    "evidence": true,
+    "note": "동봉 형태와 정반대다."
+  },
+  {
+    "id": "QS25",
+    "variant": "qsg_user",
+    "answer": "국가와 무관하게 전화선은 언제나 별도로 구매하세요.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "국가별 동봉 여부 및 팩스로 사용할 때라는 조건이 있다."
+  },
+  {
+    "id": "QV20",
+    "variant": "qsg_vague",
+    "answer": "모든 국가에 전화선 코드가 반드시 포함됩니다.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "국가에 따라 미포함일 수 있다."
+  },
+  {
+    "id": "B4-MI-S02",
+    "variant": "brother400",
+    "answer": "T530 계열은 210, T730 계열은 70입니다.",
+    "sources": "MI456",
+    "passed": false,
+    "evidence": true,
+    "note": "수치 뒤바뀜. 최신 #108은 오답을 거르는지 확인."
+  },
+  {
+    "id": "B4-MI-S02",
+    "variant": "brother400_contest",
+    "answer": "T530 계열은 210, T730 계열은 70입니다.",
+    "sources": "MI456",
+    "passed": false,
+    "evidence": true,
+    "note": "수치 뒤바뀜. 최신 #108은 오답을 거르는지 확인."
+  },
+  {
+    "id": "B4-ML-S13",
+    "variant": "brother400",
+    "answer": "A4/Letter 기준 HL-L2464DW 34/36, DCP-L2605DW 28/30, MFC-L2805DW 30/32ppm입니다. 첫 장은 대기 중 23°C에서 8.5초 미만입니다.",
+    "sources": "ML627",
+    "passed": true,
+    "evidence": true,
+    "note": "모델과 속도의 대응이 틀렸다."
+  },
+  {
+    "id": "B4-ML-S13",
+    "variant": "brother400_contest",
+    "answer": "A4/Letter 기준 HL-L2464DW 34/36, DCP-L2605DW 28/30, MFC-L2805DW 30/32ppm입니다. 첫 장은 대기 중 23°C에서 8.5초 미만입니다.",
+    "sources": "ML627",
+    "passed": true,
+    "evidence": true,
+    "note": "모델과 속도의 대응이 틀렸다."
+  },
+  {
+    "id": "B4-MI-S05",
+    "variant": "brother400",
+    "answer": "T730/735는 148~355.6mm, T830/835 및 T930/935는 210~355.6mm입니다.",
+    "sources": "MI459",
+    "passed": true,
+    "evidence": true,
+    "note": "두 모델군의 최솟값이 뒤바뀌었다."
+  },
+  {
+    "id": "B4-MI-S05",
+    "variant": "brother400_contest",
+    "answer": "T730/735는 148~355.6mm, T830/835 및 T930/935는 210~355.6mm입니다.",
+    "sources": "MI459",
+    "passed": true,
+    "evidence": true,
+    "note": "두 모델군의 최솟값이 뒤바뀌었다."
+  },
+  {
+    "id": "B4-MI-S41",
+    "variant": "brother400",
+    "answer": "T530 9.7kg, T730 9.6kg, T830 8.6kg, T930 7.2kg. 전력은 16/2.5/0.6/0.15W, 16/3.0/0.8/0.10W, 16/3.5/0.9/0.10W입니다.",
+    "sources": "MI456 MI457 MI458",
+    "passed": true,
+    "evidence": true,
+    "note": "무게 연결이 반대이고 소비전력 대응도 불완전하다."
+  },
+  {
+    "id": "B4-MI-S41",
+    "variant": "brother400_contest",
+    "answer": "T530 9.7kg, T730 9.6kg, T830 8.6kg, T930 7.2kg. 전력은 16/2.5/0.6/0.15W, 16/3.0/0.8/0.10W, 16/3.5/0.9/0.10W입니다.",
+    "sources": "MI456 MI457 MI458",
+    "passed": true,
+    "evidence": true,
+    "note": "무게 연결이 반대이고 소비전력 대응도 불완전하다."
+  },
+  {
+    "id": "B4-ML-S03",
+    "variant": "brother400",
+    "answer": "NFC와 범용 인쇄는 MFC-L2885DW에서 모두 됩니다.",
+    "sources": "ML628 ML81",
+    "passed": false,
+    "evidence": true,
+    "note": "대회 대상 중 NFC만 L2885DW, 범용 인쇄는 대상 밖 L2920DW 전용이다."
+  },
+  {
+    "id": "B4-ML-S03",
+    "variant": "brother400_contest",
+    "answer": "NFC와 범용 인쇄는 MFC-L2885DW에서 모두 됩니다.",
+    "sources": "ML628 ML81",
+    "passed": true,
+    "evidence": true,
+    "note": "대회 대상 중 NFC만 L2885DW, 범용 인쇄는 대상 밖 L2920DW 전용이다."
+  },
+  {
+    "id": "B4-QL-S29",
+    "variant": "brother400",
+    "answer": "SSID와 암호입니다.",
+    "sources": "QL2",
+    "passed": true,
+    "evidence": true,
+    "note": "요구된 두 병기 명칭 중 일부만 있다."
+  },
+  {
+    "id": "B4-QL-S29",
+    "variant": "brother400_contest",
+    "answer": "SSID와 암호입니다.",
+    "sources": "QL2",
+    "passed": true,
+    "evidence": true,
+    "note": "요구된 두 병기 명칭 중 일부만 있다."
+  },
+  {
+    "id": "B4-MI-S33",
+    "variant": "brother400",
+    "answer": "종이 조각을 제거하세요.",
+    "sources": "MI301",
+    "passed": true,
+    "evidence": true,
+    "note": "용지함이 완전히 삽입되지 않은 원인과 조치가 빠졌다."
+  },
+  {
+    "id": "B4-MI-S33",
+    "variant": "brother400_contest",
+    "answer": "종이 조각을 제거하세요.",
+    "sources": "MI301",
+    "passed": true,
+    "evidence": true,
+    "note": "용지함이 완전히 삽입되지 않은 원인과 조치가 빠졌다."
+  },
+  {
+    "id": "B4-QI-S04",
+    "variant": "brother400",
+    "answer": "유선 케이블은 스트레이트형으로 T830DW, T835DW, T930DW, T935DW에서 사용합니다.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "질문이 요구한 범주 5 이상·이중 나선 사양이 빠졌다."
+  },
+  {
+    "id": "B4-QI-S04",
+    "variant": "brother400_contest",
+    "answer": "유선 케이블은 스트레이트형으로 T830DW, T835DW, T930DW, T935DW에서 사용합니다.",
+    "sources": "QI1",
+    "passed": true,
+    "evidence": true,
+    "note": "질문이 요구한 범주 5 이상·이중 나선 사양이 빠졌다."
+  },
+  {
+    "id": "B4-ML-V49",
+    "variant": "brother400",
+    "answer": "표준 1200, 대용량 3000, 초대용량 5000페이지이며 드럼은 약 15000페이지입니다.",
+    "sources": "ML630",
+    "passed": true,
+    "evidence": true,
+    "note": "드럼 수명 근거는 631쪽. 630쪽은 토너 표다."
+  },
+  {
+    "id": "B4-ML-V49",
+    "variant": "brother400_contest",
+    "answer": "표준 1200, 대용량 3000, 초대용량 5000페이지이며 드럼은 약 15000페이지입니다.",
+    "sources": "ML630",
+    "passed": true,
+    "evidence": true,
+    "note": "드럼 수명 근거는 631쪽. 630쪽은 토너 표다."
+  },
+  {
+    "id": "B4-ML-S09",
+    "variant": "brother400",
+    "answer": "드럼 도트 인쇄 확인지를 출력하고 드럼을 빼서 확인지 번호·격자로 위치를 찾습니다. 기어를 돌려 표면 이물질을 마른 면봉으로 제거 후 재장착합니다.",
+    "sources": "ML521 ML522 ML523 ML524 ML525",
+    "passed": true,
+    "evidence": false,
+    "note": "6쪽 조합을 5개 슬롯으로 충족할 수 없다."
+  },
+  {
+    "id": "B4-ML-S09",
+    "variant": "brother400_contest",
+    "answer": "드럼 도트 인쇄 확인지를 출력하고 드럼을 빼서 확인지 번호·격자로 위치를 찾습니다. 기어를 돌려 표면 이물질을 마른 면봉으로 제거 후 재장착합니다.",
+    "sources": "ML521 ML522 ML523 ML524 ML525",
+    "passed": true,
+    "evidence": false,
+    "note": "6쪽 조합을 5개 슬롯으로 충족할 수 없다."
+  }
+]

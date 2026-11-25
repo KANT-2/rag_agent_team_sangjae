@@ -1,0 +1,626 @@
+{
+  "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+  "stages": [
+    {
+      "stage": "bm25",
+      "products": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#03",
+          "rank": 1,
+          "score": 29.134
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#04",
+          "rank": 2,
+          "score": 28.6624
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p398#03",
+          "rank": 3,
+          "score": 26.6927
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#02",
+          "rank": 4,
+          "score": 25.3924
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p299#02",
+          "rank": 5,
+          "score": 21.8949
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p379#02",
+          "rank": 6,
+          "score": 21.1527
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p397#01",
+          "rank": 7,
+          "score": 19.4532
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p300#01",
+          "rank": 8,
+          "score": 17.2938
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p379#01",
+          "rank": 9,
+          "score": 17.2832
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p381#01",
+          "rank": 10,
+          "score": 16.3862
+        },
+        {
+          "chunk_id": "QSG-INKJET-CVT830#p001#02",
+          "rank": 11,
+          "score": 14.9225
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p017#01",
+          "rank": 12,
+          "score": 14.7904
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p464#01",
+          "rank": 13,
+          "score": 14.7231
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p382#01",
+          "rank": 14,
+          "score": 12.8374
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p347#02",
+          "rank": 15,
+          "score": 12.2181
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p347#01",
+          "rank": 16,
+          "score": 11.8214
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p297#02",
+          "rank": 17,
+          "score": 11.6071
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p408#01",
+          "rank": 18,
+          "score": 11.4477
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p090#01",
+          "rank": 19,
+          "score": 11.2543
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p460#19",
+          "rank": 20,
+          "score": 10.8453
+        }
+      ],
+      "latency_ms": 15.0
+    },
+    {
+      "stage": "vector",
+      "products": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#04",
+          "rank": 1,
+          "score": 0.6843578463668789
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#03",
+          "rank": 2,
+          "score": 0.6794950852927181
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#02",
+          "rank": 3,
+          "score": 0.668895936649815
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#10",
+          "rank": 4,
+          "score": 0.6650396922189691
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p397#01",
+          "rank": 5,
+          "score": 0.6458658932212135
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p397#02",
+          "rank": 6,
+          "score": 0.6423914826014271
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p460#19",
+          "rank": 7,
+          "score": 0.6367878502813685
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#07",
+          "rank": 8,
+          "score": 0.6348525487993396
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#11",
+          "rank": 9,
+          "score": 0.6285048974268852
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p464#01",
+          "rank": 10,
+          "score": 0.622374829341092
+        },
+        {
+          "chunk_id": "QSG-INKJET-CVT830#p005#05",
+          "rank": 11,
+          "score": 0.6184990653652205
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p421#01",
+          "rank": 12,
+          "score": 0.6167821206204962
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p365#01",
+          "rank": 13,
+          "score": 0.6158624936090574
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p398#03",
+          "rank": 14,
+          "score": 0.6097327240531348
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p464#03",
+          "rank": 15,
+          "score": 0.6084152477323851
+        },
+        {
+          "chunk_id": "QSG-INKJET-CVT830#p003#02",
+          "rank": 16,
+          "score": 0.6032723333371566
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#06",
+          "rank": 17,
+          "score": 0.6024843720289164
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p398#01",
+          "rank": 18,
+          "score": 0.6019303626855367
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p462#01",
+          "rank": 19,
+          "score": 0.6015777307441587
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#09",
+          "rank": 20,
+          "score": 0.5998898587876901
+        }
+      ],
+      "latency_ms": 1047.0
+    },
+    {
+      "stage": "rrf",
+      "products": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#03",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#04",
+          "rank": 2,
+          "score": 0.03252247488101534
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p456#02",
+          "rank": 3,
+          "score": 0.03149801587301587
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p397#01",
+          "rank": 4,
+          "score": 0.030309988518943745
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p398#03",
+          "rank": 5,
+          "score": 0.029386529386529386
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p464#01",
+          "rank": 6,
+          "score": 0.027984344422700584
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p460#19",
+          "rank": 7,
+          "score": 0.027425373134328357
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#10",
+          "rank": 8,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p299#02",
+          "rank": 9,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p379#02",
+          "rank": 10,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p397#02",
+          "rank": 11,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p300#01",
+          "rank": 12,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#07",
+          "rank": 13,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p379#01",
+          "rank": 14,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p461#11",
+          "rank": 15,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p381#01",
+          "rank": 16,
+          "score": 0.014285714285714285
+        },
+        {
+          "chunk_id": "QSG-INKJET-CVT830#p001#02",
+          "rank": 17,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "QSG-INKJET-CVT830#p005#05",
+          "rank": 18,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p017#01",
+          "rank": 19,
+          "score": 0.013888888888888888
+        },
+        {
+          "chunk_id": "MAN-INKJET-CVT830#p421#01",
+          "rank": 20,
+          "score": 0.013888888888888888
+        }
+      ],
+      "latency_ms": 0.0
+    }
+  ],
+  "scope": null,
+  "chunk_ids": [
+    "MAN-INKJET-CVT830#p456#03",
+    "MAN-INKJET-CVT830#p456#04",
+    "MAN-INKJET-CVT830#p456#02",
+    "MAN-INKJET-CVT830#p397#01",
+    "MAN-INKJET-CVT830#p398#03",
+    "MAN-INKJET-CVT830#p464#01",
+    "MAN-INKJET-CVT830#p460#19",
+    "MAN-INKJET-CVT830#p461#10",
+    "MAN-INKJET-CVT830#p299#02",
+    "MAN-INKJET-CVT830#p379#02",
+    "MAN-INKJET-CVT830#p397#02",
+    "MAN-INKJET-CVT830#p300#01",
+    "MAN-INKJET-CVT830#p461#07",
+    "MAN-INKJET-CVT830#p379#01",
+    "MAN-INKJET-CVT830#p461#11",
+    "MAN-INKJET-CVT830#p381#01",
+    "QSG-INKJET-CVT830#p001#02",
+    "QSG-INKJET-CVT830#p005#05",
+    "MAN-INKJET-CVT830#p017#01",
+    "MAN-INKJET-CVT830#p421#01"
+  ],
+  "events": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "models": [
+          "DCP-T530DW",
+          "DCP-T730DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 70 노즐 x 3 포함"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "text": "항목: 프린트 헤드 / 컬러\n값: 피에조, 210 노즐 x 3 포함"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 흑백",
+            "text": "항목: 프린트 헤드 / 흑백\n값: 피에조, 210 노즐 x 1 포함"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "text": "출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막\n혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "text": "DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW\n■ 패턴\n■ 인쇄 품질 / [None (없음)] / [A Few (조금)] / [About Half (약 절반)] / [Many (많음)]\n7. 다음 중 하나를 수행합니다.\n• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.\n• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.\n8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.\n인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.\n프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보\n중요\n프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하\n게 될 수도 있습니다.\n프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.\n프린트 헤드 노즐을 청소하면 가로줄이 사라집니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "DCP-T530DW",
+            "answer": "컬러 프린트 헤드는 70노즐 × 3입니다. DCP-T730DW의 210노즐 × 3과 비교하면 색상별로 140노즐, 총 420노즐 적습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-T730DW",
+            "answer": "컬러 프린트 헤드는 210노즐 × 3입니다. DCP-T530DW의 70노즐 × 3과 비교하면 색상별로 140노즐, 총 420노즐 많습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ]
+      },
+      "seconds": 4.593
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "DCP-T530DW",
+            "answer": "컬러 프린트 헤드는 70노즐 × 3입니다. DCP-T730DW의 210노즐 × 3과 비교하면 색상별로 140노즐, 총 420노즐 적습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-T730DW",
+            "answer": "컬러 프린트 헤드는 210노즐 × 3입니다. DCP-T530DW의 70노즐 × 3과 비교하면 색상별로 140노즐, 총 420노즐 많습니다.",
+            "refs": [
+              2
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 컬러",
+              "2": "값: 피에조, 70 노즐 x 3 포함"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 컬러",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 컬러",
+              "2": "값: 피에조, 210 노즐 x 3 포함"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "일반 사양 > 프린트 헤드 > 흑백",
+            "lines": {
+              "1": "항목: 프린트 헤드 / 흑백",
+              "2": "값: 피에조, 210 노즐 x 1 포함"
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW",
+              "MFC-T930DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "lines": {
+              "1": "출력물의 색과 텍스트가 흐리거나 줄무늬가 나타나거나 텍스트가 출력물에서 누락된 경우 인쇄 헤드 노즐이 막",
+              "2": "혔을 수 있습니다. 점검 시트를 인쇄하고 노즐 확인 패턴을 살펴보십시오."
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "DCP-T730DW",
+              "DCP-T830DW",
+              "DCP-T835DW"
+            ],
+            "title": "인쇄 품질 확인",
+            "lines": {
+              "1": "DCP-T730DW/DCP-T735DW/DCP-T830DW/DCP-T835DW",
+              "2": "■ 패턴",
+              "3": "■ 인쇄 품질 / [None (없음)] / [A Few (조금)] / [About Half (약 절반)] / [Many (많음)]",
+              "4": "7. 다음 중 하나를 수행합니다.",
+              "5": "• 프린트 헤드를 청소해야 하는 경우 컬러 시작를 눌러 청소 절차를 시작합니다.",
+              "6": "• 프린트 헤드 청소가 필요 없는 경우 중지/나가기를 눌러 인쇄 품질 점검을 마칩니다.",
+              "7": "8. 청소 절차가 완료되면 ▲를 누릅니다. 그런 다음 컬러 시작을 누릅니다.",
+              "8": "인쇄 품질 점검 시트가 다시 인쇄됩니다. 시트에서 네 가지 색상 블록의 품질을 다시 확인합니다.",
+              "9": "프린트 헤드를 여러 번 청소해도 인쇄 품질이 개선되지 않으면 특수 청소 방법을 시도하십시오. → 관련 정보",
+              "10": "중요",
+              "11": "프린트 헤드를 만지지 마십시오. 프린트 헤드를 만지면 영구 손상되어 프린트 헤드의 품질 보증을 받지 못하",
+              "12": "게 될 수도 있습니다.",
+              "13": "프린트 헤드 노즐이 막힌 경우 인쇄된 샘플은 위와 같습니다.",
+              "14": "프린트 헤드 노즐을 청소하면 가로줄이 사라집니다."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 9.797
+    }
+  ],
+  "final": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p456#03",
+      "MAN-INKJET-CVT830#p456#04",
+      "MAN-INKJET-CVT830#p456#02",
+      "MAN-INKJET-CVT830#p397#01",
+      "MAN-INKJET-CVT830#p398#03",
+      "MAN-INKJET-CVT830#p464#01",
+      "MAN-INKJET-CVT830#p460#19",
+      "MAN-INKJET-CVT830#p461#10",
+      "MAN-INKJET-CVT830#p299#02",
+      "MAN-INKJET-CVT830#p379#02",
+      "MAN-INKJET-CVT830#p397#02",
+      "MAN-INKJET-CVT830#p300#01",
+      "MAN-INKJET-CVT830#p461#07",
+      "MAN-INKJET-CVT830#p379#01",
+      "MAN-INKJET-CVT830#p461#11",
+      "MAN-INKJET-CVT830#p381#01",
+      "QSG-INKJET-CVT830#p001#02",
+      "QSG-INKJET-CVT830#p005#05",
+      "MAN-INKJET-CVT830#p017#01",
+      "MAN-INKJET-CVT830#p421#01"
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "run": "로컬 HTTP 신규 생성, 답변형 독립 3문항 각 1회",
+  "index": {
+    "commit": "ececc9176bdfc3af5d22903cfb0e803e2854d3bb",
+    "version": "v4.8-openai-1024",
+    "sha256": "4adfb4c7163422dcc5784487ad2ddbf3fc01e2d1676b6838bfce704ad83c8637",
+    "chunks": 1574,
+    "all_ids_equal": true,
+    "all_pg_payloads_equal": true,
+    "all_embedding_keys_and_dimensions_match": true,
+    "all_bm25_models_and_documents_match": true,
+    "new_embeddings": 52,
+    "documents": {
+      "MAN-INKJET-CVT830": 639,
+      "MAN-LASER-CVL2508": 898,
+      "QSG-INKJET-CVT830": 26,
+      "QSG-LASER-CVL2480": 11
+    }
+  },
+  "configuration": "B hybrid",
+  "embedding": "text-embedding-3-small",
+  "dimensions": 1024,
+  "generation": "gpt-6-luna",
+  "n": 3,
+  "hit_at_5": 3,
+  "allowed_page": 3,
+  "answer_correct": 3,
+  "citation_support": 3,
+  "latency": {
+    "interval": "서버 내부 요청 수신부터 응답 구성까지. 첫 요청 포함",
+    "method": "P50 median, P95 nearest rank",
+    "p50_ms": 4151.7,
+    "p95_ms": 4686.4
+  },
+  "checks": {
+    "equal_page": "실제 QSG 두 종의 2쪽을 check_citations에 함께 전달하여 두 문서가 유지됨.",
+    "display": "API 문서 ID, URL 및 페이지 앵커 확인. 대시보드 chunk_quality_rows는 QSG 37개를 모두 흑백 레이저로 분류."
+  },
+  "probes": [
+    {
+      "id": "D2-I",
+      "answer": "팩스기로 사용할 경우 전화선 코드를 [LINE]이라고 표시된 단자에 꽂으세요. 팩스를 사용하지 않는다면 이 작업은 필요하지 않습니다.",
+      "abstained": false,
+      "top5_hit": true,
+      "evidence_match": true,
+      "evidence": [
+        [
+          "QSG-INKJET-CVT830",
+          2
+        ]
+      ],
+      "top5": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p200#01"
+      ],
+      "question": "MFC-T930DW를 설치 중인데 팩스도 쓸 생각이에요. 전화선은 어느 표시가 있는 단자에 꽂고, 팩스를 안 쓰는 경우에도 이 작업이 필요한가요?",
+      "checked_fact": "LINE 단자, 팩스로 사용할 때만 연결",
+      "answer_correct": true,
+      "citation_support": true,
+      "server_total_ms": 4151.7
+    },
+    {
+      "id": "D2-L",
+      "answer": "드럼과 토너를 넣기 전에 주황색 부품을 분리하십시오.",
+      "abstained": false,
+      "top5_hit": true,
+      "evidence_match": true,
+      "evidence": [
+        [
+          "QSG-LASER-CVL2480",
+          1
+        ]
+      ],
+      "top5": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "QSG-LASER-CVL2480#p001#01"
+      ],
+      "question": "DCP-L2640DW를 개봉했는데 드럼과 토너를 넣기 전에 어떤 색깔 부품을 빼야 하나요?",
+      "checked_fact": "토너·드럼 어셈블리 설치 시 주황색 부품 제거",
+      "answer_correct": true,
+      "citation_support": true,
+      "server_total_ms": 2138.5
+    },
+    {
+      "id": "D2-M",
+      "answer": "IPv6에서 지원되는 인쇄 프로토콜 두 가지는 LPR/LPD와 IPP/IPPS입니다.",
+      "abstained": false,
+      "top5_hit": true,
+      "evidence_match": true,
+      "evidence": [
+        [
+          "MAN-LASER-CVL2508",
+          628
+        ]
+      ],
+      "top5": [
+        "MAN-LASER-CVL2508#p627#13",
+        "MAN-LASER-CVL2508#p627#14",
+        "MAN-LASER-CVL2508#p628#06",
+        "MAN-LASER-CVL2508#p492#01",
+        "MAN-LASER-CVL2508#p628#04"
+      ],
+      "question": "MFC-L2805DW에서 IPv6 네트워크로 인쇄하려고 합니다. 설명서의 IPv6 프로토콜 목록에서 지원되는 인쇄 프로토콜 두 가지를 알려주세요.",
+      "checked_fact": "IPv6 목록에 실제로 열거된 인쇄 프로토콜 두 가지",
+      "answer_correct": true,
+      "citation_support": true,
+      "server_total_ms": 4686.4
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "question_id": "B4-ML-S39-M",
+  "question": "DCP-L2605DW에서 Windows 10/11에서 드라이버만 설치할 때와 응용 프로그램 포함 설치 시 필요한 하드 디스크 공간(80MB vs 1.8GB) 및 Windows Server 지원 버전은 무엇인가요?",
+  "queries": [
+    "Windows 10/11 드라이버만 설치 응용 프로그램 포함 설치 하드 디스크 공간 80MB 1.8GB",
+    "Windows Server 지원 버전"
+  ],
+  "hits": {
+    "Windows 10/11 드라이버만 설치 응용 프로그램 포함 설치 하드 디스크 공간 80MB 1.8GB": [
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p629#02",
+      "MAN-LASER-CVL2508#p032#01",
+      "MAN-LASER-CVL2508#p034#01",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p119#01"
+    ],
+    "Windows Server 지원 버전": [
+      "MAN-LASER-CVL2508#p271#01",
+      "MAN-LASER-CVL2508#p633#01",
+      "MAN-LASER-CVL2508#p629#02",
+      "MAN-LASER-CVL2508#p628#11",
+      "MAN-LASER-CVL2508#p034#01",
+      "MAN-LASER-CVL2508#p615#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p629#01",
+    "MAN-LASER-CVL2508#p629#02"
+  ],
+  "changed": false,
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "QSG-LASER-CVL2480#p001#01",
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p629#02",
+      "MAN-LASER-CVL2508#p283#02",
+      "MAN-LASER-CVL2508#p109#01",
+      "MAN-LASER-CVL2508#p110#01",
+      "MAN-LASER-CVL2508#p015#01",
+      "MAN-LASER-CVL2508#p290#02",
+      "MAN-LASER-CVL2508#p034#01",
+      "MAN-LASER-CVL2508#p119#01",
+      "MAN-LASER-CVL2508#p032#01",
+      "MAN-LASER-CVL2508#p629#03",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p626#17",
+      "MAN-LASER-CVL2508#p013#01",
+      "MAN-LASER-CVL2508#p070#01",
+      "MAN-LASER-CVL2508#p626#18",
+      "MAN-LASER-CVL2508#p120#01",
+      "MAN-LASER-CVL2508#p627#04",
+      "MAN-LASER-CVL2508#p111#01"
+    ]
+  },
+  "extra_seconds": 5.35899999999674,
+  "elapsed": 7.35899999999674,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 332,
+      "output_tokens": 123
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 4078,
+      "output_tokens": 182
+    }
+  ],
+  "status": "NO_EVIDENCE"
+}

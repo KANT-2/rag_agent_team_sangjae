@@ -1,0 +1,1702 @@
+{
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p622#08",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p623#05",
+      "MAN-LASER-CVL2508#p623#06",
+      "MAN-LASER-CVL2508#p623#07",
+      "MAN-LASER-CVL2508#p542#01",
+      "MAN-LASER-CVL2508#p623#04",
+      "MAN-LASER-CVL2508#p541#01",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p543#01",
+      "MAN-LASER-CVL2508#p541#02",
+      "MAN-LASER-CVL2508#p541#03",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p623#01",
+      "MAN-LASER-CVL2508#p586#01",
+      "MAN-LASER-CVL2508#p622#10",
+      "MAN-LASER-CVL2508#p568#02",
+      "MAN-LASER-CVL2508#p624#12"
+    ]
+  },
+  "status": "NO_EVIDENCE",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1893,
+      "output_tokens": 923
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 2205,
+      "output_tokens": 1828
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+  "elapsed": 24.062000000005355,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 피크",
+            "text": "항목: 소비 전력 평균 / 피크\n값: 약 920 W",
+            "conditions": [
+              "피크"
+            ]
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+            "text": "항목: 소비 전력 평균 / 대기 2\n값: 25 °C에서 약 43 W",
+            "conditions": [
+              "대기"
+            ]
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "text": "항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.6 W",
+            "conditions": [
+              "최대절전"
+            ]
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "text": "항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.7 W",
+            "conditions": [
+              "최대절전"
+            ]
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 전원 Off 2 3 4",
+            "text": "항목: 소비 전력 평균 / 전원 Off 2 3 4\n값: 약 0.08 W",
+            "conditions": [
+              "전원off"
+            ]
+          },
+          {
+            "ref": 6,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+            "text": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+            "footnote_for": 2,
+            "conditions": [
+              "대기"
+            ]
+          },
+          {
+            "ref": 7,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "text": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+            "footnote_for": 3,
+            "conditions": [
+              "최대절전"
+            ]
+          },
+          {
+            "ref": 8,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "text": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+            "footnote_for": 4,
+            "conditions": [
+              "최대절전"
+            ]
+          },
+          {
+            "ref": 9,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 전원 Off 2 3 4",
+            "text": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.\n각주 3: IEC 62301 Edition 2.0에 따라 측정\n각주 4: 소비 전력은 사용 환경에 따라 약간씩 다릅니다.",
+            "footnote_for": 5,
+            "conditions": [
+              "전원off"
+            ]
+          }
+        ],
+        "conditions_to_check": [
+          "피크",
+          "대기",
+          "최대절전",
+          "전원off"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9
+            ]
+          },
+          {
+            "index": 4,
+            "model": "MFC-L2885DW",
+            "answer": "피크 약 920 W, 대기 약 43 W(25 °C), 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 일반 절전 소비 전력은 발췌문에 없습니다. 대기·최대 절전 값은 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결 조건이며, 전원 Off 값은 해당 네트워크 조건에서 측정되고 사용 환경에 따라 달라질 수 있습니다.",
+            "refs": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              8,
+              9
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 피크",
+            "lines": {
+              "1": "항목: 소비 전력 평균 / 피크",
+              "2": "값: 약 920 W"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+            "lines": {
+              "1": "항목: 소비 전력 평균 / 대기 2",
+              "2": "값: 25 °C에서 약 43 W"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "lines": {
+              "1": "항목: 소비 전력 평균 / 최대 절전 2",
+              "2": "값: 약 0.6 W"
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "lines": {
+              "1": "항목: 소비 전력 평균 / 최대 절전 2",
+              "2": "값: 약 0.7 W"
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 전원 Off 2 3 4",
+            "lines": {
+              "1": "항목: 소비 전력 평균 / 전원 Off 2 3 4",
+              "2": "값: 약 0.08 W"
+            }
+          },
+          {
+            "ref": 6,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+            "lines": {
+              "1": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정."
+            },
+            "footnote_for": 2
+          },
+          {
+            "ref": 7,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "lines": {
+              "1": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정."
+            },
+            "footnote_for": 3
+          },
+          {
+            "ref": 8,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+            "lines": {
+              "1": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정."
+            },
+            "footnote_for": 4
+          },
+          {
+            "ref": 9,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "일반 사양 > 소비 전력 평균 > 전원 Off 2 3 4",
+            "lines": {
+              "1": "각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+              "2": "각주 3: IEC 62301 Edition 2.0에 따라 측정",
+              "3": "각주 4: 소비 전력은 사용 환경에 따라 약간씩 다릅니다."
+            },
+            "footnote_for": 5
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 6,
+                "line": 1
+              },
+              {
+                "ref": 7,
+                "line": 1
+              },
+              {
+                "ref": 8,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 2
+              },
+              {
+                "ref": 9,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 6,
+                "line": 1
+              },
+              {
+                "ref": 7,
+                "line": 1
+              },
+              {
+                "ref": 8,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 2
+              },
+              {
+                "ref": 9,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 6,
+                "line": 1
+              },
+              {
+                "ref": 7,
+                "line": 1
+              },
+              {
+                "ref": 8,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 2
+              },
+              {
+                "ref": 9,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 6,
+                "line": 1
+              },
+              {
+                "ref": 7,
+                "line": 1
+              },
+              {
+                "ref": 8,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 2
+              },
+              {
+                "ref": 9,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 6,
+                "line": 1
+              },
+              {
+                "ref": 7,
+                "line": 1
+              },
+              {
+                "ref": 8,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 1
+              },
+              {
+                "ref": 9,
+                "line": 2
+              },
+              {
+                "ref": 9,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": []
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 피크\n값: 약 920 W",
+      "title": "일반 사양 > 소비 전력 평균 > 피크",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#08",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 피크\n값: 약 920 W",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.031054405392392875
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 대기 2\n값: 25 °C에서 약 43 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#03",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 대기 2\n값: 25 °C에서 약 43 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.028594771241830064
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.6 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#05",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.6 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.032018442622950824
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: MFC-L2885DW\n항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.7 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 최대 절전 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#06",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 최대 절전 2\n값: 약 0.7 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 전원 Off 2 3 4\n값: 약 0.08 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.\n각주 3: IEC 62301 Edition 2.0에 따라 측정\n각주 4: 소비 전력은 사용 환경에 따라 약간씩 다릅니다.",
+      "title": "일반 사양 > 소비 전력 평균 > 전원 Off 2 3 4",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#07",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 전원 Off 2 3 4\n값: 약 0.08 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.\n각주 3: IEC 62301 Edition 2.0에 따라 측정\n각주 4: 소비 전력은 사용 환경에 따라 약간씩 다릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2,
+        3,
+        4
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.02817460317460317
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 최대 절전 모드에 대하여\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n제품이 절전 모드로 전환되고 특정 시간 동안 작업을 수신하지 않으면 자동으로 최대 절전 모드로 전환됩니다.\n시간은 특정 모델 및 설정을 기준으로 합니다.\n최대 절전 모드에서는 절전 모드보다 더 적은 전원을 사용합니다.\n■ 적용 가능한 모델: HL-L2464DW/DCP-L2605DW/ DCP-L2640DW/ MFC-L2800DW/ MFC-L2805DW / 최대 절전 모드에서 제품의 LCD: LCD에 [최대 절전]가 표시됩니다. / 제품이 절전 모드에서 해제되는 조건: 제품이 작업을 수신합니다. 누군가가 제어판에서 버튼 하나를 눌렀습니다.\n■ 적용 가능한 모델: HL-L2480DW/DCP-L2680DW/ MFC-L2820DW/ MFC-L2885DW/ MFC-L2880DW/ MFC-L2880DWXL/ MFC-L2920DW / 최대 절전 모드에서 제품의 LCD: LCD 백라이트가 꺼지고 전원 LED가 깜박입니다. / 제품이 절전 모드에서 해제되는 조건: 제품이 작업을 수신합니다. 누군가가 터치스크린 LCD를 눌렀습니다.\n관련 정보\n• 일반 설정",
+      "title": "최대 절전 모드에 대하여",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p542#01",
+      "pdf_page": 542,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0407",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p542#t1"
+      ],
+      "quote_text": "제품이 절전 모드로 전환되고 특정 시간 동안 작업을 수신하지 않으면 자동으로 최대 절전 모드로 전환됩니다.\n시간은 특정 모델 및 설정을 기준으로 합니다.\n최대 절전 모드에서는 절전 모드보다 더 적은 전원을 사용합니다.\n■ 적용 가능한 모델: HL-L2464DW/DCP-L2605DW/ DCP-L2640DW/ MFC-L2800DW/ MFC-L2805DW / 최대 절전 모드에서 제품의 LCD: LCD에 [최대 절전]가 표시됩니다. / 제품이 절전 모드에서 해제되는 조건: 제품이 작업을 수신합니다. 누군가가 제어판에서 버튼 하나를 눌렀습니다.\n■ 적용 가능한 모델: HL-L2480DW/DCP-L2680DW/ MFC-L2820DW/ MFC-L2885DW/ MFC-L2880DW/ MFC-L2880DWXL/ MFC-L2920DW / 최대 절전 모드에서 제품의 LCD: LCD 백라이트가 꺼지고 전원 LED가 깜박입니다. / 제품이 절전 모드에서 해제되는 조건: 제품이 작업을 수신합니다. 누군가가 터치스크린 LCD를 눌렀습니다.\n관련 정보\n• 일반 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=542",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 535,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 최대 절전 모드에 대하여",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 절전 2\n값: 약 4.1 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 절전 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#04",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 절전 2\n값: 약 4.1 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.031024531024531024
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n절전 모드 설정을 통해 전력 소모를 줄일 수 있습니다. 제품이 절전 모드일 때는 제품의 전원이 꺼진 것처럼 작동\n됩니다. 제품이 인쇄 작업이나 팩스를 수신하면 절전 모드에서 해제되고 인쇄가 시작됩니다. 다음 지침에 따라\n제품이 절전 모드로 진입하기 전의 시간 지연(카운트다운)을 설정하십시오.\n• 제품이 절전 모드로 진입하는 시간을 선택할 수 있습니다.\n• 제품이 인쇄 작업 수신 등의 작업을 수행하면 타이머가 재시작됩니다.",
+      "title": "절전 모드 카운트다운 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p541#01",
+      "pdf_page": 541,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0406",
+      "table_ids": [],
+      "quote_text": "절전 모드 설정을 통해 전력 소모를 줄일 수 있습니다. 제품이 절전 모드일 때는 제품의 전원이 꺼진 것처럼 작동\n됩니다. 제품이 인쇄 작업이나 팩스를 수신하면 절전 모드에서 해제되고 인쇄가 시작됩니다. 다음 지침에 따라\n제품이 절전 모드로 진입하기 전의 시간 지연(카운트다운)을 설정하십시오.\n• 제품이 절전 모드로 진입하는 시간을 선택할 수 있습니다.\n• 제품이 인쇄 작업 수신 등의 작업을 수행하면 타이머가 재시작됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=541",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 534,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.02886002886002886
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 복사 (저소음 모드) 2\n값: 25 °C에서 약 280 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 복사 (저소음 모드) 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#02",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 복사 (저소음 모드) 2\n값: 25 °C에서 약 280 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.02871794871794872
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 인쇄 (저소음 모드) 2\n값: 25 °C에서 약 270 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 인쇄 (저소음 모드) 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#11",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 인쇄 (저소음 모드) 2\n값: 25 °C에서 약 270 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.028665028665028666
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, MFC-L2805DW\n항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 480 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 복사 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#12",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 480 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.027583600982429624
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 자동 전원 Off 모드 설정\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n제품이 특정 시간 동안 최대 절전 모드 상태이면 해당 모델과 설정에 따라 제품이 자동으로 전원 Off 모드로 진\n입합니다. 제품이 네트워크나 전화선에 연결되어 있거나 메모리(특정 모델의 경우에만 사용 가능)에 보안 인쇄\n데이터가 있으면 전원 Off 모드로 전환되지 않습니다.\n인쇄를 시작하려면 제어판에서 [전원]을 누른 다음 인쇄 작업을 전송합니다.",
+      "title": "자동 전원 Off 모드 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p543#01",
+      "pdf_page": 543,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0408",
+      "table_ids": [],
+      "quote_text": "제품이 특정 시간 동안 최대 절전 모드 상태이면 해당 모델과 설정에 따라 제품이 자동으로 전원 Off 모드로 진\n입합니다. 제품이 네트워크나 전화선에 연결되어 있거나 메모리(특정 모델의 경우에만 사용 가능)에 보안 인쇄\n데이터가 있으면 전원 Off 모드로 전환되지 않습니다.\n인쇄를 시작하려면 제어판에서 [전원]을 누른 다음 인쇄 작업을 전송합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=543",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 536,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 자동 전원 Off 모드 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n\nHL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [일반 설정] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [환경보호] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [절전 시간] 옵션을 표시한 다음 OK를 누릅니다.\n5. 제품이 절전 모드로 진입하기 전의 경과 시간을 입력한 다음(최대 50분) OK를 누릅니다.\n6. 중지/나가기을 누릅니다.",
+      "title": "절전 모드 카운트다운 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p541#02",
+      "pdf_page": 541,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0406",
+      "table_ids": [],
+      "quote_text": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [일반 설정] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [환경보호] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [절전 시간] 옵션을 표시한 다음 OK를 누릅니다.\n5. 제품이 절전 모드로 진입하기 전의 경과 시간을 입력한 다음(최대 50분) OK를 누릅니다.\n6. 중지/나가기을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=541",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 534,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정\n적용 모델: MFC-L2885DW\n\nHL-L2480DW/DCP-L2680DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [환경보호] > [절전 시간]를 누릅니다.\n2. 제품이 절전 모드로 진입하기 전의 경과 시간을 입력한 다음(최대 50분) [OK]를 누릅니다.\n3. [홈]를 누릅니다.\n관련 정보\n• 일반 설정",
+      "title": "절전 모드 카운트다운 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p541#03",
+      "pdf_page": 541,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0406",
+      "table_ids": [],
+      "quote_text": "HL-L2480DW/DCP-L2680DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [환경보호] > [절전 시간]를 누릅니다.\n2. 제품이 절전 모드로 진입하기 전의 경과 시간을 입력한 다음(최대 50분) [OK]를 누릅니다.\n3. [홈]를 누릅니다.\n관련 정보\n• 일반 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=541",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 534,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 절전 모드 카운트다운 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "title": "일반 사양 > 크기 일반적인 개요 보기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#10",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 크기 일반적인 개요 보기\n값: * : 410\n** : 319\n*** : 399",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "low",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2885DW\n항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 490 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 복사 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#01",
+      "pdf_page": 623,
+      "page_span": [
+        622,
+        623
+      ],
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 490 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)\n적용 모델: MFC-L2885DW\n\n■ 레벨 3: [볼륨] / 레벨 4: [스피커] / 레벨 5: - / 설명: 스피커 볼륨을 조정합니다.\n■ 레벨 3: [LCD 설정] / 레벨 4: [조명] / 레벨 5: - / 설명: LCD 백라이트의 밝기를 조정합니다.\n■ 레벨 3: [LCD 설정] / 레벨 4: [조명타이머] / 레벨 5: - / 설명: 홈 화면으로 돌아간 후에 LCD 백라이트 점등 유지 시간을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [홈 화면] / 레벨 5: - / 설명: 메인 홈 화면을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [화면 스캔] / 레벨 5: - / 설명: 기본 스캔 화면 설정을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [정보 표시] / 레벨 5: [IP 주소] / 설명: 홈 화면에 제품의 IP 주소를 표시할지 여부를 선택합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [에코 모드] / 레벨 5: - / 설명: 다음 제품 설정을 동시에 켭니다. • [양면 인쇄:긴쪽] (특정 모델의 경우에만 사용 가능) • [절전 시간:0 분] • [조명타이머:10초] • [저소음 모드]: [설정] • [토너 절약]: [설정] (※ 웹 기반 관리에서 특정 제품 설정을 변경한 후에만 이 설정을 변경할 수 있습니다.)\n■ 레벨 3: [환경보호] / 레벨 4: [토너 절약] / 레벨 5: - / 설명: 토너 카트리지의 페이지 수명을 높입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [절전 시간] / 레벨 5: - / 설명: 제품이 절전 모드로 전환되기 전의 시간(분)을 설정합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [저소음 모드] / 레벨 5: - / 설명: 인쇄 소음을 줄입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [자동 전원 끄기] / 레벨 5: - / 설명: 전원 Off 모드로 이동하기 전에 제품이 절전 모드로 유지되는 시간을 설정합니다. 제품이 전원 Off 모드로 진입하지 않도록 하려면 [해제]를 선택합니다.",
+      "title": "설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p586#01",
+      "pdf_page": 586,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0431",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p585#t2"
+      ],
+      "quote_text": "■ 레벨 3: [볼륨] / 레벨 4: [스피커] / 레벨 5: - / 설명: 스피커 볼륨을 조정합니다.\n■ 레벨 3: [LCD 설정] / 레벨 4: [조명] / 레벨 5: - / 설명: LCD 백라이트의 밝기를 조정합니다.\n■ 레벨 3: [LCD 설정] / 레벨 4: [조명타이머] / 레벨 5: - / 설명: 홈 화면으로 돌아간 후에 LCD 백라이트 점등 유지 시간을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [홈 화면] / 레벨 5: - / 설명: 메인 홈 화면을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [화면 스캔] / 레벨 5: - / 설명: 기본 스캔 화면 설정을 설정합니다.\n■ 레벨 3: [화면 설정] / 레벨 4: [정보 표시] / 레벨 5: [IP 주소] / 설명: 홈 화면에 제품의 IP 주소를 표시할지 여부를 선택합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [에코 모드] / 레벨 5: - / 설명: 다음 제품 설정을 동시에 켭니다. • [양면 인쇄:긴쪽] (특정 모델의 경우에만 사용 가능) • [절전 시간:0 분] • [조명타이머:10초] • [저소음 모드]: [설정] • [토너 절약]: [설정] (※ 웹 기반 관리에서 특정 제품 설정을 변경한 후에만 이 설정을 변경할 수 있습니다.)\n■ 레벨 3: [환경보호] / 레벨 4: [토너 절약] / 레벨 5: - / 설명: 토너 카트리지의 페이지 수명을 높입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [절전 시간] / 레벨 5: - / 설명: 제품이 절전 모드로 전환되기 전의 시간(분)을 설정합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [저소음 모드] / 레벨 5: - / 설명: 인쇄 소음을 줄입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [자동 전원 끄기] / 레벨 5: - / 설명: 전원 Off 모드로 이동하기 전에 제품이 절전 모드로 유지되는 시간을 설정합니다. 제품이 전원 Off 모드로 진입하지 않도록 하려면 [해제]를 선택합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=586",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 579,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정표 (2.7\" 터치패널 MFC 모델 및 3.5\" 터치패널 MFC 모델)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p586#02",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p585#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 인쇄 2\n값: 25 °C에서 약 470 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 인쇄 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#10",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 인쇄 2\n값: 25 °C에서 약 470 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정 테이블 (2줄 LCD MFC 모델)\n적용 모델: MFC-L2805DW\n\n■ 레벨 3: [환경보호] / 레벨 4: [에코 모드] / 레벨 5: - / 설명: 다음 제품 설정을 동시에 켭니다. • [양면 인쇄:긴쪽] (특정 모델의 경우에만 사용 가능) • [절전 시간:0분] • [저소음 모드]: [설정] • [토너 절약]: [설정] (※ 웹 기반 관리에서 특정 제품 설정을 변경한 후에만 이 설정을 변경할 수 있습니다.)\n■ 레벨 3: [환경보호] / 레벨 4: [토너 절약] / 레벨 5: - / 설명: 토너 카트리지의 페이지 수명을 높입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [절전 시간] / 레벨 5: - / 설명: 제품이 절전 모드로 전환되기 전의 시간(분)을 설정합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [저소음 모드] / 레벨 5: - / 설명: 인쇄 소음을 줄입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [자동 전원 끄기] / 레벨 5: - / 설명: 전원 끄기 모드로 이동하기 전에 절전 모드에 있는 시간을 설정합니다.\n■ 레벨 3: [LCD 명암] / 레벨 4: - / 레벨 5: - / 설명: LCD 명암을 조정합니다.\n■ 레벨 3: [보안] / 레벨 4: [전송 잠금] / 레벨 5: - / 설명: 팩스 수신을 제외한 대부분의 작업을 금지합니다.\n■ 레벨 3: [보안] / 레벨 4: [설정 잠금] / 레벨 5: - / 설명: 권한 없는 사용자가 제품 설정을 변경하지 못하도록 제한합니다.\n■ 레벨 3: [토너 교체] / 레벨 4: - / 레벨 5: - / 설명: LCD에 [토너 교체]가 표시된 후에 계속 인쇄하도록 제품을 설정합니다.",
+      "title": "설정 테이블 (2줄 LCD MFC 모델)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p568#02",
+      "pdf_page": 568,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0429",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p568#t1"
+      ],
+      "quote_text": "■ 레벨 3: [환경보호] / 레벨 4: [에코 모드] / 레벨 5: - / 설명: 다음 제품 설정을 동시에 켭니다. • [양면 인쇄:긴쪽] (특정 모델의 경우에만 사용 가능) • [절전 시간:0분] • [저소음 모드]: [설정] • [토너 절약]: [설정] (※ 웹 기반 관리에서 특정 제품 설정을 변경한 후에만 이 설정을 변경할 수 있습니다.)\n■ 레벨 3: [환경보호] / 레벨 4: [토너 절약] / 레벨 5: - / 설명: 토너 카트리지의 페이지 수명을 높입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [절전 시간] / 레벨 5: - / 설명: 제품이 절전 모드로 전환되기 전의 시간(분)을 설정합니다.\n■ 레벨 3: [환경보호] / 레벨 4: [저소음 모드] / 레벨 5: - / 설명: 인쇄 소음을 줄입니다.\n■ 레벨 3: [환경보호] / 레벨 4: [자동 전원 끄기] / 레벨 5: - / 설명: 전원 끄기 모드로 이동하기 전에 절전 모드에 있는 시간을 설정합니다.\n■ 레벨 3: [LCD 명암] / 레벨 4: - / 레벨 5: - / 설명: LCD 명암을 조정합니다.\n■ 레벨 3: [보안] / 레벨 4: [전송 잠금] / 레벨 5: - / 설명: 팩스 수신을 제외한 대부분의 작업을 금지합니다.\n■ 레벨 3: [보안] / 레벨 4: [설정 잠금] / 레벨 5: - / 설명: 권한 없는 사용자가 제품 설정을 변경하지 못하도록 제한합니다.\n■ 레벨 3: [토너 교체] / 레벨 4: - / 레벨 5: - / 설명: LCD에 [토너 교체]가 표시된 후에 계속 인쇄하도록 제품을 설정합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=568",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 561,
+      "section_path": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 설정 및 기능 표 > 설정 테이블 (2줄 LCD MFC 모델)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p569#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p568#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.0136986301369863
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 습도 / 보관\n값: 35%~85%(결로 현상 없음)",
+      "title": "일반 사양 > 습도 > 보관",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#12",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 습도 / 보관\n값: 35%~85%(결로 현상 없음)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.0136986301369863
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "피크",
+      "대기",
+      "최대절전",
+      "전원off"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {
+      "MAN-LASER-CVL2508#p622#08": [
+        "피크"
+      ],
+      "MAN-LASER-CVL2508#p623#03": [
+        "대기"
+      ],
+      "MAN-LASER-CVL2508#p623#05": [
+        "최대절전"
+      ],
+      "MAN-LASER-CVL2508#p623#06": [
+        "최대절전"
+      ],
+      "MAN-LASER-CVL2508#p623#07": [
+        "전원off"
+      ]
+    }
+  },
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": true,
+    "why": "거부; require; key 없음 ['920']"
+  }
+}

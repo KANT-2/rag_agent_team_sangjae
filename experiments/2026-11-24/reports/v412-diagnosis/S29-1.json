@@ -1,0 +1,638 @@
+{
+  "question": "HL-L2464DW를 크롬북(Chromebook)에서 인쇄하도록 설정하는 방법은 무엇입니까?",
+  "stages": [
+    {
+      "stage": "bm25",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p286#01",
+          "rank": 1,
+          "score": 8.6904
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p281#02",
+          "rank": 2,
+          "score": 7.968
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p559#02",
+          "rank": 3,
+          "score": 7.9122
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p296#01",
+          "rank": 4,
+          "score": 7.4495
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p289#01",
+          "rank": 5,
+          "score": 7.4266
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p566#01",
+          "rank": 6,
+          "score": 7.3018
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p050#02",
+          "rank": 7,
+          "score": 7.075
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p553#02",
+          "rank": 8,
+          "score": 7.0352
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p552#02",
+          "rank": 9,
+          "score": 6.9565
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p283#01",
+          "rank": 10,
+          "score": 6.9392
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p299#02",
+          "rank": 11,
+          "score": 6.9361
+        },
+        {
+          "chunk_id": "QSG-LASER-CVL2480#p002#01",
+          "rank": 12,
+          "score": 6.925
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p281#01",
+          "rank": 13,
+          "score": 6.9117
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p340#02",
+          "rank": 14,
+          "score": 6.9017
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p282#01",
+          "rank": 15,
+          "score": 6.8953
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p560#02",
+          "rank": 16,
+          "score": 6.8854
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p394#01",
+          "rank": 17,
+          "score": 6.8812
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p041#01",
+          "rank": 18,
+          "score": 6.8786
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p301#02",
+          "rank": 19,
+          "score": 6.8784
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p543#02",
+          "rank": 20,
+          "score": 6.878
+        }
+      ],
+      "latency_ms": 0.0
+    },
+    {
+      "stage": "vector",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#11",
+          "rank": 1,
+          "score": 0.6510524113100474
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p060#01",
+          "rank": 2,
+          "score": 0.6318558897073111
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p566#01",
+          "rank": 3,
+          "score": 0.6272055808493551
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p304#01",
+          "rank": 4,
+          "score": 0.6266760099537678
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p065#01",
+          "rank": 5,
+          "score": 0.6202782763285067
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p079#02",
+          "rank": 6,
+          "score": 0.616569870564834
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p058#01",
+          "rank": 7,
+          "score": 0.6135160388077224
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p580#01",
+          "rank": 8,
+          "score": 0.6104620102274942
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p617#02",
+          "rank": 9,
+          "score": 0.6092831540265158
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p531#01",
+          "rank": 10,
+          "score": 0.6077903981724265
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p306#02",
+          "rank": 11,
+          "score": 0.6070762019925959
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p299#02",
+          "rank": 12,
+          "score": 0.605827369220162
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p541#02",
+          "rank": 13,
+          "score": 0.6043264483808641
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p059#01",
+          "rank": 14,
+          "score": 0.6038463620811716
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p068#01",
+          "rank": 15,
+          "score": 0.603018028715601
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p066#01",
+          "rank": 16,
+          "score": 0.6017787357660034
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p615#01",
+          "rank": 17,
+          "score": 0.5993374955329388
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p279#01",
+          "rank": 18,
+          "score": 0.5971209776250281
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p618#01",
+          "rank": 19,
+          "score": 0.5965000066028063
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p298#01",
+          "rank": 20,
+          "score": 0.5964280134819588
+        }
+      ],
+      "latency_ms": 1062.0
+    },
+    {
+      "stage": "rrf",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p566#01",
+          "rank": 1,
+          "score": 0.031024531024531024
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p299#02",
+          "rank": 2,
+          "score": 0.02797339593114241
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p286#01",
+          "rank": 3,
+          "score": 0.01639344262295082
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#11",
+          "rank": 4,
+          "score": 0.01639344262295082
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p060#01",
+          "rank": 5,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p281#02",
+          "rank": 6,
+          "score": 0.016129032258064516
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p559#02",
+          "rank": 7,
+          "score": 0.015873015873015872
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p296#01",
+          "rank": 8,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p304#01",
+          "rank": 9,
+          "score": 0.015625
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p065#01",
+          "rank": 10,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p289#01",
+          "rank": 11,
+          "score": 0.015384615384615385
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p079#02",
+          "rank": 12,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p050#02",
+          "rank": 13,
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p058#01",
+          "rank": 14,
+          "score": 0.014925373134328358
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p553#02",
+          "rank": 15,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p580#01",
+          "rank": 16,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p552#02",
+          "rank": 17,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p617#02",
+          "rank": 18,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p283#01",
+          "rank": 19,
+          "score": 0.014285714285714285
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p531#01",
+          "rank": 20,
+          "score": 0.014285714285714285
+        }
+      ],
+      "latency_ms": 0.0
+    }
+  ],
+  "scope": null,
+  "chunk_ids": [
+    "MAN-LASER-CVL2508#p566#01",
+    "MAN-LASER-CVL2508#p299#02",
+    "MAN-LASER-CVL2508#p286#01",
+    "MAN-LASER-CVL2508#p629#11",
+    "MAN-LASER-CVL2508#p060#01",
+    "MAN-LASER-CVL2508#p281#02",
+    "MAN-LASER-CVL2508#p559#02",
+    "MAN-LASER-CVL2508#p296#01",
+    "MAN-LASER-CVL2508#p304#01",
+    "MAN-LASER-CVL2508#p065#01",
+    "MAN-LASER-CVL2508#p289#01",
+    "MAN-LASER-CVL2508#p079#02",
+    "MAN-LASER-CVL2508#p050#02",
+    "MAN-LASER-CVL2508#p058#01",
+    "MAN-LASER-CVL2508#p553#02",
+    "MAN-LASER-CVL2508#p580#01",
+    "MAN-LASER-CVL2508#p552#02",
+    "MAN-LASER-CVL2508#p617#02",
+    "MAN-LASER-CVL2508#p283#01",
+    "MAN-LASER-CVL2508#p531#01"
+  ],
+  "events": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW를 크롬북(Chromebook)에서 인쇄하도록 설정하는 방법은 무엇입니까?",
+        "models": [
+          "HL-L2464DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "리포트 인쇄",
+            "text": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [보고서 인쇄] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 인쇄하려는 리포트를 표시한 다음 OK를 누릅니다.\n4. 다음 중 하나를 수행합니다.\n• [XMIT 확인]를 선택한 경우 다음 중 하나를 수행합니다.\n- 송신 확인 리포트를 보려면 ▲ 또는 ▼를 눌러 [LCD에서 보기]를 표시한 다음 OK를 누릅니다.\n- 송신 확인 리포트를 인쇄하려면 ▲ 또는 ▼를 눌러 [보고서 인쇄]를 표시한 다음 OK를 누릅니다.\n시작을 누릅니다.\n• 다른 리포트를 선택한 경우 시작를 누릅니다.\n5. 중지/나가기을 누릅니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "WLAN 보고서 인쇄",
+            "text": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [보고서 인쇄] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [WLAN 보고서] 옵션을 선택한 다음 OK를 누릅니다.\n4. 시작을 누릅니다.\n제품에서 WLAN 보고서를 인쇄합니다."
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "SSID가 동보 전송이 아닐 때 무선 네트워크용으로 제품 구성",
+            "text": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW\n구입하신 제품을 구성하기 전에 무선 네트워크 설정을 기록해 두는 것이 좋습니다. 이 정보는 구성을 계속하\n기 전에 필요합니다.\n1. 현재 무선 네트워크 설정을 확인하고 기록해두십시오.\n네트워크 이름(SSID)\n■ Authentication Method (인증 방법): 오픈 시스템 / 암호화 모드: 없음 / 네트워크 키: -\n■ Authentication Method (인증 방법): 오픈 시스템 / 암호화 모드: WEP\n■ Authentication Method (인증 방법): 공유 키 / 암호화 모드: WEP\n■ Authentication Method (인증 방법): WPA/WPA2-PSK / 암호화 모드: AES\n■ Authentication Method (인증 방법): WPA/WPA2-PSK / 암호화 모드: TKIP\n■ Authentication Method (인증 방법): WPA3-SAE / 암호화 모드: AES\n예:\n네트워크 이름(SSID)\nHELLO\n■ Authentication Method (인증 방법): WPA2-PSK / 암호화 모드: AES / 네트워크 키: 12345678\n라우터가 WEP 암호화를 사용하는 경우 첫 번째 WEP 키로 사용된 키를 입력하십시오. 구입하신 Brother\n제품은 첫 번째 WEP키의 사용만 지원합니다.\n2. 메뉴을 누릅니다.\n3. ▲ 또는 ▼를 눌러 [네트워크] 옵션을 선택한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [WLAN(Wi-Fi)] 옵션을 선택한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [네트워크 찾기] 옵션을 선택한 다음 OK를 누릅니다.\n6. [WLAN 활성화?]이 나타나면 On을 선택합니다.\n무선 설정 마법사가 시작됩니다."
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+            "text": "항목: Chrome OS\n값: PC 인터페이스 > USB 2: 인쇄 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 스캔\n프로세서: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 해당 사항 없음\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 인쇄(Windows)",
+            "text": "11.필요한 경우 기타 프린터 설정을 변경합니다.\n12.확인을 클릭합니다.\n13.인쇄 작업을 완료합니다.\n관련 정보\n• 컴퓨터에서 인쇄(Windows)\n관련 내용:\n• 인쇄 문제\n• 기본 인쇄 설정 변경(Windows)\n• 용지 설정\n• 인쇄 설정(Windows)"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "Chrome OS에서는 HL-L2464DW로 USB 2, 유선 LAN 또는 무선 LAN을 통해 인쇄할 수 있습니다. 발췌된 설명서에는 Chromebook에서의 구체적인 설정 절차는 나와 있지 않습니다.",
+            "refs": [
+              4
+            ]
+          }
+        ]
+      },
+      "seconds": 2.578
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW를 크롬북(Chromebook)에서 인쇄하도록 설정하는 방법은 무엇입니까?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "Chrome OS에서는 HL-L2464DW로 USB 2, 유선 LAN 또는 무선 LAN을 통해 인쇄할 수 있습니다. 발췌된 설명서에는 Chromebook에서의 구체적인 설정 절차는 나와 있지 않습니다.",
+            "refs": [
+              4
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "리포트 인쇄",
+            "lines": {
+              "1": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW",
+              "2": "1. 메뉴을 누릅니다.",
+              "3": "2. ▲ 또는 ▼를 눌러 [보고서 인쇄] 옵션을 표시한 다음 OK를 누릅니다.",
+              "4": "3. ▲ 또는 ▼를 눌러 인쇄하려는 리포트를 표시한 다음 OK를 누릅니다.",
+              "5": "4. 다음 중 하나를 수행합니다.",
+              "6": "• [XMIT 확인]를 선택한 경우 다음 중 하나를 수행합니다.",
+              "7": "- 송신 확인 리포트를 보려면 ▲ 또는 ▼를 눌러 [LCD에서 보기]를 표시한 다음 OK를 누릅니다.",
+              "8": "- 송신 확인 리포트를 인쇄하려면 ▲ 또는 ▼를 눌러 [보고서 인쇄]를 표시한 다음 OK를 누릅니다.",
+              "9": "시작을 누릅니다.",
+              "10": "• 다른 리포트를 선택한 경우 시작를 누릅니다.",
+              "11": "5. 중지/나가기을 누릅니다."
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "WLAN 보고서 인쇄",
+            "lines": {
+              "1": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW",
+              "2": "1. 메뉴을 누릅니다.",
+              "3": "2. ▲ 또는 ▼를 눌러 [보고서 인쇄] 옵션을 표시한 다음 OK를 누릅니다.",
+              "4": "3. ▲ 또는 ▼를 눌러 [WLAN 보고서] 옵션을 선택한 다음 OK를 누릅니다.",
+              "5": "4. 시작을 누릅니다.",
+              "6": "제품에서 WLAN 보고서를 인쇄합니다."
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW"
+            ],
+            "title": "SSID가 동보 전송이 아닐 때 무선 네트워크용으로 제품 구성",
+            "lines": {
+              "1": "HL-L2464DW/DCP-L2605DW/DCP-L2640DW/MFC-L2800DW/MFC-L2805DW",
+              "2": "구입하신 제품을 구성하기 전에 무선 네트워크 설정을 기록해 두는 것이 좋습니다. 이 정보는 구성을 계속하",
+              "3": "기 전에 필요합니다.",
+              "4": "1. 현재 무선 네트워크 설정을 확인하고 기록해두십시오.",
+              "5": "네트워크 이름(SSID)",
+              "6": "■ Authentication Method (인증 방법): 오픈 시스템 / 암호화 모드: 없음 / 네트워크 키: -",
+              "7": "■ Authentication Method (인증 방법): 오픈 시스템 / 암호화 모드: WEP",
+              "8": "■ Authentication Method (인증 방법): 공유 키 / 암호화 모드: WEP",
+              "9": "■ Authentication Method (인증 방법): WPA/WPA2-PSK / 암호화 모드: AES",
+              "10": "■ Authentication Method (인증 방법): WPA/WPA2-PSK / 암호화 모드: TKIP",
+              "11": "■ Authentication Method (인증 방법): WPA3-SAE / 암호화 모드: AES",
+              "12": "예:",
+              "13": "네트워크 이름(SSID)",
+              "14": "HELLO",
+              "15": "■ Authentication Method (인증 방법): WPA2-PSK / 암호화 모드: AES / 네트워크 키: 12345678",
+              "16": "라우터가 WEP 암호화를 사용하는 경우 첫 번째 WEP 키로 사용된 키를 입력하십시오. 구입하신 Brother",
+              "17": "제품은 첫 번째 WEP키의 사용만 지원합니다.",
+              "18": "2. 메뉴을 누릅니다.",
+              "19": "3. ▲ 또는 ▼를 눌러 [네트워크] 옵션을 선택한 다음 OK를 누릅니다.",
+              "20": "4. ▲ 또는 ▼를 눌러 [WLAN(Wi-Fi)] 옵션을 선택한 다음 OK를 누릅니다.",
+              "21": "5. ▲ 또는 ▼를 눌러 [네트워크 찾기] 옵션을 선택한 다음 OK를 누릅니다.",
+              "22": "6. [WLAN 활성화?]이 나타나면 On을 선택합니다.",
+              "23": "무선 설정 마법사가 시작됩니다."
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+            "lines": {
+              "1": "항목: Chrome OS",
+              "2": "값: PC 인터페이스 > USB 2: 인쇄 스캔",
+              "3": "PC 인터페이스 > 유선 LAN: 인쇄 스캔",
+              "4": "PC 인터페이스 > 무선 LAN: 인쇄 스캔",
+              "5": "프로세서: 해당 사항 없음",
+              "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+              "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 해당 사항 없음",
+              "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+              "9": "각주 2: 타사 USB 포트는 지원되지 않습니다."
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "문서 인쇄(Windows)",
+            "lines": {
+              "1": "11.필요한 경우 기타 프린터 설정을 변경합니다.",
+              "2": "12.확인을 클릭합니다.",
+              "3": "13.인쇄 작업을 완료합니다.",
+              "4": "관련 정보",
+              "5": "• 컴퓨터에서 인쇄(Windows)",
+              "6": "관련 내용:",
+              "7": "• 인쇄 문제",
+              "8": "• 기본 인쇄 설정 변경(Windows)",
+              "9": "• 용지 설정",
+              "10": "• 인쇄 설정(Windows)"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              },
+              {
+                "ref": 4,
+                "line": 4
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 7.281
+    }
+  ],
+  "final": {
+    "answer": "Chrome OS에서는 HL-L2464DW로 USB 2, 유선 LAN 또는 무선 LAN을 통해 인쇄할 수 있습니다. 발췌된 설명서에는 Chromebook에서의 구체적인 설정 절차는 나와 있지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 629,
+        "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+        "section": "Home > 부록 > 사양 > 컴퓨터 요구 사항 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=629"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p566#01",
+      "MAN-LASER-CVL2508#p299#02",
+      "MAN-LASER-CVL2508#p286#01",
+      "MAN-LASER-CVL2508#p629#11",
+      "MAN-LASER-CVL2508#p060#01",
+      "MAN-LASER-CVL2508#p281#02",
+      "MAN-LASER-CVL2508#p559#02",
+      "MAN-LASER-CVL2508#p296#01",
+      "MAN-LASER-CVL2508#p304#01",
+      "MAN-LASER-CVL2508#p065#01",
+      "MAN-LASER-CVL2508#p289#01",
+      "MAN-LASER-CVL2508#p079#02",
+      "MAN-LASER-CVL2508#p050#02",
+      "MAN-LASER-CVL2508#p058#01",
+      "MAN-LASER-CVL2508#p553#02",
+      "MAN-LASER-CVL2508#p580#01",
+      "MAN-LASER-CVL2508#p552#02",
+      "MAN-LASER-CVL2508#p617#02",
+      "MAN-LASER-CVL2508#p283#01",
+      "MAN-LASER-CVL2508#p531#01"
+    ]
+  }
+}

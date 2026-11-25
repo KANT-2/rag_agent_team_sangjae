@@ -1,0 +1,14 @@
+{
+  "commit": "c8956a55f96cc637dd4d7fade47ae3ce2d70f175",
+  "before_index": "v4.8-openai-1024",
+  "old_count": 1574,
+  "old_matching": 1574,
+  "before_sha256": "c9f6eb201dfd65f20d93707868840ee7bb0bd202bd230b8bfaf7342bebd9d97c",
+  "target": "v4.9-openai-1024",
+  "target_initial_rows": 0,
+  "target_sha256": "58bcdca26ff3602290682d95dd18887ecbcfc075bafe3642b15d59d971e7316b",
+  "changed_text": 353,
+  "missing_embedding_keys": 353,
+  "manual": 1537,
+  "qsg": 37
+}

@@ -1,0 +1,192 @@
+{
+  "response": {
+    "answer": "MFC-L2805DW: 무게는 11.6 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.\nMFC-L2885DW: 무게는 11.8 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 623,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p623#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 755,
+      "output_tokens": 102
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 760,
+      "output_tokens": 188
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+  "elapsed": 5.2039999999979045,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "크기 (일반적인 개요 보기), 단위 mm. 도면 판독: 정면 가로 * 및 측면 가로 ***와 세로 **. DCP-L2640DW/MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW: * 410, ** 319, *** 399.\n• (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW)\n11.6 kg\n• (MFC-L2885DW/MFC-L2880DW/MFC-L2920DW)\n11.8 kg"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2805DW",
+            "answer": "무게는 11.6 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "무게는 11.8 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 무게와 폭·깊이·높이는 모델별로 어떻게 다른가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-L2805DW",
+            "answer": "무게는 11.6 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "MFC-L2885DW",
+            "answer": "무게는 11.8 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "크기 (일반적인 개요 보기), 단위 mm. 도면 판독: 정면 가로 * 및 측면 가로 ***와 세로 **. DCP-L2640DW/MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW: * 410, ** 319, *** 399.",
+              "2": "• (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW)",
+              "3": "11.6 kg",
+              "4": "• (MFC-L2885DW/MFC-L2880DW/MFC-L2920DW)",
+              "5": "11.8 kg"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2805DW",
+          "answer": "무게는 11.6 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "무게는 11.8 kg이고, 폭 410 mm·깊이 399 mm·높이 319 mm입니다.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p623#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 623,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "크기 (일반적인 개요 보기), 단위 mm. 도면 판독: 정면 가로 * 및 측면 가로 ***와 세로 **. DCP-L2640DW/MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW: * 410, ** 319, *** 399.\n• (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW)\n11.6 kg\n• (MFC-L2885DW/MFC-L2880DW/MFC-L2920DW)\n11.8 kg"
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

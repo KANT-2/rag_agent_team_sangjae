@@ -223,10 +223,20 @@ def split_model_blocks(lines: list[str], current: list[str] | None = None
 _ROW_FIRST_MODELS = re.compile(r"\((?!※)([^()]*?(?:DCP|MFC|HL)-[LT]\d{3,4}[^()]*)\)")
 
 
+def without_menu(line: str) -> str:
+    """'■ 상위 메뉴: … / 레벨 1: …' → '■ 레벨 1: …'. 상위 메뉴(v4.13)는 행의 칸이 아니라 표 위 제목이다.
+    행 첫 칸으로 판단하는 규칙(행 모델 목록, 메뉴 표 예외)은 이 칸을 건너뛰어야 한다 (v4.13.1 — v4.13에서
+    '[Tray Setting (용지함설정)] (DCP-T830DW/DCP-T835DW)' 같은 행 28개가 모델 범위를 잃었던 회귀).
+    상위 메뉴 이름에도 ' / '가 들어갈 수 있어('복사 / 스캔 옵션') 첫 '레벨 N:' 칸 앞까지를 상위 메뉴로 본다."""
+    m = re.match(r"■ 상위 메뉴: .*? / (?=레벨 \d+: )", line)
+    return ROW_MARK + line[m.end():] if m else line
+
+
 def row_models(line: str) -> list[str] | None:
     """'■ …' 표 행의 첫 칸 괄호 모델 목록. 없으면 None."""
     if not line.startswith(ROW_MARK):
         return None
+    line = without_menu(line)
     first = line[len(ROW_MARK):].split(" / ", 1)[0]
     if ": " in first:
         first = first.split(": ", 1)[1]
@@ -403,8 +413,57 @@ def table_columns(rows: list[list[str | None]]) -> int:
     return max((sum(1 for c in r if c and c.strip()) for r in rows), default=0)
 
 
+def drop_nested(tables: list) -> list:
+    """다른 표 상자 안에 통째로 든 표는 뺀다 (v4.13). 사양표 칸 안 그림의 치수선을 pdfplumber가 작은 표로 읽어
+    '항목: 182. / 값: 5 mm', '항목: 92 mm' 같은 청크가 잉크젯 5종 전체 적용으로 생겼다 (잉크젯 457~458쪽).
+    바깥 표 칸 글자에 같은 숫자가 이미 들어 있다."""
+    def inside(a, b):
+        return a is not b and b.bbox[0] - 1 <= a.bbox[0] and b.bbox[1] - 1 <= a.bbox[1]             and a.bbox[2] <= b.bbox[2] + 1 and a.bbox[3] <= b.bbox[3] + 1
+    return [t for t in tables if not any(inside(t, o) for o in tables)]
+
+
+def fill_merged_down(table, raw: list[list[str | None]]) -> list[list[str | None]]:
+    """세로 병합 칸의 글자를 그 칸이 덮는 아래 행에도 넣는다 (v4.13).
+
+    pdfplumber는 병합 칸 글자를 첫 행에만 주고 아래 행 자리는 None으로 둔다. 그래서 오류 표의 '조치'나
+    메뉴 표의 '설명'이 여러 행에 걸치면 첫 행에만 붙고 나머지 행에서 빠졌다 (render_table은 앞쪽 빈 칸만 물려받음).
+    칸 상자 좌표로 '위 행에서 시작해 이 행까지 내려오는 칸'만 채운다. 같은 행 안의 가로 병합은 그대로 None."""
+    rows = getattr(table, "rows", None)
+    if not rows or len(rows) != len(raw):
+        return raw
+    ncol = max(len(r) for r in raw)
+    centers = []
+    for j in range(ncol):
+        xs = sorted((c[0] + c[2]) / 2 for g in rows if j < len(g.cells) and (c := g.cells[j]))
+        centers.append(xs[len(xs) // 2] if xs else None)
+    cells = [(i, c, raw[i][j]) for i, g in enumerate(rows) for j, c in enumerate(g.cells) if c and raw[i][j]]
+    out = [list(r) for r in raw]
+    for i, g in enumerate(rows):
+        y = (g.bbox[1] + g.bbox[3]) / 2
+        for j in range(len(out[i])):
+            if out[i][j] is not None or j >= len(g.cells) or g.cells[j] is not None or centers[j] is None:
+                continue
+            x = centers[j]
+            above = [text for r, c, text in cells if r < i and c[0] < x < c[2] and c[1] < y < c[3]]
+            if len(above) == 1:
+                out[i][j] = above[0]
+    return out
+
+
+def first_row_spans_down(table) -> bool:
+    """첫 행 칸이 둘째 행까지 내려가면 그 행은 머리글이 아니라 데이터다 (레이저 395쪽 'SMTP | Port | 587' 표)."""
+    rows = getattr(table, "rows", None)
+    if not rows or len(rows) < 2:
+        return False
+    # pdfplumber의 행 상자는 병합 칸까지 포함하므로, 그 행에서 가장 먼저 끝나는 칸을 행 높이로 본다
+    cells = [c for c in rows[0].cells if c]
+    bottom = min(c[3] for c in cells)
+    return any(c[3] > bottom + 1 for c in cells)
+
+
 def render_table(rows: list[list[str | None]], carry_header: list[str] | None = None,
-                 carry_prev: list[str] | None = None) -> tuple[list[str], list[str] | None, list[str] | None]:
+                 carry_prev: list[str] | None = None,
+                 allow_header: bool = True) -> tuple[list[str], list[str] | None, list[str] | None]:
     """표 행들을 '■ 머리글: 값 / 머리글: 값' 줄로 펼친다.
 
     - 첫 행이 짧은 낱말들이면 머리글. 없으면 앞 페이지에서 이어진 표의 머리글(carry_header, 열 수가 같을 때).
@@ -416,14 +475,19 @@ def render_table(rows: list[list[str | None]], carry_header: list[str] | None = 
         return [], carry_header, carry_prev
     header = None
     prev: list[str] | None = None
-    if is_header_row(cells[0]):
+    caption = None
+    if (allow_header and len(cells) > 2 and sum(1 for c in cells[0] if c) == 1
+            and not is_header_row(cells[0]) and is_header_row(cells[1])):
+        # 표 첫 행이 제목 한 칸('드럼 유니트:')이고 둘째 행이 머리글 (레이저 631쪽, v4.13)
+        caption, cells = next(c for c in cells[0] if c), cells[1:]
+    if allow_header and is_header_row(cells[0]):
         header, cells = cells[0], cells[1:]
         if carry_header == header:
             prev = carry_prev  # 머리글을 반복하며 다음 페이지로 이어진 같은 표
     elif carry_header and len(carry_header) == len(cells[0]):
         header = carry_header
         prev = carry_prev
-    lines: list[str] = []
+    lines: list[str] = [caption] if caption else []
     for r in cells:
         r = list(r)
         if prev is not None and len(prev) == len(r):

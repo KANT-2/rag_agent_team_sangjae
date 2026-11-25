@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S08-M",
+  "question": "DCP-L2640DW에서 `[드럼! 드럼 유닛의 녹색 탭을 미세요.]` 오류 발생 시 코로나 와이어 청소 방법과 청소 후 녹색 탭을 홈 위치(화살표 정렬)로 되돌리지 않았을 때 발생하는 증상은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "전면 커버를 열고 토너 카트리지 및 드럼 유니트 어셈블리를 꺼냅니다. 녹색 탭을 왼쪽에서 오른쪽으로, 오른쪽에서 왼쪽으로 부드럽게 몇 차례 밀어 코로나 와이어를 청소한 뒤, 탭의 화살표가 드럼 유니트의 화살표와 정렬되는 홈 위치(▲)로 되돌립니다. 어셈블리를 다시 장착하고 전면 커버를 닫습니다. 탭을 홈 위치로 되돌리지 않으면 인쇄된 페이지에 세로 줄무늬가 생길 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 520,
+        "title": "코로나 와이어 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 코로나 와이어 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=520"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p520#01",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p476#02",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p523#01",
+      "MAN-LASER-CVL2508#p521#02",
+      "MAN-LASER-CVL2508#p479#01",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p516#01",
+      "MAN-LASER-CVL2508#p445#02",
+      "MAN-LASER-CVL2508#p521#01",
+      "MAN-LASER-CVL2508#p466#01",
+      "MAN-LASER-CVL2508#p478#02",
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p442#02",
+      "MAN-LASER-CVL2508#p471#01",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p527#01"
+    ]
+  },
+  "extra_seconds": 1.8910000000032596,
+  "elapsed": 4.719000000003259,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 757,
+      "output_tokens": 48
+    }
+  ],
+  "status": "OK"
+}

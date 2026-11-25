@@ -1,0 +1,196 @@
+{
+  "response": {
+    "answer": "DCP-T530DW: 컬러 프린트 헤드는 70노즐 × 3입니다.\nDCP-T730DW: 컬러 프린트 헤드는 210노즐 × 3으로, DCP-T530DW보다 노즐이 3배입니다.\nDCP-T535DW, DCP-T536DW은 지원 대상 모델 범위 밖입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 456,
+        "title": "MAN-INKJET-CVT830",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p456#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 704,
+      "output_tokens": 88
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 696,
+      "output_tokens": 655
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+  "elapsed": 11.60899999999674,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "models": [
+          "DCP-T530DW",
+          "DCP-T730DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "text": "컬러 피에조, 70 노즐 x 3 포함 (DCP-T530DW/DCP-T535DW/\nDCP-T536DW)\n피에조, 210 노즐 x 3 포함 (DCP-T730DW/DCP-T735DW/\nDCP-T830DW/DCP-T835DW/MFC-T930DW/\nMFC-T935DW)"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "DCP-T530DW",
+            "answer": "컬러 프린트 헤드는 70노즐 × 3입니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-T730DW",
+            "answer": "컬러 프린트 헤드는 210노즐 × 3으로, DCP-T530DW보다 노즐이 3배입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "DCP-T530DW/T535DW/T536DW와 DCP-T730DW 이상 모델 간의 컬러 프린트 헤드 노즐 수 차이는 어떻게 되나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "DCP-T530DW",
+            "answer": "컬러 프린트 헤드는 70노즐 × 3입니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-T730DW",
+            "answer": "컬러 프린트 헤드는 210노즐 × 3으로, DCP-T530DW보다 노즐이 3배입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "DCP-T530DW",
+              "DCP-T730DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "lines": {
+              "1": "컬러 피에조, 70 노즐 x 3 포함 (DCP-T530DW/DCP-T535DW/",
+              "2": "DCP-T536DW)",
+              "3": "피에조, 210 노즐 x 3 포함 (DCP-T730DW/DCP-T735DW/",
+              "4": "DCP-T830DW/DCP-T835DW/MFC-T930DW/",
+              "5": "MFC-T935DW)"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "DCP-T530DW",
+          "answer": "컬러 프린트 헤드는 70노즐 × 3입니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "DCP-T730DW",
+          "answer": "컬러 프린트 헤드는 210노즐 × 3으로, DCP-T530DW보다 노즐이 3배입니다.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-INKJET-CVT830#p456#oracle",
+      "document_id": "MAN-INKJET-CVT830",
+      "pdf_page": 456,
+      "title": "MAN-INKJET-CVT830",
+      "applicable_models": [
+        "DCP-T530DW",
+        "DCP-T730DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "컬러 피에조, 70 노즐 x 3 포함 (DCP-T530DW/DCP-T535DW/\nDCP-T536DW)\n피에조, 210 노즐 x 3 포함 (DCP-T730DW/DCP-T735DW/\nDCP-T830DW/DCP-T835DW/MFC-T930DW/\nMFC-T935DW)"
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

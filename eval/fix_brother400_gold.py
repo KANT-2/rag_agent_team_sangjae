@@ -261,7 +261,8 @@ def contest_scope(question: str) -> tuple[str, list[str], list[str]]:
 
 def main() -> None:
     rows = [json.loads(l) for l in PATH.read_text(encoding="utf-8").splitlines() if l.strip()]
-    assert len(rows) == 400 and len({r["question_id"] for r in rows}) == 400
+    assert len(rows) == 200 and len({r["question_id"] for r in rows}) == 200
+    assert all(re.fullmatch(r"B4-(MI|ML|QI|QL)-S[0-9]{2}", r["question_id"]) for r in rows)
     done, steps = set(), 0
     for r in rows:
         f = FIXES.get(r["question_id"])
@@ -283,10 +284,9 @@ def main() -> None:
             r.pop("out_of_scope_models", None)
         if f:
             r["checked_by"] = [c for c in r.get("checked_by", []) if "fix_brother400_gold" not in c] + [NOTE]
-    assert done == set(FIXES), set(FIXES) - done
+    assert done == set(FIXES) & {r["question_id"] for r in rows}
     indexed = {r["question_id"]: r for r in rows}
-    for module in (b400_repairs_mi_s, b400_repairs_mi_v, b400_repairs_ml_s,
-                   b400_repairs_ml_v, b400_repairs_qi, b400_repairs_ql):
+    for module in (b400_repairs_mi_s, b400_repairs_ml_s, b400_repairs_qi, b400_repairs_ql):
         module.apply(indexed)
     # Some reviewed records replace the old forbid list. Keep it in a stable
     # position even if a prior run had already introduced a require field.

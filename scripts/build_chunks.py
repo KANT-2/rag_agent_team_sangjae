@@ -22,18 +22,21 @@ import pdfplumber
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from ingest.icons import annotate_lines, fix_symbol_chars, icon_marks  # noqa: E402
+from ingest.icons import annotate_lines, annotate_table, fix_symbol_chars, icon_marks  # noqa: E402
+from ingest.dimensions import dimension_labels, label_size_value  # noqa: E402
+from ingest.matrix import continued_columns, cut_top, format_values, requirements_header, requirements_rows  # noqa: E402
 from ingest.qsg import QSG_LABEL, QSG_TARGETS, qsg_chunks  # noqa: E402
 from ingest.chunking import (  # noqa: E402
-    DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, footnote_marks, normalize_for_search,
+    DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, drop_nested, fill_merged_down, first_row_spans_down,
+    footnote_marks, normalize_for_search,
     is_header_row, is_navigation, join_cell, leading_paren_models, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
-    split_row_models,
+    split_row_models, ROW_MARK, without_menu,
     table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.10"
+CHUNKER_VERSION = "chunker-v4.13.1"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -74,20 +77,38 @@ def superscript_marks(page, boxes) -> list[dict]:
     return marks
 
 
-def footnote_defs(page, boxes) -> dict[int, str]:
-    """표 밖 '1 일반 용지 사용 시 80gsm.' 같은 각주 정의 줄. 번호가 작은 글씨인 줄만 본다 (v4.2)."""
+def footnote_defs(page, boxes, below: float | None = None, cont: dict | None = None) -> dict[int, str]:
+    """표 밖 '1 일반 용지 사용 시 80gsm.' 같은 각주 정의 줄. 번호가 작은 글씨인 줄만 본다 (v4.2).
+    below: 표 아래 y. 같은 번호 정의가 한 쪽에 둘 이상이면 표 아래 첫 정의를 쓴다 (v4.13 — 레이저 631쪽은 위에
+    앞 쪽 토너 표 각주 1이 넘어와 있고, 드럼 표 각주 1 '작업당 1페이지 기준 약 15,000페이지'는 표 아래에 있다)."""
     def outside(obj):
         x = (obj["x0"] + obj["x1"]) / 2
         y = (obj["top"] + obj["bottom"]) / 2
         return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
     sizes = Counter(round(c["size"], 1) for c in page.chars if c["text"].strip())
     body = sizes.most_common(1)[0][0] if sizes else 0
-    defs: dict[int, str] = {}
+    found: dict[int, list[list]] = {}
+    last = None  # 직전 각주 정의 [top, 글자, 아래 y, 글자 크기] — 바로 아래 같은 크기 줄은 이어지는 줄
     for ln in page.filter(outside).extract_text_lines():
         m = _FOOTDEF_RE.match(ln["text"].strip())
         first = next((c for c in ln["chars"] if c["text"].strip()), None)
         if m and first is not None and first["size"] < body * 0.9:
-            defs.setdefault(int(m.group(1)), m.group(2).strip())
+            # 각주 번호는 위첨자라 더 작다 → 정의 글자 크기는 줄에서 가장 흔한 크기
+            text_size = Counter(round(c["size"], 1) for c in ln["chars"] if c["text"].strip()).most_common(1)[0][0]
+            last = [ln["top"], m.group(2).strip(), ln["bottom"], text_size, int(m.group(1))]
+            found.setdefault(int(m.group(1)), []).append(last)
+        elif (last and first is not None and abs(first["size"] - last[3]) < 0.3
+              and 0 <= ln["top"] - last[2] < last[3] * 0.8 and not re.fullmatch(r"\d+", ln["text"].strip())):
+            last[1] += " " + ln["text"].strip()  # 여러 줄 각주 (레이저 631쪽 '…여러 가지 요인에 의한 영향을 받을 수 있습니다.')
+            last[2] = ln["bottom"]
+            if cont is not None:
+                cont.setdefault(last[4], set()).add(round(ln["top"], 1))  # 본문에서 뺄 이어지는 줄
+        else:
+            last = None
+    defs: dict[int, str] = {}
+    for n, items in found.items():
+        after = [it[1] for it in items if below is not None and it[0] >= below - 1]
+        defs[n] = after[0] if after else items[0][1]
     return defs
 
 
@@ -123,18 +144,19 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     if text.startswith("Home >"):
         carry.clear()  # 새 절의 첫 페이지 → 앞 절 표의 머리글·행을 물려받지 않음
     carry["line_table"] = {}
-    tables = [t for t in page.find_tables() if table_columns(t.extract()) >= 2]
+    tables = drop_nested([t for t in page.find_tables() if table_columns(t.extract()) >= 2])
     if not tables:
-        return text
+        return join_bracket_wraps(text)
     boxes = [t.bbox for t in tables]
     # 표 칸 안 위첨자 각주 번호 ('150¹' → 추출하면 '150 1'): 지우고 칸 끝에 각주 내용을 붙인다 (v4.2)
     sups = superscript_marks(page, boxes)
     if sups:
         sup_ids = {id(c) for m in sups for c in m["chars"]}
         page = page.filter(lambda o: id(o) not in sup_ids)
-        tables = [t for t in page.find_tables() if table_columns(t.extract()) >= 2]
+        tables = drop_nested([t for t in page.find_tables() if table_columns(t.extract()) >= 2])
         boxes = [t.bbox for t in tables]
-        defs = footnote_defs(page, boxes)
+        cont: dict[int, set] = {}
+        defs = footnote_defs(page, boxes, cont=cont)
 
     def outside(obj):
         x = (obj["x0"] + obj["x1"]) / 2
@@ -145,26 +167,65 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     if sups:
         # 표 칸에 붙인 각주의 정의 줄은 본문에서 뺀다 (v4.4). 남기면 각주만 모인 조각이 검색 상위를 차지한다 (H01)
         used = {m["num"] for m in sups} | {int(d) for m in sups if m["num"] >= 10 for d in str(m["num"])}
+        cont_tops = {t for n in used for t in cont.get(n, ())}
         free = [ln for ln in free if not ((m := _FOOTDEF_RE.match(ln["text"].strip()))
-                                         and int(m.group(1)) in used and int(m.group(1)) in defs)]
+                                         and int(m.group(1)) in used and int(m.group(1)) in defs)
+                and round(ln["top"], 1) not in cont_tops]
     free_texts = annotate_lines(free, marks) if marks else [ln["text"] for ln in free]
     events = [(ln["top"], [tx]) for ln, tx in zip(free, free_texts)]
     for k, t in enumerate(sorted(tables, key=lambda t: t.bbox[1]), start=1):
         raw = t.extract()
         if sups:
-            attach_footnotes(t, raw, sups, defs)
+            attach_footnotes(t, raw, sups, footnote_defs(page, boxes, below=t.bbox[3]))
+        raw = annotate_table(t, raw, marks)  # 표 칸 안 버튼 아이콘 이름 (v4.13)
+        raw = fill_merged_down(t, raw)  # 세로 병합 칸('조치'·'설명')을 덮는 행마다 (v4.13)
+        allow_header = not first_row_spans_down(t)
         first = next(([join_cell(c) for c in r] for r in raw if any(c and c.strip() for c in r)), [])
         prev_header = carry.get("header")
         continued = bool(prev_header) and bool(first) and (
-            first == prev_header or (not is_header_row(first) and len(first) == len(prev_header)))
+            first == prev_header or ((not is_header_row(first) or not allow_header) and len(first) == len(prev_header)))
         table_id = carry["table_id"] if continued and carry.get("table_id") else f"p{p:03d}#t{k}"
         carry["table_id"] = table_id
-        lines, carry["header"], carry["prev"] = render_table(raw, prev_header, carry.get("prev"))
+        lines, carry["header"], carry["prev"] = render_table(raw, prev_header, carry.get("prev"), allow_header)
+        # 설정 메뉴 표('레벨 3 | 레벨 4 | … | 설명')는 표 바로 위 줄이 상위 메뉴('[네트워크]', '[설정]')다.
+        # 첫 청크에만 들어가 이어지는 청크·다음 쪽 행에서 빠졌다 (v4.13) → 행마다 붙이고 다음 쪽 표에도 물려준다.
+        above = [(top, tx) for top, (tx,) in ((e[0], e[1]) for e in events if len(e[1]) == 1)
+                 if t.bbox[1] - 40 < top < t.bbox[1]]
+        nearest = max(above, default=None)  # 표 바로 위 줄
+        menu = next((tx.strip() for _, tx in sorted(above, reverse=True)
+                     if re.fullmatch(r"(?:[가-힣A-Za-z]{1,6}\s*>\s*)?(?:\[[^\]]+\]\s*(?:>\s*)?)+", tx.strip())), None)
+        if (not menu and nearest and raw and any((c or "").startswith("레벨") for c in raw[0])
+                and len(nearest[1].strip()) <= 30 and not re.search(r"(?:다|\.|:)$", nearest[1].strip())
+                # '다른 모델의 경우' 같은 모델 조건 소제목은 메뉴가 아니다 (괄호 밖 글자가 '…경우'로 끝남, 레이저 589쪽)
+                and not re.sub(r"\([^()]*\)", "", nearest[1]).strip().endswith("경우")):
+            menu = nearest[1].strip()  # 버튼 기능 표: '스캔', '팩스 (팩스 기능이 있는 모델의 경우)', 'Wi-Fi'
+        if menu:
+            carry["menu"] = menu
+        if carry.get("menu") and carry["header"] and any(h.startswith("레벨") for h in carry["header"]):
+            lines = [ln.replace(ROW_MARK, f"{ROW_MARK}상위 메뉴: {carry['menu']} / ", 1) if ln.startswith(ROW_MARK) else ln
+                     for ln in lines]
         for ln in lines:
             carry["line_table"][ln] = table_id
         events.append((t.bbox[1], lines))
     events.sort(key=lambda e: e[0])
-    return "\n".join(line for _, ls in events for line in ls)
+    return join_bracket_wraps("\n".join(line for _, ls in events for line in ls))
+
+
+def join_bracket_wraps(text: str) -> str:
+    """줄바꿈으로 끊긴 대괄호 메뉴·메시지 이름을 잇는다 (v4.13): '[Shutting Down (시스템 종' + '료 중)]이'.
+    끊긴 이름은 검색에서 '[Other Glossy (기타 광택)]'·'[양면⇒양면]'과 맞지 않았다 (56곳). 줄 끝에 닫히지 않은 '['가
+    있고 다음 줄이 ']'로 닫히면(그 앞에 새 '['가 없으면) 붙인다. 띄어쓰기는 표 칸 잇기(join_cell)와 같은 규칙."""
+    out: list[str] = []
+    for ln in text.split("\n"):
+        if out and not ln.startswith(ROW_MARK):
+            prev = out[-1]
+            close = ln.find("]")
+            if (prev.rfind("[") > prev.rfind("]") and close >= 0 and "[" not in ln[:close]
+                    and len(prev) - prev.rfind("[") < 80):
+                out[-1] = join_cell(prev + "\n" + ln)
+                continue
+        out.append(ln)
+    return "\n".join(out)
 
 
 def header(doc_id: str, crumb: str, models: list[str]) -> str:
@@ -182,10 +243,22 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
     subsection = None
     sub_scope: list[str] | None = None
     free: dict | None = None  # 표가 아닌 항목 목록 (v4.8)
+    matrix_header = None
+    matrix_section = None
+    matrix_last = None  # 요구 사항 표의 마지막 행 (쪽 넘김 병합 칸·윗선 없는 이어짐용)
+
+    def matrix_row(label, values, columns, p):
+        value = format_values(columns, values)
+        row = {"label": label, "sub": "", "subsection": subsection, "crumb": crumbs[p],
+               "groups": _groups_with_pages(value, p), "pages": {p}, "scope": sub_scope, "raw": value,
+               "matrix": True, "matrix_values": values, "matrix_columns": columns}
+        rows.append(row)
+        return row
+
     for p in pages:
         page = pdf.pages[p - 1]
         fix_symbol_chars(page)
-        tables = sorted(page.find_tables(), key=lambda t: t.bbox[1])
+        tables = drop_nested(sorted(page.find_tables(), key=lambda t: t.bbox[1]))
         boxes = [t.bbox for t in tables]
 
         def outside(obj, boxes=boxes):
@@ -194,6 +267,11 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
             return not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in boxes)
 
         free_lines = page.filter(outside).extract_text_lines()
+        if matrix_header:
+            # 윗선 없이 이어진 요구 사항 표 조각은 표 행으로 읽는다 → 본문 줄에서 뺀다
+            cut = [region for t in tables if (region := cut_top(t, matrix_header)[1])]
+            free_lines = [ln for ln in free_lines
+                          if not any(top - 1 <= ln["top"] and ln["bottom"] <= bottom + 1 for top, bottom in cut)]
         # 줄마다 가장 큰 글자 크기도 둔다: 각주(8pt)를 이어 붙일 때 아래 제목(12.5pt)·본문(10pt)까지 가져가지 않게
         events = [("line", ln["top"], (ln["text"].strip(), max((c["size"] for c in ln["chars"]), default=0), ln["x0"]))
                   for ln in free_lines]
@@ -246,14 +324,42 @@ def spec_rows(pdf, pages: list[int], crumbs: dict[int, str]) -> tuple[list[dict]
             if free is not None:
                 _flush_free(free, rows, crumbs)
                 free = None
+            found = requirements_header(obj)
+            if found:
+                # 머리글 행 아래에 데이터 행이 같은 표로 이어질 수 있다 (잉크젯 462쪽 Windows 10 행)
+                matrix_header, below = found
+                matrix_section, matrix_last = (crumbs[p], subsection), None
+                for label, values in requirements_rows(obj, matrix_header, below=below) or []:
+                    matrix_last = matrix_row(label, values, matrix_header, p)
+                continue
+            if matrix_header and matrix_section == (crumbs[p], subsection):
+                columns = continued_columns(obj, matrix_header)
+                carried = matrix_last if matrix_last and matrix_last["pages"] == {p - 1} else None
+                parts, _ = cut_top(obj, columns)
+                if parts and carried:
+                    # 윗선 없이 이어진 앞 행: 항목·값 칸 글자를 앞 쪽 마지막 행에 붙인다
+                    carried["label"] = " ".join(x for x in (carried["label"], parts[0]) if x)
+                    carried["matrix_values"] = [" ".join(x for x in (v, extra) if x)
+                                                for v, extra in zip(carried["matrix_values"], parts[1:])]
+                    value = format_values(carried["matrix_columns"], carried["matrix_values"])
+                    carried.update(raw=value, groups=_groups_with_pages(value, p - 1))
+                    carried["pages"].add(p)
+                matrix_rows = requirements_rows(obj, columns, inherit=carried and carried["matrix_values"])
+                if matrix_rows is not None:
+                    for label, values in matrix_rows:
+                        matrix_last = matrix_row(label, values, columns, p)
+                    continue
             prev_label = None
             prev_mids: list[str] = []
-            for raw in obj.extract():
+            for raw, geometry in zip(obj.extract(), obj.rows, strict=True):
                 cells = [(c or "").strip() if c is not None else None for c in raw]
                 if not any(cells):
                     continue
                 label = cells[0]
                 value = cells[-1] or ""
+                if (label or (rows[-1]["label"] if rows and first_row_on_page else "")).startswith("크기"):
+                    # 크기 그림의 치수 숫자·별표에 높이·폭·깊이 (v4.13, ingest/dimensions.py)
+                    value = label_size_value(value, dimension_labels(page, geometry.bbox))
                 # 가운데 칸이 여러 개일 수 있다 (소음 레벨 | 음압 | 인쇄·대기 | 값, v4.4).
                 # 병합 셀(None)은 같은 항목 안에서 위 행의 값을 물려받는다.
                 mids = []
@@ -428,11 +534,17 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
                 continue  # 병합 셀 때문에 값이 빈 행 (예: 컴퓨터 요구 사항 Windows Server) (v2)
             marks = sorted(set(footnote_marks("\n".join([label_clean, *sub_parts]))
                                + footnote_marks(value, in_label=False)))
+            if row.get("matrix"):
+                markers = re.findall(r"\s([1-9])(?=\s|:|$)", label_clean + "\n" + value)
+                marks = sorted(set(marks) | {int(n) for n in markers if any(
+                    d["num"] == int(n) and d["subsection"] == row["subsection"] for d in footdefs)})
             # 값 줄 끝 '한글 낱말 + 한두 자리 숫자'('USB 플래시 드라이브 2')도 각주 번호일 수 있다.
             # '최대 99'처럼 값 자체의 숫자와 헷갈리므로, 같은 하위 표에 그 번호의 각주 정의가 있을 때만 (v4.6)
             # v4.8: 닫는 괄호 뒤도 ('• 최대 600 x 600 dpi(ADF에서) 1' → 627쪽 각주 1 'ADF 모델만 해당', 상재님 확인)
             # v4.8: 영문 대문자 뒤도 ('10Base-T/100Base-TX 3' → 627쪽 각주 3 '카테고리 5(이상)', 자체 50문항 QS43)
-            loose = [m.group(1) for ln in value.splitlines() if (m := re.search(r"[가-힣)A-Z]\s(\d{1,2})$", ln.strip()))]
+            # v4.13: 번호가 둘 이상 이어진 경우도 ('최대 19200 × 19200dpi(보간) 1 2' → 잉크젯 461쪽 각주 1 WIA 1200×1200, 2)
+            loose = [n for ln in value.splitlines()
+                     if (m := re.search(r"[가-힣)A-Z]((?:\s\d{1,2}){1,3})$", ln.strip())) for n in m.group(1).split()]
             # 항목명의 '장치명 + 번호 + (모델 목록)'('다용도 용지함 2 (DCP-T830DW/…)', 'ADF 길이 1 (…)')도 같은 조건으로 (v4.7)
             for part in [label_clean, *sub_parts]:
                 loose += [m.group(1) for m in re.finditer(r"[가-힣A-Za-z]\s(\d{1,2})\s\(", part)]
@@ -543,7 +655,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                         # 예: p61 '다용도 용지함 (DCP-T830DW/…)' 행 → DCP-T530DW·DCP-T730DW에는 다용도 용지함 없음
                         # 메뉴 경로 표('■ 레벨 1: [Paper Type] (T530/…)', '■ 옵션: …')는 제외: 다른 모델은 같은 설정이
                         # 다른 메뉴 위치에 있을 수 있어(T830의 용지 종류는 [Tray Setting] 아래) '없음'이 틀린 답이 된다
-                        first = sub[0].strip() if sub else ""
+                        first = without_menu(sub[0].strip()) if sub else ""
                         if not re.match(r"■\s*(레벨|옵션)", first):
                             piece_not = [m for m in models if m not in row_ms]
                         piece_basis = "table_row_models"
