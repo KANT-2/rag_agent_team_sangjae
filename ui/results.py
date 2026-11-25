@@ -117,3 +117,73 @@ def compare(gold_rows: list[dict], before: list[dict], after: list[dict], title:
 
 def dumps_rows(rows: list[dict]) -> str:
     return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows)
+
+
+# ── 정답표 없는 로그 (공식 제출 질문 등): 채점 없이 답변만 보고 두 로그를 질문끼리 나란히 비교 ──
+OFFICIAL_GLOB = "experiments/*/submission-*/runs/official-*.jsonl"  # 팀이 저장한 공식 제출 응답
+
+
+def list_unscored(golds: dict[str, list[dict]], runs_dir: Path = RUNS_DIR, root: Path = ROOT) -> list[dict]:
+    """응답이 있지만 어떤 정답표와도 맞지 않는 로그 (runs/ + 저장된 공식 제출 로그), 최근 수정 순."""
+    paths = [p for p in runs_dir.glob("*.jsonl") if not p.name.endswith(".retrieval.jsonl")]
+    paths += [p for p in root.glob(OFFICIAL_GLOB) if not p.name.endswith(".retrieval.jsonl")]
+    out = []
+    for p in sorted(paths, key=lambda x: x.stat().st_mtime, reverse=True):
+        recs = read_run(p)
+        if not any(r.get("response") for r in recs) or guess_gold(recs, golds)[0]:
+            continue
+        name = p.stem if p.parent == runs_dir else f"{p.parent.parent.name}/{p.stem}"
+        out.append({"path": p, "name": name, "n": len(recs)})
+    return out
+
+
+def _ordered(records: list[dict]) -> list[dict]:
+    """공식 로그는 수신 순번(sequence), 평가기 로그는 파일 순서."""
+    return sorted(records, key=lambda r: r.get("sequence", 0)) if any("sequence" in r for r in records) else records
+
+
+def _view(r: dict) -> dict:
+    resp = r.get("response") or {}
+    usage = resp.get("usage") or {}
+    return {"status": r.get("status") or "-", "abstained": bool(resp.get("abstained")),
+            "pages": [e.get("pdf_page") for e in resp.get("evidence") or []],
+            "answer": (resp.get("answer") or "").strip(),
+            "latency": ((r.get("latency_ms") or {}).get("total") or 0) / 1000,
+            "tokens": usage.get("total_tokens") or 0}
+
+
+def answer_rows(records: list[dict]) -> list[dict]:
+    rows = []
+    for i, r in enumerate(_ordered(records), 1):
+        v = _view(r)
+        rows.append({"#": i, "질문": r.get("question") or "", "상태": "거부" if v["abstained"] else v["status"],
+                     "인용 쪽": ", ".join(map(str, v["pages"])) or "-", "지연(초)": f"{v['latency']:.1f}",
+                     "답변": v["answer"][:160]})
+    return rows
+
+
+def answers_summary(records: list[dict]) -> dict:
+    views = [_view(r) for r in records]
+    lat = sorted(v["latency"] for v in views) or [0]
+    return {"문항": len(views), "거부": sum(v["abstained"] for v in views),
+            "오류": sum(v["status"] not in ("OK", "NO_EVIDENCE") for v in views),
+            "P95": lat[max(0, int(round(0.95 * len(lat))) - 1)], "토큰": sum(v["tokens"] for v in views)}
+
+
+def side_by_side(before: list[dict], after: list[dict]) -> list[dict]:
+    """같은 질문(공백 무시)끼리 짝지어 거부·인용·답이 바뀐 문항을 표시한다."""
+    key = lambda r: " ".join((r.get("question") or "").split())
+    after_by = {key(r): r for r in after}
+    rows = []
+    for i, b in enumerate(_ordered(before), 1):
+        a = after_by.get(key(b))
+        vb = _view(b)
+        va = _view(a) if a else None
+        changed = va is None or vb["abstained"] != va["abstained"] or sorted(map(str, vb["pages"])) != sorted(
+            map(str, va["pages"])) or vb["answer"] != va["answer"]
+        state = lambda v: "-" if v is None else ("거부" if v["abstained"] else v["status"])
+        pages = lambda v: "-" if v is None else (", ".join(map(str, v["pages"])) or "-")
+        rows.append({"#": i, "바뀜": "●" if changed else "", "질문": (b.get("question") or "")[:60],
+                     "전 상태": state(vb), "후 상태": state(va), "전 인용": pages(vb), "후 인용": pages(va),
+                     "전 답변": vb["answer"][:110], "후 답변": "(없음)" if va is None else va["answer"][:110]})
+    return rows
