@@ -1,0 +1,10 @@
+{
+  "label": "Day 2 · 1차 #30",
+  "date": "2026-11-24 18:26",
+  "commit": "0da3b11",
+  "index_version": "flow-eval-v4.10-b85f9625",
+  "chunk_count": 1575,
+  "metrics": {"Composite": 79.29, "Answer": 73.3, "Evidence": 93.2, "Hit@5": 80.8, "Abstention": 83.3,
+              "False Answer": 25.0, "P95_ms": 11453, "tokens": 90157},
+  "note": "포털 확정 지표. 응답 원문 로그는 저장하지 않았고 문항별 검토는 README.md에 있다."
+}

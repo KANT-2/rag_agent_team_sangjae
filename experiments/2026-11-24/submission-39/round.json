@@ -1,0 +1,10 @@
+{
+  "label": "Day 2 · 2차 #39",
+  "date": "2026-11-24 21:50",
+  "commit": "1d6ae3e",
+  "index_version": "eval-v4.13-16209357f3fa",
+  "chunk_count": 1601,
+  "metrics": {"Composite": 95.90, "Answer": 95.0, "Evidence": 98.0, "Hit@5": 84.6, "Abstention": 96.7,
+              "False Answer": 0.0, "P95_ms": 8954, "tokens": 174419},
+  "note": "포털 확정 지표. 응답 원문은 runs/official-1d6ae3e.jsonl."
+}

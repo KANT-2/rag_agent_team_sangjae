@@ -49,3 +49,6 @@ runs/server-*
 
 # Vercel 배포 묶음 (scripts/vercel_bundle.py)
 build/
+
+# ── 대시보드 문항 테스트 기록 (답변 원문 포함, 로컬 전용) ──
+runs/tests/

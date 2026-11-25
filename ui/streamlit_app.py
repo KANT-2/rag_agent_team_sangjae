@@ -17,9 +17,9 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.products import extract_products  # noqa: E402
-from ui import view  # noqa: E402
+from ui import theme, view  # noqa: E402
 
-st.set_page_config(page_title="Brother RAG Agent", layout="wide")
+theme.apply("한 문항 시연")
 
 
 @st.cache_resource

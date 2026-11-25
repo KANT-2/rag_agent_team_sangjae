@@ -11,9 +11,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from ui import results, view  # noqa: E402
+from ui import results, theme, view  # noqa: E402
 
-st.set_page_config(page_title="평가 결과 · Brother RAG Agent", layout="wide")
+theme.apply("평가 결과")
 st.title("평가 결과")
 st.caption("runs/의 실행 로그를 정답표로 채점해요. 채점 규칙은 eval/metrics.py와 같아요 "
            "(Answer는 key_any 자동 채점, 거부는 abstained=true만 인정).")
