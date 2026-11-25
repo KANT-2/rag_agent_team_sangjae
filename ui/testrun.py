@@ -31,6 +31,8 @@ CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_11
 # 정답표가 없는 회차는 서버가 받은 질문 원문(수신 순서)만 있다. 실행·답변 확인은 되고 점수 분모에서는 빠진다.
 QUESTION_ONLY = {"official_1123": ("day1_submission_1_questions.txt", "D1-S08"),
                  "official_30": ("day2_submission_1_questions.txt", "D2-S30")}
+# 답지가 있는 회차는 답지를 쓴다 (#30: 11/24 상재님 PDF 대조 → eval/official30_gold.jsonl, 같은 D2-S30-NN ID)
+ROUND_GOLD = {"official_30": "official30_gold.jsonl"}
 UNSCORED = "unscored"
 
 
@@ -40,11 +42,16 @@ def question_only(path: Path, prefix: str) -> list[dict]:
              "exclude_reason": "정답표 없음 (질문 원문만)"} for i, q in enumerate(lines, 1)]
 
 
+def round_gold(gold_dir: Path, key: str) -> list[dict]:
+    p = gold_dir / ROUND_GOLD.get(key, "-")
+    return results.metrics.load_jsonl(p) if p.is_file() else []
+
+
 def card_sets(golds: dict, gold_dir: Path = results.GOLD_DIR) -> dict[str, list[dict]]:
     """팀 모의고사 284(팀 합성 224 + #39 + #44)를 나누고, 11/23·#30 질문 원문을 더해 회차별 세트를 만든다."""
     c284 = golds.get("contest284_gold") or []
     sets = {"team224": [g for g in c284 if not g["question_id"].startswith(("D2-S39-", "D3-S44-"))],
-            **{k: question_only(gold_dir / f, pre) for k, (f, pre) in QUESTION_ONLY.items()},
+            **{k: round_gold(gold_dir, k) or question_only(gold_dir / f, pre) for k, (f, pre) in QUESTION_ONLY.items()},
             "official_39": [g for g in c284 if g["question_id"].startswith("D2-S39-")],
             "official_44": [g for g in c284 if g["question_id"].startswith("D3-S44-")]}
     sets = {k: v for k, v in sets.items() if v}

@@ -138,8 +138,8 @@ if sel:
                                 theme.table("44px 120px 90px minmax(0,1fr)", ["#", "ID", "유형", "질문"], rows),
                                 open=len(sel) == 1))
     theme.html("".join(folds) + '<div style="height:10px"></div>')
-    if any(s in testrun.QUESTION_ONLY for s in sel):
-        theme.muted("11/23·#30 회차는 정답표가 없어 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
+    if any(g.get("type") == testrun.UNSCORED for x in sel for g in G[x]):
+        theme.muted("11/23 회차는 정답표가 없어 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
 
 # ── 범위·반복·실행 ──────────────────────────────────────────────────────────
 with st.container(border=True, key="ctrlbar"):

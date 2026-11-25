@@ -117,3 +117,23 @@ def test_unscored_question_is_not_a_miss_and_not_in_denominator():
     assert dash.verdict(rows[0]) == ("채점 안 함", "none")
     assert not dash.is_miss(rows[0])
     assert summary["answerable_n"] == 0 and summary["negative_n"] == 0
+
+
+def test_round_gold_replaces_question_only_rows(tmp_path):
+    from ui import testrun
+    (tmp_path / "day2_submission_1_questions.txt").write_text("질문" + chr(10), encoding="utf-8")
+    (tmp_path / "official30_gold.jsonl").write_text(
+        '{"question_id":"D2-S30-01","question":"질문","type":"answerable","gold":[],"key_any":[["1"]]}' + chr(10), encoding="utf-8")
+    sets = testrun.card_sets({}, tmp_path)
+    assert sets["official_30"][0]["type"] == "answerable"
+
+
+def test_official30_gold_matches_received_questions():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "eval"
+    qs = [l.strip() for l in (root / "day2_submission_1_questions.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [json.loads(l) for l in (root / "official30_gold.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["question"] for r in rows] == qs
+    assert [r["question_id"] for r in rows] == [f"D2-S30-{i:02d}" for i in range(1, 31)]
+    assert sum(r["type"] == "answerable" for r in rows) == 26
