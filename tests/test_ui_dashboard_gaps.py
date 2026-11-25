@@ -75,3 +75,17 @@ def test_majority_vote_picks_majority_outcome():
     assert two_wrong[0]["response"]["answer"] == "30매"
     single = [rec("50매", 1)]
     assert testrun.majority(gold, single) == single
+
+
+def test_attempt_hits_counts_each_attempt(tmp_path):
+    from ui import data
+    LASER = "MAN-LASER-CVL2508"
+    gold = {"g": [{"question_id": "Q1", "question": "Q1?", "type": "answerable", "key_any": [["50"]],
+                   "gold": [{"document_id": LASER, "pdf_page": 52, "role": "value"}]}]}
+    rec = lambda ans, k: {"question_id": "Q1", "question": "Q1?", "attempt": k, "status": "OK", "error": None,
+                          "latency_ms": {"total": 1000.0},
+                          "response": {"answer": ans, "abstained": False, "evidence": [{"document_id": LASER, "pdf_page": 52}],
+                                       "retrieved_chunk_ids": [f"{LASER}#p052#01"], "usage": {"total_tokens": 1}}}
+    run = {"id": "t1", "sets": ["g"]}
+    data.save_test_run(run, {"g": [rec("50매", 1), rec("30매", 2), rec("최대 50매", 3)]}, tmp_path)
+    assert testrun.attempt_hits(run, gold, tmp_path) == {"g": {"Q1": (2, 3)}}

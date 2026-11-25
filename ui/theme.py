@@ -22,7 +22,7 @@ CSS = """
 html, body, .stApp, .stMarkdown, button, input, textarea, select { font-family: 'Geist', system-ui, sans-serif; }
 code, .mono { font-family: 'Geist Mono', ui-monospace, monospace !important; }
 [data-testid="stSidebar"] { background:#0E1120; border-right:1px solid #20253A; }
-[data-testid="stHeader"] { background:transparent; }
+[data-testid="stHeader"] { background:rgba(11,13,23,0.92); backdrop-filter:blur(6px); border-bottom:1px solid #1A1E30; }
 h1, h2, h3 { letter-spacing:-0.02em; font-weight:600 !important; }
 [data-testid="stExpander"] details { border:1px solid #20253A; border-radius:10px; background:rgba(17,20,33,0.82); }
 [data-testid="stExpander"] summary:hover { color:#E6E9F5; }
@@ -54,6 +54,85 @@ h1, h2, h3 { letter-spacing:-0.02em; font-weight:600 !important; }
 .stage .ms { color:#C9CEE3; text-align:right; }
 .muted { color:#6B7194; font-size:12px; }
 .hit { color:#67E8F9; }
+/* ── 시안 레이아웃 (표·카드·탭) ── */
+.block-container { padding-top:3.2rem; max-width:1240px; }
+.sub { color:#9097B6; font-size:14px; margin:-6px 0 14px; }
+.sub b { color:#E6E9F5; font-family:'Geist Mono',monospace; font-weight:500; }
+.sub .up { color:#67E8F9; font-family:'Geist Mono',monospace; }
+.sub .down { color:#F472B6; font-family:'Geist Mono',monospace; }
+.right { display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; }
+.right .chips { margin:0; }
+.sec { display:flex; align-items:baseline; gap:8px; margin:22px 0 10px; }
+.sec h4 { margin:0; padding:0; font-size:16px; font-weight:600; }
+.sec .muted { font-size:12px; }
+.tbl { border:1px solid #20253A; border-radius:10px; overflow:hidden; background:rgba(17,20,33,0.82); margin:0 0 10px; }
+.tbl .th, .tbl summary, .tbl .tr0 { display:grid; grid-template-columns:var(--cols); gap:14px; align-items:center;
+  padding:11px 16px; font-size:13.5px; }
+.tbl .th { color:#6B7194; font-size:12px; border-bottom:1px solid #20253A; padding:9px 16px; }
+.tbl details, .tbl .tr0 { border-bottom:1px solid #20253A; }
+.tbl details:last-child, .tbl .tr0:last-child { border-bottom:0; }
+.tbl summary { cursor:pointer; list-style:none; }
+.tbl summary::-webkit-details-marker { display:none; }
+.tbl summary:hover, .tbl details[open] > summary { background:rgba(255,255,255,0.025); }
+.tbl .c { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tbl .q { color:#E6E9F5; font-weight:500; }
+.tbl .m { font-family:'Geist Mono',monospace; font-size:12.5px; color:#9097B6; }
+.tbl .r { text-align:right; }
+.tbl .num { font-family:'Geist Mono',monospace; font-size:13px; color:#E6E9F5; }
+.tbl .tb { padding:4px 16px 16px; background:rgba(255,255,255,0.025); white-space:normal; }
+.tbl .tb .lbl { color:#6B7194; font-size:12px; margin:10px 0 6px; display:flex; justify-content:space-between; }
+.grid2 { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:18px; }
+.grid2e { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+.dot { font-size:10px; margin-right:6px; vertical-align:1px; }
+.list { border:1px solid #20253A; border-radius:8px; background:#0B0D17; overflow:hidden; }
+.list > div { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px; padding:6px 12px;
+  border-bottom:1px solid #20253A; font-family:'Geist Mono',monospace; font-size:12px; color:#C9CEE3; }
+.list > div:last-child { border-bottom:0; }
+.list .n { color:#6B7194; } .list .gold { color:#67E8F9; }
+.note { color:#E6E9F5; font-size:13.5px; line-height:1.6; }
+.kv { display:grid; grid-template-columns:minmax(0,1fr) 70px 70px; gap:8px; font-size:13px; padding:3px 0; }
+.kv .num { font-family:'Geist Mono',monospace; text-align:right; }
+.chg { display:grid; grid-template-columns:100px minmax(0,1fr) 70px; gap:10px; font-size:12.5px; padding:4px 0; }
+.chg .id { font-family:'Geist Mono',monospace; color:#9097B6; }
+.chg .s { text-align:right; font-size:12px; }
+a.linkbtn { display:inline-block; margin-top:10px; padding:4px 10px; border:1px solid #3A2440; border-radius:6px;
+  color:#F472B6 !important; text-decoration:none; font-size:12.5px; }
+.sbar { display:flex; flex-direction:column; gap:6px; padding-right:24px; }
+.more { margin-top:12px; border-top:1px dashed #20253A; padding-top:8px; }
+.more summary { color:#9097B6; font-size:12.5px; cursor:pointer; padding:4px 0; display:block; }
+.more pre, .rtabs pre { max-height:300px; overflow:auto; font-size:11.5px; background:#0B0D17; border:1px solid #20253A;
+  border-radius:8px; padding:10px; color:#C9CEE3; white-space:pre-wrap; }
+/* 결과 행 안의 탭 (CSS 라디오 탭, 새로 고침 없음: label이 input을 감싸고 :has로 고른다) */
+.rtabs > label { display:inline-block; padding:4px 12px; margin:10px 2px 6px 0; border:1px solid #20253A;
+  border-radius:6px; font-size:12.5px; color:#9097B6; cursor:pointer; }
+.rtabs > label input { display:none; }
+.rtabs > label:has(input:checked) { color:#E6E9F5; background:#1A1F33; border-color:#2B314A; }
+.rtabs > .pane { display:none; }
+.rtabs:has(> label:nth-of-type(1) input:checked) > .pane:nth-of-type(1),
+.rtabs:has(> label:nth-of-type(2) input:checked) > .pane:nth-of-type(2),
+.rtabs:has(> label:nth-of-type(3) input:checked) > .pane:nth-of-type(3) { display:block; }
+/* 세트 카드: 체크하면 청록 테두리 */
+[class*="st-key-card-"] { position:relative; min-height:86px; gap:2px !important; }
+[class*="st-key-card-"]:has(input:checked) { border-color:#2E7F8C !important; background:rgba(103,232,249,0.05); }
+[class*="st-key-card-"] [data-testid="stElementContainer"]:has([data-testid="stCheckbox"]) {
+  position:absolute; top:10px; right:6px; width:auto !important; z-index:2; }
+.card .s { font-family:'Geist Mono',monospace; font-size:11px; color:#6B7194; }
+.card .t { font-weight:600; font-size:14px; margin:3px 0 4px; }
+.card .n { font-family:'Geist Mono',monospace; font-size:17px; font-weight:500; }
+.st-key-ctrlbar { padding:6px 14px !important; }
+.st-key-ctrlbar .lab { color:#6B7194; font-size:12.5px; padding-top:9px; text-align:right; }
+.st-key-ctrlbar .est { color:#9097B6; font-size:13px; padding-top:9px; }
+/* 회차 탭: 밑줄 탭 */
+.st-key-roundtab [role="radiogroup"] { gap:0; border-bottom:1px solid #20253A; }
+.st-key-roundtab [role="radiogroup"] label { padding:10px 16px; margin:0; border-bottom:2px solid transparent; }
+.st-key-roundtab [role="radiogroup"] label > div > div:first-child { display:none; }
+/* 위쪽 메뉴: 로고 왼쪽, 메뉴 오른쪽 (시안) */
+[data-testid="stTopNav"] { justify-content:flex-end; padding-right:12px; }
+[data-testid="stAppDeployButton"] { display:none; }
+[data-testid="stTopNavLink"] p { font-size:13.5px; }
+.st-key-roundtab [role="radiogroup"] label:has(input:checked) { border-bottom-color:#F472B6; }
+.st-key-roundtab [role="radiogroup"] label:has(input:checked) p { color:#E6E9F5; font-weight:600; }
+.st-key-roundtab [role="radiogroup"] p { color:#9097B6; font-family:'Geist Mono',monospace; font-size:13px; }
 </style>
 """
 
@@ -131,3 +210,80 @@ def distribution(counts: dict[str, int]) -> None:
                      f'<span style="font-family:\'Geist Mono\',monospace">{n}</span></div>' for k, n in counts.items())
     st.markdown(f'<div style="display:flex;gap:2px;height:5px;border-radius:99px;overflow:hidden;margin:6px 0 10px;'
                 f'background:{LINE}" title="{total}문항">{bar}</div>{legend}', unsafe_allow_html=True)
+
+
+# ── 시안 레이아웃용 HTML 조각 (st.markdown 한 번에 그린다) ──────────────────
+def html(markup: str) -> None:
+    st.markdown(markup, unsafe_allow_html=True)
+
+
+def sec(title: str, note: str = "") -> str:
+    return f'<div class="sec"><h4>{escape(title)}</h4><span class="muted">{escape(note)}</span></div>'
+
+
+def kind_dot(kind: str | None, label: str) -> str:
+    color = KIND_COLOR.get(kind or "", MUTED)
+    mark = "○" if kind == "fail" else "●"
+    return f'<span class="dot" style="color:{color}">{mark}</span>{escape(label)}'
+
+
+def bar_html(pct: float | None, color: str | None = None) -> str:
+    return (f'<div class="bar"><span style="width:{max(0, min(100, pct or 0)):.1f}%;'
+            f'background:{color or bar_color(pct)}"></span></div>')
+
+
+def table(cols: str, head: list[str], rows: list[dict], right: frozenset = frozenset()) -> str:
+    """접히는 표 HTML. rows: {cells: [html], body: html | None, open}. cols는 grid-template-columns."""
+    def cells(cs):
+        return "".join(f'<div class="c{" r" if i in right else ""}">{c}</div>' for i, c in enumerate(cs))
+    out = [f'<div class="tbl" style="--cols:{cols}"><div class="th">'
+           + "".join(f'<div class="c{" r" if i in right else ""}">{escape(h)}</div>' for i, h in enumerate(head))
+           + "</div>"]
+    for r in rows:
+        if r.get("body"):
+            out.append(f'<details{" open" if r.get("open") else ""}><summary>{cells(r["cells"])}</summary>'
+                       f'<div class="tb">{r["body"]}</div></details>')
+        else:
+            out.append(f'<div class="tr0">{cells(r["cells"])}</div>')
+    return "".join(out) + "</div>"
+
+
+def tabs(uid: str, panes: list[tuple[str, str]]) -> str:
+    """새로 고침 없이 바뀌는 CSS 탭 (결과 행 안: 답변 · 실행 로그 · 원본 JSON)."""
+    labels = "".join(f'<label><input type="radio" name="{uid}"{" checked" if i == 0 else ""}>{escape(t)}</label>'
+                     for i, (t, _) in enumerate(panes))
+    bodies = "".join(f'<div class="pane">{b}</div>' for _, b in panes)
+    return f'<div class="rtabs">{labels}{bodies}</div>'
+
+
+def chips_html(values: list[str], kind: str = "") -> str:
+    return ('<div class="chips">' + "".join(f'<span class="chip {kind}">{escape(str(v))}</span>' for v in values)
+            + "</div>") if values else ""
+
+
+def raw_html(text: str) -> str:
+    return f'<div class="raw">{escape(text or "(빈 답변)")}</div>'
+
+
+def stages_html(rows: list[dict]) -> str:
+    if not rows:
+        return '<span class="muted">단계 기록이 없어요.</span>'
+    return '<div class="stages">' + "".join(
+        f'<div class="stage"><span class="n">{escape(r["name"])}</span>'
+        f'<span class="t" title="{escape(r["detail"])}">{escape(r["detail"])}</span>'
+        f'<span class="ms">{escape(r["ms"])}</span></div>' for r in rows) + "</div>"
+
+
+def tiles_html(items: list[dict]) -> str:
+    cells = []
+    for t in items:
+        color = MUTED if t.get("good") is None else (OK if t["good"] else FAIL)
+        cells.append(f'<div class="tile"><span class="k">{escape(t["label"])}</span>'
+                     f'<span class="v">{escape(str(t["value"]))}</span>{bar_html(t.get("pct"), t.get("color"))}'
+                     f'<span class="d" style="color:{color}">{escape(t.get("delta") or "")}</span></div>')
+    return f'<div class="tiles">{"".join(cells)}</div>'
+
+
+def pre_json(obj) -> str:
+    import json
+    return f'<pre>{escape(json.dumps(obj, ensure_ascii=False, indent=2))}</pre>'

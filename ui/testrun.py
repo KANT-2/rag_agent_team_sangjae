@@ -134,3 +134,23 @@ def changes(rows: list[dict], prev_rows: list[dict] | None) -> dict[str, str]:
         elif prev[q]:
             out[q] = "고쳐짐"
     return out
+
+
+def attempt_hits(run: dict, golds: dict, tests_dir: Path = data.TESTS_DIR) -> dict[str, dict[str, tuple[int, int]]]:
+    """반복 실행에서 문항별 (맞은 횟수, 보낸 횟수). 회차(attempt)마다 한 번씩만 채점한다."""
+    out: dict[str, dict[str, tuple[int, int]]] = {}
+    for stem, recs in data.test_records(run["id"], tests_dir).items():
+        if stem not in golds or not recs:
+            continue
+        by_k: dict[int, list[dict]] = {}
+        for r in recs:
+            by_k.setdefault(r.get("attempt") or 1, []).append(results.metrics.normalize_record(r))
+        tally: dict[str, list[int]] = {}
+        for rs in by_k.values():
+            ids = {r["question_id"] for r in rs}
+            for row in results.score([g for g in golds[stem] if g["question_id"] in ids], rs)[1]:
+                t = tally.setdefault(row["question_id"], [0, 0])
+                t[0] += 0 if dash.is_miss(row) else 1
+                t[1] += 1
+        out[stem] = {q: (a, n) for q, (a, n) in tally.items()}
+    return out

@@ -60,7 +60,7 @@ python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.
 | 청크 만들기 | `python scripts/build_chunks.py` → `data/chunks/chunks.jsonl` (규칙: `docs/chunking_v1.md`, v2 변경·검수: `docs/chunking_v2.md`, v3 본문 표: `docs/chunking_v3.md`, v4 모델 블록: `docs/chunking_v4.md`) | #10 #14 |
 | BM25 색인 | `python scripts/build_bm25.py` → `index/bm25.pkl` (`app/bm25.py`의 `BM25Index.search`) | #12 |
 | 서버 | `uvicorn app.main:app --host 0.0.0.0 --port 8000` | #23 |
-| 시연 화면 | 서버를 켠 뒤 `streamlit run ui/streamlit_app.py` → http://localhost:8501 (사이드바에서 API 주소 변경, 기본 `http://127.0.0.1:8000`, 환경변수 `UI_API_URL`). 왼쪽 메뉴 **평가 결과** 페이지에서 `runs/` 로그의 성적표·만점 아닌 문항·전후 비교를 봐요 (서버 없이도 됨) | #27 |
+| 시연 화면 | 서버를 켠 뒤 `streamlit run ui/streamlit_app.py` → http://localhost:8501 (Windows는 `.venv\Scripts\python -m streamlit run ui/streamlit_app.py`). 위쪽 메뉴 **공식 제출**(회차별 지표·문항별 판정) · **문항 테스트**(세트 골라 실행·채점, 한 문항 물어보기) · **더보기**(평가 결과·로그 비교, 한 문항 시연). 서버 주소 기본값은 환경변수 `UI_API_URL`(없으면 `http://127.0.0.1:8000`). 화면 파일은 `ui/views/` | #27 |
 | 테스트 | `python -m pytest -q` | #23 |
 | 터널 | 아래 "외부에 공개하기" 참고 | #23 |
 | DEV 10문항 평가 | `python eval/run_eval.py --base-url http://localhost:8000 --mode hybrid --note "바꾼 것"` | #24 |
