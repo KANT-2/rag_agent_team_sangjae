@@ -36,7 +36,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.13.2"
+CHUNKER_VERSION = "chunker-v4.13.3"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -146,7 +146,7 @@ def page_text(page, carry: dict, p: int = 0) -> str:
     carry["line_table"] = {}
     tables = drop_nested([t for t in page.find_tables() if table_columns(t.extract()) >= 2])
     if not tables:
-        return join_bracket_wraps(text)
+        return fix_trailing_items(join_bracket_wraps(text))
     boxes = [t.bbox for t in tables]
     # 표 칸 안 위첨자 각주 번호 ('150¹' → 추출하면 '150 1'): 지우고 칸 끝에 각주 내용을 붙인다 (v4.2)
     sups = superscript_marks(page, boxes)
@@ -208,7 +208,7 @@ def page_text(page, carry: dict, p: int = 0) -> str:
             carry["line_table"][ln] = table_id
         events.append((t.bbox[1], lines))
     events.sort(key=lambda e: e[0])
-    return join_bracket_wraps("\n".join(line for _, ls in events for line in ls))
+    return fix_trailing_items(join_bracket_wraps("\n".join(line for _, ls in events for line in ls)))
 
 
 def join_bracket_wraps(text: str) -> str:
@@ -226,6 +226,49 @@ def join_bracket_wraps(text: str) -> str:
                 continue
         out.append(ln)
     return "\n".join(out)
+
+
+_LIST_HEAD = re.compile(r"^((?:\d{1,2}\.|[a-z]\.|•)\s?)")
+_TAIL_ITEM = re.compile(r"(?<=다\.)(\[[^\[\]\n]{1,30}\]|[가-힣A-Za-z][가-힣A-Za-z ]{1,10}[가-힣A-Za-z])$")
+_SENT_END = re.compile(r"(?:다\.|다)$")
+
+
+def fix_trailing_items(text: str) -> str:
+    """PDF 조판 결함 보정 (v4.13.3): 문장 첫 항목이 줄 끝에 찍힌 줄을 되돌린다.
+
+    두 설명서 일부 쪽은 화면에도 '2. , [중간] 또는 [진하게] 옵션을 누릅니다.[밝게]',
+    '4. 또는 컬러 시작 버튼을 누릅니다.흑백 시작'처럼 인쇄돼 있다(텍스트층·렌더링 모두, 상재님 11/25 점검 10곳).
+    줄 끝 '다.' 바로 뒤에 붙은 [항목](또는 짧은 버튼 이름)을, 그 문장 첫머리가 비어 있다는 표시
+    (', ' · '또는 ' · 조사 '을/를' · '설정에서'/'옵션을')가 있을 때만 문장 첫머리(목록 표시 뒤)로 옮긴다.
+    '를 입력한 후 를 누릅니다.[OK]'처럼 빈자리가 둘이라 위치가 확실하지 않은 줄은 그대로 둔다."""
+    lines = text.split("\n")
+    for i, ln in enumerate(lines):
+        m = _TAIL_ITEM.search(ln)
+        if not m:
+            continue
+        tail = m.group(1).strip()
+        start = i  # 문장 첫 줄: 위로 올라가며 목록 표시로 시작하거나 바로 위 줄이 문장 끝인 줄
+        while start > 0 and i - start < 3 and not _LIST_HEAD.match(lines[start]) \
+                and not _SENT_END.search(lines[start - 1].rstrip()) and not lines[start - 1].startswith(ROW_MARK):
+            start -= 1
+        first = lines[start] if start != i else ln[:m.start()]
+        hm = _LIST_HEAD.match(first)
+        head, rest = (hm.group(1), first[hm.end():]) if hm else ("", first)
+        bracket = tail.startswith("[")
+        if rest.startswith(", ") or rest.startswith("또는 "):
+            joined = tail + ("" if rest.startswith(",") else " ") + rest
+        elif bracket and re.match(r"[을를] ", rest) and rest.count(" 를 ") + rest.count(" 을 ") == 0:
+            joined = tail + rest
+        elif bracket and re.match(r"(?:설정에서|옵션을) ", rest):
+            joined = tail + " " + rest
+        else:
+            continue
+        if start == i:
+            lines[i] = head + joined
+        else:
+            lines[start] = head + joined
+            lines[i] = ln[:m.start()]
+    return "\n".join(lines)
 
 
 def header(doc_id: str, crumb: str, models: list[str]) -> str:
@@ -543,8 +586,18 @@ def spec_chunks(doc_id: str, rows: list[dict], footdefs: list[dict], adf_models:
             # v4.8: 닫는 괄호 뒤도 ('• 최대 600 x 600 dpi(ADF에서) 1' → 627쪽 각주 1 'ADF 모델만 해당', 상재님 확인)
             # v4.8: 영문 대문자 뒤도 ('10Base-T/100Base-TX 3' → 627쪽 각주 3 '카테고리 5(이상)', 자체 50문항 QS43)
             # v4.13: 번호가 둘 이상 이어진 경우도 ('최대 19200 × 19200dpi(보간) 1 2' → 잉크젯 461쪽 각주 1 WIA 1200×1200, 2)
+            # v4.13.3: 단위 소문자·위첨자 뒤도 ('204mm 1' → 잉크젯 460쪽 각주 1 'A4 크기 용지에 복사할 때',
+            # '60 - 163 g/m2 1'(제곱은 뒤에서 ²로 바뀜) → 레이저 625쪽 각주 1 '105 g/m² 이상이면 페이스업 배지용지함', 상재님 11/25 점검)
             loose = [n for ln in value.splitlines()
-                     if (m := re.search(r"[가-힣)A-Z]((?:\s\d{1,2}){1,3})$", ln.strip())) for n in m.group(1).split()]
+                     if (m := re.search(r"(?:[가-힣)A-Za-z²]|g/m2)((?:\s\d{1,2}){1,3})$", ln.strip())) for n in m.group(1).split()]
+            # v4.13.3: 위첨자 번호가 값 첫 줄 위에 따로 찍혀 한 줄로 남은 경우 ('값: 1⏎4.5cm(1.8인치) TFT 컬러 LCD'
+            # → 잉크젯 459쪽 각주 1 '대각선 방향으로 측정'). 각주 정의가 있을 때만 번호로 보고 값에서 그 줄을 뺀다.
+            bare = [ln.strip() for ln in value.splitlines() if re.fullmatch(r"\d{1,2}", ln.strip())]
+            bare = [n for n in bare if any(d["num"] == int(n) and d["subsection"] == row["subsection"]
+                                           and d["page"] >= min(row["pages"]) for d in footdefs)]
+            if bare and len(value.splitlines()) > len(bare):
+                value = "\n".join(ln for ln in value.splitlines() if ln.strip() not in bare)
+                loose += bare
             # 항목명의 '장치명 + 번호 + (모델 목록)'('다용도 용지함 2 (DCP-T830DW/…)', 'ADF 길이 1 (…)')도 같은 조건으로 (v4.7)
             for part in [label_clean, *sub_parts]:
                 loose += [m.group(1) for m in re.finditer(r"[가-힣A-Za-z]\s(\d{1,2})\s\(", part)]

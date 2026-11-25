@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ICONS_PATH = Path(__file__).with_name("icons.json")
-PARTICLES = {"을", "를"}
+PARTICLES = {"을", "를", "가"}  # 가: 잉크젯 p425 "홈 화면에 [저소음 모드]가 나타납니다" (v4.13.3)
 # '아이콘 또는 아이콘를'처럼 조사 대신 '또는'이 붙는 자리 (잉크젯 p20 '[<] 또는 [>]를', p21 '[*] 또는 #를', v4.13)
 CONJUNCTION = ("또", "는")
 KINDS = ("rect", "curve", "image", "line")
@@ -34,7 +34,7 @@ def icon_objects(page, ch: dict) -> list[tuple[str, dict]]:
     """조사 글자 ch 바로 왼쪽(4pt 안)에 붙은 도형과, 그 도형과 같은 묶음(왼쪽으로 이어진 것)."""
     x0, mid = ch["x0"], (ch["top"] + ch["bottom"]) / 2
     out = [(k, o) for k in KINDS for o in getattr(page, k + "s")
-           if o["x1"] <= x0 + 0.8 and x0 - o["x1"] < 4 and o["x1"] - o["x0"] < 40 and _near(o, x0, mid)]
+           if o["x1"] <= x0 + 0.8 and x0 - o["x1"] < 4 and o["x1"] - o["x0"] <= 41 and _near(o, x0, mid)]  # 41: 레이저 p544 AM/PM 그림 40pt (v4.13.3)
     if not out:
         return []
     left = min(o["x0"] for _, o in out)

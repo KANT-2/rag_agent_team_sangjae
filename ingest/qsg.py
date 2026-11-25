@@ -85,6 +85,33 @@ def _lines(block: list[dict]) -> list[list[dict]]:
     return [sorted(r, key=lambda w: w["x0"]) for r in rows]
 
 
+def _span_arrows(ws: list[dict]) -> list[dict]:
+    """두 줄짜리 모델 묶음에 걸친 '→ 2-A' (v4.13.3). 잉크젯 가이드 1쪽은 'DCP-T530DW…' 줄과 'DCP-T730DW…' 줄이
+    한 묶음이고 화살표가 두 줄 가운데 높이에 있다. 줄 나누기로는 화살표가 첫 줄 뒤에 붙어 T730·T735가 다음 묶음(2-B)처럼
+    읽혔다. 화살표 가운데가 왼쪽 두 줄의 가운데 사이에 있으면 화살표와 꼬리표를 아래 줄 높이로 옮겨 묶음 끝에 붙인다."""
+    out = list(ws)
+    for i, a in enumerate(out):
+        if a["text"] != "(cid:171)":
+            continue
+        mid = (a["top"] + a["bottom"]) / 2
+        left = [w for w in out if w is not a and w["x1"] <= a["x0"] + 0.5 and a["x0"] - w["x1"] < 80
+                and w.get("size", 99) < a.get("size", 0) and abs((w["top"] + w["bottom"]) / 2 - mid) < 9]
+        rows: dict[float, dict] = {}
+        for w in left:
+            key = next((k for k in rows if abs(k - w["top"]) < 1), w["top"])
+            rows.setdefault(key, w)
+        centers = sorted(((r["top"] + r["bottom"]) / 2, r) for r in rows.values())
+        above = [c for c in centers if c[0] < mid - 1]
+        below = [c for c in centers if c[0] > mid + 1]
+        if not (above and below):
+            continue
+        target = below[0][1]
+        tags = [j for j, w in enumerate(out) if w is not a and 0 <= w["x0"] - a["x1"] < 25 and abs(w["top"] - a["top"]) < 1.5]
+        for j in [i, *tags]:
+            out[j] = {**out[j], "top": target["top"], "bottom": target["bottom"]}
+    return out
+
+
 def step_no(letter: str) -> str:
     """잉크젯 단계 표시는 BrotherNum 글꼴의 a~m이 화면에 ①~⑬으로 찍힌다."""
     return str(ord(letter) - 96) if re.fullmatch(r"[a-m]", letter) else letter
@@ -110,6 +137,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
     ws = page.extract_words(extra_attrs=["size", "fontname"])
     # 맨 아래 쪽 번호는 두 단 사이 빈틈에 놓여 단 나누기를 막는다 (잉크젯 6쪽: 12·13단계 본문이 섞였음)
     ws = [w for w in ws if not (w["top"] > page.height - 40 and re.fullmatch(r"\d{1,2}", w["text"]))]
+    ws = _span_arrows(ws)
     markers = [w for w in ws if _marker(w, doc_id)]
     unused = list(markers)
     items = []
@@ -125,7 +153,7 @@ def page_items(page, doc_id: str) -> list[tuple[str, str, float]]:
             text = _join_row(row).replace("(cid:171)", "→").replace("\x84", "■").strip()
             text = re.sub(r"\[\s+", "[", re.sub(r"\s+\]", "]", text))
             text = re.sub(rf"([{BUTTONS}]) (?=을|를|로|으로)", r"\1", text)  # '◀ 을' → '◀을'
-            text = re.sub(r"(\[(?:\d|홈)\]) (?=을|를|로|으로)", r"\1", text)   # '[7] 로' → '[7]로' (v4.10 아이콘)
+            text = re.sub(r"(\[(?:\d|홈|Wi-Fi)\]) (?=을|를|로|으로)", r"\1", text)   # '[7] 로' → '[7]로' (v4.10 아이콘)
             size = max(w["size"] for w in row)
             if size >= 13.5:
                 # 단계 표시는 제목 첫 줄 왼쪽(같은 높이)에 있다. 잉크젯은 표시가 제목보다 몇 pt 아래라
@@ -205,7 +233,7 @@ def _flow_rows(page, ws: list[dict]) -> list[dict]:
     def text_of(b):
         got = sorted((w for w in ws if inside(w, b)), key=lambda w: (round(w["top"]), w["x0"]))
         t = " ".join(w["text"] for w in got)
-        return re.sub(r"(\[(?:\d|홈)\]) (?=을|를|로|으로)", lambda m: m.group(1), t)
+        return re.sub(r"(\[(?:\d|홈|Wi-Fi)\]) (?=을|를|로|으로)", lambda m: m.group(1), t)
     left = min(b[0] for b in boxes)
     labels = sorted((b for b in boxes if b[0] - left < 3), key=lambda b: b[1])
     rows, used = [], set()
@@ -227,6 +255,8 @@ QSG_ICONS = {
     "cur:13x13:9|cur:5x7:12": "7",                               # '다음 [7]로 이동합니다' (상자 + 숫자 7)
     "cur:13x13:9|cur:2x2:9|cur:3x3:10|cur:5x7:17": "8",          # '[8]로 이동' '[8]을 반복' (숫자 8의 구멍 두 개)
     "cur:8x9:14|rect:10x10": "홈",                                # 집 모양 아이콘
+    # 잉크젯 7쪽 '패널에서 [Wi-Fi]를 누릅니다' — 부채꼴 전파 + 'WiFi' 글자 도형 (v4.13.3, 설명서 사전과 같은 이름)
+    "cur:2x1:5|cur:2x3:11|cur:4x1:7|cur:5x5:4|cur:6x2:7|rect:0x0|rect:0x0|rect:0x2|rect:0x2|rect:1x0": "Wi-Fi",
 }
 
 
