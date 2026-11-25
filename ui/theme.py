@@ -125,6 +125,8 @@ a.linkbtn { display:inline-block; margin-top:10px; padding:4px 10px; border:1px 
 [class*="st-key-card-"] [data-testid="stElementContainer"]:has([data-testid="stCheckbox"]) {
   position:absolute; top:10px; right:6px; width:auto !important; z-index:2; }
 .card .s { font-family:'Geist Mono',monospace; font-size:11px; color:#6B7194; }
+.card .badge { margin-left:6px; padding:0 5px; border:1px solid #3A2440; border-radius:4px; color:#F472B6;
+  font-family:'Geist',sans-serif; font-size:10.5px; }
 .card .t { font-weight:600; font-size:14px; margin:3px 0 4px; }
 .card .n { font-family:'Geist Mono',monospace; font-size:17px; font-weight:500; }
 .st-key-ctrlbar { padding:6px 14px !important; }
