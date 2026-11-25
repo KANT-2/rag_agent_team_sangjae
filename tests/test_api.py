@@ -97,3 +97,19 @@ def test_invoke_size_and_list_limits(client, monkeypatch):
     assert len(r.content) <= 64 * 1024
     data = r.json()
     assert len(data["evidence"]) == 5 and len(data["retrieved_chunk_ids"]) == 20
+
+
+def test_run_error_logged_separately_with_secrets_masked(monkeypatch, caplog, tmp_path):
+    """run_log 줄은 500자에서 잘리므로 error를 run_error로 따로 남기고, 비밀은 가린다."""
+    import logging
+    from app import config as cfg
+    from app import main as m
+    monkeypatch.setattr(cfg, "RUNS_DIR", str(tmp_path))
+    monkeypatch.setenv("DATABASE_URL", "postgresql://u:p%21%40ss@h:5432/db")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test-abcdef")
+    caplog.set_level(logging.WARNING)
+    m.write_run_log({"question": "x" * 600, "error": {"stage": "retrieval", "type": "OperationalError",
+                     "message": "bad postgresql://u:p%21%40ss@h:5432/db pw p!@ss key sk-test-abcdef"}})
+    out = " ".join(r.getMessage() for r in caplog.records if r.getMessage().startswith("run_error"))
+    assert "OperationalError" in out and "retrieval" in out
+    assert "p!@ss" not in out and "p%21%40ss" not in out and "sk-test-abcdef" not in out
