@@ -79,7 +79,10 @@ def _official_logs(d: Path) -> list[Path]:
 
 
 def round_items(round_id: str, root: Path = ROOT) -> list[dict]:
+    """문항별 원문·인용·검색 기록 + 팀 PDF 검토(있으면 audit: 판정·PDF 대조·정답 쪽)."""
+    from ui import audit  # 지연 import: 검토 파일이 없는 회차에는 영향 없음
     d = root / "experiments" / round_id
+    reviews = audit.load(d)
     items = []
     for log in _official_logs(d):
         stages: dict = {}
@@ -100,6 +103,8 @@ def round_items(round_id: str, root: Path = ROOT) -> list[dict]:
                 "products": r.get("products") or [],
                 "rewrite": r.get("rewrite"),
                 "stages": stages.get(r.get("sequence"), []),
+                "audit": reviews.get(r.get("sequence")),
+                "config": r.get("config") or {},
             })
     return items
 

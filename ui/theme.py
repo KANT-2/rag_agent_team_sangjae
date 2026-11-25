@@ -106,3 +106,28 @@ def stages(rows: list[dict]) -> None:
 
 def muted(text: str) -> None:
     st.markdown(f'<span class="muted">{escape(text)}</span>', unsafe_allow_html=True)
+
+
+KIND_COLOR = {"ok": OK, "part": PART, "fail": FAIL}
+KIND_LABEL = {"ok": "정확", "part": "부분", "fail": "오답 · 오거부"}
+
+
+def panel(rows: list[tuple[str, str]]) -> None:
+    """오른쪽 구성 패널: (항목, 값) 줄."""
+    body = "".join(f'<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 14px;'
+                   f'border-bottom:1px solid {LINE};font-size:13px"><span style="color:{SUB};white-space:nowrap">{escape(k)}</span>'
+                   f'<span style="font-family:\'Geist Mono\',monospace;color:{TEXT};text-align:right">{escape(v)}</span></div>'
+                   for k, v in rows)
+    st.markdown(f'<div style="border:1px solid {LINE};border-radius:10px;overflow:hidden;'
+                f'background:rgba(17,20,33,0.82)">{body}</div>', unsafe_allow_html=True)
+
+
+def distribution(counts: dict[str, int]) -> None:
+    """판정 분포: 색 막대 + 범례 (ok · part · fail)."""
+    total = sum(counts.values()) or 1
+    bar = "".join(f'<span style="flex:{n};background:{KIND_COLOR[k]}"></span>' for k, n in counts.items() if n)
+    legend = "".join(f'<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0">'
+                     f'<span><span style="color:{KIND_COLOR[k]}">●</span> {KIND_LABEL[k]}</span>'
+                     f'<span style="font-family:\'Geist Mono\',monospace">{n}</span></div>' for k, n in counts.items())
+    st.markdown(f'<div style="display:flex;gap:2px;height:5px;border-radius:99px;overflow:hidden;margin:6px 0 10px;'
+                f'background:{LINE}" title="{total}문항">{bar}</div>{legend}', unsafe_allow_html=True)

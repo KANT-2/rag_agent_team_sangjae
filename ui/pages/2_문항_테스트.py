@@ -55,27 +55,55 @@ with srv:
 stems = [s for s in NAMES if s in G]
 sel = st.pills("세트 · 여러 개 선택", stems, selection_mode="multi", default=stems[:1],
                format_func=lambda s: f"{short(s)} · {len(G[s])}") or []
-c1, c2, c3 = st.columns([3, 2, 1])
+c1, c4, c2, c3 = st.columns([3, 2, 2, 1])
 scope = c1.segmented_control("범위", list(testrun.SCOPES), default="all", format_func=testrun.SCOPES.get) or "all"
+repeat = c4.segmented_control("반복", list(testrun.REPEATS), default=1, format_func=testrun.REPEATS.get) or 1
 missed = testrun.missed_latest(runs, G) if scope == "miss" else {}
 todo = testrun.plan(G, sel, scope, missed)
 n = sum(len(v) for v in todo.values())
-c2.markdown(f"<div style='padding-top:30px;color:#9097B6'>{len(todo)}개 세트 · {n}문항 · 동시 4건 · "
-            f"약 {max(1, round(n * 4.2 / 4 / 60))}분</div>", unsafe_allow_html=True)
+c2.markdown(f"<div style='padding-top:30px;color:#9097B6'>{len(todo)}개 세트 · {n}문항 × {repeat}회 · "
+            f"요청 {n * repeat}건 · 약 {max(1, round(n * repeat * 4.2 / 4 / 60))}분</div>", unsafe_allow_html=True)
 go = c3.button("실행", type="primary", disabled=not (n and ok), use_container_width=True)
 if scope == "miss" and sel and not n:
     theme.muted("고른 세트의 최근 실행에서 틀린 문항이 없어요.")
 
 if go:
     bar = st.progress(0.0, text="실행 중…")
-    run = testrun.execute(base_url, todo, scope,
-                          on_progress=lambda d, t: bar.progress(d / t, text=f"{d}/{t}문항"))
+    run = testrun.execute(base_url, todo, scope, repeat=repeat,
+                          on_progress=lambda d, t: bar.progress(d / t, text=f"{d}/{t}건"))
     st.session_state["shown"] = run["id"]
     st.rerun()
+
+
+
+def ask_one() -> None:
+    """한 문항만 물어보기: 공식 평가와 같은 POST /agent/invoke로 보내고 답·인용·지연·토큰을 보여 준다."""
+    st.subheader("한 문항만 물어보기")
+    a, b = st.columns([6, 1])
+    q = a.text_input("질문", key="ask_one_q", placeholder="예: MFC-L2805DW ADF에 한 번에 몇 장 넣을 수 있나요?",
+                     label_visibility="collapsed")
+    if b.button("보내기", key="ask_one_go", disabled=not (q.strip() and ok), use_container_width=True):
+        with st.spinner("서버에 묻는 중…"), httpx.Client() as c:
+            st.session_state["ask_one"] = (q.strip(), view.ask(c, base_url, q.strip()))
+    theme.muted("공식 평가와 같은 POST /agent/invoke를 호출하고 답변·인용 쪽·지연·토큰을 보여 줘요. 실행 기록에는 남지 않아요.")
+    if "ask_one" in st.session_state:
+        asked, res = st.session_state["ask_one"]
+        body = res.get("body") or {}
+        usage = body.get("usage") or {}
+        theme.chips([f"질문 · {asked}"])
+        theme.chips([view.status_of(res), f"{res.get('latency_ms', 0) / 1000:.1f}초",
+                     f"토큰 {usage.get('total_tokens', 0):,}" if usage else "토큰 -"], "cyan")
+        if res.get("error"):
+            st.error(f"요청 실패: {res['error']}")
+        theme.raw(body.get("answer") or "")
+        theme.chips(dash.evidence_labels(body.get("evidence") or []) or ["인용 없음"])
+        theme.chips([f"{n} {dash.short_chunk(c)}" for n, c in enumerate((body.get("retrieved_chunk_ids") or [])[:5], 1)])
+
 
 # ── 실행 기록 ───────────────────────────────────────────────────────────────
 if not runs:
     st.info("아직 실행 기록이 없어요. 세트를 골라 실행하세요.")
+    ask_one()
     st.stop()
 
 
@@ -94,7 +122,9 @@ with st.expander(f"실행 기록 · {len(runs)}건", expanded=True):
         for run in runs:
             sc = scored(run["id"], run)
             m = dash.test_metrics([s for s, _ in sc.values()])
-            title = (f"{run['created']}  ·  {' + '.join(short(s) for s in run['sets'])}  ·  {run['n']}문항  ·  "
+            rep = run.get("repeat") or 1
+            title = (f"{run['created']}  ·  {' + '.join(short(s) for s in run['sets'])}  ·  "
+                     f"{run['n'] // rep}문항" + (f" × {rep}회 다수결" if rep > 1 else "") + "  ·  "
                      f"청크 {run.get('chunks') or '-'}  ·  Answer "
                      + ("-" if m["Answer"] is None else f"{m['Answer']:.1f}%")
                      + "  ·  Evidence " + ("-" if m["Evidence"] is None else f"{m['Evidence']:.1f}%"))
@@ -175,3 +205,5 @@ for stem, (s, rows) in sc.items():
                     theme.muted("서버 로그를 못 찾았어요. 서버를 이 저장소 폴더에서 켜야 runs/에 남은 기록을 읽을 수 있어요.")
             with t_json:
                 st.json({"eval": rec, "server": lg.get("record")}, expanded=False)
+
+ask_one()
