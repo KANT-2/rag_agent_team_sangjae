@@ -54,6 +54,15 @@ PART = {"type": "object", "properties": {
     "model": {"type": "string"}, "answer": {"type": "string"},
     "refs": {"type": "array", "items": {"type": "integer"}}},
     "required": ["model", "answer", "refs"], "additionalProperties": False}
+DIRECT_SUPPORT = os.getenv("TOK_DIRECT_SUPPORT") == "1"
+SUPPORT = """각 part에서 원질문이 요구한 항목을 그 모델·조건에 맞춰 직접 답할 수 있는지 먼저 판정한다.
+support=direct는 근거가 물은 값·동작·여부를 직접 증명할 때만 쓴다. 원문이 명시한 미지원·적용 제외도 직접 답이다.
+발췌에 없어서 판단할 수 없다는 설명은 unknown, 관련 기능이나 일반 절차·다른 모드의 값만 있으면 background다.
+여럿을 물으면 항목별로 구분한다. 직접 답한 항목은 남기고 근거가 없는 항목의 안내나 추측은 분리한다."""
+if DIRECT_SUPPORT:
+    PART["properties"] = {"support": {"type": "string", "enum": ["direct", "unknown", "background"]},
+                          **PART["properties"]}
+    PART["required"] = list(PART["properties"])
 FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
           "schema": {"type": "object", "properties": {"parts": {"type": "array", "items": PART}},
                      "required": ["parts"], "additionalProperties": False}}
@@ -183,6 +192,28 @@ def _model_blocks(products, source_chunks, cap=4):
     return extra
 
 
+_CLAUSE_SPLIT = re.compile(r"\s*(?:그리고|또한|및|,|와\s|과\s|하고\s|이랑\s|랑\s|\?)\s*")
+
+def _clause_rows(question, products, source_chunks, cap=3):
+    """여러 사실을 묻는 질문: 하위 질문마다 BM25 1위 중 문맥에 없는 청크를 하나씩 더한다 (LLM 없음)."""
+    from app import retrieval
+    parts = [x.strip() for x in _CLAUSE_SPLIT.split(question) if x and len(x.strip()) >= 4]
+    if len(parts) < 2:
+        return []
+    idx, rows = retrieval._bm25(), _siblings_index()
+    have = {c["chunk_id"] for c in source_chunks}; extra = []
+    for part in parts:
+        hits = []
+        for p in (products or [None]):
+            hits += idx.search(part, products=[p] if p else None, k=3)
+        hits.sort(key=lambda h: -h["score"])
+        for h in hits:
+            if h["chunk_id"] not in have and h["chunk_id"] in rows:
+                extra.append(rows[h["chunk_id"]]); have.add(h["chunk_id"]); break
+        if len(extra) >= cap:
+            break
+    return extra
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -222,6 +253,12 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                   and (not products or set(products) & set(c["applicable_models"]))), None)
         if q and not any(c.get("document_type") == "quick_setup_guide" for c in source_chunks):
             source_chunks = [q] + source_chunks
+    if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope:
+        _cl = _clause_rows(question, products, source_chunks)
+        source_chunks = source_chunks + _cl
+        if _cl:   # 이번 요청에서 검색한 청크이므로 인용 허용 목록에 넣는다 (20개 유지, 상위 5는 그대로)
+            new_ids = [c["chunk_id"] for c in _cl if c["chunk_id"] not in ids]
+            ids[:] = ids[:20 - len(new_ids)] + new_ids
     if os.getenv("TOK_MODEL_BLOCK", "1") == "1" and not service:
         source_chunks = source_chunks + _model_blocks(products, source_chunks)
     if os.getenv("TOK_MODEL_BAL") == "1" and len(products or []) > 1 and not service:
@@ -380,8 +417,13 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         inputs["models"] = remaining
         inputs["already_answered"] = answers.copy()
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
-    parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
+    instructions = SERVICE_PROMPT if service else instructions
+    if DIRECT_SUPPORT:
+        instructions += "\n" + SUPPORT
+    parts = (structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
+    if DIRECT_SUPPORT:
+        parts = [part for part in parts if part["support"] == "direct"]
     if verify_specs and not service and not (scope and scope.get("procedure")) and os.getenv("TOK_NO_SPEC") != "1":
         parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
