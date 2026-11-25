@@ -1,0 +1,679 @@
+[
+  {
+    "group": "count",
+    "arm": "context",
+    "n": 231,
+    "mean_stage_seconds": {
+      "retrieval": 0.83,
+      "generation": 5.81
+    },
+    "p50": 5.01,
+    "p95": 17.06,
+    "mean": 6.65,
+    "calls": {
+      "manual_answer": 231,
+      "spec_review": 82,
+      "rank_evidence": 86
+    },
+    "unreturned": {
+      "manual_answer": 0,
+      "spec_review": 0,
+      "rank_evidence": 0
+    },
+    "stages": {
+      "item_context": 231,
+      "rrf": 231,
+      "vector": 231,
+      "bm25": 231,
+      "scope": 51,
+      "port_location": 3,
+      "model_exclusion": 3,
+      "package_contents": 9,
+      "character_input": 10
+    }
+  },
+  {
+    "group": "all",
+    "arm": "context",
+    "n": 672,
+    "mean_stage_seconds": {
+      "retrieval": 0.78,
+      "generation": 5.49
+    },
+    "p50": 5.73,
+    "p95": 14.55,
+    "mean": 6.28,
+    "calls": {
+      "manual_answer": 627,
+      "rank_evidence": 360,
+      "spec_review": 171
+    },
+    "unreturned": {
+      "manual_answer": 0,
+      "rank_evidence": 1,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 630,
+      "rrf": 630,
+      "vector": 630,
+      "bm25": 630,
+      "scope": 99,
+      "model_exclusion": 9,
+      "port_location": 3,
+      "package_contents": 12,
+      "setup_step": 9,
+      "character_input": 12,
+      "procedure": 3,
+      "wireless_menu": 3
+    }
+  },
+  {
+    "group": "direct_after_plan",
+    "arm": "context",
+    "n": 391,
+    "mean_stage_seconds": {
+      "retrieval": 0.83,
+      "generation": 5.73
+    },
+    "p50": 5.43,
+    "p95": 15.64,
+    "mean": 6.57,
+    "calls": {
+      "manual_answer": 391,
+      "rank_evidence": 179,
+      "spec_review": 95
+    },
+    "unreturned": {
+      "manual_answer": 0,
+      "rank_evidence": 1,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 391,
+      "rrf": 391,
+      "vector": 391,
+      "bm25": 391,
+      "scope": 58,
+      "port_location": 3,
+      "model_exclusion": 7,
+      "package_contents": 9,
+      "character_input": 10,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "setup_step": 4
+    }
+  },
+  {
+    "group": "count",
+    "arm": "atomic",
+    "n": 231,
+    "mean_stage_seconds": {
+      "retrieval": 0.87,
+      "generation": 9.16
+    },
+    "p50": 8.07,
+    "p95": 22.38,
+    "mean": 10.18,
+    "calls": {
+      "question_items": 256,
+      "item_answers": 273,
+      "spec_review": 79
+    },
+    "unreturned": {
+      "question_items": 1,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 230,
+      "rrf": 230,
+      "vector": 230,
+      "bm25": 230,
+      "scope": 50,
+      "missing_items": 43,
+      "port_location": 3,
+      "model_exclusion": 3,
+      "package_contents": 9,
+      "character_input": 10
+    }
+  },
+  {
+    "group": "all",
+    "arm": "atomic",
+    "n": 672,
+    "mean_stage_seconds": {
+      "retrieval": 0.81,
+      "generation": 7.85
+    },
+    "p50": 7.56,
+    "p95": 17.92,
+    "mean": 8.72,
+    "calls": {
+      "question_items": 663,
+      "item_answers": 706,
+      "spec_review": 172
+    },
+    "unreturned": {
+      "question_items": 3,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 629,
+      "rrf": 629,
+      "vector": 629,
+      "bm25": 629,
+      "missing_items": 80,
+      "scope": 98,
+      "model_exclusion": 9,
+      "port_location": 3,
+      "package_contents": 12,
+      "setup_step": 9,
+      "character_input": 12,
+      "procedure": 3,
+      "wireless_menu": 3
+    }
+  },
+  {
+    "group": "direct_after_plan",
+    "arm": "atomic",
+    "n": 391,
+    "mean_stage_seconds": {
+      "retrieval": 0.86,
+      "generation": 8.67
+    },
+    "p50": 7.81,
+    "p95": 21.0,
+    "mean": 9.61,
+    "calls": {
+      "question_items": 420,
+      "item_answers": 449,
+      "spec_review": 94
+    },
+    "unreturned": {
+      "question_items": 3,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 390,
+      "rrf": 390,
+      "vector": 390,
+      "bm25": 390,
+      "scope": 57,
+      "missing_items": 59,
+      "port_location": 3,
+      "model_exclusion": 7,
+      "package_contents": 9,
+      "character_input": 10,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "setup_step": 4
+    }
+  },
+  {
+    "group": "count",
+    "arm": "selective",
+    "n": 231,
+    "mean_stage_seconds": {
+      "retrieval": 0.78,
+      "generation": 10.3
+    },
+    "p50": 9.0,
+    "p95": 25.21,
+    "mean": 11.08,
+    "calls": {
+      "route_plan": 231,
+      "manual_answer": 231,
+      "spec_review": 82,
+      "rank_evidence": 86
+    },
+    "unreturned": {
+      "route_plan": 0,
+      "manual_answer": 0,
+      "spec_review": 0,
+      "rank_evidence": 1
+    },
+    "stages": {
+      "item_context": 231,
+      "rrf": 231,
+      "vector": 231,
+      "item_route": 231,
+      "bm25": 231,
+      "scope": 51,
+      "port_location": 3,
+      "model_exclusion": 3,
+      "package_contents": 9,
+      "character_input": 10
+    }
+  },
+  {
+    "group": "all",
+    "arm": "selective",
+    "n": 672,
+    "mean_stage_seconds": {
+      "retrieval": 0.72,
+      "generation": 9.15
+    },
+    "p50": 9.0,
+    "p95": 20.27,
+    "mean": 9.87,
+    "calls": {
+      "route_plan": 630,
+      "manual_answer": 391,
+      "item_answers": 254,
+      "rank_evidence": 179,
+      "spec_review": 177
+    },
+    "unreturned": {
+      "route_plan": 10,
+      "manual_answer": 0,
+      "item_answers": 0,
+      "rank_evidence": 1,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 630,
+      "rrf": 630,
+      "vector": 630,
+      "item_route": 630,
+      "bm25": 630,
+      "missing_items": 18,
+      "scope": 99,
+      "model_exclusion": 9,
+      "port_location": 3,
+      "package_contents": 12,
+      "setup_step": 9,
+      "character_input": 12,
+      "procedure": 3,
+      "wireless_menu": 3
+    }
+  },
+  {
+    "group": "direct_after_plan",
+    "arm": "selective",
+    "n": 391,
+    "mean_stage_seconds": {
+      "retrieval": 0.75,
+      "generation": 9.91
+    },
+    "p50": 9.31,
+    "p95": 23.71,
+    "mean": 10.67,
+    "calls": {
+      "route_plan": 391,
+      "manual_answer": 391,
+      "rank_evidence": 179,
+      "spec_review": 97
+    },
+    "unreturned": {
+      "route_plan": 10,
+      "manual_answer": 0,
+      "rank_evidence": 1,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 391,
+      "rrf": 391,
+      "vector": 391,
+      "item_route": 391,
+      "bm25": 391,
+      "scope": 58,
+      "port_location": 3,
+      "model_exclusion": 7,
+      "package_contents": 9,
+      "character_input": 10,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "setup_step": 4
+    }
+  },
+  {
+    "group": "split",
+    "arm": "context",
+    "n": 239,
+    "mean_stage_seconds": {
+      "retrieval": 0.83,
+      "generation": 6.07
+    },
+    "p50": 6.25,
+    "p95": 12.5,
+    "mean": 6.9,
+    "calls": {
+      "rank_evidence": 181,
+      "manual_answer": 236,
+      "spec_review": 76
+    },
+    "unreturned": {
+      "rank_evidence": 0,
+      "manual_answer": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 239,
+      "rrf": 239,
+      "vector": 239,
+      "bm25": 239,
+      "scope": 41,
+      "model_exclusion": 2,
+      "package_contents": 3,
+      "setup_step": 5,
+      "character_input": 2
+    }
+  },
+  {
+    "group": "split",
+    "arm": "atomic",
+    "n": 239,
+    "mean_stage_seconds": {
+      "retrieval": 0.89,
+      "generation": 7.89
+    },
+    "p50": 7.84,
+    "p95": 14.57,
+    "mean": 8.79,
+    "calls": {
+      "question_items": 243,
+      "item_answers": 257,
+      "spec_review": 78
+    },
+    "unreturned": {
+      "question_items": 0,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 239,
+      "rrf": 239,
+      "vector": 239,
+      "bm25": 239,
+      "missing_items": 21,
+      "scope": 41,
+      "model_exclusion": 2,
+      "package_contents": 3,
+      "setup_step": 5,
+      "character_input": 2
+    }
+  },
+  {
+    "group": "split",
+    "arm": "selective",
+    "n": 239,
+    "mean_stage_seconds": {
+      "retrieval": 0.78,
+      "generation": 9.51
+    },
+    "p50": 9.46,
+    "p95": 18.12,
+    "mean": 10.29,
+    "calls": {
+      "route_plan": 239,
+      "item_answers": 254,
+      "spec_review": 80
+    },
+    "unreturned": {
+      "route_plan": 0,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 239,
+      "rrf": 239,
+      "vector": 239,
+      "item_route": 239,
+      "bm25": 239,
+      "missing_items": 18,
+      "scope": 41,
+      "model_exclusion": 2,
+      "package_contents": 3,
+      "setup_step": 5,
+      "character_input": 2
+    }
+  },
+  {
+    "group": "procedure",
+    "arm": "context",
+    "n": 150,
+    "mean_stage_seconds": {
+      "retrieval": 0.82,
+      "generation": 5.16
+    },
+    "p50": 5.75,
+    "p95": 11.38,
+    "mean": 5.99,
+    "calls": {
+      "rank_evidence": 87,
+      "manual_answer": 150,
+      "spec_review": 6
+    },
+    "unreturned": {
+      "rank_evidence": 1,
+      "manual_answer": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 150,
+      "rrf": 150,
+      "vector": 150,
+      "bm25": 150,
+      "model_exclusion": 3,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "scope": 3,
+      "setup_step": 3
+    }
+  },
+  {
+    "group": "procedure",
+    "arm": "atomic",
+    "n": 150,
+    "mean_stage_seconds": {
+      "retrieval": 0.83,
+      "generation": 7.09
+    },
+    "p50": 7.23,
+    "p95": 12.82,
+    "mean": 7.93,
+    "calls": {
+      "question_items": 154,
+      "item_answers": 164,
+      "spec_review": 8
+    },
+    "unreturned": {
+      "question_items": 2,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 150,
+      "rrf": 150,
+      "vector": 150,
+      "bm25": 150,
+      "missing_items": 14,
+      "model_exclusion": 3,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "scope": 3,
+      "setup_step": 3
+    }
+  },
+  {
+    "group": "procedure",
+    "arm": "selective",
+    "n": 150,
+    "mean_stage_seconds": {
+      "retrieval": 0.72,
+      "generation": 8.63
+    },
+    "p50": 9.13,
+    "p95": 14.87,
+    "mean": 9.35,
+    "calls": {
+      "route_plan": 150,
+      "rank_evidence": 87,
+      "manual_answer": 150,
+      "spec_review": 8
+    },
+    "unreturned": {
+      "route_plan": 0,
+      "rank_evidence": 0,
+      "manual_answer": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 150,
+      "rrf": 150,
+      "vector": 150,
+      "item_route": 150,
+      "bm25": 150,
+      "model_exclusion": 3,
+      "procedure": 3,
+      "wireless_menu": 3,
+      "scope": 3,
+      "setup_step": 3
+    }
+  },
+  {
+    "group": "not_called",
+    "arm": "context",
+    "n": 42,
+    "mean_stage_seconds": {
+      "retrieval": 0.0,
+      "generation": 0.0
+    },
+    "p50": 0.0,
+    "p95": 0.0,
+    "mean": 0.0,
+    "calls": {},
+    "unreturned": {},
+    "stages": {}
+  },
+  {
+    "group": "not_called",
+    "arm": "atomic",
+    "n": 42,
+    "mean_stage_seconds": {
+      "retrieval": 0.0,
+      "generation": 0.0
+    },
+    "p50": 0.0,
+    "p95": 0.0,
+    "mean": 0.0,
+    "calls": {},
+    "unreturned": {},
+    "stages": {}
+  },
+  {
+    "group": "not_called",
+    "arm": "selective",
+    "n": 42,
+    "mean_stage_seconds": {
+      "retrieval": 0.0,
+      "generation": 0.0
+    },
+    "p50": 0.0,
+    "p95": 0.0,
+    "mean": 0.0,
+    "calls": {},
+    "unreturned": {},
+    "stages": {}
+  },
+  {
+    "group": "planner_error",
+    "arm": "context",
+    "n": 10,
+    "mean_stage_seconds": {
+      "retrieval": 0.95,
+      "generation": 12.52
+    },
+    "p50": 12.07,
+    "p95": 28.4,
+    "mean": 13.49,
+    "calls": {
+      "rank_evidence": 6,
+      "manual_answer": 10,
+      "spec_review": 7
+    },
+    "unreturned": {
+      "rank_evidence": 0,
+      "manual_answer": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 10,
+      "rrf": 10,
+      "vector": 10,
+      "bm25": 10,
+      "scope": 4,
+      "model_exclusion": 1,
+      "setup_step": 1
+    }
+  },
+  {
+    "group": "planner_error",
+    "arm": "atomic",
+    "n": 10,
+    "mean_stage_seconds": {
+      "retrieval": 0.79,
+      "generation": 20.91
+    },
+    "p50": 15.4,
+    "p95": 40.06,
+    "mean": 21.71,
+    "calls": {
+      "question_items": 10,
+      "item_answers": 12,
+      "spec_review": 7
+    },
+    "unreturned": {
+      "question_items": 0,
+      "item_answers": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 10,
+      "rrf": 10,
+      "vector": 10,
+      "bm25": 10,
+      "missing_items": 2,
+      "scope": 4,
+      "model_exclusion": 1,
+      "setup_step": 1
+    }
+  },
+  {
+    "group": "planner_error",
+    "arm": "selective",
+    "n": 10,
+    "mean_stage_seconds": {
+      "retrieval": 0.65,
+      "generation": 20.32
+    },
+    "p50": 19.05,
+    "p95": 30.11,
+    "mean": 20.98,
+    "calls": {
+      "route_plan": 10,
+      "rank_evidence": 6,
+      "manual_answer": 10,
+      "spec_review": 7
+    },
+    "unreturned": {
+      "route_plan": 10,
+      "rank_evidence": 0,
+      "manual_answer": 0,
+      "spec_review": 0
+    },
+    "stages": {
+      "item_context": 10,
+      "rrf": 10,
+      "vector": 10,
+      "item_route": 10,
+      "bm25": 10,
+      "scope": 4,
+      "model_exclusion": 1,
+      "setup_step": 1
+    }
+  }
+]

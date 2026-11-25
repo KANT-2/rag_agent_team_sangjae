@@ -1,0 +1,337 @@
+{
+  "B4-MI-S20": {
+    "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+    "answer": "주소록에는 40개 번호를 저장할 수 있습니다.\n그룹은 최대 6개입니다.\n동보 전송은 최대 90곳이며, 주소록 40곳과 수동 전화 걸기 50곳입니다.\n메모리 전송은 최대 170매입니다. ‘페이지’는 ITU-T 테스트 차트 #1(일반적인 비즈니스 레터, 표준 해상도, MMR 코드) 기준입니다.\nMFC-T935DW은 지원 대상 모델 범위 밖입니다.",
+    "answer_sha256": "489c4d1d0d2c4f1146e5d1deea8b4f568a258faa49904c93ccc7983507f49576",
+    "rubric_sha256": "f5d77ffceee1c2a8629a393e1bf66f5c2ace2a1e20ee4df904ccd96e1eee3f86",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "모뎀 14,400 bps"
+        },
+        {
+          "id": "F2",
+          "statement": "주소록 40개"
+        },
+        {
+          "id": "F3",
+          "statement": "그룹 6개"
+        },
+        {
+          "id": "F4",
+          "statement": "동보 90곳 = 주소록 40 + 수동 50"
+        },
+        {
+          "id": "F5",
+          "statement": "메모리 전송 최대 170매"
+        },
+        {
+          "id": "F6",
+          "statement": "용지 부족 수신 최대 170매"
+        }
+      ],
+      "instructions": [
+        "170매가 양쪽에 적용된다는 표현도 인정한다. 대회 대상 모델 MFC-T930DW 기준."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 460,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": false,
+      "F2": true,
+      "F3": true,
+      "F4": true,
+      "F5": true,
+      "F6": false
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "주소록·그룹·동보·메모리 전송이 있고 모뎀과 용지 부족 수신이 빠졌다."
+  },
+  "B4-MI-S05": {
+    "question": "DCP-T730DW/T735DW와 DCP-T830DW/T835DW/MFC-T930DW/T935DW의 ADF 지원 문서 길이 범위 차이는 어떻게 되나요?",
+    "answer": "DCP-T730DW: “항목: 문서 크기 / ADF 길이 1 (DCP-T730DW/DCP-T735DW/DCP-T830DW/ DCP-T835DW/MFC-T930DW/MFC-T935DW)” (PDF 459쪽)\n“값: 210 - 355.6mm” (PDF 459쪽)\n“각주 1: 297mm보다 큰 문서는 한 번에 한 페이지만 급지해야 합니다.” (PDF 459쪽)\nDCP-T830DW: ADF 문서 길이 범위는 148–355.6mm입니다. 297mm보다 긴 문서는 한 번에 한 페이지만 급지해야 합니다.\nDCP-T835DW: ADF 문서 길이 범위는 148–355.6mm입니다. 297mm보다 긴 문서는 한 번에 한 페이지만 급지해야 합니다.\nMFC-T930DW: ADF 문서 길이 범위는 148–355.6mm입니다. 297mm보다 긴 문서는 한 번에 한 페이지만 급지해야 합니다.\nDCP-T735DW, MFC-T935DW은 지원 대상 모델 범위 밖입니다.",
+    "answer_sha256": "7590147ef39cba6aeb4deeba591a4d0e46c889f7aa998feb88807c5e33d90b57",
+    "rubric_sha256": "03552d6de0715adab774f74ead32d750fda48e6e5e21d64c370e15a2d5cbb2ea",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "DCP-T730DW의 길이 210~355.6mm"
+        },
+        {
+          "id": "F2",
+          "statement": "DCP-T830DW·T835DW·MFC-T930DW의 길이 148~355.6mm"
+        }
+      ],
+      "instructions": [
+        "대회 대상 모델 기준. 표의 행이나 모델별 문단 제목으로 범위가 명확해도 인정한다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 459,
+        "role": "value"
+      },
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 64,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "질문에 답한 항목과 PDF의 필수 사실을 대조해 모두 확인했다."
+  },
+  "B4-ML-S13": {
+    "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+    "answer": "HL-L2464DW: 단면 인쇄 속도: A4 최대 분당 28페이지, Letter 최대 분당 30페이지입니다. ISO/IEC 24734 기준이며, 문서 종류와 무선 LAN 연결에 따라 속도가 달라지거나 느려질 수 있습니다.\nHL-L2464DW: 23°C 대기 상태에서 첫 장 인쇄 시간은 8.5초 미만입니다(표준 용지함 기준).\nDCP-L2605DW: 단면 인쇄 속도: A4 최대 분당 30페이지, Letter 최대 분당 32페이지입니다. ISO/IEC 24734 기준이며, 문서 종류와 무선 LAN 연결에 따라 속도가 달라지거나 느려질 수 있습니다.\nDCP-L2605DW: 23°C 대기 상태에서 첫 장 인쇄 시간은 8.5초 미만입니다(표준 용지함 기준).\nDCP-L2640DW: 단면 인쇄 속도: A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. ISO/IEC 24734 기준이며, 문서 종류와 무선 LAN 연결에 따라 속도가 달라지거나 느려질 수 있습니다.\nDCP-L2640DW: 23°C 대기 상태에서 첫 장 인쇄 시간은 8.5초 미만입니다(표준 용지함 기준).\nMFC-L2805DW: 단면 인쇄 속도: A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. ISO/IEC 24734 기준이며, 문서 종류와 무선 LAN 연결에 따라 속도가 달라지거나 느려질 수 있습니다.\nMFC-L2805DW: 23°C 대기 상태에서 첫 장 인쇄 시간은 8.5초 미만입니다(표준 용지함 기준).\nMFC-L2885DW: 단면 인쇄 속도: A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. ISO/IEC 24734 기준이며, 문서 종류와 무선 LAN 연결에 따라 속도가 달라지거나 느려질 수 있습니다.\nMFC-L2885DW: 23°C 대기 상태에서 첫 장 인쇄 시간은 8.5초 미만입니다(표준 용지함 기준).",
+    "answer_sha256": "e94fb03813109c7a8a4435bcfd116f3937989857a0b329a5bd8b95567a3de5de",
+    "rubric_sha256": "84a337cd39de527bb3c6f327a8725408e1f5777b85e74701d63735cb81f49ec7",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "A4/Letter 순서로 HL-L2464DW는 28/30 ppm"
+        },
+        {
+          "id": "F2",
+          "statement": "DCP-L2605DW는 30/32 ppm"
+        },
+        {
+          "id": "F3",
+          "statement": "DCP-L2640DW·MFC-L2805DW·L2885DW는 34/36 ppm"
+        },
+        {
+          "id": "F4",
+          "statement": "질문의 23°C 대기 상태에서 첫 장은 8.5초 미만(표준 용지함 기준)"
+        }
+      ],
+      "instructions": [
+        "용지별·모델별 재배열을 허용한다. 질문에 제시된 조건은 반복할 필요가 없다. 8.5초 이하와 미만은 구별한다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "질문에 답한 항목과 PDF의 필수 사실을 대조해 모두 확인했다."
+  },
+  "B4-QI-S31": {
+    "question": "빠른 설정 가이드 13단계에서 DCP-T530DW~DCP-T835DW 계열의 수동 무선 설정은 어떻게 하나요? 패널의 첫 버튼부터 SSID 선택과 네트워크 키 입력까지, 가이드에 번호가 매겨진 네 단계를 순서대로 설명해 주세요.",
+    "answer": "DCP-T530DW: 제품에서 [Wi-Fi]를 누르고, [OK]를 눌러 [Find Network (네트워크 찾기)]를 선택합니다. [WLAN Enable? (WLAN 활성화?)]가 표시되면 [▲]를 눌러 [On (설정)]을 선택합니다.\nDCP-T835DW: 제품에서 [Wi-Fi]를 누르고, [OK]를 눌러 [Find Network (네트워크 찾기)]를 선택합니다. [WLAN Enable? (WLAN 활성화?)]가 표시되면 [▲]를 눌러 [On (설정)]을 선택합니다.",
+    "answer_sha256": "c09fb0976013bc754c98a6cfef0c2d6934182783ee59ab69c04749c70047ffc8",
+    "rubric_sha256": "782cbd2f917415e2b0e9ef6cea7cf98079ae250f71238d70bbe407278ec2bf04",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "Wi-Fi 버튼을 누름"
+        },
+        {
+          "id": "F2",
+          "statement": "OK로 Find Network(네트워크 찾기)를 선택"
+        },
+        {
+          "id": "F3",
+          "statement": "WLAN 활성화 메시지에서 ▲로 On을 선택"
+        },
+        {
+          "id": "F4",
+          "statement": "SSID를 선택하고 네트워크 키를 입력"
+        }
+      ],
+      "instructions": [
+        "순서대로 수행할 수 있어야 한다. 번호의 서식·언어·항목을 나눈 방법은 자유다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 6,
+        "role": "value"
+      },
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 7,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true,
+      "F3": true,
+      "F4": false
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "On에서 끝나며 SSID 선택과 키 입력이 없다."
+  },
+  "B4-ML-S05": {
+    "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW에 사용할 수 있는 호주·뉴질랜드, 인도, 기타 국가의 표준·대용량 토너 코드와 표준 출력량은 얼마인가요?",
+    "answer": "HL-L2464DW: 호주·뉴질랜드: 표준 토너 TN2530, 대용량 TN2530XL이며 표준 토너 출력량은 약 1,200페이지입니다. 인도·기타 국가용 코드는 발췌문에 기재되어 있지 않습니다. 출력량은 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.\nDCP-L2605DW: 인도: 표준 TN2570, 대용량 TN2570XL. 기타 국가: 표준 TN2560, 대용량 TN2560XL. 표준 토너 출력량은 약 1,200페이지입니다. 호주·뉴질랜드용 코드는 발췌문에 기재되어 있지 않습니다. 출력량은 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.\nDCP-L2640DW: 호주·뉴질랜드: 표준 TN2530, 대용량 TN2530XL. 인도: 표준 TN2570, 대용량 TN2570XL. 기타 국가: 표준 TN2560, 대용량 TN2560XL. 표준 토너 출력량은 약 1,200페이지이며, 대용량은 약 3,000페이지입니다. 출력량은 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.\nMFC-L2805DW: 인도: 표준 TN2570, 대용량 TN2570XL. 기타 국가: 표준 TN2560, 대용량 TN2560XL. 표준 토너 출력량은 약 1,200페이지입니다. 호주·뉴질랜드용 코드는 발췌문에 기재되어 있지 않습니다. 출력량은 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.\nMFC-L2885DW: 인도: 표준 TN2570, 대용량 TN2570XL. 기타 국가: 표준 TN2560, 대용량 TN2560XL. 표준 토너 출력량은 약 1,200페이지입니다. 호주·뉴질랜드용 코드는 발췌문에 기재되어 있지 않습니다. 출력량은 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.",
+    "answer_sha256": "aa2fe5f53cd7e001f52fdc402189be37741ef12abe1971d9f85c9d1d14754951",
+    "rubric_sha256": "b613d2b259fd98b40c81df5648b206ace7fb1215ab693f05288fbfddac5608e2",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "호주·뉴질랜드에서 HL-L2464DW·DCP-L2640DW에 TN2530/TN2530XL, 표준 약 1,200매"
+        },
+        {
+          "id": "F2",
+          "statement": "인도에서 DCP-L2605DW·L2640DW·MFC-L2805DW·L2885DW에 TN2570/TN2570XL, 표준 약 1,200매"
+        },
+        {
+          "id": "F3",
+          "statement": "기타 국가에서 같은 네 모델에 TN2560/TN2560XL, 표준 약 1,200매"
+        }
+      ],
+      "instructions": [
+        "지역·모델의 명확한 묶음 표현을 허용한다. 대용량 출력량과 XXL은 선택 사항이다. 명시한 수치·모델이 표와 모순되면 오답."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 630,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true,
+      "F3": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "질문에 답한 항목과 PDF의 필수 사실을 대조해 모두 확인했다."
+  },
+  "B4-ML-S05-M": {
+    "question": "HL-L2464DW에서 지역별(호주/뉴질랜드, 인도, 기타 국가) 표준·대용량·초대용량 토너 카트리지 제품 코드(TN2530/TN2560/TN2570 계열)와 ISO/IEC 19752 기준 출력 매수는 각각 얼마인가요?",
+    "answer": "호주·뉴질랜드에서는 표준 TN2530이 약 1,200매, 대용량 TN2530XL이 약 3,000매입니다. 초대용량 TN2530XXL은 약 5,000매로 기재되어 있지만, 적용 모델 목록에 HL-L2464DW는 없습니다. 출력 매수는 ISO/IEC 19752 기준의 A4/Letter 단면 페이지입니다.\n인도용 표준 TN2570(약 1,200매)과 대용량 TN2570XL(약 3,000매)은 기재되어 있으나, 적용 모델 목록에 HL-L2464DW는 없습니다. 따라서 이 설명서 발췌문은 해당 토너가 HL-L2464DW에 적용된다고 명시하지 않습니다.\n기타 국가용 표준 TN2560(약 1,200매)과 대용량 TN2560XL(약 3,000매)은 기재되어 있으나, 적용 모델 목록에 HL-L2464DW는 없습니다. 따라서 이 설명서 발췌문은 해당 토너가 HL-L2464DW에 적용된다고 명시하지 않습니다.",
+    "answer_sha256": "30e25fd7e0b01edccc72cd3327ef70761608a6fadb3b0fa952a6a4c5754a223a",
+    "rubric_sha256": "fd2ae8d4a859ee81db0824b9ff5ad991cc5868be2abeb1ae635cadd793203c72",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "호주·뉴질랜드에서 HL-L2464DW에 TN2530 약 1,200매, TN2530XL 약 3,000매"
+        },
+        {
+          "id": "F2",
+          "statement": "해당 모델은 호주·뉴질랜드 XXL 적용 목록 밖"
+        },
+        {
+          "id": "F3",
+          "statement": "인도 및 기타 국가의 표에 이 모델용 토너 기재 없음"
+        }
+      ],
+      "instructions": [
+        "질문에서 이미 지정한 ISO 기준은 반복할 필요가 없다. 목록이나 범위 한정으로 세 사실을 명확히 제시해도 인정한다. 다른 모델에만 적용되는 코드·출력량은 선택 사항이다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 630,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true,
+      "F3": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "질문에 답한 항목과 PDF의 필수 사실을 대조해 모두 확인했다."
+  },
+  "B4-QI-S20-M": {
+    "question": "DCP-T830DW도 초기 설정 때 펌웨어 업데이트 알림 설정을 해야 하나요?",
+    "answer": "아니요. 빠른 설정 가이드의 ‘9. 펌웨어 업데이트 알림 설정’ 단계는 DCP-T830DW에 해당하지 않습니다.",
+    "answer_sha256": "6144135e5c513a1b5064e6074b43ae910fd30d22f8935ef2d35ee8b0d0653c8a",
+    "rubric_sha256": "d395c364b366ee3ffecf1a6c2dfdc2ce6a27c462c8e52cea29015976a21c8189",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "초기 설정 시 DCP-T830DW에는 펌웨어 업데이트 알림 설정이 필요하지 않다"
+        }
+      ],
+      "instructions": [
+        "질문 모델의 비적용을 분명히 설명하면 인정한다. 해당 MFC 모델명은 선택 정보다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 5,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "질문에 답한 항목과 PDF의 필수 사실을 대조해 모두 확인했다."
+  },
+  "B4-QI-S41-M": {
+    "question": "DCP-T830DW에서 초기 설정 중 올바른 위치에 잉크병을 밀어 넣었을 때 잉크병이 스스로 하는 동작과 잉크 주입 방식은 어떻게 설명되어 있나요?",
+    "answer": "올바른 위치에 잉크병을 밀어 넣으면 병이 스스로 중심을 잡고 잉크가 탱크에 자동으로 채워집니다. 자동으로 채워지지 않거나 너무 느리면 병을 조심스럽게 분리했다가 다시 삽입하십시오.",
+    "answer_sha256": "78d2237d413b55e236dde546fe1a459514e4bab838fd5ec8f1317717f711b21f",
+    "rubric_sha256": "623a84bfd92684bf77e613b58a28ee6acb92313bd3c6e151d11f82b09f8cba2b",
+    "rubric": {
+      "facts": [
+        {
+          "id": "F1",
+          "statement": "올바르게 삽입하면 병이 스스로 중심을 잡는다"
+        },
+        {
+          "id": "F2",
+          "statement": "잉크가 탱크에 자동으로 채워진다"
+        }
+      ],
+      "instructions": [
+        "자동 충전이 느리거나 되지 않을 때의 재삽입 안내는 정상 동작과 양립한다."
+      ]
+    },
+    "sources": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "role": "value"
+      }
+    ],
+    "fact_verdicts": {
+      "F1": true,
+      "F2": true
+    },
+    "contradiction": false,
+    "reviewer": "Codex · PDF 대조",
+    "reason": "스스로 중심을 잡고 자동으로 채운다고 답했다. 뒤의 부정 조건은 충전 지연 시 재삽입 안내다."
+  }
+}

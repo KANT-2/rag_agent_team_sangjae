@@ -61,7 +61,7 @@ head, srv = st.columns([3, 2], vertical_alignment="bottom")
 with head:
     st.title("문항 테스트")
     st.markdown('<div class="sub">세트를 골라 지금 서버로 돌리고 정답표 규칙(eval/metrics.py)으로 바로 채점해요. '
-                '점수용 세트는 질문에 모델명이 있는 문항만 들어 있어요.</div>', unsafe_allow_html=True)
+                '팀 모의고사와 표·그림 세트에서 새 표현은 사실별 검토가 필요해요.</div>', unsafe_allow_html=True)
 with srv:
     a, b = st.columns([3, 2], vertical_alignment="center")
     base_url = a.text_input("서버", os.getenv("UI_API_URL", "http://127.0.0.1:8000"), label_visibility="collapsed")
@@ -252,6 +252,9 @@ theme.html(theme.table("minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.2fr) 60px", [
                        set_rows, right=frozenset({3})))
 
 cur_m = dash.test_metrics([s for s, _ in sc.values()])
+pending = sum(s["answer_ungraded_n"] for s, _ in sc.values())
+if pending:
+    st.info(f"답변 {pending}문항이 미채점입니다. 사실별 검토를 마친 뒤 최종 점수를 확정하세요.")
 prev_m = dash.test_metrics([s for s, _ in scored(same["id"], same).values()]) if same else None
 ch = changes_of(shown, sc)
 better = sum(v == "고쳐짐" for v in ch.values())

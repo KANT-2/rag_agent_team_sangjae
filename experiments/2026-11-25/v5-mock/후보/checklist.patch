@@ -1,0 +1,411 @@
+diff --git a/app/config.py b/app/config.py
+index 17ff5bd..2108650 100644
+--- a/app/config.py
++++ b/app/config.py
+@@ -72,6 +72,9 @@ PIPELINE_CONFIG = {
+     "index_version": INDEX_VERSION,
+     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
+     "rrf_k": 60,
++    "context_only": os.getenv("CONTEXT_ONLY", "0") == "1",
++    "rank_table_neighbors": os.getenv("RANK_TABLE_NEIGHBORS", "0") == "1",
++    "answer_checklist": os.getenv("ANSWER_CHECKLIST", "0") == "1",
+     "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
+     "selective_supplement": os.getenv("SELECTIVE_SUPPLEMENT", "0") == "1",
+     "rewrite": REWRITE,
+diff --git a/app/generation.py b/app/generation.py
+index c1fd8e7..bb26b37 100644
+--- a/app/generation.py
++++ b/app/generation.py
+@@ -1,8 +1,13 @@
+ """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
+ import re
++from copy import deepcopy
+ from time import monotonic
++import httpx
++from app import config
+ from app.citations import check_citations
+ from app.model_response import structured_response
++import psycopg
++from app.context_selection import expand, missing_rows
+ from app.rerank import missing_evidence
+ from app.spec_review import review_specs
+ 
+@@ -58,6 +63,104 @@ FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
+                      "required": ["parts"], "additionalProperties": False}}
+ 
+ 
++def source_excerpt(c, ref):
++    return {
++        "ref": ref,
++        "models": c["applicable_models"],
++        "excluded_models": c.get("not_applicable_models") or [],
++        "table_ids": c.get("table_ids") or [],
++        "title": c.get("title"),
++        "text": c.get("quote_text") or c["text"],
++    }
++
++
++CHECK_ITEM = {
++    "type": "object", "additionalProperties": False,
++    "properties": {
++        "model": {"type": "string"}, "requirement": {"type": "string"},
++        "kind": {"type": "string", "enum": ["fact", "independent_task", "whole_procedure"]},
++        "parts": FORMAT["schema"]["properties"]["parts"],
++    }, "required": ["model", "requirement", "kind", "parts"],
++}
++CHECKLIST = {"type": "json_schema", "name": "answer_checklist", "strict": True, "schema": {
++    "type": "object", "additionalProperties": False, "required": ["items"],
++    "properties": {"items": {"type": "array", "items": CHECK_ITEM}},
++}}
++CHECK_PROMPT = """
++원 질문의 요구를 먼저 빠짐없이 확인한 뒤 이 호출에서 각 항목의 답과 refs를 함께 채운다.
++항목 수 제한은 없다. 묻는 독립 값은 값별·질문 모델별 fact, 별개의 설정이나 등록은 작업마다 independent_task,
++하나의 목표에 이르는 연속 조작은 시작부터 마지막까지 하나의 whole_procedure로 둔다. 중간 단계를 독립 요구로 만들지 않는다.
++한 문장에 연결돼 있어도 설정 대상이나 목적이 서로 다르면 각각 독립 작업이다. 하나의 절차에서는 원문 단계 번호를 따라
++마지막 단계의 행동을 확인한다. 질문에 예시로 든 화면이나 버튼에서 끝내거나 중간 안내를 여러 단계로 세지 않는다.
++requirement에는 사용자가 물은 값·작업·조건을 적는다. 각 답에 대상 모델과 필요한 적용 조건·지역·측정 조건을 명시한다.
++requirement는 원 질문에서 요청한 항목의 짧은 이름으로 쓰며, 답의 값이나 추측한 사실을 제목에 넣지 않는다.
++여러 모델도 각각 항목을 작성하고 item과 그 parts에는 같은 모델명을 하나만 쓴다.
++한 모델에 대해 확인한 비적용은 그 범위와 근거를 답한다. 자료가 부족한 요구는 항목을 유지하고 parts를 비운다.
++이미 답한 항목은 되풀이하지 않는다. retry_items가 있으면 그 항목의 model, requirement를 그대로 복사해 그것만 채운다."""
++
++
++def answer_checklist(model, prompt, inputs, context, source_chunks, products, calls, stages, deadline):
++    schema = deepcopy(CHECKLIST)
++    fields = schema["schema"]["properties"]["items"]["items"]["properties"]
++    fields["model"]["enum"] = list(products) or [""]
++    fields["parts"]["items"]["properties"]["model"]["enum"] = list(products) or [""]
++    def fill(payload):
++        reply = structured_response(model, prompt + CHECK_PROMPT, payload, schema, kind="generation",
++                                    calls=calls, timeout=max(.1, deadline - monotonic()))
++        items = {}
++        for item in reply["items"]:
++            key = (item["model"], item["requirement"].strip())
++            if not key[1] or key[0] not in (products or [""]) or key in items:
++                continue
++            parts = [p for p in item["parts"] if p["model"] == key[0] and p["answer"].strip() and p["refs"]
++                     and all(type(i) is int and 0 < i <= len(context) and
++                             (not key[0] or key[0] in context[i-1]["applicable_models"]) for i in p["refs"])]
++            items[key] = {**item, "requirement": key[1], "parts": parts}
++        return items
++
++    items = fill(inputs)
++    missing = {key: item for key, item in items.items() if not item["parts"]}
++    room = 20 - len(source_chunks)
++    stage = {"stage": "answer_checklist", "items": [
++        {k: item[k] for k in ("model", "requirement", "kind")} for item in items.values()],
++        "initial_missing": list(missing), "search": False, "candidates": []}
++    if missing and room > 0 and deadline - monotonic() > 5:
++        try:
++            stage["search"] = True
++            additions = missing_rows(missing.values(), {c["chunk_id"] for c in source_chunks}, room)
++            if additions:
++                old_rows, old_refs = len(source_chunks), len(context)
++                source_chunks.extend(additions)
++                new_context = _split_footnotes(additions)
++                for c in new_context + exclusion_excerpts(new_context, products):
++                    ref = source_excerpt(c, len(context) + 1)
++                    if "footnote_for" in c:
++                        ref["footnote_for"] = c["footnote_for"] + old_refs
++                        c = dict(c, footnote_for=c["footnote_for"] + old_rows)
++                    context.append(c)
++                    inputs["excerpts"].append(ref)
++                stage["candidates"] = [{"chunk_id": c["chunk_id"]} for c in additions]
++                retried = fill({**inputs, "retry_items": list(missing.values())})
++                for key in missing:
++                    if key in retried and retried[key]["parts"]:
++                        items[key] = retried[key]
++        except (httpx.HTTPError, psycopg.Error, ValueError) as exc:
++            stage["retry_error"] = type(exc).__name__
++    stage["final_missing"] = [key for key, item in items.items() if not item["parts"]]
++    stages.append(stage)
++    return [dict(part, requirement=item["requirement"]) for item in items.values() for part in item["parts"]]
++
++
++def exclusion_excerpts(context, products):
++    result = []
++    for c in context:
++        excluded=[p for p in products if p in (c.get("not_applicable_models") or [])]
++        if excluded and not c.get("footnote_for") and not c.get("exclusion_claim"):
++            claim=f"{', '.join(excluded)}: 설명서의 ‘{c['title']}’ 항목 적용 모델에서 제외됩니다."
++            result.append(dict(c,applicable_models=excluded,quote_text=claim,exclusion_claim=claim))
++    return result
++
++
+ def _split_footnotes(chunks):
+     """원래 ref 번호를 보존하고, 출처 페이지가 명확한 각주만 별도 ref로 제공한다."""
+     rows, notes = [], []
+@@ -105,7 +208,8 @@ def _render_connection_flow(question, row, answer):
+     return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", " ".join(cells))
+ 
+ 
+-def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
++def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False,
++             context_only=False, stages=None):
+     started = monotonic()
+     if model != "gpt-6-luna":
+         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
+@@ -141,6 +245,16 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
+     if verify_specs and not scope and not service and len(source_chunks) == 5:
+         extra = missing_evidence(question, products, chunks, calls=calls, timeout=timeout)
+         source_chunks += extra
++    if context_only:
++        try:
++            if config.PIPELINE_CONFIG.get("rank_table_neighbors"):
++                source_chunks = expand(source_chunks, products, stages, question=question)
++            else:
++                source_chunks = expand(source_chunks, products, stages)
++        except psycopg.Error as exc:
++            stages.append({"stage":"item_context","candidates":[],"fallback":type(exc).__name__})
++        ids = list(dict.fromkeys([c["chunk_id"] for c in source_chunks] + ids))[:20]
++        response["retrieved_chunk_ids"] = ids
+     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
+     context = _split_footnotes([
+         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
+@@ -276,8 +390,27 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
+         inputs["models"] = remaining
+         inputs["already_answered"] = answers.copy()
+         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
+-    parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
+-                                 calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
++    prompt = SERVICE_PROMPT if service else instructions
++    if context_only:
++        # Footnote refs set up above continue to refer to their initial anchor rows.
++        for e, c in zip(excerpts, context):
++            e.update(excluded_models=c.get("not_applicable_models") or [], table_ids=c.get("table_ids") or [])
++        for negative in exclusion_excerpts(context, products):
++            context.append(negative)
++            excerpts.append(source_excerpt(negative, len(context)))
++        prompt += ("\ntable_ids가 같은 발췌는 같은 표의 행이다. 모델·조건·각주를 각 행에 맞춰 읽는다. "
++                   "excluded_models에는 해당 값이나 조작을 적용하지 않는다. 제외 사실에는 해당 기종의 제외 문장 ref를 쓴다.")
++    parts = []
++    if remaining or not products:
++        if context_only and not service and config.PIPELINE_CONFIG.get("answer_checklist"):
++            parts = answer_checklist(model, prompt, inputs, context, source_chunks, remaining, calls,
++                                     stages if stages is not None else [], started + timeout)
++            by_id.update({c["chunk_id"]: c for c in source_chunks})
++            ids = list(dict.fromkeys([c["chunk_id"] for c in source_chunks] + ids))[:20]
++            response["retrieved_chunk_ids"] = ids
++        else:
++            parts = structured_response(model, prompt, inputs, FORMAT, kind="generation",
++                                        calls=calls, timeout=max(.1, timeout - (monotonic() - started)))["parts"]
+     if verify_specs and not service and not (scope and scope.get("procedure")):
+         parts = review_specs(parts, context, question, model, products=products, calls=calls,
+                              timeout=timeout - (monotonic() - started))
+@@ -297,6 +430,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
+                 continue
+         if product and any(product not in c["applicable_models"] for c in sources):
+             continue
++        if part.get("requirement") and not answer.startswith(part["requirement"]):
++            answer = f"[{part['requirement']}] {answer}"
+         answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
+         for source in sources:
+             if "footnote_for" in source:
+diff --git a/app/pipeline.py b/app/pipeline.py
+index 1366614..fbaa9c4 100644
+--- a/app/pipeline.py
++++ b/app/pipeline.py
+@@ -65,8 +65,10 @@ def _answer(question, mode, started, calls, stages, match, rewritten, info) -> d
+         remaining = config.DEADLINE_S - (retrieved - started)
+         if remaining <= 0:
+             raise TimeoutError("검색 후 생성 대기 시간이 초과됐습니다")
++        context_args = {"context_only": True, "stages": stages} if (
++            chunks and mode == "hybrid" and config.PIPELINE_CONFIG.get("context_only")) else {}
+         result = generate(question, match.products, chunks, config.OPENAI_MODEL,
+-                          calls=calls, timeout=min(remaining, 35), scope=scope, verify_specs=mode == "hybrid")
++                          calls=calls, timeout=min(remaining, 35), scope=scope, verify_specs=mode == "hybrid", **context_args)
+         if match.products and match.out_of_scope and result["status"] == "OK":
+             result["response"]["answer"] += "\n" + ", ".join(match.out_of_scope) + "은 지원 대상 모델 범위 밖입니다."
+     except Exception as exc:
+--- /dev/null
++++ b/app/context_selection.py
+@@ -0,0 +1,144 @@
++"""Preserve channel heads and model-appropriate rows from the same specification table."""
++import os
++from functools import lru_cache
++from itertools import zip_longest
++from time import monotonic
++import psycopg
++from rank_bm25 import BM25Plus
++from app import config
++from app.bm25 import tokenize
++
++
++def missing_rows(missing, seen, limit):
++    """Search only unfilled requirements; share the remaining slots across them."""
++    from app.retrieval import _bm25
++
++    groups = []
++    for item in missing:
++        hits = _bm25().search(item["requirement"], products=[item["model"]] if item["model"] else None, k=20)
++        groups.append([h["chunk_id"] for h in hits if h["chunk_id"] not in seen])
++    ids = list(dict.fromkeys(cid for group in zip_longest(*groups) for cid in group if cid))[:limit]
++    if not ids:
++        return []
++    with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
++        db.execute("SET LOCAL statement_timeout = '2s'")
++        rows = dict(db.execute(config.sql("SELECT chunk_id,payload FROM rag.chunks WHERE index_version=%s AND chunk_id=ANY(%s)"),
++                               (config.INDEX_VERSION, ids)).fetchall())
++    return [rows[cid] for cid in ids if cid in rows]
++
++
++def channel_heads(stages):
++    return list(
++        dict.fromkeys(
++            c["chunk_id"] for s in stages if s["stage"] in ("bm25", "vector") for c in s["candidates"][:2]
++        )
++    )
++
++
++@lru_cache(maxsize=512)
++def row_tokens(title, text):
++    return tokenize(title) + tokenize(text)
++
++
++def select_rows(seed, pins, siblings, products, limit, *, question="", rrf_ids=()):
++    """Keep original context and both channel heads."""
++    ordered = {}
++
++    def add(c):
++        if c and len(ordered) < limit:
++            ordered.setdefault(c["chunk_id"], c)
++
++    required = {p["chunk_id"] for p in pins}
++    available = limit - len(required)
++    for c in seed:
++        if c["chunk_id"] not in required:
++            if available <= 0:
++                continue
++            available -= 1
++        add(c)
++    for c in pins:
++        add(c)
++    anchors = [c for c in ordered.values() if c.get("content_type") == "spec_row"]
++
++    def related(anchor, row):
++        return set(anchor.get("table_ids", [])).intersection(row.get("table_ids", [])) and (
++            not products or set(products).intersection(row["applicable_models"])
++        )
++
++    scores = {}
++    if question and len(ordered) < limit:
++        eligible = {r["chunk_id"]: r for r in siblings if r["chunk_id"] not in ordered
++                    and any(related(a, r) for a in anchors)}
++        for cid in rrf_ids:
++            add(eligible.pop(cid, None))
++        if eligible and len(ordered) < limit:
++            corpus = [row_tokens(r["title"], r.get("quote_text") or r["text"]) for r in eligible.values()]
++            if any(corpus):
++                scores = dict(zip(eligible, BM25Plus(corpus, delta=0).get_scores(tokenize(question))))
++
++    neighbors = []
++    for anchor in anchors:
++        prefix = anchor["title"].rsplit(">", 1)[0].strip()
++        neighbors.append(
++            sorted(
++                (r for r in siblings if r["chunk_id"] not in ordered and related(anchor, r)),
++                key=lambda r: (
++                    -scores.get(r["chunk_id"], 0),
++                    r["title"].rsplit(">", 1)[0].strip() != prefix,
++                    abs(r["pdf_page"] - anchor["pdf_page"]),
++                    r["chunk_id"],
++                ),
++            )
++        )
++    for i in range(max(map(len, neighbors), default=0)):
++        for group in neighbors:
++            if i < len(group):
++                add(group[i])
++        if len(ordered) >= limit:
++            break
++    return list(ordered.values())
++
++
++def expand(seed, products, stages, limit=16, *, question=""):
++    started = monotonic()
++    heads = channel_heads(stages)
++    with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
++        db.execute("SET LOCAL statement_timeout = '2s'")
++        rows = dict(
++            db.execute(
++                config.sql(
++                    "SELECT chunk_id,payload FROM rag.chunks WHERE index_version=%s AND chunk_id=ANY(%s)"
++                ),
++                (config.INDEX_VERSION, heads),
++            ).fetchall()
++        )
++        pins = [rows[cid] for cid in heads]
++        prelim = select_rows(seed, pins, [], products, limit)
++        tables = list(
++            {t for c in prelim if c.get("content_type") == "spec_row" for t in c.get("table_ids", [])}
++        )
++        siblings = (
++            [
++                r
++                for (r,) in db.execute(
++                    config.sql("""SELECT payload FROM rag.chunks WHERE index_version=%s
++                  AND payload->>'content_type'='spec_row' AND payload->'table_ids' ?| %s::text[]"""),
++                    (config.INDEX_VERSION, tables),
++                )
++            ]
++            if tables
++            else []
++        )
++    rrf_ids = [c["chunk_id"] for s in stages if s["stage"] == "rrf" for c in s["candidates"][:5]]
++    selected = select_rows(seed, pins, siblings, products, limit, question=question, rrf_ids=rrf_ids)
++    stages.append(
++        {
++            "stage": "item_context",
++            "products": products,
++            "queries": [],
++            "channel_heads": heads,
++            "latency_ms": round((monotonic() - started) * 1000, 1),
++            "candidates": [{"chunk_id": c["chunk_id"], "rank": i} for i, c in enumerate(selected, 1)],
++        }
++    )
++    return selected
+--- /dev/null
++++ b/tests/test_inline_checklist.py
+@@ -0,0 +1,42 @@
++from time import monotonic
++
++from app import generation as gen
++
++
++def test_retry_only_missing_and_keep_initial_citations(monkeypatch):
++    def row(cid):
++        return dict(chunk_id=cid, applicable_models=["A"], title="제목", text="본문", pdf_page=1)
++
++    chunks = [row("seed")]
++    context = chunks.copy()
++    inputs = {"question": "설정과 확인 방법", "excerpts": [gen.source_excerpt(context[0], 1)]}
++    def part(ref):
++        return [{"model": "A", "answer": "근거의 내용", "refs": [ref]}]
++    def item(req, parts):
++        return dict(model="A", kind="independent_task", requirement=req, parts=parts)
++    def answer(model, prompt, payload, schema, **kwargs):
++        props = schema["schema"]["properties"]["items"]["items"]["properties"]
++        assert props["model"]["enum"] == props["parts"]["items"]["properties"]["model"]["enum"] == ["A"]
++        if "retry_items" in payload:
++            assert [r["requirement"] for r in payload["retry_items"]] == ["확인"]
++            return {"items": [item("설정", part(2)), item("확인", part(2))]}
++        return {"items": [item("설정", part(1)), item("확인", part(99))]}
++    def search(missing, seen, limit):
++        assert [r["requirement"] for r in missing] == ["확인"] and seen == {"seed"}
++        return [row("extra")]
++    monkeypatch.setattr(gen, "structured_response", answer)
++    monkeypatch.setattr(gen, "missing_rows", search)
++    stages = []
++    result = gen.answer_checklist("model", "", inputs, context, chunks, ["A"], [], stages, monotonic()+30)
++    assert [(r["requirement"],r["refs"]) for r in result] == [("설정",[1]),("확인",[2])]
++    assert stages[0]["final_missing"] == []
++
++
++def test_complete_procedure_skips_search(monkeypatch):
++    chunks = [dict(chunk_id="seed", applicable_models=["A"])]
++    monkeypatch.setattr(gen, "structured_response", lambda *a, **kw: {"items": [
++        dict(model="A", requirement="설치", kind="whole_procedure",
++             parts=[dict(answer="첫 단계부터 마지막 단계까지", refs=[1], model="A")])]})
++    stages = []
++    assert gen.answer_checklist("model", "", {}, chunks.copy(), chunks, ["A"], [], stages, monotonic()+30)
++    assert not stages[0]["search"]

@@ -26,6 +26,8 @@ GOLD_NAMES = {
     "brother400_contest_gold": "Brother 4종 B4 상세형 37 (대회 기준, 모델명 있는 문항)",
     "brother400_gold": "Brother 4종 B4 상세형 25 (PDF 독해, 모델명 있는 문항)",
     "brother_refusal_gold": "거절 RJ 22",
+    "contest254_gold": "팀 모의고사 254",
+    "table_figure_50_gold": "표·그림 50",
 }
 
 

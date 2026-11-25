@@ -1,13 +1,13 @@
 # rag_agent_team_sangjae
 
-Brother 프린터·복합기 10개 모델의 기술지원 질문에, 한국어 공식 PDF 2종에서 해당 모델의 근거를 찾아 페이지까지 인용해 답하는 RAG Agent입니다. (프로젝트 3 · Brother RAG Agent 정확도 경진대회, AX2반 나조)
+Brother 프린터·복합기 10개 모델의 기술지원 질문에, 한국어 공식 PDF 4권(온라인 설명서 2권·빠른 설정 가이드 2권)에서 해당 모델의 근거를 찾아 페이지까지 인용해 답하는 RAG Agent입니다. (프로젝트 3 · Brother RAG Agent 정확도 경진대회, AX2반 나조)
 
-- 공식 평가는 Portal Runner가 이 저장소의 서버(`POST /agent/invoke`)를 터널 주소로 호출해 진행합니다.
+- 공식 평가는 Portal Runner가 등록된 서버의 `POST /agent/invoke`를 호출해 진행합니다.
 - 자료에 없는 질문에는 근거 부족을 알리고 거부합니다.
 
 검색 실험과 비교할 대회 채점 코드·팀별 실험 기록은 [Upstage 경진대회 참고자료](docs/upstage-competition-references.md)에 정리했습니다.
 
-> 🚧 작성 중입니다. 각 항목은 해당 이슈가 끝날 때 채웁니다.
+11/25 로컬 회귀는 **v5 · 1,614청크**와 수정된 **팀 모의고사 254문항**을 사용합니다. 표·그림 50문항은 별도로 채점합니다. [현재 지침·버전·점수·실행 방법](experiments/2026-11-25/v5-mock/README.md) · [254문항 답지](eval/contest254_gold.md) · [표·그림 50문항 채점 지침](docs/table_figure_50_grading.md)
 
 ## 팀
 
@@ -45,7 +45,7 @@ cp .env.example .env   # 값을 채운다. .env는 커밋하지 않는다.
 
 ```bash
 python -m scripts.index_chunks init
-python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v4.13.1-openai-1024
+python -m scripts.index_chunks load data/chunks/chunks.jsonl --index-version v5-openai-1024
 ```
 
 현재 main의 청크는 `chunker-v5`(1,614청크 = 설명서 1,576 + 빠른 설정 가이드 38, sha256 `7e82476b…faec`, 11/25 PDF 1,108쪽 전수 검수 — `docs/chunking_v4.md` 16·17절, Day-2 BROTHER10-PUBLIC-v2). 11/24 2차 제출 #39는 v4.13(1,601청크, `16209357…5410`)이에요. 청크를 다시 만들면 색인 버전 이름도 바꾸고 서버 `.env`의 `INDEX_VERSION`을 같은 이름으로 맞춰요. `app/config.py`의 기본값(`v4.1-openai-1024`)은 `.env`에 `INDEX_VERSION`이 없을 때만 쓰여요.

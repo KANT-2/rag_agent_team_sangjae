@@ -1,0 +1,263 @@
+diff --git a/app/config.py b/app/config.py
+index 17ff5bd..048433d 100644
+--- a/app/config.py
++++ b/app/config.py
+@@ -72,6 +72,8 @@ PIPELINE_CONFIG = {
+     "index_version": INDEX_VERSION,
+     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
+     "rrf_k": 60,
++    "context_only": os.getenv("CONTEXT_ONLY", "0") == "1",
++    "rank_table_neighbors": os.getenv("RANK_TABLE_NEIGHBORS", "0") == "1",
+     "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
+     "selective_supplement": os.getenv("SELECTIVE_SUPPLEMENT", "0") == "1",
+     "rewrite": REWRITE,
+diff --git a/app/generation.py b/app/generation.py
+index c1fd8e7..58727ec 100644
+--- a/app/generation.py
++++ b/app/generation.py
+@@ -1,8 +1,11 @@
+ """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
+ import re
+ from time import monotonic
++from app import config
+ from app.citations import check_citations
+ from app.model_response import structured_response
++import psycopg
++from app.context_selection import expand
+ from app.rerank import missing_evidence
+ from app.spec_review import review_specs
+ 
+@@ -58,6 +61,27 @@ FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
+                      "required": ["parts"], "additionalProperties": False}}
+ 
+ 
++def source_excerpt(c, ref):
++    return {
++        "ref": ref,
++        "models": c["applicable_models"],
++        "excluded_models": c.get("not_applicable_models") or [],
++        "table_ids": c.get("table_ids") or [],
++        "title": c.get("title"),
++        "text": c.get("quote_text") or c["text"],
++    }
++
++
++def exclusion_excerpts(context, products):
++    result = []
++    for c in context:
++        excluded=[p for p in products if p in (c.get("not_applicable_models") or [])]
++        if excluded and not c.get("footnote_for") and not c.get("exclusion_claim"):
++            claim=f"{', '.join(excluded)}: 설명서의 ‘{c['title']}’ 항목 적용 모델에서 제외됩니다."
++            result.append(dict(c,applicable_models=excluded,quote_text=claim,exclusion_claim=claim))
++    return result
++
++
+ def _split_footnotes(chunks):
+     """원래 ref 번호를 보존하고, 출처 페이지가 명확한 각주만 별도 ref로 제공한다."""
+     rows, notes = [], []
+@@ -105,7 +129,8 @@ def _render_connection_flow(question, row, answer):
+     return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", " ".join(cells))
+ 
+ 
+-def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
++def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False,
++             context_only=False, stages=None):
+     started = monotonic()
+     if model != "gpt-6-luna":
+         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
+@@ -141,6 +166,16 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
+     if verify_specs and not scope and not service and len(source_chunks) == 5:
+         extra = missing_evidence(question, products, chunks, calls=calls, timeout=timeout)
+         source_chunks += extra
++    if context_only:
++        try:
++            if config.PIPELINE_CONFIG.get("rank_table_neighbors"):
++                source_chunks = expand(source_chunks, products, stages, question=question)
++            else:
++                source_chunks = expand(source_chunks, products, stages)
++        except psycopg.Error as exc:
++            stages.append({"stage":"item_context","candidates":[],"fallback":type(exc).__name__})
++        ids = list(dict.fromkeys([c["chunk_id"] for c in source_chunks] + ids))[:20]
++        response["retrieved_chunk_ids"] = ids
+     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
+     context = _split_footnotes([
+         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
+@@ -276,7 +311,17 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
+         inputs["models"] = remaining
+         inputs["already_answered"] = answers.copy()
+         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
+-    parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
++    prompt = SERVICE_PROMPT if service else instructions
++    if context_only:
++        # Footnote refs set up above continue to refer to their initial anchor rows.
++        for e, c in zip(excerpts, context):
++            e.update(excluded_models=c.get("not_applicable_models") or [], table_ids=c.get("table_ids") or [])
++        for negative in exclusion_excerpts(context, products):
++            context.append(negative)
++            excerpts.append(source_excerpt(negative, len(context)))
++        prompt += ("\ntable_ids가 같은 발췌는 같은 표의 행이다. 모델·조건·각주를 각 행에 맞춰 읽는다. "
++                   "excluded_models에는 해당 값이나 조작을 적용하지 않는다. 제외 사실에는 해당 기종의 제외 문장 ref를 쓴다.")
++    parts = (structured_response(model, prompt, inputs, FORMAT, kind="generation",
+                                  calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
+     if verify_specs and not service and not (scope and scope.get("procedure")):
+         parts = review_specs(parts, context, question, model, products=products, calls=calls,
+diff --git a/app/pipeline.py b/app/pipeline.py
+index 1366614..fbaa9c4 100644
+--- a/app/pipeline.py
++++ b/app/pipeline.py
+@@ -65,8 +65,10 @@ def _answer(question, mode, started, calls, stages, match, rewritten, info) -> d
+         remaining = config.DEADLINE_S - (retrieved - started)
+         if remaining <= 0:
+             raise TimeoutError("검색 후 생성 대기 시간이 초과됐습니다")
++        context_args = {"context_only": True, "stages": stages} if (
++            chunks and mode == "hybrid" and config.PIPELINE_CONFIG.get("context_only")) else {}
+         result = generate(question, match.products, chunks, config.OPENAI_MODEL,
+-                          calls=calls, timeout=min(remaining, 35), scope=scope, verify_specs=mode == "hybrid")
++                          calls=calls, timeout=min(remaining, 35), scope=scope, verify_specs=mode == "hybrid", **context_args)
+         if match.products and match.out_of_scope and result["status"] == "OK":
+             result["response"]["answer"] += "\n" + ", ".join(match.out_of_scope) + "은 지원 대상 모델 범위 밖입니다."
+     except Exception as exc:
+--- /dev/null
++++ b/app/context_selection.py
+@@ -0,0 +1,125 @@
++"""Preserve channel heads and model-appropriate rows from the same specification table."""
++import os
++from functools import lru_cache
++from time import monotonic
++import psycopg
++from rank_bm25 import BM25Plus
++from app import config
++from app.bm25 import tokenize
++
++
++def channel_heads(stages):
++    return list(
++        dict.fromkeys(
++            c["chunk_id"] for s in stages if s["stage"] in ("bm25", "vector") for c in s["candidates"][:2]
++        )
++    )
++
++
++@lru_cache(maxsize=512)
++def row_tokens(title, text):
++    return tokenize(title) + tokenize(text)
++
++
++def select_rows(seed, pins, siblings, products, limit, *, question="", rrf_ids=()):
++    """Keep original context and both channel heads."""
++    ordered = {}
++
++    def add(c):
++        if c and len(ordered) < limit:
++            ordered.setdefault(c["chunk_id"], c)
++
++    required = {p["chunk_id"] for p in pins}
++    available = limit - len(required)
++    for c in seed:
++        if c["chunk_id"] not in required:
++            if available <= 0:
++                continue
++            available -= 1
++        add(c)
++    for c in pins:
++        add(c)
++    anchors = [c for c in ordered.values() if c.get("content_type") == "spec_row"]
++
++    def related(anchor, row):
++        return set(anchor.get("table_ids", [])).intersection(row.get("table_ids", [])) and (
++            not products or set(products).intersection(row["applicable_models"])
++        )
++
++    scores = {}
++    if question and len(ordered) < limit:
++        eligible = {r["chunk_id"]: r for r in siblings if r["chunk_id"] not in ordered
++                    and any(related(a, r) for a in anchors)}
++        for cid in rrf_ids:
++            add(eligible.pop(cid, None))
++        if eligible and len(ordered) < limit:
++            corpus = [row_tokens(r["title"], r.get("quote_text") or r["text"]) for r in eligible.values()]
++            if any(corpus):
++                scores = dict(zip(eligible, BM25Plus(corpus, delta=0).get_scores(tokenize(question))))
++
++    neighbors = []
++    for anchor in anchors:
++        prefix = anchor["title"].rsplit(">", 1)[0].strip()
++        neighbors.append(
++            sorted(
++                (r for r in siblings if r["chunk_id"] not in ordered and related(anchor, r)),
++                key=lambda r: (
++                    -scores.get(r["chunk_id"], 0),
++                    r["title"].rsplit(">", 1)[0].strip() != prefix,
++                    abs(r["pdf_page"] - anchor["pdf_page"]),
++                    r["chunk_id"],
++                ),
++            )
++        )
++    for i in range(max(map(len, neighbors), default=0)):
++        for group in neighbors:
++            if i < len(group):
++                add(group[i])
++        if len(ordered) >= limit:
++            break
++    return list(ordered.values())
++
++
++def expand(seed, products, stages, limit=16, *, question=""):
++    started = monotonic()
++    heads = channel_heads(stages)
++    with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
++        db.execute("SET LOCAL statement_timeout = '2s'")
++        rows = dict(
++            db.execute(
++                config.sql(
++                    "SELECT chunk_id,payload FROM rag.chunks WHERE index_version=%s AND chunk_id=ANY(%s)"
++                ),
++                (config.INDEX_VERSION, heads),
++            ).fetchall()
++        )
++        pins = [rows[cid] for cid in heads]
++        prelim = select_rows(seed, pins, [], products, limit)
++        tables = list(
++            {t for c in prelim if c.get("content_type") == "spec_row" for t in c.get("table_ids", [])}
++        )
++        siblings = (
++            [
++                r
++                for (r,) in db.execute(
++                    config.sql("""SELECT payload FROM rag.chunks WHERE index_version=%s
++                  AND payload->>'content_type'='spec_row' AND payload->'table_ids' ?| %s::text[]"""),
++                    (config.INDEX_VERSION, tables),
++                )
++            ]
++            if tables
++            else []
++        )
++    rrf_ids = [c["chunk_id"] for s in stages if s["stage"] == "rrf" for c in s["candidates"][:5]]
++    selected = select_rows(seed, pins, siblings, products, limit, question=question, rrf_ids=rrf_ids)
++    stages.append(
++        {
++            "stage": "item_context",
++            "products": products,
++            "queries": [],
++            "channel_heads": heads,
++            "latency_ms": round((monotonic() - started) * 1000, 1),
++            "candidates": [{"chunk_id": c["chunk_id"], "rank": i} for i, c in enumerate(selected, 1)],
++        }
++    )
++    return selected
+--- /dev/null
++++ b/tests/test_neighbor_priority.py
+@@ -0,0 +1,13 @@
++from app.context_selection import select_rows
++
++
++def test_only_unfilled_slots_are_ranked_and_protected_rows_keep_order():
++    def row(cid, field, models=("A",)):
++        return dict(chunk_id=cid, content_type="spec_row", table_ids=["table"],
++                    applicable_models=list(models), pdf_page=1, title="사양 > "+field, quote_text=field)
++
++    seed, pin, fused = row("a", "전원"), row("b", "복사"), row("c", "중량")
++    requested, filler, foreign = row("e", "주소록"), row("d", "높이"), row("f", "주소록", ["B"])
++    result = select_rows([seed], [pin], [filler, requested, foreign, fused], ["A"], 4,
++                         question="주소록", rrf_ids=["f", "c"])
++    assert [r["chunk_id"] for r in result] == ["a", "b", "c", "e"]
