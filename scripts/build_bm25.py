@@ -58,6 +58,10 @@ def main() -> int:
         "chunks_sha256": digest,
         "chunks_version": chunks[0]["version"] if chunks else None,
         "n_chunks": len(chunks),
+        # v5.2: 검색용 말 사전 해시 (search_text가 있는 청크 파일일 때만)
+        "search_terms_sha256": (hashlib.sha256((ROOT / "ingest" / "search_terms.json").read_bytes()).hexdigest()
+                                if any(c.get("search_text") for c in chunks) else None),
+        "chunks_with_search_text": sum(1 for c in chunks if c.get("search_text")),
     }
     idx = BM25Index.build(chunks, meta)
     errors = check_same_ids(idx.ids, chunks)
