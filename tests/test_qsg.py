@@ -59,5 +59,5 @@ def test_qsg_icon_signatures_are_guide_only():
     """가이드 전용 아이콘 사전은 설명서용 icons.json과 따로 둔다 (같은 모양이 다른 뜻일 수 있음)."""
     from ingest.icons import icon_names
     from ingest.qsg import QSG_ICONS
-    assert set(QSG_ICONS.values()) == {"7", "8", "홈"}
+    assert set(QSG_ICONS.values()) == {"7", "8", "홈", "Wi-Fi"}  # Wi-Fi: 잉크젯 가이드 7쪽 (v4.13.3)
     assert not set(QSG_ICONS) & set(icon_names())

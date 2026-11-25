@@ -107,7 +107,7 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.13: 표 세로 병합(조치·설명)·상위 메뉴·각주로 길어진 청크 분할(+26), 그림 속 가짜 치수 표·머리글 행 제거(-6)
     # v4.13.1: 메뉴 표 행의 모델 범위 복원으로 행 모델별 청크가 다시 나뉨(+6)
     version = chunks[0]["version"].rsplit("chunker-", 1)[-1]
-    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569, "v4.13.2": 1569}.get(version, 1537)
+    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569, "v4.13.2": 1569, "v4.13.3": 1569}.get(version, 1537)
     assert sum(c["document_id"].startswith("MAN-") for c in chunks) == expected_manual
     # v4.13부터 글꼴 경계 공백이 빠져 '연결 ( 필요한 경우 )' → '연결(필요한 경우)'(원문 추출과 같음). 공백을 지운 제목으로 찾는다
     ink_by = {re.sub(r"\s+", "", c["title"]): c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}
@@ -228,3 +228,40 @@ def test_laser_guide_icons_and_flow(chunks):
     text = "\n".join(c["text"] for c in page2)
     assert "2. [홈]를 누릅니다." in text and "[7]로 이동하여" in text and "[8]을 반복합니다." in text
     assert not any(" 로 이동합니다" in c["text"].replace("단계로", "") for c in page2)   # 숫자 빠진 '다음 로 이동' 없음
+
+
+def test_v4133_pdf_audit_fixes(chunks):
+    """11/25 상재님 1,607청크 PDF 대조 점검 4종 (v4.13.3)."""
+    by = {c["chunk_id"]: c["text"] for c in chunks}
+    I, L, QI = "MAN-INKJET-CVT830", "MAN-LASER-CVL2508", "QSG-INKJET-CVT830"
+    # 1. 그림으로만 찍힌 버튼 이름
+    assert "패널에서 [Wi-Fi]를 누릅니다" in by[f"{QI}#p007#02"]
+    assert "[AM/PM]를 눌러 [AM] 또는 [PM]" in by[f"{L}#p544#02"]
+    assert "들리면 [뒤로] 또는 [홈]을" in by[f"{L}#p155#03"]
+    assert "4. [공유] 또는 [공유]를" in by[f"{I}#p290#01"] and "4. [공유] 또는 [공유]를" in by[f"{L}#p435#01"]
+    assert "홈 화면에 [저소음 모드]가 나타납니다" in by[f"{I}#p425#01"]
+    # 2. 두 줄 모델 묶음의 화살표
+    assert "DCP-T730DW / DCP-T735DW → 2-A" in by[f"{QI}#p001#02"]
+    # 3. 사양표 각주
+    assert "값: 4.5cm(1.8인치) TFT 컬러 LCD" in by[f"{I}#p456#07"] and "각주 1: 대각선 방향으로 측정" in by[f"{I}#p456#07"]
+    assert "각주 1: A4 크기 용지에 복사할 때" in by[f"{I}#p460#20"]
+    assert "각주 1: 용지가 105 g/m² 이상인 경우" in by[f"{L}#p625#01"]
+    # 4. 줄 끝으로 밀린 첫 항목 (PDF 조판 결함)
+    assert "4. 흑백 시작 또는 컬러 시작 버튼을 누릅니다." in by[f"{I}#p259#02"]
+    assert "2. [밝게], [중간] 또는 [진하게] 옵션을 누릅니다." in by[f"{L}#p547#01"]
+    assert "• [EAP-FAST], [PEAP] 또는 [EAP-TTLS] 옵션을" in by[f"{L}#p290#01"]
+
+
+def test_no_leftover_icon_gaps_or_trailing_items(chunks):
+    """같은 유형이 다시 생기면 잡는다: 문장 끝 '다.' 뒤에 붙은 [항목], 목록 첫머리의 빈 ', '·'또는',
+    줄이 조사로 끝나고 다음 줄이 '를 누릅니다'로 시작하는 아이콘 빈자리, 값 첫 줄에 홀로 남은 각주 번호."""
+    allowed = {"MAN-LASER-CVL2508#p214#01"}  # '를 입력한 후 를 누릅니다.[OK]' — 빈자리 둘, 위치 불확실해 두었다
+    bad = []
+    for c in chunks:
+        if c["chunk_id"] in allowed:
+            continue
+        t = c["text"]
+        if (re.search(r"다\.\[[^\]\n]{1,30}\]$", t, re.M) or re.search(r"^(?:\d{1,2}\.|•) (?:, |또는 [^\[▲▼◀▶])", t, re.M)
+                or re.search(r"(?:에서|화면에)\n?[를을가] (?:누릅니다|나타납니다)", t) or re.search(r"^값: \d{1,2}$", t, re.M)):
+            bad.append(c["chunk_id"])
+    assert not bad, bad
