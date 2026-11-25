@@ -25,6 +25,16 @@ from rank_bm25 import BM25Okapi
 
 from app.products import normalize
 
+SEARCH_LABEL = "검색어: "
+
+
+def search_input(chunk: dict) -> str:
+    """임베딩·BM25에 넣을 글 (v5.2): 본문 + (있으면) '검색어: …' 한 줄.
+    search_text(ingest/search_terms.py가 청크 빌드 때 채움)가 없으면 text 그대로 → 기존 색인과 같다.
+    생성·인용은 이 함수를 쓰지 않는다 (quote_text/text만)."""
+    extra = chunk.get("search_text")
+    return chunk["text"] + ("\n" + SEARCH_LABEL + extra if extra else "")
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = ROOT / "index" / "bm25.pkl"
 TOKENIZER_VERSION = "kiwi-bm25-v2"  # v2: 절 제목 토큰을 한 번 더 넣어 제목 가중 (#15)
@@ -69,7 +79,7 @@ class BM25Index:
             [c["document_id"] for c in chunks],
             # 제목은 그 청크가 무엇에 관한지 가장 잘 말해 준다. 본문(머리말에 경로 포함) + 제목 한 번 더.
             # 연습 질문셋에서 ADF·토너 교체 질문이 2위 → 1위, 나머지 순위 하락 없음 (#15)
-            [tokenize(c["text"]) + tokenize(c.get("title") or "") for c in chunks],
+            [tokenize(search_input(c)) + tokenize(c.get("title") or "") for c in chunks],
             meta,
         )
 

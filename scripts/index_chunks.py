@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from psycopg.types.json import Jsonb
 
 from app import config
+from app.bm25 import search_input
 from app.embeddings import MODEL, REVISION, embed_texts
 
 SCHEMA = Path(__file__).resolve().parents[1] / "sql" / "016_chunks.sql"
@@ -49,7 +50,7 @@ def index_chunks(conn, chunks, index_version):
     keys = {}
     texts = {}
     for chunk_id, chunk in chunks.items():
-        text = chunk["text"]
+        text = search_input(chunk)  # v5.2: 본문 + 검색용 말 (없으면 본문 그대로)
         key = hashlib.sha256(f"{MODEL}\0{REVISION}\0{text}".encode()).hexdigest()
         keys[chunk_id] = key
         texts[key] = text

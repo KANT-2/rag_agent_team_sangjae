@@ -26,6 +26,7 @@ from ingest.icons import annotate_lines, annotate_table, fix_symbol_chars, icon_
 from ingest.dimensions import dimension_labels, label_size_value  # noqa: E402
 from ingest.matrix import continued_columns, cut_top, format_values, requirements_header, requirements_rows  # noqa: E402
 from ingest.qsg import QSG_LABEL, QSG_TARGETS, qsg_chunks  # noqa: E402
+from ingest.search_terms import search_terms_for, terms_sha256  # noqa: E402
 from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, drop_nested, fill_merged_down, first_row_spans_down,
     footnote_marks, normalize_for_search,
@@ -36,7 +37,7 @@ from ingest.chunking import (  # noqa: E402
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v5"
+CHUNKER_VERSION = "chunker-v5.2"  # v5 + search_text (검색용 말, ingest/search_terms.py)
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -990,6 +991,11 @@ def main() -> int:
     for doc_id in QSG_TARGETS:
         chunks += build_qsg(doc_id, sources[doc_id])
     errors = validate(chunks)
+    # 검색용 말 (v5.2, ingest/search_terms.py): 임베딩·BM25만 읽는 칸. 본문·인용 글(text, quote_text)은 그대로
+    for c in chunks:
+        terms = search_terms_for(c["text"])
+        if terms:
+            c["search_text"] = ", ".join(terms)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out = OUT_DIR / "chunks.jsonl"
     with out.open("w", encoding="utf-8", newline="\n") as f:
@@ -1012,6 +1018,7 @@ def main() -> int:
         "chunks_per_model": dict(per_model), "skipped_pages": dict(report),
         "text_chars_p50_p95_max": [lens[len(lens) // 2], lens[int(len(lens) * 0.95)], lens[-1]],
         "sha256": digest, "version": f"{DATASET_VERSION}+{CHUNKER_VERSION}", "errors": errors,
+        "search_terms_sha256": terms_sha256(), "chunks_with_search_text": sum(1 for c in chunks if c.get("search_text")),
     }
     (OUT_DIR / "build_report.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
