@@ -106,6 +106,14 @@ ngrok http 8000
 3. 확인이 끝날 때까지 서버·터널을 켜 두고, 서버 로그에 요청이 찍혔는지 봅니다. PC 절전 모드를 끕니다.
 4. Vercel 계정을 받으면 Vercel 배포 주소로 바꿉니다. 배포 보호(Deployment Protection)가 켜져 있으면 `/health`에 로그인 화면이 뜨므로 꺼야 합니다.
 
+### Vercel Git 연결 배포 (KANT01 / p3-sangjae-rag)
+
+저장소 루트의 `index.py`·`vercel.json`(리전 `bom1`, 최대 60초)으로 Git 연결 배포가 돼요. main에 머지하면 Production에 배포돼요.
+
+- **BM25 색인**은 Git에 없어서 Supabase `DB_SCHEMA.bm25_index` 표에 올려 두고, 서버가 처음 켜질 때 받아 `/tmp`에 둬요 (`app/bm25_store.py`). 로컬에 `index/bm25.pkl`이 있으면 그 파일을 먼저 써요.
+- **비밀이 아닌 설정**(스키마·색인 버전·로그 폴더·모드·캐시)은 `deploy/vercel/vercel.env`에 있고 Vercel(`VERCEL` 환경)에서만 읽혀요. 비밀 2개(`OPENAI_API_KEY`, `DATABASE_URL`)는 프로젝트 환경변수에만 둬요.
+- **청크를 다시 만들 때 순서**: `build_chunks` → `build_bm25` → Supabase에 `index_chunks load data/chunks/chunks.jsonl --index-version <이름>` → `index_chunks bm25 --index-version <이름>` → `deploy/vercel/vercel.env`의 `INDEX_VERSION`을 같은 이름으로 바꿔 커밋.
+
 ### Vercel 배포 (Supabase 색인 사용)
 
 저장소가 조직 비공개 저장소라 Vercel Hobby의 Git 연결 대신 **CLI로 묶음을 올립니다.** BM25 색인(`index/bm25.pkl`)은 Git에 없어서 묶음에 같이 넣습니다.

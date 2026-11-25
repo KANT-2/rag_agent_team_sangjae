@@ -50,4 +50,5 @@ def test_init_creates_missing_schema_and_extension():
     stmts = indexer.init_statements(FakeConn())
     assert "CREATE SCHEMA IF NOT EXISTS rag" in stmts
     assert "CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA extensions" in stmts
-    assert stmts[-1].startswith("CREATE INDEX IF NOT EXISTS chunks_applicable_models_gin")
+    assert any(x.startswith("CREATE INDEX IF NOT EXISTS chunks_applicable_models_gin") for x in stmts)
+    assert stmts[-1].startswith("CREATE TABLE IF NOT EXISTS rag.bm25_index")  # Git 배포용 BM25 보관

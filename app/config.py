@@ -3,10 +3,14 @@ import os
 import re
 import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
+# Vercel Git 배포: 비밀이 아닌 설정 기본값(스키마·색인 버전 등). 프로젝트 환경변수가 있으면 그쪽이 우선이다.
+if os.getenv("VERCEL"):
+    load_dotenv(Path(__file__).resolve().parents[1] / "deploy" / "vercel" / "vercel.env")
 
 # Runner는 60초가 지나면 시간 초과로 처리한다.
 # 그 전에 끊고 거부 응답을 보내도록 내부 마감을 둔다 (docs/interfaces.md 3절, PR #32 논의).

@@ -9,13 +9,13 @@ from time import monotonic
 import httpx
 import psycopg
 
-from app import config
+from app import bm25_store, config
 from app.bm25 import BM25Index, tokenize
 from app.embeddings import MODEL, REVISION, embed_texts
 from app.rerank import rerank
 from app.scope import AUXILIARY_PAPER, PAPER_SOURCES, requested_rows
 
-_bm25 = lru_cache(maxsize=1)(BM25Index.load)
+_bm25 = lru_cache(maxsize=1)(bm25_store.load_index)  # 로컬 파일, 없으면 DB (Git 배포)
 
 def _capacity_table_title(row):
     """본문 표 첫 열의 장치명과 매수 열로 사양표와 같은 항목을 식별한다."""

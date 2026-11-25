@@ -1,0 +1,9 @@
+{
+  "regions": ["bom1"],
+  "functions": {
+    "index.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{data/**,runs/**,experiments/**,tests/**,docs/**,sources/**,eval/**,ui/**,deliverables/**,build/**,cache/**,index/**,sql/**,ingest/**}"
+    }
+  }
+}
