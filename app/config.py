@@ -1,5 +1,6 @@
 """서버 설정. 값은 환경 변수(.env)로 바꿀 수 있다."""
 import os
+import re
 import subprocess
 from datetime import datetime, timezone
 
@@ -42,6 +43,16 @@ OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 OPENAI_EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small")
 
 INDEX_VERSION = os.getenv("INDEX_VERSION", "v4.1-openai-1024")
+# 청크·임베딩 테이블이 있는 DB 스키마. 기본(로컬)은 rag. Supabase 팀 계정처럼 스키마가 정해져 있으면
+# .env의 DB_SCHEMA로 바꾼다 (예: DB_SCHEMA=p3_sangjae_rag).
+DB_SCHEMA = os.getenv("DB_SCHEMA", "rag")
+if not re.fullmatch(r"[a-z_][a-z0-9_]*", DB_SCHEMA):
+    raise ValueError(f"DB_SCHEMA는 영문 소문자·숫자·밑줄만 쓸 수 있습니다: {DB_SCHEMA!r}")
+
+
+def sql(text: str) -> str:
+    """SQL 안의 rag.<테이블>을 DB_SCHEMA.<테이블>로 바꾼다 (기본 rag이면 그대로)."""
+    return text.replace("rag.", f"{DB_SCHEMA}.")
 PIPELINE_CONFIG = {
     "mode": os.getenv("PIPELINE_MODE", "hybrid"),
     "k": 5,

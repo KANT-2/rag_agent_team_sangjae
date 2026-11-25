@@ -59,8 +59,8 @@ def procedure_context(query, products, chunks, stages, seconds_left):
         try:
             with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=2) as db:
                 db.execute("SET LOCAL statement_timeout = '1500ms'")
-                rows = db.execute("""SELECT chunk_id, payload FROM rag.chunks
-                    WHERE index_version=%s AND payload->>'parent_id'=%s AND applicable_models @> ARRAY[%s]::text[]""",
+                rows = db.execute(config.sql("""SELECT chunk_id, payload FROM rag.chunks
+                    WHERE index_version=%s AND payload->>'parent_id'=%s AND applicable_models @> ARRAY[%s]::text[]"""),
                     (config.INDEX_VERSION, anchor["parent_id"], products[0]))
                 pool.update(rows.fetchall())
             extend()
