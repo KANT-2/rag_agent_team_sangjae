@@ -10,6 +10,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import time
 
 from fastapi import FastAPI, Request
@@ -79,11 +80,23 @@ def build_usage(response: dict, calls: list, cache_hit: bool = False) -> tuple[d
     return usage, warnings
 
 
+_ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")  # 터미널 색상·커서 코드 (예: \x1b[31m)
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")  # 줄바꿈(\n)·탭(\t)·\r을 뺀 제어 문자
+
+
+def clean_answer(text: str) -> str:
+    """모델 출력에 섞인 제어 문자를 지운다 (11/24 #39 20번: '*51'이 '\\x1a51', '\\x1b[31m*51\\x1b[0m'로 나옴).
+    글자·줄바꿈·마크다운은 그대로 둔다."""
+    return _CONTROL.sub("", _ANSI.sub("", text))
+
+
 def fit_response(resp: dict) -> dict:
-    """공식 규격에 맞게 정리한다: answer는 빈 문자열 금지, evidence 최대 5개,
+    """공식 규격에 맞게 정리한다: answer는 빈 문자열 금지, 제어 문자 제거, evidence 최대 5개,
     retrieved_chunk_ids 최대 20개, 본문 64KB 이하."""
     out = dict(resp)
     answer = out.get("answer")
+    if isinstance(answer, str):
+        answer = out["answer"] = clean_answer(answer)
     if not isinstance(answer, str) or not answer.strip():
         out["answer"] = ERROR_ANSWER
     if not isinstance(out.get("evidence"), list):
