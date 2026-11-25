@@ -476,11 +476,17 @@ def render_table(rows: list[list[str | None]], carry_header: list[str] | None = 
     header = None
     prev: list[str] | None = None
     caption = None
-    if (allow_header and len(cells) > 2 and sum(1 for c in cells[0] if c) == 1
+    lone = [i for i, c in enumerate(cells[0]) if c]
+    if (allow_header and len(cells) > 2 and lone == [0]
             and not is_header_row(cells[0]) and is_header_row(cells[1])):
-        # 표 첫 행이 제목 한 칸('드럼 유니트:')이고 둘째 행이 머리글 (레이저 631쪽, v4.13)
-        caption, cells = next(c for c in cells[0] if c), cells[1:]
-    if allow_header and is_header_row(cells[0]):
+        # 표 첫 행이 첫 열 제목 한 칸('드럼 유니트:')이고 둘째 행이 머리글 (레이저 631쪽, v4.13).
+        # v4.13.2: 칸 하나가 첫 열에 있을 때만 제목이다. 첫 열이 비고 다른 열에만 글자가 있으면 그 열의 머리글
+        # (레이저 358쪽 '| Brother 제품에 저장되는 최대 인증서 수' — 값 행 '… / 6'을 머리글로 잘못 읽던 회귀).
+        caption, cells = cells[0][0], cells[1:]
+    if (allow_header and len(cells) > 1 and len(lone) == 1 and lone[0] > 0 and len(cells[0][lone[0]]) <= 30
+            and not is_header_row(cells[0])):
+        header, cells = cells[0], cells[1:]  # 값 열에만 머리글이 있는 표: '항목 / 머리글: 값'
+    elif allow_header and is_header_row(cells[0]):
         header, cells = cells[0], cells[1:]
         if carry_header == header:
             prev = carry_prev  # 머리글을 반복하며 다음 페이지로 이어진 같은 표
