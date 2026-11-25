@@ -1,0 +1,10 @@
+{
+  "label": "Day 3 · 1차 #44",
+  "date": "2026-11-25 18:17",
+  "commit": "9155196",
+  "index_version": "v5.2-openai-1024",
+  "chunk_count": 1614,
+  "metrics": {"Composite": 84.07, "Answer": 80.0, "Evidence": 96.3, "Hit@5": 92.6, "Abstention": 96.7,
+              "False Answer": 0.0, "P95_ms": 8297, "tokens": 197042},
+  "note": "포털 확정 지표 (Day-3 점수 = 기본 70·30 + 토큰 효율 조정). 서버 응답 원문은 Vercel /tmp에만 남아 없음 — 질문 원문은 questions.txt, 원문 대조는 PDF-정답과-오답분석.md."
+}
