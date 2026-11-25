@@ -22,3 +22,12 @@ CREATE TABLE IF NOT EXISTS rag.chunks (
 
 CREATE INDEX IF NOT EXISTS chunks_applicable_models_gin
     ON rag.chunks USING gin (applicable_models);
+
+-- BM25 색인 파일(index/bm25.pkl)을 DB에 보관한다. 색인은 Git에 넣지 않으므로, Git 연결 배포(Vercel)에서는
+-- 서버가 처음 켜질 때 여기서 받아 온다 (app/bm25_store.py, 적재: python -m scripts.index_chunks bm25)
+CREATE TABLE IF NOT EXISTS rag.bm25_index (
+    index_version text PRIMARY KEY,
+    meta jsonb NOT NULL,
+    payload bytea NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);

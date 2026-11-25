@@ -1,0 +1,10 @@
+# CLI로 저장소 루트를 올릴 때 원본·색인·로그·비밀이 섞이지 않게 (Git 연결 배포는 추적 파일만 올라감)
+.env*
+!.env.example
+.venv
+data/
+index/
+runs/
+cache/
+build/
+__pycache__

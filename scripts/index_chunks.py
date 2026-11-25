@@ -107,6 +107,20 @@ def init_statements(conn):
     return out
 
 
+def upload_bm25(conn, path: Path, index_version: str) -> dict:
+    """BM25 색인 파일과 메타(청크 sha)를 DB_SCHEMA.bm25_index에 덮어쓴다. 같은 청크로 만든 벡터 색인이 있어야 한다."""
+    meta_path = path.with_suffix(".meta.json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    n = conn.execute(config.sql("SELECT count(*) FROM rag.chunks WHERE index_version=%s"), (index_version,)).fetchone()[0]
+    if meta.get("n_chunks") is not None and n != meta["n_chunks"]:
+        raise SystemExit(f"벡터 색인 {index_version}은 {n}청크인데 BM25는 {meta['n_chunks']}청크예요. 같은 청크로 다시 만드세요.")
+    with conn.transaction():
+        conn.execute(config.sql("""INSERT INTO rag.bm25_index (index_version, meta, payload) VALUES (%s, %s, %s)
+            ON CONFLICT (index_version) DO UPDATE SET meta=EXCLUDED.meta, payload=EXCLUDED.payload, created_at=now()"""),
+                     (index_version, Jsonb(meta), path.read_bytes()))
+    return meta
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -114,6 +128,9 @@ def main():
     load = commands.add_parser("load", help="청크 JSONL 적재")
     load.add_argument("jsonl", type=Path)
     load.add_argument("--index-version", required=True)
+    bm25 = commands.add_parser("bm25", help="index/bm25.pkl을 DB에 올림 (Git 연결 배포용, app/bm25_store.py가 받음)")
+    bm25.add_argument("--index-version", required=True, help="벡터 색인과 같은 이름 (서버 INDEX_VERSION)")
+    bm25.add_argument("--path", type=Path, default=Path(__file__).resolve().parents[1] / "index" / "bm25.pkl")
     args = parser.parse_args()
     load_dotenv()
     if not os.getenv("DATABASE_URL"):
@@ -124,6 +141,9 @@ def main():
                 for stmt in init_statements(conn):
                     conn.execute(stmt)
             print(f"{config.DB_SCHEMA}.embeddings, {config.DB_SCHEMA}.chunks 준비 완료")
+        elif args.command == "bm25":
+            meta = upload_bm25(conn, args.path, args.index_version)
+            print(f"{args.index_version}: BM25 {meta.get('n_chunks')}청크 · sha {str(meta.get('chunks_sha256'))[:12]}… 올림")
         else:
             chunks = read_chunks(args.jsonl)
             encoded = index_chunks(conn, chunks, args.index_version)
