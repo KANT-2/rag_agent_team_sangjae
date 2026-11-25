@@ -19,8 +19,8 @@ def load_gold(filename):
 
 
 EDITIONS = {
-    "PDF": load_gold("brother400_gold.jsonl"),
-    "대회": load_gold("brother400_contest_gold.jsonl"),
+    "PDF": load_gold("brother400_gold_all.jsonl"),
+    "대회": load_gold("brother400_contest_gold_all.jsonl"),
 }
 
 DOCUMENTS = {"QI": "QSG-INKJET-CVT830", "QL": "QSG-LASER-CVL2480",

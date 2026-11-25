@@ -21,11 +21,11 @@ GOLD_NAMES = {
     "practice_gold": "연습 P 20",
     "qsg_selfcheck_gold": "QSG 평이형 QG 50",
     "qsg_user_gold": "QSG 사용자형 QS 50",
-    "qsg_vague_gold": "QSG 모호형 QV 50",
+    "qsg_vague_gold": "QSG 모호형 QV 45 (모델명 있는 문항)",
     # 같은 문항 ID라 자동 선택은 앞의 대회 기준이 먼저 (PDF 독해 기준은 목록에서 직접 고른다)
-    "brother400_contest_gold": "Brother 4종 B4 상세형 200 (대회 기준)",
-    "brother400_gold": "Brother 4종 B4 상세형 200 (PDF 독해)",
-    "brother_refusal_gold": "거절 RJ 23",
+    "brother400_contest_gold": "Brother 4종 B4 상세형 37 (대회 기준, 모델명 있는 문항)",
+    "brother400_gold": "Brother 4종 B4 상세형 25 (PDF 독해, 모델명 있는 문항)",
+    "brother_refusal_gold": "거절 RJ 22",
 }
 
 

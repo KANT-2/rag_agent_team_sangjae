@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
 from grade_qsg_selfcheck import judge  # noqa: E402
 
-B400 = [json.loads(l) for l in (ROOT / "eval" / "brother400_gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+B400 = [json.loads(l) for l in (ROOT / "eval" / "brother400_gold_all.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 REFUSE = [json.loads(l) for l in (ROOT / "eval" / "brother_refusal_gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 BY = {g["question_id"]: g for g in B400}
 MI, QI, QL = "MAN-INKJET-CVT830", "QSG-INKJET-CVT830", "QSG-LASER-CVL2480"
@@ -51,9 +51,10 @@ def test_wrong_answers_fail():
 
 
 def test_refusal_set():
-    assert len(REFUSE) == 23 and len({r["question_id"] for r in REFUSE}) == 23
+    assert len(REFUSE) == 22 and len({r["question_id"] for r in REFUSE}) == 22
     ids = {r["question_id"] for r in REFUSE}
     assert not ids & {"RJ-N05", "RJ-N07", "RJ-N10"}              # 사양으로 부분 답 가능 → 뺌 (make_refusal_gold.EXCLUDED)
+    assert "RJ-N11" not in ids                                   # 모델명 없는 질문 → 뺌 (11/25, eval/model_named.py)
     assert {r["type"] for r in REFUSE} == {"no_evidence", "out_of_scope"}
     assert not {r["question"] for r in REFUSE} & {g["question"] for g in B400}
     for r in REFUSE:
@@ -111,7 +112,7 @@ def test_missing_abstained_is_false_per_day2_notice():
 
 ML = "MAN-LASER-CVL2508"
 CONTEST = {json.loads(l)["question_id"]: json.loads(l)
-           for l in (ROOT / "eval" / "brother400_contest_gold.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
+           for l in (ROOT / "eval" / "brother400_contest_gold_all.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
 
 
 def test_mi_s02_model_value_pairs():
@@ -187,3 +188,24 @@ def test_inkjet_guide_steps_are_numbers():
     assert BY["B4-QI-S03"]["question"].startswith("1단계(제품 포장 풀기")
     assert BY["B4-QI-S30"]["question"].startswith("13단계(수동 무선 설정)")
     assert "3단계" in BY["B4-QL-S32"]["reference_answer"]          # 뒤쪽/앞쪽은 3단계 그림
+
+
+def test_scoring_files_keep_only_questions_with_model_names():
+    """11/25: 점수용 정답표는 질문에 모델명이 있는 문항만 (공식 질문은 모두 모델명 포함). 전체는 *_all.jsonl."""
+    from model_named import has_model_name
+
+    def load(name):
+        return [json.loads(l) for l in (ROOT / "eval" / name).read_text(encoding="utf-8").splitlines() if l.strip()]
+    for scoring, full in (("brother400_gold.jsonl", "brother400_gold_all.jsonl"),
+                          ("brother400_contest_gold.jsonl", "brother400_contest_gold_all.jsonl")):
+        named, everything = load(scoring), load(full)
+        assert named == [r for r in everything if has_model_name(r["question"])], scoring   # 같은 내용·순서의 부분집합
+        assert 0 < len(named) < len(everything)
+    for name in ("brother_refusal_gold.jsonl", "qsg_vague_gold.jsonl", "qsg_selfcheck_gold.jsonl", "qsg_user_gold.jsonl",
+                 "practice_gold.jsonl", "holdout_gold.jsonl", "dev_gold.jsonl"):
+        assert all(has_model_name(r["question"]) for r in load(name)), name
+    # 대상 모델 목록 밖 모델명도 모델명이다 (거절 세트의 HL-L2350DW, Canon PIXMA G3910)
+    assert has_model_name("HL-L2350DW 드럼 유니트 교체 방법 알려주세요.")
+    assert has_model_name("Canon PIXMA G3910 잉크 충전은 어떻게 해요?")
+    assert not has_model_name("`MAN-LASER-CVL2508.pdf`에 수록된 12개 모델 중 128MB 메모리 모델은 무엇인가요?")
+    assert not has_model_name("브라더 주가 요즘 어때요?")

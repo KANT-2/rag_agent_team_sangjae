@@ -13,8 +13,8 @@ from metrics import grade_one
 def rows(filename):
     return {g["question_id"]: g for g in map(json.loads, (EVAL / filename).read_text(encoding="utf-8").splitlines())}
 
-GOLD = rows("brother400_gold.jsonl")
-CONTEST = rows("brother400_contest_gold.jsonl")
+GOLD = rows("brother400_gold_all.jsonl")
+CONTEST = rows("brother400_contest_gold_all.jsonl")
 
 def grades(g, answer, evidence):
     flat = {"answer": answer, "evidence": evidence}
