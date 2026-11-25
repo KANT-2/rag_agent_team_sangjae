@@ -1,0 +1,229 @@
+[
+  {
+    "id": "QS43",
+    "question": "L2805 랜선 카테고리 몇",
+    "response": {
+      "answer": "카테고리 5 이상(Cat 5 이상) 스트레이트 쓰루 이중 나선 케이블을 사용하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 627,
+          "title": "인터페이스 사양 > LAN",
+          "section": "Home > 부록 > 사양 > 인터페이스 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 628,
+          "title": "인터페이스 사양 > LAN",
+          "section": "Home > 부록 > 사양 > 인터페이스 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p627#13",
+        "MAN-LASER-CVL2508#p628#04",
+        "MAN-LASER-CVL2508#p572#02",
+        "MAN-LASER-CVL2508#p627#14",
+        "MAN-LASER-CVL2508#p572#01",
+        "MAN-LASER-CVL2508#p628#11",
+        "MAN-LASER-CVL2508#p628#02",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p625#12",
+        "MAN-LASER-CVL2508#p493#01",
+        "MAN-LASER-CVL2508#p626#02",
+        "MAN-LASER-CVL2508#p626#03",
+        "MAN-LASER-CVL2508#p276#01",
+        "MAN-LASER-CVL2508#p628#03",
+        "MAN-LASER-CVL2508#p573#01",
+        "MAN-LASER-CVL2508#p628#07",
+        "MAN-LASER-CVL2508#p573#02",
+        "MAN-LASER-CVL2508#p625#22",
+        "MAN-LASER-CVL2508#p157#02",
+        "MAN-LASER-CVL2508#p075#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 4745,
+        "output_tokens": 482,
+        "total_tokens": 5227,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "http_seconds": 11.775,
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ]
+  },
+  {
+    "id": "QV35",
+    "question": "인터넷선 집에 있는 아무거나 꽂아도 됨? L2805",
+    "response": {
+      "answer": "아무 케이블이나 쓰는 것은 아닙니다. 유선 LAN은 10Base-T/100Base-TX이며, 스트레이트형 카테고리 5 이상 이중 나선 케이블을 사용하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 627,
+          "title": "인터페이스 사양 > LAN",
+          "section": "Home > 부록 > 사양 > 인터페이스 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 628,
+          "title": "인터페이스 사양 > LAN",
+          "section": "Home > 부록 > 사양 > 인터페이스 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p572#02",
+        "MAN-LASER-CVL2508#p627#13",
+        "MAN-LASER-CVL2508#p276#01",
+        "MAN-LASER-CVL2508#p623#13",
+        "MAN-LASER-CVL2508#p627#14",
+        "MAN-LASER-CVL2508#p309#01",
+        "MAN-LASER-CVL2508#p628#02",
+        "MAN-LASER-CVL2508#p493#01",
+        "MAN-LASER-CVL2508#p572#01",
+        "MAN-LASER-CVL2508#p306#01",
+        "MAN-LASER-CVL2508#p300#01",
+        "MAN-LASER-CVL2508#p628#11",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p573#01",
+        "MAN-LASER-CVL2508#p282#01",
+        "MAN-LASER-CVL2508#p628#07",
+        "MAN-LASER-CVL2508#p273#02",
+        "MAN-LASER-CVL2508#p300#02",
+        "MAN-LASER-CVL2508#p625#11",
+        "MAN-LASER-CVL2508#p625#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 4487,
+        "output_tokens": 405,
+        "total_tokens": 4892,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "http_seconds": 7.727,
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ]
+  },
+  {
+    "id": "LCD-measure",
+    "question": "MFC-L2885DW의 터치 LCD에 표시된 2.7인치는 화면의 어느 방향을 잰 길이인가요?",
+    "response": {
+      "answer": "2.7인치(67.5 mm)는 화면의 대각선 길이입니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 622,
+          "title": "일반 사양 > 액정 디스플레이 LCD",
+          "section": "Home > 부록 > 사양 > 일반 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 624,
+          "title": "일반 사양 > 액정 디스플레이 LCD",
+          "section": "Home > 부록 > 사양 > 일반 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p622#06",
+        "MAN-LASER-CVL2508#p567#01",
+        "MAN-LASER-CVL2508#p606#03",
+        "MAN-LASER-CVL2508#p021#01",
+        "MAN-LASER-CVL2508#p547#01",
+        "MAN-LASER-CVL2508#p586#01",
+        "MAN-LASER-CVL2508#p625#20",
+        "MAN-LASER-CVL2508#p024#01",
+        "MAN-LASER-CVL2508#p273#03",
+        "MAN-LASER-CVL2508#p026#01",
+        "MAN-LASER-CVL2508#p604#02",
+        "MAN-LASER-CVL2508#p022#01",
+        "MAN-LASER-CVL2508#p602#01",
+        "MAN-LASER-CVL2508#p588#02",
+        "MAN-LASER-CVL2508#p028#01",
+        "MAN-LASER-CVL2508#p586#02",
+        "MAN-LASER-CVL2508#p027#01",
+        "MAN-LASER-CVL2508#p587#03",
+        "MAN-LASER-CVL2508#p609#01",
+        "MAN-LASER-CVL2508#p625#21"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 3186,
+        "output_tokens": 180,
+        "total_tokens": 3366,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "http_seconds": 6.124,
+    "grade": null
+  },
+  {
+    "id": "LAN-speed",
+    "question": "DCP-L2640DW가 유선 LAN에서 지원하는 통신 속도만 알려 주세요.",
+    "response": {
+      "answer": "10Base-T/100Base-TX입니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 627,
+          "title": "인터페이스 사양 > LAN",
+          "section": "Home > 부록 > 사양 > 인터페이스 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p627#13",
+        "MAN-LASER-CVL2508#p628#02",
+        "MAN-LASER-CVL2508#p627#14",
+        "MAN-LASER-CVL2508#p276#01",
+        "MAN-LASER-CVL2508#p493#01",
+        "MAN-LASER-CVL2508#p627#08",
+        "MAN-LASER-CVL2508#p627#10",
+        "MAN-LASER-CVL2508#p628#03",
+        "MAN-LASER-CVL2508#p628#04",
+        "MAN-LASER-CVL2508#p581#01",
+        "MAN-LASER-CVL2508#p628#11",
+        "MAN-LASER-CVL2508#p623#01",
+        "MAN-LASER-CVL2508#p581#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p622#10",
+        "MAN-LASER-CVL2508#p298#01",
+        "MAN-LASER-CVL2508#p410#01",
+        "MAN-LASER-CVL2508#p580#02",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p473#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 4793,
+        "output_tokens": 241,
+        "total_tokens": 5034,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "http_seconds": 8.168,
+    "grade": null
+  }
+]

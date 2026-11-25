@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S41-M",
+  "question": "MFC-L2805DW에서 자동 양면 스캐닝 모델에서 스캐너 청소 시 일반 모델 대비 추가로 열어서 닦아야 하는 부위(스캐너 유리 커버 안쪽 흰색 막대와 스캐너 유리 스트립)는 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "자동 양면 스캐닝 모델은 스캐너 유리 커버를 연 뒤, 안쪽의 다른 흰색 막대와 스캐너 유리 스트립을 청소합니다. 보풀이 없는 부드러운 천을 물에 적셔 닦으세요.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 518,
+        "title": "스캐너 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 스캐너 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=518"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#03",
+      "MAN-LASER-CVL2508#p625#15",
+      "MAN-LASER-CVL2508#p625#09",
+      "MAN-LASER-CVL2508#p625#10",
+      "MAN-LASER-CVL2508#p518#01",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p624#17",
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p156#02",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p510#01",
+      "MAN-LASER-CVL2508#p470#01",
+      "MAN-LASER-CVL2508#p135#01",
+      "MAN-LASER-CVL2508#p521#02",
+      "MAN-LASER-CVL2508#p136#01",
+      "MAN-LASER-CVL2508#p627#01",
+      "MAN-LASER-CVL2508#p437#01",
+      "MAN-LASER-CVL2508#p521#01",
+      "MAN-LASER-CVL2508#p471#01",
+      "MAN-LASER-CVL2508#p482#01"
+    ]
+  },
+  "extra_seconds": 1.6560000000026776,
+  "elapsed": 4.109000000002677,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 683,
+      "output_tokens": 52
+    }
+  ],
+  "status": "OK"
+}

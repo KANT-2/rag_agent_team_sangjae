@@ -1,0 +1,971 @@
+{
+  "response": {
+    "answer": "Secure Function Lock 3.0은 웹 기반 관리에서 설정합니다. 브라우저에서 제품 IP 주소로 접속해 로그인한 뒤, [Administrator] > [User Restriction Function] 또는 [Restriction Management] > [Secure Function Lock]을 선택하고 [Submit]을 누릅니다. [Restricted Functions]에서 사용자나 그룹별 허용 기능과 페이지 제한을 설정하고, [User List]에서 사용자 이름·암호 및 필요한 경우 카드 ID를 입력한 뒤 [Submit]을 누릅니다. 기능 잠금을 실행하면 제품은 일반 사용자 모드로 자동 전환되고 일부 기능은 인증된 사용자로 제한됩니다. 발췌문에는 별도의 ‘공개 모드’ 설정 절차는 나와 있지 않습니다. 기본 암호는 제품 뒷면의 ‘Pwd’ 표시를 확인하고, 첫 로그인 때 화면 안내에 따라 변경할 수 있습니다.\n\n제어판에서 새 카드를 등록하려면 등록된 IC 카드를 제품의 NFC 기호에 터치하고, [사용자 ID] > [카드 등록]을 누른 다음 새 IC 카드를 NFC 로고에 터치하고 [OK]를 누릅니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 391,
+        "title": "제품의 제어판을 사용하여 새 ID 카드 등록",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > 제품의 제어판을 사용하여 새 ID 카드 등록",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=391"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 386,
+        "title": "Secure Function Lock 3.0을 사용하기 전에",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하기 전에",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=386"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 387,
+        "title": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+        "section": "Home > 보안 > Secure Function Lock 3.0 사용 > 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=387"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p385#01",
+      "MAN-LASER-CVL2508#p391#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p390#01",
+      "MAN-LASER-CVL2508#p387#01",
+      "MAN-LASER-CVL2508#p388#01",
+      "MAN-LASER-CVL2508#p389#01",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p406#02",
+      "MAN-LASER-CVL2508#p204#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p404#01",
+      "MAN-LASER-CVL2508#p481#03",
+      "MAN-LASER-CVL2508#p204#03",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p426#01",
+      "MAN-LASER-CVL2508#p628#01",
+      "MAN-LASER-CVL2508#p064#01",
+      "MAN-LASER-CVL2508#p188#01",
+      "MAN-LASER-CVL2508#p405#02"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 2226,
+      "output_tokens": 632
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "MFC-L2885DW의 Secure Function Lock 3.0과 공개 모드를 설정하고 제어판에서 새 ID 카드를 등록하려면 어떻게 하나요?",
+  "elapsed": 5.936999999990803,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2885DW의 Secure Function Lock 3.0과 공개 모드를 설정하고 제어판에서 새 ID 카드를 등록하려면 어떻게 하나요?",
+        "models": [
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "Secure Function Lock 3.0 사용",
+            "text": "Secure Function Lock 3.0은 제품에서 사용할 수 있는 기능을 제한하여 보안을 강화합니다.\n• Secure Function Lock 3.0을 사용하기 전에\n• 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n• Secure Function Lock 3.0을 사용하여 스캔\n• Secure Function Lock 3.0의 일반 사용자 모드 구성\n• 추가 Secure Function Lock 3.0 기능\n• 제품의 제어판을 사용하여 새 ID 카드 등록"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "제품의 제어판을 사용하여 새 ID 카드 등록",
+            "text": "1. 등록된 집적 회로 카드(IC 카드)를 사용하여 제품에 있는 NFC(Near-Field Communication) 기호를 터치합\n니다.\n2. 제품에서 사용자 ID를 터치합니다.\n3. [카드 등록]을 누릅니다.\n4. 새 IC 카드를 NFC 로고에 터치합니다.\n새 IC 카드의 번호가 제품에 등록되어 있습니다.\n5. [OK]을 누릅니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "Secure Function Lock 3.0을 사용하기 전에",
+            "text": "Secure Function Lock을 사용하여 암호를 구성하고 특정 사용자 페이지 한도를 설정하고 여기에 나열된 기능\n중 일부 또는 모두에 대한 액세스 권한을 부여할 수 있습니다.\n웹 기반 관리를 사용하여 다음과 같은 Secure Function Lock 3.0 설정을 구성하고 변경할 수 있습니다.\n• Print (인쇄)\n인쇄에는 AirPrint, Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되어 있\n습니다.\n사용자 로그인 이름을 미리 등록하면 사용자가 인쇄 기능을 사용할 때 암호를 입력할 필요가 없습니다.\n• Copy (복사)\n• Scan (스캔)\n스캔에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 스캔 작업이 포함되어 있습니다.\n• Send (보내기)(지원되는 모델만 해당)\n• Receive (수신)(지원되는 모델만 해당)\n• Web Connect (웹 연결)(지원되는 모델만 해당)\n• Apps (앱)(지원되는 모델만 해당)\n• Page Limit (페이지 제한)\n• Page Counters (페이지 카운터)\n• Card ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\n사용자의 카드 ID를 미리 등록하는 경우 등록된 사용자는 등록된 카드를 제품의 NFC 기호에 터치하여 제품\n을 작동시킬 수 있습니다.\n터치스크린 LCD 모델:\nSecure Function Lock이 실행되면 제품은 일반 사용자 모드로 자동 전환되고 제품의 일부 기능은 인증된\n사용자로만 제한됩니다. 제한된 제품 기능에 액세스하려면 을 누르고 사용자 이름을 선택한 다음 암호\n를 입력합니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "추가 Secure Function Lock 3.0 기능",
+            "text": "Secure Function Lock 화면에서 다음 기능을 구성합니다.\nAll Counter Reset (모든 카운터 재설정)\n열에서 All Counter Reset (모든 카운터 재설정)을 클릭하여 페이지 카운터를 재설정합니다.Page Counters\n(페이지 카운터)\nExport to CSV file (CSV 파일로 내보내기)\nExport to CSV file (CSV 파일로 내보내기)을 클릭하여 User List / Restricted Functions (사용자 목록/제한\n된 기능) 정보를 포함한 현재 및 마지막 페이지 카운터를 CSV 파일로 내보냅니다.\nCard ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\nUser List (사용자 목록) 메뉴를 클릭한 다음 Card ID (NFC ID) (카드 ID(NFC ID)) 필드에 사용자의 카드 ID를\n입력합니다. 인증을 위해 IC 카드를 사용할 수 있습니다.\nLast Counter Record (마지막 카운터 레코드)\n카운터가 재설정된 후 페이지 수를 제품에 저장하려면 Last Counter Record (마지막 카운터 레코드)를 클릭\n합니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-L2885DW"
+            ],
+            "title": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+            "text": "1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. User List / Restricted Functions (사용자 목록/제한된 기능) 필드에 그룹 이름이나 사용자 이름을 입력합니\n다.\n9. Print (인쇄) 및 기타 열에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을 취소\n합니다.\n10.최대 페이지 수를 구성하려면 Page Limit (페이지 제한) 열에서 On (켜짐) 확인란을 선택한 다음 Max.\nPages (최대 페이지 수) 필드에 최대 수를 입력합니다.\n11.Submit (전송)을 클릭합니다.\n12.User List (사용자 목록) 메뉴를 클릭합니다.\n13.User List (사용자 목록) 필드에 사용자 이름을 입력합니다.\n14.Password (암호) 필드에 암호를 입력합니다.\n설정할 수 있는 문자 수는 모델에 따라 다릅니다.\n15.(MFC-L2920DW) E-mail Address (이메일 주소) 필드에 사용자의 이메일 주소를 입력합니다.\n16.사용자의 카드 ID를 등록하려면 Card ID (NFC ID) (카드 ID(NFC ID)) 필드 (특정 모델의 경우에만 사용 가\n능)에 카드 번호를 입력합니다.\n17.각 사용자에 대해 드롭다운 목록에서 User List / Restricted Functions (사용자 목록/제한된 기능)을 선택합\n니다.\n18.Submit (전송)을 클릭합니다.\nSecure Function Lock (보안 기능 잠금) 메뉴에서 사용자 목록 잠금 설정을 변경할 수도 있습니다.\n관련 정보\n• Secure Function Lock 3.0 사용"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2885DW",
+            "answer": "Secure Function Lock 3.0은 웹 기반 관리에서 설정합니다. 브라우저에서 제품 IP 주소로 접속해 로그인한 뒤, [Administrator] > [User Restriction Function] 또는 [Restriction Management] > [Secure Function Lock]을 선택하고 [Submit]을 누릅니다. [Restricted Functions]에서 사용자나 그룹별 허용 기능과 페이지 제한을 설정하고, [User List]에서 사용자 이름·암호 및 필요한 경우 카드 ID를 입력한 뒤 [Submit]을 누릅니다. 기능 잠금을 실행하면 제품은 일반 사용자 모드로 자동 전환되고 일부 기능은 인증된 사용자로 제한됩니다. 발췌문에는 별도의 ‘공개 모드’ 설정 절차는 나와 있지 않습니다. 기본 암호는 제품 뒷면의 ‘Pwd’ 표시를 확인하고, 첫 로그인 때 화면 안내에 따라 변경할 수 있습니다.\n\n제어판에서 새 카드를 등록하려면 등록된 IC 카드를 제품의 NFC 기호에 터치하고, [사용자 ID] > [카드 등록]을 누른 다음 새 IC 카드를 NFC 로고에 터치하고 [OK]를 누릅니다.",
+            "refs": [
+              2,
+              3,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2885DW",
+          "answer": "Secure Function Lock 3.0은 웹 기반 관리에서 설정합니다. 브라우저에서 제품 IP 주소로 접속해 로그인한 뒤, [Administrator] > [User Restriction Function] 또는 [Restriction Management] > [Secure Function Lock]을 선택하고 [Submit]을 누릅니다. [Restricted Functions]에서 사용자나 그룹별 허용 기능과 페이지 제한을 설정하고, [User List]에서 사용자 이름·암호 및 필요한 경우 카드 ID를 입력한 뒤 [Submit]을 누릅니다. 기능 잠금을 실행하면 제품은 일반 사용자 모드로 자동 전환되고 일부 기능은 인증된 사용자로 제한됩니다. 발췌문에는 별도의 ‘공개 모드’ 설정 절차는 나와 있지 않습니다. 기본 암호는 제품 뒷면의 ‘Pwd’ 표시를 확인하고, 첫 로그인 때 화면 안내에 따라 변경할 수 있습니다.\n\n제어판에서 새 카드를 등록하려면 등록된 IC 카드를 제품의 NFC 기호에 터치하고, [사용자 ID] > [카드 등록]을 누른 다음 새 IC 카드를 NFC 로고에 터치하고 [OK]를 누릅니다.",
+          "refs": [
+            2,
+            3,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용\n적용 모델: MFC-L2885DW\n\nSecure Function Lock 3.0은 제품에서 사용할 수 있는 기능을 제한하여 보안을 강화합니다.\n• Secure Function Lock 3.0을 사용하기 전에\n• 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n• Secure Function Lock 3.0을 사용하여 스캔\n• Secure Function Lock 3.0의 일반 사용자 모드 구성\n• 추가 Secure Function Lock 3.0 기능\n• 제품의 제어판을 사용하여 새 ID 카드 등록",
+      "title": "Secure Function Lock 3.0 사용",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p385#01",
+      "pdf_page": 385,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0297",
+      "table_ids": [],
+      "quote_text": "Secure Function Lock 3.0은 제품에서 사용할 수 있는 기능을 제한하여 보안을 강화합니다.\n• Secure Function Lock 3.0을 사용하기 전에\n• 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n• Secure Function Lock 3.0을 사용하여 스캔\n• Secure Function Lock 3.0의 일반 사용자 모드 구성\n• 추가 Secure Function Lock 3.0 기능\n• 제품의 제어판을 사용하여 새 ID 카드 등록",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=385",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 378,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > 제품의 제어판을 사용하여 새 ID 카드 등록\n적용 모델: MFC-L2885DW\n\n1. 등록된 집적 회로 카드(IC 카드)를 사용하여 제품에 있는 NFC(Near-Field Communication) 기호를 터치합\n니다.\n2. 제품에서 사용자 ID를 터치합니다.\n3. [카드 등록]을 누릅니다.\n4. 새 IC 카드를 NFC 로고에 터치합니다.\n새 IC 카드의 번호가 제품에 등록되어 있습니다.\n5. [OK]을 누릅니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "제품의 제어판을 사용하여 새 ID 카드 등록",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p391#01",
+      "pdf_page": 391,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0303",
+      "table_ids": [],
+      "quote_text": "1. 등록된 집적 회로 카드(IC 카드)를 사용하여 제품에 있는 NFC(Near-Field Communication) 기호를 터치합\n니다.\n2. 제품에서 사용자 ID를 터치합니다.\n3. [카드 등록]을 누릅니다.\n4. 새 IC 카드를 NFC 로고에 터치합니다.\n새 IC 카드의 번호가 제품에 등록되어 있습니다.\n5. [OK]을 누릅니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=391",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 384,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > 제품의 제어판을 사용하여 새 ID 카드 등록",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2885DW",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.03252247488101534
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하기 전에\n적용 모델: MFC-L2885DW\n\nSecure Function Lock을 사용하여 암호를 구성하고 특정 사용자 페이지 한도를 설정하고 여기에 나열된 기능\n중 일부 또는 모두에 대한 액세스 권한을 부여할 수 있습니다.\n웹 기반 관리를 사용하여 다음과 같은 Secure Function Lock 3.0 설정을 구성하고 변경할 수 있습니다.\n• Print (인쇄)\n인쇄에는 AirPrint, Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되어 있\n습니다.\n사용자 로그인 이름을 미리 등록하면 사용자가 인쇄 기능을 사용할 때 암호를 입력할 필요가 없습니다.\n• Copy (복사)\n• Scan (스캔)\n스캔에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 스캔 작업이 포함되어 있습니다.\n• Send (보내기)(지원되는 모델만 해당)\n• Receive (수신)(지원되는 모델만 해당)\n• Web Connect (웹 연결)(지원되는 모델만 해당)\n• Apps (앱)(지원되는 모델만 해당)\n• Page Limit (페이지 제한)\n• Page Counters (페이지 카운터)\n• Card ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\n사용자의 카드 ID를 미리 등록하는 경우 등록된 사용자는 등록된 카드를 제품의 NFC 기호에 터치하여 제품\n을 작동시킬 수 있습니다.\n터치스크린 LCD 모델:\nSecure Function Lock이 실행되면 제품은 일반 사용자 모드로 자동 전환되고 제품의 일부 기능은 인증된\n사용자로만 제한됩니다. 제한된 제품 기능에 액세스하려면 을 누르고 사용자 이름을 선택한 다음 암호\n를 입력합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "Secure Function Lock 3.0을 사용하기 전에",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p386#01",
+      "pdf_page": 386,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0298",
+      "table_ids": [],
+      "quote_text": "Secure Function Lock을 사용하여 암호를 구성하고 특정 사용자 페이지 한도를 설정하고 여기에 나열된 기능\n중 일부 또는 모두에 대한 액세스 권한을 부여할 수 있습니다.\n웹 기반 관리를 사용하여 다음과 같은 Secure Function Lock 3.0 설정을 구성하고 변경할 수 있습니다.\n• Print (인쇄)\n인쇄에는 AirPrint, Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되어 있\n습니다.\n사용자 로그인 이름을 미리 등록하면 사용자가 인쇄 기능을 사용할 때 암호를 입력할 필요가 없습니다.\n• Copy (복사)\n• Scan (스캔)\n스캔에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 스캔 작업이 포함되어 있습니다.\n• Send (보내기)(지원되는 모델만 해당)\n• Receive (수신)(지원되는 모델만 해당)\n• Web Connect (웹 연결)(지원되는 모델만 해당)\n• Apps (앱)(지원되는 모델만 해당)\n• Page Limit (페이지 제한)\n• Page Counters (페이지 카운터)\n• Card ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\n사용자의 카드 ID를 미리 등록하는 경우 등록된 사용자는 등록된 카드를 제품의 NFC 기호에 터치하여 제품\n을 작동시킬 수 있습니다.\n터치스크린 LCD 모델:\nSecure Function Lock이 실행되면 제품은 일반 사용자 모드로 자동 전환되고 제품의 일부 기능은 인증된\n사용자로만 제한됩니다. 제한된 제품 기능에 액세스하려면 을 누르고 사용자 이름을 선택한 다음 암호\n를 입력합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=386",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 379,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하기 전에",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.031746031746031744
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > 추가 Secure Function Lock 3.0 기능\n적용 모델: MFC-L2885DW\n\nSecure Function Lock 화면에서 다음 기능을 구성합니다.\nAll Counter Reset (모든 카운터 재설정)\n열에서 All Counter Reset (모든 카운터 재설정)을 클릭하여 페이지 카운터를 재설정합니다.Page Counters\n(페이지 카운터)\nExport to CSV file (CSV 파일로 내보내기)\nExport to CSV file (CSV 파일로 내보내기)을 클릭하여 User List / Restricted Functions (사용자 목록/제한\n된 기능) 정보를 포함한 현재 및 마지막 페이지 카운터를 CSV 파일로 내보냅니다.\nCard ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\nUser List (사용자 목록) 메뉴를 클릭한 다음 Card ID (NFC ID) (카드 ID(NFC ID)) 필드에 사용자의 카드 ID를\n입력합니다. 인증을 위해 IC 카드를 사용할 수 있습니다.\nLast Counter Record (마지막 카운터 레코드)\n카운터가 재설정된 후 페이지 수를 제품에 저장하려면 Last Counter Record (마지막 카운터 레코드)를 클릭\n합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "추가 Secure Function Lock 3.0 기능",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p390#01",
+      "pdf_page": 390,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0302",
+      "table_ids": [],
+      "quote_text": "Secure Function Lock 화면에서 다음 기능을 구성합니다.\nAll Counter Reset (모든 카운터 재설정)\n열에서 All Counter Reset (모든 카운터 재설정)을 클릭하여 페이지 카운터를 재설정합니다.Page Counters\n(페이지 카운터)\nExport to CSV file (CSV 파일로 내보내기)\nExport to CSV file (CSV 파일로 내보내기)을 클릭하여 User List / Restricted Functions (사용자 목록/제한\n된 기능) 정보를 포함한 현재 및 마지막 페이지 카운터를 CSV 파일로 내보냅니다.\nCard ID (NFC ID) (카드 ID(NFC ID))(지원되는 모델만 해당)\nUser List (사용자 목록) 메뉴를 클릭한 다음 Card ID (NFC ID) (카드 ID(NFC ID)) 필드에 사용자의 카드 ID를\n입력합니다. 인증을 위해 IC 카드를 사용할 수 있습니다.\nLast Counter Record (마지막 카운터 레코드)\n카운터가 재설정된 후 페이지 수를 제품에 저장하려면 Last Counter Record (마지막 카운터 레코드)를 클릭\n합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=390",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 383,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > 추가 Secure Function Lock 3.0 기능",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.03125
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성\n적용 모델: MFC-L2885DW\n\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. User List / Restricted Functions (사용자 목록/제한된 기능) 필드에 그룹 이름이나 사용자 이름을 입력합니\n다.\n9. Print (인쇄) 및 기타 열에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을 취소\n합니다.\n10.최대 페이지 수를 구성하려면 Page Limit (페이지 제한) 열에서 On (켜짐) 확인란을 선택한 다음 Max.\nPages (최대 페이지 수) 필드에 최대 수를 입력합니다.\n11.Submit (전송)을 클릭합니다.\n12.User List (사용자 목록) 메뉴를 클릭합니다.\n13.User List (사용자 목록) 필드에 사용자 이름을 입력합니다.\n14.Password (암호) 필드에 암호를 입력합니다.\n설정할 수 있는 문자 수는 모델에 따라 다릅니다.\n15.(MFC-L2920DW) E-mail Address (이메일 주소) 필드에 사용자의 이메일 주소를 입력합니다.\n16.사용자의 카드 ID를 등록하려면 Card ID (NFC ID) (카드 ID(NFC ID)) 필드 (특정 모델의 경우에만 사용 가\n능)에 카드 번호를 입력합니다.\n17.각 사용자에 대해 드롭다운 목록에서 User List / Restricted Functions (사용자 목록/제한된 기능)을 선택합\n니다.\n18.Submit (전송)을 클릭합니다.\nSecure Function Lock (보안 기능 잠금) 메뉴에서 사용자 목록 잠금 설정을 변경할 수도 있습니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p387#01",
+      "pdf_page": 387,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0299",
+      "table_ids": [],
+      "quote_text": "1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. User List / Restricted Functions (사용자 목록/제한된 기능) 필드에 그룹 이름이나 사용자 이름을 입력합니\n다.\n9. Print (인쇄) 및 기타 열에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을 취소\n합니다.\n10.최대 페이지 수를 구성하려면 Page Limit (페이지 제한) 열에서 On (켜짐) 확인란을 선택한 다음 Max.\nPages (최대 페이지 수) 필드에 최대 수를 입력합니다.\n11.Submit (전송)을 클릭합니다.\n12.User List (사용자 목록) 메뉴를 클릭합니다.\n13.User List (사용자 목록) 필드에 사용자 이름을 입력합니다.\n14.Password (암호) 필드에 암호를 입력합니다.\n설정할 수 있는 문자 수는 모델에 따라 다릅니다.\n15.(MFC-L2920DW) E-mail Address (이메일 주소) 필드에 사용자의 이메일 주소를 입력합니다.\n16.사용자의 카드 ID를 등록하려면 Card ID (NFC ID) (카드 ID(NFC ID)) 필드 (특정 모델의 경우에만 사용 가\n능)에 카드 번호를 입력합니다.\n17.각 사용자에 대해 드롭다운 목록에서 User List / Restricted Functions (사용자 목록/제한된 기능)을 선택합\n니다.\n18.Submit (전송)을 클릭합니다.\nSecure Function Lock (보안 기능 잠금) 메뉴에서 사용자 목록 잠금 설정을 변경할 수도 있습니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=387",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 380,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > 웹 기반 관리를 사용하여 Secure Function Lock 3.0 구성",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.030309988518943745
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하여 스캔\n적용 모델: MFC-L2885DW\n\n스캔 제한 설정(관리자의 경우)\nSecure Function Lock 3.0을 통해 관리자는 스캔할 수 있는 사용자를 제한할 수 있습니다. 공용 사용자 설정에\n대해 스캔 기능이 해제된 경우 Scan (스캔) 확인란이 선택된 사용자만 스캔할 수 있습니다.\n스캔 기능 사용(제한된 사용자의 경우)\n• 제품의 제어판을 사용하여 스캔하려면:\n제한된 사용자는 제품의 제어판에 암호를 입력해야 스캔 모드에 액세스할 수 있습니다.\n• 컴퓨터에서 스캔하려면:\n제한된 사용자는 컴퓨터에서 스캔하기 전에 제품의 제어판에 암호를 입력해야 합니다. 제품의 제어판에 암호\n를 입력하지 않으면 사용자의 컴퓨터에 오류 메시지가 나타납니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "Secure Function Lock 3.0을 사용하여 스캔",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p388#01",
+      "pdf_page": 388,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0300",
+      "table_ids": [],
+      "quote_text": "스캔 제한 설정(관리자의 경우)\nSecure Function Lock 3.0을 통해 관리자는 스캔할 수 있는 사용자를 제한할 수 있습니다. 공용 사용자 설정에\n대해 스캔 기능이 해제된 경우 Scan (스캔) 확인란이 선택된 사용자만 스캔할 수 있습니다.\n스캔 기능 사용(제한된 사용자의 경우)\n• 제품의 제어판을 사용하여 스캔하려면:\n제한된 사용자는 제품의 제어판에 암호를 입력해야 스캔 모드에 액세스할 수 있습니다.\n• 컴퓨터에서 스캔하려면:\n제한된 사용자는 컴퓨터에서 스캔하기 전에 제품의 제어판에 암호를 입력해야 합니다. 제품의 제어판에 암호\n를 입력하지 않으면 사용자의 컴퓨터에 오류 메시지가 나타납니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=388",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 381,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0을 사용하여 스캔",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.030309988518943745
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0의 일반 사용자 모드 구성\n적용 모델: MFC-L2885DW\n\nSecure Function Lock 화면을 사용하여 일반 사용자에게 제공되는 기능을 제한하는 일반 사용자 모드를 설정합\n니다. 공용 사용자는 암호를 입력하지 않고도 일반 사용자 모드 설정을 통해 제공되는 기능에 액세스할 수 있습\n니다.\n일반 사용자 모드에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되\n어 있습니다.\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. Public Mode (공개 모드) 행에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을\n취소합니다.\n9. Submit (전송)을 클릭합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "title": "Secure Function Lock 3.0의 일반 사용자 모드 구성",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p389#01",
+      "pdf_page": 389,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0301",
+      "table_ids": [],
+      "quote_text": "Secure Function Lock 화면을 사용하여 일반 사용자에게 제공되는 기능을 제한하는 일반 사용자 모드를 설정합\n니다. 공용 사용자는 암호를 입력하지 않고도 일반 사용자 모드 설정을 통해 제공되는 기능에 액세스할 수 있습\n니다.\n일반 사용자 모드에는 Brother iPrint&Scan 및 Brother Mobile Connect를 통해 전송된 인쇄 작업이 포함되\n어 있습니다.\n1. 웹 브라우저를 시작합니다.\n2. 브라우저의 주소 표시줄에 “https://machine’s IP address”(여기서 “machine’s IP address”는 제품의 IP 주\n소)를 입력합니다.\n예:\nhttps://192.168.1.2\n3. 필요한 경우 Login (로그인) 필드에 암호를 입력한 다음 Login (로그인)을 클릭합니다.\n본 제품의 설정을 관리하는 데 필요한 기본 암호는 제품 뒷면에 있으며 “Pwd”로 표시되어 있습니다. 처음\n로그인할 때 화면 지침에 따라 기본 암호를 변경할 수 있습니다.\n4. 왼쪽 탐색 표시줄에서 Administrator (관리자) > User Restriction Function (사용자 제한 기능) 또는\nRestriction Management (제한 관리)을 클릭합니다.\n왼쪽 탐색 표시줄이 보이지 않을 경우 부터 탐색을 시작합니다.\n5. Secure Function Lock (보안 기능 잠금)을 선택합니다.\n6. Submit (전송)을 클릭합니다.\n7. Restricted Functions (제한된 기능) 메뉴를 클릭합니다.\n8. Public Mode (공개 모드) 행에서 나열된 기능을 허용하려면 확인란을 선택하고 제한하려면 확인란의 선택을\n취소합니다.\n9. Submit (전송)을 클릭합니다.\n관련 정보\n• Secure Function Lock 3.0 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=389",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 382,
+      "section_path": "Home > 보안 > Secure Function Lock 3.0 사용 > Secure Function Lock 3.0의 일반 사용자 모드 구성",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.030303030303030304
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: MFC-L2885DW\n\n■ 오류 메시지: [스캔 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: • 을 길게 눌러 제품을 껐다가 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.\n■ 오류 메시지: [액세스 거부] / 원인: 사용하려는 기능이 Secure Function Lock 3.0에 의해 제한을 받고 있습니다. / 조치: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p447#02",
+      "pdf_page": 447,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0348",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p442#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [스캔 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: • 을 길게 눌러 제품을 껐다가 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.\n■ 오류 메시지: [액세스 거부] / 원인: 사용하려는 기능이 Secure Function Lock 3.0에 의해 제한을 받고 있습니다. / 조치: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=447",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 440,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p448#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p447#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.027205882352941177
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요 > 설정 잠금 암호 변경\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [설정 잠금] > [비밀번호 설정]를 누릅니다.\n2. 현재 4자리 암호를 입력합니다.\n3. [OK]를 누릅니다.\n4. 새 4자리 암호를 입력합니다.\n5. [OK]를 누릅니다.\n6. LCD에 [확인:]가 표시되면 암호를 다시 입력합니다.\n7. [OK]를 누릅니다.\n8. [홈]를 누릅니다.\n관련 정보\n• 설정 잠금 개요",
+      "title": "설정 잠금 암호 변경",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p406#02",
+      "pdf_page": 406,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0316",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [설정 잠금] > [비밀번호 설정]를 누릅니다.\n2. 현재 4자리 암호를 입력합니다.\n3. [OK]를 누릅니다.\n4. 새 4자리 암호를 입력합니다.\n5. [OK]를 누릅니다.\n6. LCD에 [확인:]가 표시되면 암호를 다시 입력합니다.\n7. [OK]를 누릅니다.\n8. [홈]를 누릅니다.\n관련 정보\n• 설정 잠금 개요",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=406",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 399,
+      "section_path": "Home > 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요 > 설정 잠금 암호 변경",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 원격 팩스 검색 > 원격 액세스 코드 설정\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n제품에서 멀리 떨어져 있는 경우에도 제품에 액세스하고 제어하도록 원격 액세스 코드를 설정합니다.\n원격 액세스 및 검색 기능을 사용하기 전에 먼저 코드를 설정해야 합니다. 출하 시 기본 코드가 비활성 코드\n(---*)입니다.",
+      "title": "원격 액세스 코드 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p204#01",
+      "pdf_page": 204,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0147",
+      "table_ids": [],
+      "quote_text": "제품에서 멀리 떨어져 있는 경우에도 제품에 액세스하고 제어하도록 원격 액세스 코드를 설정합니다.\n원격 액세스 및 검색 기능을 사용하기 전에 먼저 코드를 설정해야 합니다. 출하 시 기본 코드가 비활성 코드\n(---*)입니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=204",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 197,
+      "section_path": "Home > 팩스 > 팩스 수신 > 원격 팩스 검색 > 원격 액세스 코드 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: MFC-L2885DW\n\n■ 오류 메시지: [토너가 떨어짐] / 원인: 토너 카트리지의 수명이 다 되었습니다. / 조치: 토너 카트리지를 새로 교체하십시오.\n■ 오류 메시지: [통신 오류] / 원인: 전화선 품질이 좋지 않아서 통신 오류가 발생했습니다. / 조치: 팩스를 다시 보내거나 다른 전화선에 연결하십시오. 문제가 계속될 경우 전화 회사에 전화선 점검을 요청하십시오.\n■ 오류 메시지: [팩스 메모리 부족] / 원인: 제품의 팩스 메모리가 꽉 찼습니다. / 조치: 팩스 미리보기 기능을 사용 중인 경우 수신된 팩스 데이터 중 불필요한 데이터를 삭제하십시오. 팩스 데이터를 인쇄하려면 [설정] > [모든 설정] > [팩스] > [팩스 인쇄]를 누릅니다.\n■ 오류 메시지: [한도 초과됨] / 원인: Secure Function Lock 3.0에서 설정한 인쇄 제한에 도달했습니다. / 조치: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 오류 메시지: [호출자 ID 없음] / 원인: 수신 호출 내역이 없습니다. 호출을 받지 않았거나 전화 회사의 발신자 ID 서비스에 가입하지 않았습니다. / 조치: 발신자 ID 기능을 사용하려면 해당 전화 회사에 문의하십시오.\n■ 오류 메시지: [후면 용지함 걸림] / 원인: 제품 뒷면에 용지가 걸렸습니다. / 조치: 퓨저 커버를 열고 걸린 용지를 모두 제거합니다. 퓨저 커버를 닫습니다. 오류 메시지가 지속되면 [재시도]를 누르십시오.\n관련 정보\n• 문제 해결",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p449#02",
+      "pdf_page": 449,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0348",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p442#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [토너가 떨어짐] / 원인: 토너 카트리지의 수명이 다 되었습니다. / 조치: 토너 카트리지를 새로 교체하십시오.\n■ 오류 메시지: [통신 오류] / 원인: 전화선 품질이 좋지 않아서 통신 오류가 발생했습니다. / 조치: 팩스를 다시 보내거나 다른 전화선에 연결하십시오. 문제가 계속될 경우 전화 회사에 전화선 점검을 요청하십시오.\n■ 오류 메시지: [팩스 메모리 부족] / 원인: 제품의 팩스 메모리가 꽉 찼습니다. / 조치: 팩스 미리보기 기능을 사용 중인 경우 수신된 팩스 데이터 중 불필요한 데이터를 삭제하십시오. 팩스 데이터를 인쇄하려면 [설정] > [모든 설정] > [팩스] > [팩스 인쇄]를 누릅니다.\n■ 오류 메시지: [한도 초과됨] / 원인: Secure Function Lock 3.0에서 설정한 인쇄 제한에 도달했습니다. / 조치: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 오류 메시지: [호출자 ID 없음] / 원인: 수신 호출 내역이 없습니다. 호출을 받지 않았거나 전화 회사의 발신자 ID 서비스에 가입하지 않았습니다. / 조치: 발신자 ID 기능을 사용하려면 해당 전화 회사에 문의하십시오.\n■ 오류 메시지: [후면 용지함 걸림] / 원인: 제품 뒷면에 용지가 걸렸습니다. / 조치: 퓨저 커버를 열고 걸린 용지를 모두 제거합니다. 퓨저 커버를 닫습니다. 오류 메시지가 지속되면 [재시도]를 누르십시오.\n관련 정보\n• 문제 해결",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=449",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 442,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": "MAN-LASER-CVL2508#p449#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n설정 잠금을 사용하여 제품 설정에 대한 무단 액세스를 차단합니다\n설정 잠금이 On으로 설정된 경우 암호를 입력하지 않으면 제품 설정에 액세스할 수 없습니다.\n• 설정 잠금 암호 설정\n• 설정 잠금 암호 변경\n• 설정 잠금 On",
+      "title": "설정 잠금 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p404#01",
+      "pdf_page": 404,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0314",
+      "table_ids": [],
+      "quote_text": "설정 잠금을 사용하여 제품 설정에 대한 무단 액세스를 차단합니다\n설정 잠금이 On으로 설정된 경우 암호를 입력하지 않으면 제품 설정에 액세스할 수 없습니다.\n• 설정 잠금 암호 설정\n• 설정 잠금 암호 변경\n• 설정 잠금 On",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=404",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 397,
+      "section_path": "Home > 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 전화 및 팩스 문제\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 팩스를 눌렀는지, 제품이 팩스 모드인지 확인하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 송신 확인 리포트를 인쇄하고 오류를 점검하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 상대방에게 수신 제품에 용지가 들어 있는지 확인을 요청하십시오.",
+      "title": "전화 및 팩스 문제",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p481#03",
+      "pdf_page": 481,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0367",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p480#t1"
+      ],
+      "quote_text": "■ 문제: 팩스를 송신할 수 없습니다. / 제안: 팩스를 눌렀는지, 제품이 팩스 모드인지 확인하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 송신 확인 리포트를 인쇄하고 오류를 점검하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 문제: 팩스를 송신할 수 없습니다. / 제안: 상대방에게 수신 제품에 용지가 들어 있는지 확인을 요청하십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=481",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 474,
+      "section_path": "Home > 문제 해결 > 전화 및 팩스 문제",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p482#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p481#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 원격 팩스 검색 > 원격 액세스 코드 설정\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [팩스] > [원격 액세스]을 누릅니다.\n2. LCD의 숫자 [0] ~ [9], [*] 또는 [#]을 사용하여 3자리 코드를 입력한 다음(사전 설정된 '*'은 변경할 수\n없음), [OK]를 누릅니다.\n• 원격 활성화 코드 또는 원격 비활성화 코드 (#51). .\n• 코드를 비활성화하려면 [삭제]을 누른 상태로 비활성설정(---*)을 복원한 다음 [OK]을 누르십시오.\n3. [홈]를 누릅니다.\n관련 정보\n• 원격 팩스 검색",
+      "title": "원격 액세스 코드 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p204#03",
+      "pdf_page": 204,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0147",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [팩스] > [원격 액세스]을 누릅니다.\n2. LCD의 숫자 [0] ~ [9], [*] 또는 [#]을 사용하여 3자리 코드를 입력한 다음(사전 설정된 '*'은 변경할 수\n없음), [OK]를 누릅니다.\n• 원격 활성화 코드 또는 원격 비활성화 코드 (#51). .\n• 코드를 비활성화하려면 [삭제]을 누른 상태로 비활성설정(---*)을 복원한 다음 [OK]을 누르십시오.\n3. [홈]를 누릅니다.\n관련 정보\n• 원격 팩스 검색",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=204",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 197,
+      "section_path": "Home > 팩스 > 팩스 수신 > 원격 팩스 검색 > 원격 액세스 코드 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 기타 문제\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n■ 문제: 복사할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 문제: 복사본에 검은색 세로줄이 나타납니다. / 제안: 복사본의 검은색 세로선은 일반적으로 유리 면의 먼지 또는 수정액으로 인해 발생하거나, 코로나 와이어가 더러워졌습니다. 유리 면, 스캐너 유리, 그리고 그 위에 있는 흰색 막대 및 흰색 플라스틱을 청소하십시오.\n■ 문제: 백지로 복사됩니다. / 제안: 문서를 올바로 넣었는지 확인하십시오.\n스캐닝 문제\n■ 문제: 스캔 시작 시 TWAIN 또는 WIA 오류가 나타납니다. (Windows) / 제안: 스캔 응용 프로그램에서 Brother TWAIN 또는 WIA 드라이버가 기본 소스로 선택되어 있는지 확인하십시오. 예를 들어 Nuance™ PaperPort™ 14SE에서 바탕화면 > 스캔설정 > 선택을 클릭하여 Brother TWAIN/WIA 드라이버를 선택합니다.\n■ 문제: OCR이 작동하지 않습니다. / 제안: 스캔 해상도를 높여 보십시오.\n■ 문제: 스캔할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n소프트웨어 문제\n■ 문제: 소프트웨어를 설치할 수 없거나 인쇄할 수 없습니다. / 제안: (Windows) 프로그램을 다시 설치합니다. 이 프로그램은 소프트웨어를 복구하고 다시 설치합니다.\n관련 정보\n• 문제 해결",
+      "title": "기타 문제",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p500#01",
+      "pdf_page": 500,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0379",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p499#t1"
+      ],
+      "quote_text": "■ 문제: 복사할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n■ 문제: 복사본에 검은색 세로줄이 나타납니다. / 제안: 복사본의 검은색 세로선은 일반적으로 유리 면의 먼지 또는 수정액으로 인해 발생하거나, 코로나 와이어가 더러워졌습니다. 유리 면, 스캐너 유리, 그리고 그 위에 있는 흰색 막대 및 흰색 플라스틱을 청소하십시오.\n■ 문제: 백지로 복사됩니다. / 제안: 문서를 올바로 넣었는지 확인하십시오.\n스캐닝 문제\n■ 문제: 스캔 시작 시 TWAIN 또는 WIA 오류가 나타납니다. (Windows) / 제안: 스캔 응용 프로그램에서 Brother TWAIN 또는 WIA 드라이버가 기본 소스로 선택되어 있는지 확인하십시오. 예를 들어 Nuance™ PaperPort™ 14SE에서 바탕화면 > 스캔설정 > 선택을 클릭하여 Brother TWAIN/WIA 드라이버를 선택합니다.\n■ 문제: OCR이 작동하지 않습니다. / 제안: 스캔 해상도를 높여 보십시오.\n■ 문제: 스캔할 수 없습니다. / 제안: 관리자에게 문의하여 Secure Function Lock 설정을 확인하십시오.\n소프트웨어 문제\n■ 문제: 소프트웨어를 설치할 수 없거나 인쇄할 수 없습니다. / 제안: (Windows) 프로그램을 다시 설치합니다. 이 프로그램은 소프트웨어를 복구하고 다시 설치합니다.\n관련 정보\n• 문제 해결",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=500",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 493,
+      "section_path": "Home > 문제 해결 > 기타 문제",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": "MAN-LASER-CVL2508#p499#01",
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014084507042253521
+    },
+    {
+      "text": "[흑백 레이저 설명서] 모바일/웹 연결 > Brother Web Connect > Brother Web Connect를 사용하여 문서 다운로드 및 인쇄\n적용 모델: MFC-L2885DW\n\n계정에 업로드된 문서를 제품으로 직접 다운로드하여 인쇄할 수 있습니다. 다른 사용자가 공유를 위해 자신의 계\n정으로 업로드한 문서를 제품으로 다운로드하여 인쇄할 수도 있습니다. 단, 사용자에게 이러한 문서에 대한 보기\n권한이 있는 경우에 한합니다.\n활성화된 Secure Function Lock 기능(특정 모델에만 제공) 때문에 제한된 Brother Web Connect 사용자인 경우\n데이터를 다운로드할 수 없습니다.\n또한 Secure Function Lock Page Limit 기능은 Brother Web Connect를 사용하여 전송된 인쇄 작업에 적용됩\n니다.\n홍콩, 대만 및 한국의 경우:\nBrother Web Connect에서는 영어로 작성된 파일 이름만 지원합니다. 현지 언어로 이름이 지정된 파일은\n다운로드되지 않습니다.\n관련 정보\n• Brother Web Connect\n• 웹 서비스를 사용하여 다운로드 및 인쇄",
+      "title": "Brother Web Connect를 사용하여 문서 다운로드 및 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p426#01",
+      "pdf_page": 426,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0332",
+      "table_ids": [],
+      "quote_text": "계정에 업로드된 문서를 제품으로 직접 다운로드하여 인쇄할 수 있습니다. 다른 사용자가 공유를 위해 자신의 계\n정으로 업로드한 문서를 제품으로 다운로드하여 인쇄할 수도 있습니다. 단, 사용자에게 이러한 문서에 대한 보기\n권한이 있는 경우에 한합니다.\n활성화된 Secure Function Lock 기능(특정 모델에만 제공) 때문에 제한된 Brother Web Connect 사용자인 경우\n데이터를 다운로드할 수 없습니다.\n또한 Secure Function Lock Page Limit 기능은 Brother Web Connect를 사용하여 전송된 인쇄 작업에 적용됩\n니다.\n홍콩, 대만 및 한국의 경우:\nBrother Web Connect에서는 영어로 작성된 파일 이름만 지원합니다. 현지 언어로 이름이 지정된 파일은\n다운로드되지 않습니다.\n관련 정보\n• Brother Web Connect\n• 웹 서비스를 사용하여 다운로드 및 인쇄",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=426",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 419,
+      "section_path": "Home > 모바일/웹 연결 > Brother Web Connect > Brother Web Connect를 사용하여 문서 다운로드 및 인쇄",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "HL-L2480DW",
+        "DCP-L2680DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.013888888888888888
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인터페이스 사양\n적용 모델: MFC-L2885DW\n항목: NFC\n값: 예",
+      "title": "인터페이스 사양 > NFC",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p628#01",
+      "pdf_page": 628,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인터페이스 사양"
+      ],
+      "quote_text": "항목: NFC\n값: 예",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 621,
+      "section_path": "Home > 부록 > 사양 > 인터페이스 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "rank": 17,
+      "score": 0.013888888888888888
+    },
+    {
+      "text": "[흑백 레이저 설명서] 인쇄 > 컴퓨터에서 인쇄(Windows) > 보안 인쇄(Windows)\n적용 모델: MFC-L2885DW\n\n제품의 제어판에 암호를 입력할 때까지 기밀 또는 중요한 문서가 인쇄되지 않도록 보장하려면 보안 인쇄를 사용\n합니다.\n제품을 끄면 제품에서 보안 데이터가 삭제됩니다.\n1. 응용 프로그램에서 인쇄 명령을 선택합니다.\n2. 구입하신 모델의 이름을 선택한 다음 프린터의 속성 또는 기본 설정 버튼을 클릭합니다.\n프린터 드라이버 창이 나타납니다.\n3. 고급 탭을 클릭합니다.\n4. 보안 인쇄 필드에서 설정 버튼을 클릭합니다.\n5. 보안 인쇄 체크 박스를 선택합니다.\n6. 암호 필드에 네 자리 암호를 입력합니다.\n7. 필요한 경우 사용자 이름 및 작업 이름 필드에 사용자 이름 및 작업 이름을 입력합니다.\n8. 확인를 클릭하여 보안 인쇄 설정 창을 닫습니다.\n9. 확인을 클릭합니다.\n10.인쇄 작업을 완료합니다.\n11.제품의 제어판에서 ◀ 또는 ▶를 눌러 [보안 인쇄] 옵션을 표시한 다음 [보안 인쇄]를 누릅니다.\n12.▲ 또는 ▼를 눌러 사용자 이름을 표시한 다음 사용자 이름을 누릅니다.\n13.4자리 암호를 입력한 다음 [OK]를 누릅니다.\nLCD에 사용자 이름에 대해 보호된 작업 목록이 표시됩니다.\n14.▲ 또는 ▼를 눌러 인쇄 작업을 표시한 다음 해당 작업을 누릅니다.\n15.원하는 매수를 입력하고 [OK]를 누릅니다.\n16.[시작]을 누릅니다.\n제품이 데이터를 인쇄합니다.\n보안 데이터는 인쇄 후 제품의 메모리에서 지워집니다.\n관련 정보\n• 컴퓨터에서 인쇄(Windows)",
+      "title": "보안 인쇄(Windows)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p064#01",
+      "pdf_page": 64,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0045",
+      "table_ids": [],
+      "quote_text": "제품의 제어판에 암호를 입력할 때까지 기밀 또는 중요한 문서가 인쇄되지 않도록 보장하려면 보안 인쇄를 사용\n합니다.\n제품을 끄면 제품에서 보안 데이터가 삭제됩니다.\n1. 응용 프로그램에서 인쇄 명령을 선택합니다.\n2. 구입하신 모델의 이름을 선택한 다음 프린터의 속성 또는 기본 설정 버튼을 클릭합니다.\n프린터 드라이버 창이 나타납니다.\n3. 고급 탭을 클릭합니다.\n4. 보안 인쇄 필드에서 설정 버튼을 클릭합니다.\n5. 보안 인쇄 체크 박스를 선택합니다.\n6. 암호 필드에 네 자리 암호를 입력합니다.\n7. 필요한 경우 사용자 이름 및 작업 이름 필드에 사용자 이름 및 작업 이름을 입력합니다.\n8. 확인를 클릭하여 보안 인쇄 설정 창을 닫습니다.\n9. 확인을 클릭합니다.\n10.인쇄 작업을 완료합니다.\n11.제품의 제어판에서 ◀ 또는 ▶를 눌러 [보안 인쇄] 옵션을 표시한 다음 [보안 인쇄]를 누릅니다.\n12.▲ 또는 ▼를 눌러 사용자 이름을 표시한 다음 사용자 이름을 누릅니다.\n13.4자리 암호를 입력한 다음 [OK]를 누릅니다.\nLCD에 사용자 이름에 대해 보호된 작업 목록이 표시됩니다.\n14.▲ 또는 ▼를 눌러 인쇄 작업을 표시한 다음 해당 작업을 누릅니다.\n15.원하는 매수를 입력하고 [OK]를 누릅니다.\n16.[시작]을 누릅니다.\n제품이 데이터를 인쇄합니다.\n보안 데이터는 인쇄 후 제품의 메모리에서 지워집니다.\n관련 정보\n• 컴퓨터에서 인쇄(Windows)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=64",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 57,
+      "section_path": "Home > 인쇄 > 컴퓨터에서 인쇄(Windows) > 보안 인쇄(Windows)",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.0136986301369863
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 수신 모드 설정 > 수신 팩스 제한 > 특정 번호로 수신되는 팩스 차단 > 차단 목록에 번호 등록\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n특정 번호의 팩스 또는 전화를 수신하지 않으려면 차단 목록에 해당 번호를 등록합니다. 본 제품은 호출자 ID 메\n모리에 최대 100개의 팩스 또는 전화 번호를 등록할 수 있습니다.\n• 해당 지역 전화국에서 호출자 ID 서비스를 신청해야 합니다.\n• 등록하려는 번호는 호출자 ID 메모리에 저장해야 합니다.\n• 일부 국가에서는 호출자 ID 기능을 사용할 수 없습니다.",
+      "title": "차단 목록에 번호 등록",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p188#01",
+      "pdf_page": 188,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0135",
+      "table_ids": [],
+      "quote_text": "특정 번호의 팩스 또는 전화를 수신하지 않으려면 차단 목록에 해당 번호를 등록합니다. 본 제품은 호출자 ID 메\n모리에 최대 100개의 팩스 또는 전화 번호를 등록할 수 있습니다.\n• 해당 지역 전화국에서 호출자 ID 서비스를 신청해야 합니다.\n• 등록하려는 번호는 호출자 ID 메모리에 저장해야 합니다.\n• 일부 국가에서는 호출자 ID 기능을 사용할 수 없습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=188",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 181,
+      "section_path": "Home > 팩스 > 팩스 수신 > 수신 모드 설정 > 수신 팩스 제한 > 특정 번호로 수신되는 팩스 차단 > 차단 목록에 번호 등록",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.0136986301369863
+    },
+    {
+      "text": "[흑백 레이저 설명서] 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요 > 설정 잠금 암호 설정\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [설정 잠금]을 누릅니다.\n2. 암호에 4자리 숫자를 입력합니다.\n3. [OK]를 누릅니다.\n4. LCD에 [확인:]가 표시되면 암호를 다시 입력합니다.\n5. [OK]를 누릅니다.\n6. [홈]를 누릅니다.\n관련 정보\n• 설정 잠금 개요\n관련 내용:\n• 제품에서 텍스트를 입력하는 방법",
+      "title": "설정 잠금 암호 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p405#02",
+      "pdf_page": 405,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0315",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [일반 설정] > [설정 잠금]을 누릅니다.\n2. 암호에 4자리 숫자를 입력합니다.\n3. [OK]를 누릅니다.\n4. LCD에 [확인:]가 표시되면 암호를 다시 입력합니다.\n5. [OK]를 누릅니다.\n6. [홈]를 누릅니다.\n관련 정보\n• 설정 잠금 개요\n관련 내용:\n• 제품에서 텍스트를 입력하는 방법",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=405",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 398,
+      "section_path": "Home > 보안 > 제어판에서 제품 설정 잠금 > 설정 잠금 개요 > 설정 잠금 암호 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.013513513513513514
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": true,
+    "why": "key 없음 ['ID 카드']"
+  }
+}

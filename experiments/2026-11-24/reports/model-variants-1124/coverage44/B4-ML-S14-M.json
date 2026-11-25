@@ -1,0 +1,95 @@
+{
+  "question_id": "B4-ML-S14-M",
+  "question": "HL-L2464DW에서 저소음 모드를 쓰면 인쇄 소비 전력(W)과 음압 소음 레벨(dB(A))이 일반 인쇄 대비 어떻게 달라지나요?",
+  "queries": [
+    "일반 인쇄 소비 전력"
+  ],
+  "hits": {
+    "일반 인쇄 소비 전력": [
+      "MAN-LASER-CVL2508#p622#08",
+      "MAN-LASER-CVL2508#p622#09",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p623#07",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p623#04"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p624#03",
+    "MAN-LASER-CVL2508#p624#01",
+    "MAN-LASER-CVL2508#p622#11",
+    "MAN-LASER-CVL2508#p622#09"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "저소음 모드에서는 인쇄 소비 전력이 25°C에서 약 270 W로, 일반 인쇄의 약 440 W보다 약 170 W 낮습니다. 음압 소음 레벨은 44 dB(A)로, 일반 인쇄의 48 dB(A)보다 4 dB 낮습니다. 소비 전력은 ENERGY STAR Ver. 3.1 테스트 방법과 같은 네트워크 연결 조건에서 측정한 값입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 624,
+        "title": "일반 사양 > 소음 레벨 > 음압 5 / 인쇄 (저소음 모드)",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "일반 사양 > 소비 전력 평균 > 인쇄 (저소음 모드) 2",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p624#03",
+      "MAN-LASER-CVL2508#p624#01",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p622#09",
+      "MAN-LASER-CVL2508#p624#04",
+      "MAN-LASER-CVL2508#p624#07",
+      "MAN-LASER-CVL2508#p624#06",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p559#01",
+      "MAN-LASER-CVL2508#p622#08",
+      "MAN-LASER-CVL2508#p624#08",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p623#04",
+      "MAN-LASER-CVL2508#p623#07",
+      "MAN-LASER-CVL2508#p559#02",
+      "MAN-LASER-CVL2508#p623#05",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p624#11",
+      "MAN-LASER-CVL2508#p578#02",
+      "MAN-LASER-CVL2508#p578#01"
+    ]
+  },
+  "extra_seconds": 13.031999999991967,
+  "elapsed": 20.813999999991967,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1206,
+      "output_tokens": 108
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 1511,
+      "output_tokens": 76
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1255,
+      "output_tokens": 135
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1272,
+      "output_tokens": 380
+    }
+  ],
+  "status": "OK"
+}

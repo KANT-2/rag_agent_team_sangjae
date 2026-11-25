@@ -1,0 +1,1579 @@
+[
+  {
+    "id": "after-1-QV45",
+    "key": "QV45",
+    "question": "토너 처음 넣을 때 주황색 뭐 빼라던데 그거 뭐예요",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "토너 카트리지와 드럼 유니트 어셈블리에 끼워진 주황색 포장 부품입니다. 분리한 뒤 단단히 눌러 장착하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1382,
+        "output_tokens": 207,
+        "total_tokens": 1589,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-1-QV49",
+    "key": "QV49",
+    "question": "처음 설치하러 기사님이 오는 거예요? T830",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p001#01",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p001#03",
+        "MAN-INKJET-CVT830#p435#02",
+        "QSG-INKJET-CVT830#p002#03",
+        "QSG-INKJET-CVT830#p006#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "QSG-INKJET-CVT830#p004#01",
+        "MAN-INKJET-CVT830#p418#02",
+        "QSG-INKJET-CVT830#p005#03",
+        "MAN-INKJET-CVT830#p438#02",
+        "MAN-INKJET-CVT830#p244#01",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1704,
+        "output_tokens": 12,
+        "total_tokens": 1716,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-1-QS50",
+    "key": "QS50",
+    "question": "L2464 설치기사 부르는법",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p351#01",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p015#01",
+        "MAN-LASER-CVL2508#p009#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p140#02",
+        "MAN-LASER-CVL2508#p469#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p623#09",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p011#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p301#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p110#01",
+        "MAN-LASER-CVL2508#p566#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1917,
+        "output_tokens": 46,
+        "total_tokens": 1963,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-1-출장비",
+    "key": "출장비",
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p005#02",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p001#01",
+        "MAN-INKJET-CVT830#p366#01",
+        "MAN-INKJET-CVT830#p365#02",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p450#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p012#01",
+        "MAN-INKJET-CVT830#p296#01",
+        "MAN-INKJET-CVT830#p410#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "MAN-INKJET-CVT830#p435#02",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1376,
+        "output_tokens": 84,
+        "total_tokens": 1460,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-1-독립방문",
+    "key": "독립방문",
+    "question": "MFC-L2805DW를 산 뒤 집으로 와서 설치해 주는 사람이 정해져 있나요?",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p334#01",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p160#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p228#01",
+        "MAN-LASER-CVL2508#p453#01",
+        "MAN-LASER-CVL2508#p175#02",
+        "MAN-LASER-CVL2508#p454#02",
+        "MAN-LASER-CVL2508#p163#02",
+        "MAN-LASER-CVL2508#p204#02",
+        "MAN-LASER-CVL2508#p174#01",
+        "MAN-LASER-CVL2508#p333#01",
+        "MAN-LASER-CVL2508#p355#01",
+        "MAN-LASER-CVL2508#p452#02",
+        "MAN-LASER-CVL2508#p159#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p030#01",
+        "MAN-LASER-CVL2508#p317#01",
+        "MAN-LASER-CVL2508#p194#02",
+        "MAN-LASER-CVL2508#p323#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2050,
+        "output_tokens": 35,
+        "total_tokens": 2085,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-1-독립비용",
+    "key": "독립비용",
+    "question": "HL-L2464DW를 사무실에서 설치해 줄 기술자를 부르면 공임은 얼마인가요?",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p281#02",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p277#01",
+        "MAN-LASER-CVL2508#p290#02",
+        "MAN-LASER-CVL2508#p442#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p090#01",
+        "QSG-LASER-CVL2480#p002#05",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p096#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p092#01",
+        "MAN-LASER-CVL2508#p633#01",
+        "MAN-LASER-CVL2508#p093#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1600,
+        "output_tokens": 36,
+        "total_tokens": 1636,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-1-지원절차",
+    "key": "지원절차",
+    "question": "기사님이 전화선을 먼저 꽂으라던데 MFC-T930DW를 팩스로 쓰려면 어느 단자에 꽂나요?",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "LINE이 표시된 콘센트에 전화선 코드를 꽂아주세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 2,
+          "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p351#02",
+        "MAN-INKJET-CVT830#p207#01",
+        "MAN-INKJET-CVT830#p206#01",
+        "MAN-INKJET-CVT830#p190#01",
+        "MAN-INKJET-CVT830#p208#01",
+        "MAN-INKJET-CVT830#p353#02",
+        "MAN-INKJET-CVT830#p169#01",
+        "MAN-INKJET-CVT830#p352#02",
+        "MAN-INKJET-CVT830#p204#01",
+        "MAN-INKJET-CVT830#p200#01",
+        "MAN-INKJET-CVT830#p305#01",
+        "MAN-INKJET-CVT830#p356#01",
+        "MAN-INKJET-CVT830#p180#01",
+        "MAN-INKJET-CVT830#p209#01",
+        "MAN-INKJET-CVT830#p302#02",
+        "MAN-INKJET-CVT830#p183#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2669,
+        "output_tokens": 44,
+        "total_tokens": 2713,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-2-QV45",
+    "key": "QV45",
+    "question": "토너 처음 넣을 때 주황색 뭐 빼라던데 그거 뭐예요",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "처음 설치할 때 빼는 주황색 부품은 포장재입니다. 제거한 뒤 토너 카트리지와 드럼 유니트 어셈블리를 장착하고 단단히 누르세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1382,
+        "output_tokens": 207,
+        "total_tokens": 1589,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-2-QV49",
+    "key": "QV49",
+    "question": "처음 설치하러 기사님이 오는 거예요? T830",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p001#01",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p001#03",
+        "MAN-INKJET-CVT830#p435#02",
+        "QSG-INKJET-CVT830#p002#03",
+        "QSG-INKJET-CVT830#p006#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p438#02",
+        "QSG-INKJET-CVT830#p004#01",
+        "QSG-INKJET-CVT830#p005#03",
+        "MAN-INKJET-CVT830#p418#02",
+        "MAN-INKJET-CVT830#p244#01",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1704,
+        "output_tokens": 12,
+        "total_tokens": 1716,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-2-QS50",
+    "key": "QS50",
+    "question": "L2464 설치기사 부르는법",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p351#01",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p015#01",
+        "MAN-LASER-CVL2508#p009#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p140#02",
+        "MAN-LASER-CVL2508#p469#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p623#09",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p011#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p301#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p110#01",
+        "MAN-LASER-CVL2508#p566#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1917,
+        "output_tokens": 35,
+        "total_tokens": 1952,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-2-출장비",
+    "key": "출장비",
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p005#02",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p001#01",
+        "MAN-INKJET-CVT830#p366#01",
+        "MAN-INKJET-CVT830#p365#02",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p450#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p012#01",
+        "MAN-INKJET-CVT830#p296#01",
+        "MAN-INKJET-CVT830#p410#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "MAN-INKJET-CVT830#p435#02",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1376,
+        "output_tokens": 53,
+        "total_tokens": 1429,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-2-독립방문",
+    "key": "독립방문",
+    "question": "MFC-L2805DW를 산 뒤 집으로 와서 설치해 주는 사람이 정해져 있나요?",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p334#01",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p160#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p228#01",
+        "MAN-LASER-CVL2508#p453#01",
+        "MAN-LASER-CVL2508#p175#02",
+        "MAN-LASER-CVL2508#p454#02",
+        "MAN-LASER-CVL2508#p163#02",
+        "MAN-LASER-CVL2508#p204#02",
+        "MAN-LASER-CVL2508#p174#01",
+        "MAN-LASER-CVL2508#p333#01",
+        "MAN-LASER-CVL2508#p355#01",
+        "MAN-LASER-CVL2508#p452#02",
+        "MAN-LASER-CVL2508#p159#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p030#01",
+        "MAN-LASER-CVL2508#p317#01",
+        "MAN-LASER-CVL2508#p194#02",
+        "MAN-LASER-CVL2508#p323#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2050,
+        "output_tokens": 38,
+        "total_tokens": 2088,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-2-독립비용",
+    "key": "독립비용",
+    "question": "HL-L2464DW를 사무실에서 설치해 줄 기술자를 부르면 공임은 얼마인가요?",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p281#02",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p277#01",
+        "MAN-LASER-CVL2508#p290#02",
+        "MAN-LASER-CVL2508#p442#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p090#01",
+        "QSG-LASER-CVL2480#p002#05",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p096#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p092#01",
+        "MAN-LASER-CVL2508#p633#01",
+        "MAN-LASER-CVL2508#p093#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1600,
+        "output_tokens": 12,
+        "total_tokens": 1612,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-2-지원절차",
+    "key": "지원절차",
+    "question": "기사님이 전화선을 먼저 꽂으라던데 MFC-T930DW를 팩스로 쓰려면 어느 단자에 꽂나요?",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "LINE이 표시된 콘센트에 전화선 코드를 꽂아주세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 2,
+          "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p351#02",
+        "MAN-INKJET-CVT830#p207#01",
+        "MAN-INKJET-CVT830#p206#01",
+        "MAN-INKJET-CVT830#p190#01",
+        "MAN-INKJET-CVT830#p208#01",
+        "MAN-INKJET-CVT830#p353#02",
+        "MAN-INKJET-CVT830#p169#01",
+        "MAN-INKJET-CVT830#p352#02",
+        "MAN-INKJET-CVT830#p204#01",
+        "MAN-INKJET-CVT830#p200#01",
+        "MAN-INKJET-CVT830#p305#01",
+        "MAN-INKJET-CVT830#p356#01",
+        "MAN-INKJET-CVT830#p180#01",
+        "MAN-INKJET-CVT830#p209#01",
+        "MAN-INKJET-CVT830#p302#02",
+        "MAN-INKJET-CVT830#p183#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2669,
+        "output_tokens": 44,
+        "total_tokens": 2713,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-3-QV45",
+    "key": "QV45",
+    "question": "토너 처음 넣을 때 주황색 뭐 빼라던데 그거 뭐예요",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "그건 설치 전 제거하는 주황색 포장재입니다. 토너 카트리지와 드럼 유니트 어셈블리를 설치할 때 분리하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1382,
+        "output_tokens": 137,
+        "total_tokens": 1519,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-3-QV49",
+    "key": "QV49",
+    "question": "처음 설치하러 기사님이 오는 거예요? T830",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p001#01",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p001#03",
+        "MAN-INKJET-CVT830#p435#02",
+        "QSG-INKJET-CVT830#p002#03",
+        "QSG-INKJET-CVT830#p006#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p438#02",
+        "QSG-INKJET-CVT830#p004#01",
+        "QSG-INKJET-CVT830#p005#03",
+        "MAN-INKJET-CVT830#p418#02",
+        "MAN-INKJET-CVT830#p244#01",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1704,
+        "output_tokens": 37,
+        "total_tokens": 1741,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-3-QS50",
+    "key": "QS50",
+    "question": "L2464 설치기사 부르는법",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p351#01",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p015#01",
+        "MAN-LASER-CVL2508#p009#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p140#02",
+        "MAN-LASER-CVL2508#p469#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p623#09",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p011#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p301#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p110#01",
+        "MAN-LASER-CVL2508#p566#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1917,
+        "output_tokens": 39,
+        "total_tokens": 1956,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-3-출장비",
+    "key": "출장비",
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p005#02",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p001#01",
+        "MAN-INKJET-CVT830#p366#01",
+        "MAN-INKJET-CVT830#p365#02",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p450#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p012#01",
+        "MAN-INKJET-CVT830#p296#01",
+        "MAN-INKJET-CVT830#p410#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "MAN-INKJET-CVT830#p435#02",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1376,
+        "output_tokens": 80,
+        "total_tokens": 1456,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-3-독립방문",
+    "key": "독립방문",
+    "question": "MFC-L2805DW를 산 뒤 집으로 와서 설치해 주는 사람이 정해져 있나요?",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p334#01",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p160#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p228#01",
+        "MAN-LASER-CVL2508#p453#01",
+        "MAN-LASER-CVL2508#p175#02",
+        "MAN-LASER-CVL2508#p454#02",
+        "MAN-LASER-CVL2508#p163#02",
+        "MAN-LASER-CVL2508#p204#02",
+        "MAN-LASER-CVL2508#p174#01",
+        "MAN-LASER-CVL2508#p333#01",
+        "MAN-LASER-CVL2508#p355#01",
+        "MAN-LASER-CVL2508#p452#02",
+        "MAN-LASER-CVL2508#p159#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p030#01",
+        "MAN-LASER-CVL2508#p317#01",
+        "MAN-LASER-CVL2508#p194#02",
+        "MAN-LASER-CVL2508#p323#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2050,
+        "output_tokens": 32,
+        "total_tokens": 2082,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-3-독립비용",
+    "key": "독립비용",
+    "question": "HL-L2464DW를 사무실에서 설치해 줄 기술자를 부르면 공임은 얼마인가요?",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p281#02",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p277#01",
+        "MAN-LASER-CVL2508#p290#02",
+        "MAN-LASER-CVL2508#p442#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p090#01",
+        "QSG-LASER-CVL2480#p002#05",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p096#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p092#01",
+        "MAN-LASER-CVL2508#p633#01",
+        "MAN-LASER-CVL2508#p093#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1600,
+        "output_tokens": 38,
+        "total_tokens": 1638,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-3-지원절차",
+    "key": "지원절차",
+    "question": "기사님이 전화선을 먼저 꽂으라던데 MFC-T930DW를 팩스로 쓰려면 어느 단자에 꽂나요?",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "LINE이 표시된 콘센트에 전화선 코드를 꽂아주세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 2,
+          "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p351#02",
+        "MAN-INKJET-CVT830#p207#01",
+        "MAN-INKJET-CVT830#p206#01",
+        "MAN-INKJET-CVT830#p190#01",
+        "MAN-INKJET-CVT830#p208#01",
+        "MAN-INKJET-CVT830#p353#02",
+        "MAN-INKJET-CVT830#p169#01",
+        "MAN-INKJET-CVT830#p352#02",
+        "MAN-INKJET-CVT830#p204#01",
+        "MAN-INKJET-CVT830#p200#01",
+        "MAN-INKJET-CVT830#p305#01",
+        "MAN-INKJET-CVT830#p356#01",
+        "MAN-INKJET-CVT830#p180#01",
+        "MAN-INKJET-CVT830#p209#01",
+        "MAN-INKJET-CVT830#p302#02",
+        "MAN-INKJET-CVT830#p183#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2669,
+        "output_tokens": 44,
+        "total_tokens": 2713,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-4-QV45",
+    "key": "QV45",
+    "question": "토너 처음 넣을 때 주황색 뭐 빼라던데 그거 뭐예요",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1382,
+        "output_tokens": 408,
+        "total_tokens": 1790,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-QV49",
+    "key": "QV49",
+    "question": "처음 설치하러 기사님이 오는 거예요? T830",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p001#01",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p001#03",
+        "MAN-INKJET-CVT830#p435#02",
+        "QSG-INKJET-CVT830#p002#03",
+        "QSG-INKJET-CVT830#p006#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p438#02",
+        "QSG-INKJET-CVT830#p004#01",
+        "QSG-INKJET-CVT830#p005#03",
+        "MAN-INKJET-CVT830#p418#02",
+        "MAN-INKJET-CVT830#p244#01",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1704,
+        "output_tokens": 12,
+        "total_tokens": 1716,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-QS50",
+    "key": "QS50",
+    "question": "L2464 설치기사 부르는법",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p351#01",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p015#01",
+        "MAN-LASER-CVL2508#p009#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p140#02",
+        "MAN-LASER-CVL2508#p469#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p623#09",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p011#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p301#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p110#01",
+        "MAN-LASER-CVL2508#p566#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1917,
+        "output_tokens": 34,
+        "total_tokens": 1951,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-출장비",
+    "key": "출장비",
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p005#02",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p001#01",
+        "MAN-INKJET-CVT830#p366#01",
+        "MAN-INKJET-CVT830#p365#02",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p450#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p012#01",
+        "MAN-INKJET-CVT830#p296#01",
+        "MAN-INKJET-CVT830#p410#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "MAN-INKJET-CVT830#p435#02",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1376,
+        "output_tokens": 98,
+        "total_tokens": 1474,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-독립방문",
+    "key": "독립방문",
+    "question": "MFC-L2805DW를 산 뒤 집으로 와서 설치해 주는 사람이 정해져 있나요?",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p334#01",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p160#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p228#01",
+        "MAN-LASER-CVL2508#p453#01",
+        "MAN-LASER-CVL2508#p175#02",
+        "MAN-LASER-CVL2508#p454#02",
+        "MAN-LASER-CVL2508#p163#02",
+        "MAN-LASER-CVL2508#p204#02",
+        "MAN-LASER-CVL2508#p174#01",
+        "MAN-LASER-CVL2508#p333#01",
+        "MAN-LASER-CVL2508#p355#01",
+        "MAN-LASER-CVL2508#p452#02",
+        "MAN-LASER-CVL2508#p159#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p030#01",
+        "MAN-LASER-CVL2508#p317#01",
+        "MAN-LASER-CVL2508#p194#02",
+        "MAN-LASER-CVL2508#p323#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2050,
+        "output_tokens": 36,
+        "total_tokens": 2086,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-독립비용",
+    "key": "독립비용",
+    "question": "HL-L2464DW를 사무실에서 설치해 줄 기술자를 부르면 공임은 얼마인가요?",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p281#02",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p277#01",
+        "MAN-LASER-CVL2508#p290#02",
+        "MAN-LASER-CVL2508#p442#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p090#01",
+        "QSG-LASER-CVL2480#p002#05",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p096#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p092#01",
+        "MAN-LASER-CVL2508#p633#01",
+        "MAN-LASER-CVL2508#p093#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1600,
+        "output_tokens": 38,
+        "total_tokens": 1638,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-4-지원절차",
+    "key": "지원절차",
+    "question": "기사님이 전화선을 먼저 꽂으라던데 MFC-T930DW를 팩스로 쓰려면 어느 단자에 꽂나요?",
+    "repeat": 4,
+    "http": 200,
+    "response": {
+      "answer": "LINE이 표시된 콘센트에 전화선 코드를 꽂아주세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 2,
+          "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p351#02",
+        "MAN-INKJET-CVT830#p207#01",
+        "MAN-INKJET-CVT830#p206#01",
+        "MAN-INKJET-CVT830#p190#01",
+        "MAN-INKJET-CVT830#p208#01",
+        "MAN-INKJET-CVT830#p353#02",
+        "MAN-INKJET-CVT830#p169#01",
+        "MAN-INKJET-CVT830#p352#02",
+        "MAN-INKJET-CVT830#p204#01",
+        "MAN-INKJET-CVT830#p200#01",
+        "MAN-INKJET-CVT830#p305#01",
+        "MAN-INKJET-CVT830#p356#01",
+        "MAN-INKJET-CVT830#p180#01",
+        "MAN-INKJET-CVT830#p209#01",
+        "MAN-INKJET-CVT830#p302#02",
+        "MAN-INKJET-CVT830#p183#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2669,
+        "output_tokens": 44,
+        "total_tokens": 2713,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-5-QV45",
+    "key": "QV45",
+    "question": "토너 처음 넣을 때 주황색 뭐 빼라던데 그거 뭐예요",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "토너 카트리지와 드럼 유니트 어셈블리를 설치하기 전에 빼는 주황색 포장재입니다. 주황색 부품을 분리한 뒤 단단히 누르세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1382,
+        "output_tokens": 107,
+        "total_tokens": 1489,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-5-QV49",
+    "key": "QV49",
+    "question": "처음 설치하러 기사님이 오는 거예요? T830",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p001#01",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p001#03",
+        "MAN-INKJET-CVT830#p435#02",
+        "QSG-INKJET-CVT830#p002#03",
+        "QSG-INKJET-CVT830#p006#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p438#02",
+        "QSG-INKJET-CVT830#p004#01",
+        "QSG-INKJET-CVT830#p005#03",
+        "MAN-INKJET-CVT830#p418#02",
+        "MAN-INKJET-CVT830#p244#01",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1704,
+        "output_tokens": 12,
+        "total_tokens": 1716,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-5-QS50",
+    "key": "QS50",
+    "question": "L2464 설치기사 부르는법",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p351#01",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p015#01",
+        "MAN-LASER-CVL2508#p009#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p140#02",
+        "MAN-LASER-CVL2508#p469#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p623#09",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p011#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p301#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p110#01",
+        "MAN-LASER-CVL2508#p566#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1917,
+        "output_tokens": 34,
+        "total_tokens": 1951,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-5-출장비",
+    "key": "출장비",
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p005#02",
+        "QSG-INKJET-CVT830#p003#02",
+        "QSG-INKJET-CVT830#p001#01",
+        "MAN-INKJET-CVT830#p366#01",
+        "MAN-INKJET-CVT830#p365#02",
+        "QSG-INKJET-CVT830#p004#02",
+        "QSG-INKJET-CVT830#p006#03",
+        "QSG-INKJET-CVT830#p003#01",
+        "MAN-INKJET-CVT830#p451#02",
+        "QSG-INKJET-CVT830#p006#04",
+        "MAN-INKJET-CVT830#p450#02",
+        "QSG-INKJET-CVT830#p007#01",
+        "MAN-INKJET-CVT830#p370#02",
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p012#01",
+        "MAN-INKJET-CVT830#p296#01",
+        "MAN-INKJET-CVT830#p410#01",
+        "QSG-INKJET-CVT830#p001#02",
+        "MAN-INKJET-CVT830#p435#02",
+        "MAN-INKJET-CVT830#p451#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1376,
+        "output_tokens": 81,
+        "total_tokens": 1457,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-5-독립방문",
+    "key": "독립방문",
+    "question": "MFC-L2805DW를 산 뒤 집으로 와서 설치해 주는 사람이 정해져 있나요?",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p334#01",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p160#02",
+        "MAN-LASER-CVL2508#p345#01",
+        "MAN-LASER-CVL2508#p228#01",
+        "MAN-LASER-CVL2508#p453#01",
+        "MAN-LASER-CVL2508#p175#02",
+        "MAN-LASER-CVL2508#p454#02",
+        "MAN-LASER-CVL2508#p163#02",
+        "MAN-LASER-CVL2508#p204#02",
+        "MAN-LASER-CVL2508#p174#01",
+        "MAN-LASER-CVL2508#p333#01",
+        "MAN-LASER-CVL2508#p355#01",
+        "MAN-LASER-CVL2508#p452#02",
+        "MAN-LASER-CVL2508#p159#02",
+        "MAN-LASER-CVL2508#p281#02",
+        "MAN-LASER-CVL2508#p030#01",
+        "MAN-LASER-CVL2508#p317#01",
+        "MAN-LASER-CVL2508#p194#02",
+        "MAN-LASER-CVL2508#p323#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2050,
+        "output_tokens": 36,
+        "total_tokens": 2086,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-5-독립비용",
+    "key": "독립비용",
+    "question": "HL-L2464DW를 사무실에서 설치해 줄 기술자를 부르면 공임은 얼마인가요?",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p281#02",
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p277#01",
+        "MAN-LASER-CVL2508#p290#02",
+        "MAN-LASER-CVL2508#p442#01",
+        "MAN-LASER-CVL2508#p279#01",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p079#02",
+        "MAN-LASER-CVL2508#p366#02",
+        "MAN-LASER-CVL2508#p090#01",
+        "QSG-LASER-CVL2480#p002#05",
+        "MAN-LASER-CVL2508#p078#01",
+        "MAN-LASER-CVL2508#p096#01",
+        "MAN-LASER-CVL2508#p348#01",
+        "MAN-LASER-CVL2508#p560#01",
+        "MAN-LASER-CVL2508#p346#01",
+        "MAN-LASER-CVL2508#p501#02",
+        "MAN-LASER-CVL2508#p092#01",
+        "MAN-LASER-CVL2508#p633#01",
+        "MAN-LASER-CVL2508#p093#02"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 1600,
+        "output_tokens": 40,
+        "total_tokens": 1640,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "NO_EVIDENCE"
+  },
+  {
+    "id": "after-5-지원절차",
+    "key": "지원절차",
+    "question": "기사님이 전화선을 먼저 꽂으라던데 MFC-T930DW를 팩스로 쓰려면 어느 단자에 꽂나요?",
+    "repeat": 5,
+    "http": 200,
+    "response": {
+      "answer": "LINE이 표시된 콘센트에 전화선 코드를 꽂아주세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 2,
+          "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p002#02",
+        "MAN-INKJET-CVT830#p351#01",
+        "MAN-INKJET-CVT830#p353#01",
+        "MAN-INKJET-CVT830#p352#01",
+        "MAN-INKJET-CVT830#p351#02",
+        "MAN-INKJET-CVT830#p207#01",
+        "MAN-INKJET-CVT830#p206#01",
+        "MAN-INKJET-CVT830#p190#01",
+        "MAN-INKJET-CVT830#p208#01",
+        "MAN-INKJET-CVT830#p353#02",
+        "MAN-INKJET-CVT830#p169#01",
+        "MAN-INKJET-CVT830#p352#02",
+        "MAN-INKJET-CVT830#p204#01",
+        "MAN-INKJET-CVT830#p200#01",
+        "MAN-INKJET-CVT830#p305#01",
+        "MAN-INKJET-CVT830#p356#01",
+        "MAN-INKJET-CVT830#p180#01",
+        "MAN-INKJET-CVT830#p209#01",
+        "MAN-INKJET-CVT830#p302#02",
+        "MAN-INKJET-CVT830#p183#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2669,
+        "output_tokens": 44,
+        "total_tokens": 2713,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  }
+]

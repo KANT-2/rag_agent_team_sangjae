@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "평량",
+    "model": "DCP-L2605DW",
+    "question": "표준 용지함의 지원 평량은?",
+    "source": "MAN-LASER-CVL2508#p625#01",
+    "draft": "DCP-L2605DW의 표준 용지함은 60~230 g/m²입니다.",
+    "result": [
+      {
+        "model": "DCP-L2605DW",
+        "refs": [
+          1
+        ],
+        "answer": "“항목: 용지 입력 / 용지함 (표준) / 용지 무게” (PDF 625쪽)\n“값: 60 - 163 g/m² 1” (PDF 625쪽)"
+      }
+    ],
+    "review_calls": 1
+  },
+  {
+    "kind": "매수",
+    "model": "DCP-T730DW",
+    "question": "ADF에는 한 번에 몇 매까지 넣을 수 있나요?",
+    "source": "MAN-INKJET-CVT830#p458#13",
+    "draft": "DCP-T730DW의 ADF는 최대 50매입니다.",
+    "result": [
+      {
+        "model": "DCP-T730DW",
+        "refs": [
+          1
+        ],
+        "answer": "“항목: 자동 문서 공급장치 ADF” (PDF 458쪽)\n“값: 최대 20매” (PDF 458쪽)"
+      }
+    ],
+    "review_calls": 1
+  }
+]

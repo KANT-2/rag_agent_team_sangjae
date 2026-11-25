@@ -1,0 +1,337 @@
+[
+  {
+    "id": "QV44",
+    "repeat": 1,
+    "products": [],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "section": "빠른 설정 가이드 > 7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸립니다. 청소하는 동안 다음 단계를 진행할 수 있습니다.",
+    "calls": 1,
+    "hash": "9b01703799ca086feb29aeb2184a2360d23d926d63e81c45feb95c49050fd82c",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "",
+        "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸립니다. 청소하는 동안 다음 단계를 진행할 수 있습니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QV44",
+    "repeat": 2,
+    "products": [],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "section": "빠른 설정 가이드 > 7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸립니다. 기다리는 동안에도 다음 설정 단계를 진행할 수 있습니다.",
+    "calls": 1,
+    "hash": "9b01703799ca086feb29aeb2184a2360d23d926d63e81c45feb95c49050fd82c",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "",
+        "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸립니다. 기다리는 동안에도 다음 설정 단계를 진행할 수 있습니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QV44",
+    "repeat": 3,
+    "products": [],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "section": "빠른 설정 가이드 > 7. 기본 제공 잉크로 잉크 탱크 채 우기 (계속)",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸리며, 기다리는 동안 다음 단계를 진행할 수 있습니다.",
+    "calls": 1,
+    "hash": "9b01703799ca086feb29aeb2184a2360d23d926d63e81c45feb95c49050fd82c",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "",
+        "answer": "초기 잉크 시스템 청소에는 몇 분 정도 걸리며, 기다리는 동안 다음 단계를 진행할 수 있습니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QV02",
+    "repeat": 1,
+    "products": [
+      "DCP-T530DW"
+    ],
+    "grade": [
+      false,
+      false,
+      true,
+      "key 없음 ['몇 분']"
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 379,
+        "title": "Brother 제품에서 프린트 헤드 청소",
+        "section": "Home > 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=379"
+      },
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 382,
+        "title": "컴퓨터에서 인쇄 헤드 청소(Windows)",
+        "section": "Home > 일반 유지보수 > Brother 제품 청소 > 컴퓨터에서 인쇄 헤드 청소(Windows)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=382"
+      }
+    ],
+    "answer": "설명서상 인쇄 품질을 유지하기 위해 제품이 필요한 경우 프린트 헤드를 자동으로 청소합니다. 따라서 ‘청소 중’ 표시만으로 고장이라고 단정할 수는 없습니다. 다만 설명서에는 청소가 계속 표시될 때의 정상 소요 시간이나 해결 절차는 나와 있지 않습니다. 잉크가 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있으니 잉크 탱크 레벨을 확인하세요.",
+    "calls": 1,
+    "hash": "61764c525a2d399a2cda9ac02263ba793e56f25b01ec28ae2417b176dc848cd6",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T530DW",
+        "answer": "설명서상 인쇄 품질을 유지하기 위해 제품이 필요한 경우 프린트 헤드를 자동으로 청소합니다. 따라서 ‘청소 중’ 표시만으로 고장이라고 단정할 수는 없습니다. 다만 설명서에는 청소가 계속 표시될 때의 정상 소요 시간이나 해결 절차는 나와 있지 않습니다. 잉크가 부족한 상태에서 청소를 시작하면 제품이 손상될 수 있으니 잉크 탱크 레벨을 확인하세요.",
+        "refs": [
+          5,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QV02",
+    "repeat": 2,
+    "products": [
+      "DCP-T530DW"
+    ],
+    "grade": [
+      false,
+      false,
+      true,
+      "key 없음 ['몇 분']"
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 382,
+        "title": "컴퓨터에서 인쇄 헤드 청소(Windows)",
+        "section": "Home > 일반 유지보수 > Brother 제품 청소 > 컴퓨터에서 인쇄 헤드 청소(Windows)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=382"
+      },
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 379,
+        "title": "Brother 제품에서 프린트 헤드 청소",
+        "section": "Home > 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=379"
+      }
+    ],
+    "answer": "청소 중 표시는 프린트 헤드 자동 청소일 수 있어, 표시만으로 고장이라고 단정할 수 없습니다. 인쇄 품질이 나쁠 때만 수동 청소를 시작하고, 청소에는 잉크가 소모되므로 너무 자주 청소하지 마세요. 잉크가 부족한 상태에서 청소하면 제품이 손상될 수 있으니 먼저 잉크 탱크 레벨을 확인하세요.",
+    "calls": 1,
+    "hash": "61764c525a2d399a2cda9ac02263ba793e56f25b01ec28ae2417b176dc848cd6",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T530DW",
+        "answer": "청소 중 표시는 프린트 헤드 자동 청소일 수 있어, 표시만으로 고장이라고 단정할 수 없습니다. 인쇄 품질이 나쁠 때만 수동 청소를 시작하고, 청소에는 잉크가 소모되므로 너무 자주 청소하지 마세요. 잉크가 부족한 상태에서 청소하면 제품이 손상될 수 있으니 먼저 잉크 탱크 레벨을 확인하세요.",
+        "refs": [
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QV02",
+    "repeat": 3,
+    "products": [
+      "DCP-T530DW"
+    ],
+    "grade": [
+      false,
+      false,
+      true,
+      "key 없음 ['몇 분']"
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 379,
+        "title": "Brother 제품에서 프린트 헤드 청소",
+        "section": "Home > 일반 유지보수 > Brother 제품 청소 > Brother 제품에서 프린트 헤드 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=379"
+      }
+    ],
+    "answer": "‘청소 중’ 표시는 프린트 헤드를 청소하는 과정일 수 있으며, 제품은 인쇄 품질 유지를 위해 필요하면 자동 청소를 합니다. 따라서 이 표시만으로 고장이라고 단정할 수는 없습니다. 청소에는 잉크가 소모되므로 잉크 탱크가 부족하지 않은지 확인하세요. 표시가 계속 사라지지 않는 상황에 대한 해결 방법은 설명서 발췌문에 없습니다.",
+    "calls": 1,
+    "hash": "61764c525a2d399a2cda9ac02263ba793e56f25b01ec28ae2417b176dc848cd6",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T530DW",
+        "answer": "‘청소 중’ 표시는 프린트 헤드를 청소하는 과정일 수 있으며, 제품은 인쇄 품질 유지를 위해 필요하면 자동 청소를 합니다. 따라서 이 표시만으로 고장이라고 단정할 수는 없습니다. 청소에는 잉크가 소모되므로 잉크 탱크가 부족하지 않은지 확인하세요. 표시가 계속 사라지지 않는 상황에 대한 해결 방법은 설명서 발췌문에 없습니다.",
+        "refs": [
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QG12",
+    "repeat": 1,
+    "products": [
+      "DCP-T730DW"
+    ],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "section": "빠른 설정 가이드 > 8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "LCD 안내에 따라 날짜와 시간을 설정하세요. [OK]를 눌러 설정을 시작한 다음, ▲ 또는 ▼을 눌러 숫자를 선택하고 [OK]를 눌러 날짜와 시간을 설정합니다.",
+    "calls": 1,
+    "hash": "53c8468da8371cba50e5542994758e3085ae0fb9866ba918feb5eab27d65aa65",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T730DW",
+        "answer": "LCD 안내에 따라 날짜와 시간을 설정하세요. [OK]를 눌러 설정을 시작한 다음, ▲ 또는 ▼을 눌러 숫자를 선택하고 [OK]를 눌러 날짜와 시간을 설정합니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QG12",
+    "repeat": 2,
+    "products": [
+      "DCP-T730DW"
+    ],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "section": "빠른 설정 가이드 > 8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "LCD 안내에 따라 날짜와 시간을 설정하세요. [OK]를 누른 다음 ▲ 또는 ▼로 숫자를 선택하고, [OK]를 눌러 날짜와 시간을 설정합니다.",
+    "calls": 1,
+    "hash": "53c8468da8371cba50e5542994758e3085ae0fb9866ba918feb5eab27d65aa65",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T730DW",
+        "answer": "LCD 안내에 따라 날짜와 시간을 설정하세요. [OK]를 누른 다음 ▲ 또는 ▼로 숫자를 선택하고, [OK]를 눌러 날짜와 시간을 설정합니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "QG12",
+    "repeat": 3,
+    "products": [
+      "DCP-T730DW"
+    ],
+    "grade": [
+      true,
+      true,
+      true,
+      ""
+    ],
+    "refused": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 4,
+        "title": "8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "section": "빠른 설정 가이드 > 8. 날짜 및 시간 설정 — DCP-T530DW / DCP-T730DW / DCP-T830DW / DCP-T835DW",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+      }
+    ],
+    "answer": "LCD에 표시되는 단계에 따라 날짜와 시간을 설정하세요. [OK]를 눌러 설정을 시작한 뒤, [▲] 또는 [▼]로 숫자를 선택하고 [OK]를 눌러 날짜와 시간을 설정합니다.",
+    "calls": 1,
+    "hash": "53c8468da8371cba50e5542994758e3085ae0fb9866ba918feb5eab27d65aa65",
+    "excerpt_count": 5,
+    "draft": [
+      {
+        "model": "DCP-T730DW",
+        "answer": "LCD에 표시되는 단계에 따라 날짜와 시간을 설정하세요. [OK]를 눌러 설정을 시작한 뒤, [▲] 또는 [▼]로 숫자를 선택하고 [OK]를 눌러 날짜와 시간을 설정합니다.",
+        "refs": [
+          1
+        ]
+      }
+    ]
+  }
+]

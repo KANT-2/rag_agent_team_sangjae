@@ -1,0 +1,1116 @@
+{
+  "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+  "stages": [
+    {
+      "stage": "bm25",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p433#01",
+          "rank": 1,
+          "score": 72.8678
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#09",
+          "rank": 2,
+          "score": 67.2225
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p437#01",
+          "rank": 3,
+          "score": 67.0119
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#10",
+          "rank": 4,
+          "score": 66.9835
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#08",
+          "rank": 5,
+          "score": 66.412
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p626#19",
+          "rank": 6,
+          "score": 65.3888
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#11",
+          "rank": 7,
+          "score": 37.7172
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p370#01",
+          "rank": 8,
+          "score": 30.0238
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#06",
+          "rank": 9,
+          "score": 27.1657
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#05",
+          "rank": 10,
+          "score": 26.4765
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p622#07",
+          "rank": 11,
+          "score": 26.3222
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p436#01",
+          "rank": 12,
+          "score": 25.7579
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#08",
+          "rank": 13,
+          "score": 23.03
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#02",
+          "rank": 14,
+          "score": 21.842
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p271#01",
+          "rank": 15,
+          "score": 20.5244
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#01",
+          "rank": 16,
+          "score": 17.4344
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p476#01",
+          "rank": 17,
+          "score": 16.783
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#03",
+          "rank": 18,
+          "score": 16.026
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#05",
+          "rank": 19,
+          "score": 16.026
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#06",
+          "rank": 20,
+          "score": 16.026
+        }
+      ],
+      "latency_ms": 15.0
+    },
+    {
+      "stage": "vector",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#08",
+          "rank": 1,
+          "score": 0.6593758779777132
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p626#19",
+          "rank": 2,
+          "score": 0.6581051923255948
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#09",
+          "rank": 3,
+          "score": 0.6509648066541436
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#10",
+          "rank": 4,
+          "score": 0.646020774080978
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p433#01",
+          "rank": 5,
+          "score": 0.6210623111497724
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p432#01",
+          "rank": 6,
+          "score": 0.620443854068481
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#11",
+          "rank": 7,
+          "score": 0.6173654536050925
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p034#01",
+          "rank": 8,
+          "score": 0.6060415829766925
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#02",
+          "rank": 9,
+          "score": 0.5928625430238841
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p436#01",
+          "rank": 10,
+          "score": 0.5892426220780619
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p437#01",
+          "rank": 11,
+          "score": 0.5826287406537367
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p498#01",
+          "rank": 12,
+          "score": 0.576717453974969
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#01",
+          "rank": 13,
+          "score": 0.5655435372141887
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#03",
+          "rank": 14,
+          "score": 0.5493048162985882
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#05",
+          "rank": 15,
+          "score": 0.5489261525642745
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#07",
+          "rank": 16,
+          "score": 0.5483768251001916
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p110#01",
+          "rank": 17,
+          "score": 0.5462758514804601
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p013#01",
+          "rank": 18,
+          "score": 0.5441749252627899
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#06",
+          "rank": 19,
+          "score": 0.5418045974715981
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#04",
+          "rank": 20,
+          "score": 0.5415195732370527
+        }
+      ],
+      "latency_ms": 1047.0
+    },
+    {
+      "stage": "rrf",
+      "products": [
+        "HL-L2464DW"
+      ],
+      "candidates": [
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#09",
+          "rank": 1,
+          "score": 0.03200204813108039
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p433#01",
+          "rank": 2,
+          "score": 0.03177805800756621
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#08",
+          "rank": 3,
+          "score": 0.03177805800756621
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p626#19",
+          "rank": 4,
+          "score": 0.03128054740957967
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#10",
+          "rank": 5,
+          "score": 0.03125
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p437#01",
+          "rank": 6,
+          "score": 0.029957522915269395
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#11",
+          "rank": 7,
+          "score": 0.029850746268656716
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p436#01",
+          "rank": 8,
+          "score": 0.02817460317460317
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#02",
+          "rank": 9,
+          "score": 0.028006267136701922
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#01",
+          "rank": 10,
+          "score": 0.026856524873828405
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#03",
+          "rank": 11,
+          "score": 0.026334026334026334
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#05",
+          "rank": 12,
+          "score": 0.0259915611814346
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p629#06",
+          "rank": 13,
+          "score": 0.025158227848101268
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p432#01",
+          "rank": 14,
+          "score": 0.015151515151515152
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p034#01",
+          "rank": 15,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p370#01",
+          "rank": 16,
+          "score": 0.014705882352941176
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#06",
+          "rank": 17,
+          "score": 0.014492753623188406
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p628#05",
+          "rank": 18,
+          "score": 0.014285714285714285
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p622#07",
+          "rank": 19,
+          "score": 0.014084507042253521
+        },
+        {
+          "chunk_id": "MAN-LASER-CVL2508#p498#01",
+          "rank": 20,
+          "score": 0.013888888888888888
+        }
+      ],
+      "latency_ms": 0.0
+    }
+  ],
+  "scope": null,
+  "chunk_ids": [
+    "MAN-LASER-CVL2508#p629#09",
+    "MAN-LASER-CVL2508#p433#01",
+    "MAN-LASER-CVL2508#p629#08",
+    "MAN-LASER-CVL2508#p626#19",
+    "MAN-LASER-CVL2508#p629#10",
+    "MAN-LASER-CVL2508#p437#01",
+    "MAN-LASER-CVL2508#p629#11",
+    "MAN-LASER-CVL2508#p436#01",
+    "MAN-LASER-CVL2508#p629#02",
+    "MAN-LASER-CVL2508#p629#01",
+    "MAN-LASER-CVL2508#p629#03",
+    "MAN-LASER-CVL2508#p629#05",
+    "MAN-LASER-CVL2508#p629#06",
+    "MAN-LASER-CVL2508#p432#01",
+    "MAN-LASER-CVL2508#p034#01",
+    "MAN-LASER-CVL2508#p370#01",
+    "MAN-LASER-CVL2508#p628#06",
+    "MAN-LASER-CVL2508#p628#05",
+    "MAN-LASER-CVL2508#p622#07",
+    "MAN-LASER-CVL2508#p498#01"
+  ],
+  "events": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+        "models": [
+          "HL-L2464DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v12 6",
+            "text": "항목: macOS v12 6\n값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔\n프로세서: 64비트 프로세서\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다.\n각주 3: PC-FAX는 흑백만 지원합니다.\n각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "AirPrint(macOS)를 사용하기 전에",
+            "text": "macOS를 사용하여 인쇄하기 전에 구입하신 제품을 Mac 컴퓨터의 프린터 목록에 추가하십시오.\n1. 다음 중 하나를 수행합니다.\n• macOS v13\nApple 메뉴에서 시스템 설정을 선택합니다.\n• macOS v12 및 macOS v11\nApple 메뉴에서 시스템 환경설정을 선택합니다.\n2. 프린터 및 스캐너을 선택합니다.\n3. 다음 중 하나를 수행합니다.\n• macOS v13\n프린터， 스캐너 또는 팩스 추가…을 클릭합니다.\n• macOS v12 및 macOS v11\n왼쪽 프린터 창 아래의 + 아이콘을 클릭합니다.\n프린터 추가 화면이 나타납니다.\n4. 다음 중 하나를 수행합니다.\n• macOS v13 및 macOS v12\n구입하신 제품을 선택하고 사용 팝업 메뉴에서 구입하신 모델의 이름을 선택합니다.\n• macOS v11\n구입하신 제품을 선택하고 사용 팝업 메뉴에서 AirPrint를 선택합니다.\n5. 추가을 클릭합니다.\n관련 정보\n• AirPrint"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v11 6",
+            "text": "항목: macOS v11 6\n값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔\n프로세서: 64비트 프로세서\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다.\n각주 3: PC-FAX는 흑백만 지원합니다.\n각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "스캐너 사양 > AirPrint 호환",
+            "text": "항목: AirPrint 호환\n값: Yes (예)\n(macOS v11, v12, v13)"
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v13 6",
+            "text": "항목: macOS v13 6\n값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔\n프로세서: 64비트 프로세서\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다.\n각주 3: PC-FAX는 흑백만 지원합니다.\n각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "macOS v11, v12, v13에서는 USB·유선 LAN·무선 LAN을 통해 인쇄, 스캔, PC-FAX 송신을 지원합니다. PC-FAX는 흑백만 지원하며, 이 기능을 macOS에서 사용하려면 AirPrint를 이용해야 합니다.",
+            "refs": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "model": "HL-L2464DW",
+            "answer": "Mac 드라이버는 제공되지 않습니다. AirPrint는 macOS v11, v12, v13에서 호환됩니다.",
+            "refs": [
+              1,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "seconds": 6.047
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "macOS v11, v12, v13에서는 USB·유선 LAN·무선 LAN을 통해 인쇄, 스캔, PC-FAX 송신을 지원합니다. PC-FAX는 흑백만 지원하며, 이 기능을 macOS에서 사용하려면 AirPrint를 이용해야 합니다.",
+            "refs": [
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "index": 1,
+            "model": "HL-L2464DW",
+            "answer": "Mac 드라이버는 제공되지 않습니다. AirPrint는 macOS v11, v12, v13에서 호환됩니다.",
+            "refs": [
+              1,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v12 6",
+            "lines": {
+              "1": "항목: macOS v12 6",
+              "2": "값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔",
+              "3": "PC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "4": "PC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "5": "프로세서: 64비트 프로세서",
+              "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+              "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB",
+              "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+              "9": "각주 2: 타사 USB 포트는 지원되지 않습니다.",
+              "10": "각주 3: PC-FAX는 흑백만 지원합니다.",
+              "11": "각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "AirPrint(macOS)를 사용하기 전에",
+            "lines": {
+              "1": "macOS를 사용하여 인쇄하기 전에 구입하신 제품을 Mac 컴퓨터의 프린터 목록에 추가하십시오.",
+              "2": "1. 다음 중 하나를 수행합니다.",
+              "3": "• macOS v13",
+              "4": "Apple 메뉴에서 시스템 설정을 선택합니다.",
+              "5": "• macOS v12 및 macOS v11",
+              "6": "Apple 메뉴에서 시스템 환경설정을 선택합니다.",
+              "7": "2. 프린터 및 스캐너을 선택합니다.",
+              "8": "3. 다음 중 하나를 수행합니다.",
+              "9": "• macOS v13",
+              "10": "프린터， 스캐너 또는 팩스 추가…을 클릭합니다.",
+              "11": "• macOS v12 및 macOS v11",
+              "12": "왼쪽 프린터 창 아래의 + 아이콘을 클릭합니다.",
+              "13": "프린터 추가 화면이 나타납니다.",
+              "14": "4. 다음 중 하나를 수행합니다.",
+              "15": "• macOS v13 및 macOS v12",
+              "16": "구입하신 제품을 선택하고 사용 팝업 메뉴에서 구입하신 모델의 이름을 선택합니다.",
+              "17": "• macOS v11",
+              "18": "구입하신 제품을 선택하고 사용 팝업 메뉴에서 AirPrint를 선택합니다.",
+              "19": "5. 추가을 클릭합니다.",
+              "20": "관련 정보",
+              "21": "• AirPrint"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v11 6",
+            "lines": {
+              "1": "항목: macOS v11 6",
+              "2": "값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔",
+              "3": "PC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "4": "PC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "5": "프로세서: 64비트 프로세서",
+              "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+              "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB",
+              "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+              "9": "각주 2: 타사 USB 포트는 지원되지 않습니다.",
+              "10": "각주 3: PC-FAX는 흑백만 지원합니다.",
+              "11": "각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "스캐너 사양 > AirPrint 호환",
+            "lines": {
+              "1": "항목: AirPrint 호환",
+              "2": "값: Yes (예)",
+              "3": "(macOS v11, v12, v13)"
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "컴퓨터 요구 사항 사양 > macOS v13 6",
+            "lines": {
+              "1": "항목: macOS v13 6",
+              "2": "값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔",
+              "3": "PC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "4": "PC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+              "5": "프로세서: 64비트 프로세서",
+              "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+              "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB",
+              "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+              "9": "각주 2: 타사 USB 포트는 지원되지 않습니다.",
+              "10": "각주 3: PC-FAX는 흑백만 지원합니다.",
+              "11": "각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 10
+              },
+              {
+                "ref": 1,
+                "line": 11
+              },
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 3
+              },
+              {
+                "ref": 3,
+                "line": 4
+              },
+              {
+                "ref": 3,
+                "line": 10
+              },
+              {
+                "ref": 3,
+                "line": 11
+              },
+              {
+                "ref": 5,
+                "line": 1
+              },
+              {
+                "ref": 5,
+                "line": 2
+              },
+              {
+                "ref": 5,
+                "line": 3
+              },
+              {
+                "ref": 5,
+                "line": 4
+              },
+              {
+                "ref": 5,
+                "line": 10
+              },
+              {
+                "ref": 5,
+                "line": 11
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 11
+              },
+              {
+                "ref": 3,
+                "line": 11
+              },
+              {
+                "ref": 5,
+                "line": 11
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      },
+      "seconds": 9.625
+    }
+  ],
+  "final": {
+    "answer": "macOS v11, v12, v13에서는 USB·유선 LAN·무선 LAN을 통해 인쇄, 스캔, PC-FAX 송신을 지원합니다. PC-FAX는 흑백만 지원하며, 이 기능을 macOS에서 사용하려면 AirPrint를 이용해야 합니다.\nMac 드라이버는 제공되지 않습니다. AirPrint는 macOS v11, v12, v13에서 호환됩니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 629,
+        "title": "컴퓨터 요구 사항 사양 > macOS v12 6",
+        "section": "Home > 부록 > 사양 > 컴퓨터 요구 사항 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=629"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "스캐너 사양 > AirPrint 호환",
+        "section": "Home > 부록 > 사양 > 스캐너 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p629#09",
+      "MAN-LASER-CVL2508#p433#01",
+      "MAN-LASER-CVL2508#p629#08",
+      "MAN-LASER-CVL2508#p626#19",
+      "MAN-LASER-CVL2508#p629#10",
+      "MAN-LASER-CVL2508#p437#01",
+      "MAN-LASER-CVL2508#p629#11",
+      "MAN-LASER-CVL2508#p436#01",
+      "MAN-LASER-CVL2508#p629#02",
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p629#03",
+      "MAN-LASER-CVL2508#p629#05",
+      "MAN-LASER-CVL2508#p629#06",
+      "MAN-LASER-CVL2508#p432#01",
+      "MAN-LASER-CVL2508#p034#01",
+      "MAN-LASER-CVL2508#p370#01",
+      "MAN-LASER-CVL2508#p628#06",
+      "MAN-LASER-CVL2508#p628#05",
+      "MAN-LASER-CVL2508#p622#07",
+      "MAN-LASER-CVL2508#p498#01"
+    ]
+  },
+  "oracle": {
+    "top5": [
+      "MAN-LASER-CVL2508#p629#09",
+      "MAN-LASER-CVL2508#p433#01",
+      "MAN-LASER-CVL2508#p629#08",
+      "MAN-LASER-CVL2508#p626#19",
+      "MAN-LASER-CVL2508#p629#11"
+    ],
+    "events": [
+      {
+        "stage": "manual_answer",
+        "inputs": {
+          "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+          "models": [
+            "HL-L2464DW"
+          ],
+          "excerpts": [
+            {
+              "ref": 1,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > macOS v12 6",
+              "text": "항목: macOS v12 6\n값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔\n프로세서: 64비트 프로세서\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다.\n각주 3: PC-FAX는 흑백만 지원합니다.\n각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+            },
+            {
+              "ref": 2,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "AirPrint(macOS)를 사용하기 전에",
+              "text": "macOS를 사용하여 인쇄하기 전에 구입하신 제품을 Mac 컴퓨터의 프린터 목록에 추가하십시오.\n1. 다음 중 하나를 수행합니다.\n• macOS v13\nApple 메뉴에서 시스템 설정을 선택합니다.\n• macOS v12 및 macOS v11\nApple 메뉴에서 시스템 환경설정을 선택합니다.\n2. 프린터 및 스캐너을 선택합니다.\n3. 다음 중 하나를 수행합니다.\n• macOS v13\n프린터， 스캐너 또는 팩스 추가…을 클릭합니다.\n• macOS v12 및 macOS v11\n왼쪽 프린터 창 아래의 + 아이콘을 클릭합니다.\n프린터 추가 화면이 나타납니다.\n4. 다음 중 하나를 수행합니다.\n• macOS v13 및 macOS v12\n구입하신 제품을 선택하고 사용 팝업 메뉴에서 구입하신 모델의 이름을 선택합니다.\n• macOS v11\n구입하신 제품을 선택하고 사용 팝업 메뉴에서 AirPrint를 선택합니다.\n5. 추가을 클릭합니다.\n관련 정보\n• AirPrint"
+            },
+            {
+              "ref": 3,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > macOS v11 6",
+              "text": "항목: macOS v11 6\n값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔\n프로세서: 64비트 프로세서\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다.\n각주 3: PC-FAX는 흑백만 지원합니다.\n각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+            },
+            {
+              "ref": 4,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "스캐너 사양 > AirPrint 호환",
+              "text": "항목: AirPrint 호환\n값: Yes (예)\n(macOS v11, v12, v13)"
+            },
+            {
+              "ref": 5,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+              "text": "항목: Chrome OS\n값: PC 인터페이스 > USB 2: 인쇄 스캔\nPC 인터페이스 > 유선 LAN: 인쇄 스캔\nPC 인터페이스 > 무선 LAN: 인쇄 스캔\n프로세서: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음\n설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 해당 사항 없음\n각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.\n각주 2: 타사 USB 포트는 지원되지 않습니다."
+            }
+          ]
+        },
+        "output": {
+          "parts": [
+            {
+              "model": "HL-L2464DW",
+              "answer": "Chrome OS에서는 USB·유선 LAN·무선 LAN 연결 모두 인쇄와 스캔을 지원합니다. 드라이버와 응용 프로그램 설치 공간은 해당 사항 없음으로 표시되어 있습니다.",
+              "refs": [
+                5
+              ]
+            },
+            {
+              "model": "HL-L2464DW",
+              "answer": "macOS v11 및 v12에서는 USB·유선 LAN·무선 LAN 연결로 인쇄, 스캔, PC-FAX(송신)를 지원하며 PC-FAX는 흑백만 지원합니다. macOS v13도 AirPrint 호환입니다. macOS에서 인쇄·스캔·PC-FAX(송신)를 사용하려면 AirPrint를 사용해야 하며, 이 제품용 Mac 드라이버는 제공되지 않습니다.",
+              "refs": [
+                1,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        "seconds": 2.671
+      },
+      {
+        "stage": "spec_review",
+        "inputs": {
+          "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+          "drafts": [
+            {
+              "index": 1,
+              "model": "HL-L2464DW",
+              "answer": "macOS v11 및 v12에서는 USB·유선 LAN·무선 LAN 연결로 인쇄, 스캔, PC-FAX(송신)를 지원하며 PC-FAX는 흑백만 지원합니다. macOS v13도 AirPrint 호환입니다. macOS에서 인쇄·스캔·PC-FAX(송신)를 사용하려면 AirPrint를 사용해야 하며, 이 제품용 Mac 드라이버는 제공되지 않습니다.",
+              "refs": [
+                1,
+                3,
+                4
+              ]
+            }
+          ],
+          "excerpts": [
+            {
+              "ref": 1,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > macOS v12 6",
+              "lines": {
+                "1": "항목: macOS v12 6",
+                "2": "값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔",
+                "3": "PC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+                "4": "PC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+                "5": "프로세서: 64비트 프로세서",
+                "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+                "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB",
+                "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+                "9": "각주 2: 타사 USB 포트는 지원되지 않습니다.",
+                "10": "각주 3: PC-FAX는 흑백만 지원합니다.",
+                "11": "각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+              }
+            },
+            {
+              "ref": 2,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "AirPrint(macOS)를 사용하기 전에",
+              "lines": {
+                "1": "macOS를 사용하여 인쇄하기 전에 구입하신 제품을 Mac 컴퓨터의 프린터 목록에 추가하십시오.",
+                "2": "1. 다음 중 하나를 수행합니다.",
+                "3": "• macOS v13",
+                "4": "Apple 메뉴에서 시스템 설정을 선택합니다.",
+                "5": "• macOS v12 및 macOS v11",
+                "6": "Apple 메뉴에서 시스템 환경설정을 선택합니다.",
+                "7": "2. 프린터 및 스캐너을 선택합니다.",
+                "8": "3. 다음 중 하나를 수행합니다.",
+                "9": "• macOS v13",
+                "10": "프린터， 스캐너 또는 팩스 추가…을 클릭합니다.",
+                "11": "• macOS v12 및 macOS v11",
+                "12": "왼쪽 프린터 창 아래의 + 아이콘을 클릭합니다.",
+                "13": "프린터 추가 화면이 나타납니다.",
+                "14": "4. 다음 중 하나를 수행합니다.",
+                "15": "• macOS v13 및 macOS v12",
+                "16": "구입하신 제품을 선택하고 사용 팝업 메뉴에서 구입하신 모델의 이름을 선택합니다.",
+                "17": "• macOS v11",
+                "18": "구입하신 제품을 선택하고 사용 팝업 메뉴에서 AirPrint를 선택합니다.",
+                "19": "5. 추가을 클릭합니다.",
+                "20": "관련 정보",
+                "21": "• AirPrint"
+              }
+            },
+            {
+              "ref": 3,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > macOS v11 6",
+              "lines": {
+                "1": "항목: macOS v11 6",
+                "2": "값: PC 인터페이스 > USB 2: 인쇄 PC-FAX(송신) 3 스캔",
+                "3": "PC 인터페이스 > 유선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+                "4": "PC 인터페이스 > 무선 LAN: 인쇄 PC-FAX(송신) 3 스캔",
+                "5": "프로세서: 64비트 프로세서",
+                "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+                "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 500 MB",
+                "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+                "9": "각주 2: 타사 USB 포트는 지원되지 않습니다.",
+                "10": "각주 3: PC-FAX는 흑백만 지원합니다.",
+                "11": "각주 6: macOS 고지 사항 AirPrint 가능: macOS를 통해 인쇄, 스캔 또는 PC-FAX(송신)을 사용하려면 AirPrint를 사용해야 합니다. 본 제품에서 는 Mac 드라이버가 제공되지 않습니다."
+              }
+            },
+            {
+              "ref": 4,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "스캐너 사양 > AirPrint 호환",
+              "lines": {
+                "1": "항목: AirPrint 호환",
+                "2": "값: Yes (예)",
+                "3": "(macOS v11, v12, v13)"
+              }
+            },
+            {
+              "ref": 5,
+              "models": [
+                "HL-L2464DW",
+                "DCP-L2605DW",
+                "DCP-L2640DW",
+                "MFC-L2805DW",
+                "MFC-L2885DW"
+              ],
+              "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+              "lines": {
+                "1": "항목: Chrome OS",
+                "2": "값: PC 인터페이스 > USB 2: 인쇄 스캔",
+                "3": "PC 인터페이스 > 유선 LAN: 인쇄 스캔",
+                "4": "PC 인터페이스 > 무선 LAN: 인쇄 스캔",
+                "5": "프로세서: 해당 사항 없음",
+                "6": "설치할 하드 디스크 공간 1 > 드라이버: 해당 사항 없음",
+                "7": "설치할 하드 디스크 공간 1 > 응용 프로그램의 경우 (드라이버 포함): 해당 사항 없음",
+                "8": "각주 1: 설치 디스크가 제공되지 않은 경우 소프트웨어를 설치하려면 인터넷 연결이 필요합니다.",
+                "9": "각주 2: 타사 USB 포트는 지원되지 않습니다."
+              }
+            }
+          ]
+        },
+        "output": {
+          "reviews": [
+            {
+              "index": 1,
+              "decision": "keep",
+              "spans": [
+                {
+                  "ref": 1,
+                  "line": 1
+                },
+                {
+                  "ref": 1,
+                  "line": 2
+                },
+                {
+                  "ref": 1,
+                  "line": 3
+                },
+                {
+                  "ref": 1,
+                  "line": 4
+                },
+                {
+                  "ref": 1,
+                  "line": 10
+                },
+                {
+                  "ref": 1,
+                  "line": 11
+                },
+                {
+                  "ref": 3,
+                  "line": 1
+                },
+                {
+                  "ref": 3,
+                  "line": 2
+                },
+                {
+                  "ref": 3,
+                  "line": 3
+                },
+                {
+                  "ref": 3,
+                  "line": 4
+                },
+                {
+                  "ref": 3,
+                  "line": 10
+                },
+                {
+                  "ref": 3,
+                  "line": 11
+                },
+                {
+                  "ref": 4,
+                  "line": 1
+                },
+                {
+                  "ref": 4,
+                  "line": 2
+                },
+                {
+                  "ref": 4,
+                  "line": 3
+                }
+              ]
+            }
+          ]
+        },
+        "seconds": 5.657
+      }
+    ],
+    "final": {
+      "answer": "Chrome OS에서는 USB·유선 LAN·무선 LAN 연결 모두 인쇄와 스캔을 지원합니다. 드라이버와 응용 프로그램 설치 공간은 해당 사항 없음으로 표시되어 있습니다.\nmacOS v11 및 v12에서는 USB·유선 LAN·무선 LAN 연결로 인쇄, 스캔, PC-FAX(송신)를 지원하며 PC-FAX는 흑백만 지원합니다. macOS v13도 AirPrint 호환입니다. macOS에서 인쇄·스캔·PC-FAX(송신)를 사용하려면 AirPrint를 사용해야 하며, 이 제품용 Mac 드라이버는 제공되지 않습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 629,
+          "title": "컴퓨터 요구 사항 사양 > Chrome OS",
+          "section": "Home > 부록 > 사양 > 컴퓨터 요구 사항 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=629"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 626,
+          "title": "스캐너 사양 > AirPrint 호환",
+          "section": "Home > 부록 > 사양 > 스캐너 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p629#09",
+        "MAN-LASER-CVL2508#p433#01",
+        "MAN-LASER-CVL2508#p629#08",
+        "MAN-LASER-CVL2508#p626#19",
+        "MAN-LASER-CVL2508#p629#11",
+        "MAN-LASER-CVL2508#p437#01",
+        "MAN-LASER-CVL2508#p629#10",
+        "MAN-LASER-CVL2508#p436#01",
+        "MAN-LASER-CVL2508#p629#02",
+        "MAN-LASER-CVL2508#p629#01",
+        "MAN-LASER-CVL2508#p629#03",
+        "MAN-LASER-CVL2508#p629#05",
+        "MAN-LASER-CVL2508#p629#06",
+        "MAN-LASER-CVL2508#p432#01",
+        "MAN-LASER-CVL2508#p034#01",
+        "MAN-LASER-CVL2508#p370#01",
+        "MAN-LASER-CVL2508#p628#06",
+        "MAN-LASER-CVL2508#p628#05",
+        "MAN-LASER-CVL2508#p622#07",
+        "MAN-LASER-CVL2508#p498#01"
+      ]
+    }
+  }
+}

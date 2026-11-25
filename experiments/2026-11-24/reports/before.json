@@ -1,0 +1,31 @@
+{
+  "main": "ececc9176bdfc3af5d22903cfb0e803e2854d3bb",
+  "root_commit": "ba62d44",
+  "official": "#17 49d3e58 B v4.7",
+  "target": "v4.8-openai-1024",
+  "target_short_sha": "4adfb4c7…8637",
+  "target_count": 1574,
+  "target_guides": 37,
+  "root": {
+    "chunk_version": "BROTHER10-PUBLIC-v1+chunker-v4.3",
+    "file_sha": "48c64298249cea6af33a6e172ccb268e1b9c5eeda534675f14e8f4d56219de15",
+    "file_rows": 1527,
+    "bm25_rows": 1527,
+    "pg_rows": 1527,
+    "all_ids_equal": true,
+    "file_sha_equals_bm25": true,
+    "payload_differences": 0
+  },
+  "day1": {
+    "chunk_version": "BROTHER10-PUBLIC-v1+chunker-v4.7",
+    "file_sha": "5a152b859119d3fc0cf5440fe9c200f55b5784e03b34f70cc0a36889aff13c20",
+    "file_rows": 1528,
+    "bm25_rows": 1528,
+    "pg_rows": 1528,
+    "all_ids_equal": true,
+    "file_sha_equals_bm25": true,
+    "payload_differences": 0
+  },
+  "target_rows_before": 0,
+  "target_bm25_before": false
+}

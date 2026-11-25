@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S12-M",
+  "question": "DCP-L2605DW에서 페이스다운 배지용지함과 페이스업 배지용지함의 최대 적재 매수는 각각 몇 매이며, 라벨 용지 출력 시 주의사항은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "페이스다운 배지용지함은 최대 120매(80 g/m² 기준, 적절하고 습하지 않은 환경)이며 실제 용량은 환경에 따라 달라질 수 있습니다. 페이스업 배지용지함은 1매입니다. 라벨 출력물은 얼룩을 방지하기 위해 제품에서 배출되는 즉시 배지용지함에서 꺼내는 것이 좋습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "인쇄 용지 사양 > 용지 출력 2 > 페이스다운 배지용지함",
+        "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p625#07",
+      "MAN-LASER-CVL2508#p625#08",
+      "MAN-LASER-CVL2508#p045#01",
+      "MAN-LASER-CVL2508#p044#01",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p042#01",
+      "MAN-LASER-CVL2508#p047#01",
+      "MAN-LASER-CVL2508#p043#01",
+      "MAN-LASER-CVL2508#p625#03",
+      "MAN-LASER-CVL2508#p046#01",
+      "MAN-LASER-CVL2508#p040#01",
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p075#01",
+      "MAN-LASER-CVL2508#p625#09",
+      "MAN-LASER-CVL2508#p478#01",
+      "MAN-LASER-CVL2508#p624#18",
+      "MAN-LASER-CVL2508#p074#01",
+      "MAN-LASER-CVL2508#p479#01",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p625#05"
+    ]
+  },
+  "extra_seconds": 1.5,
+  "elapsed": 8.64,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1256,
+      "output_tokens": 41
+    }
+  ],
+  "status": "OK"
+}

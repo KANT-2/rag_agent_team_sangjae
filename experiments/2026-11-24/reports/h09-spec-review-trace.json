@@ -1,0 +1,311 @@
+{
+  "runtime_commit": "c8956a55f96cc637dd4d7fade47ae3ce2d70f175",
+  "index_version": "v4.9-openai-1024",
+  "question": "DCP-L2605DW는 자동 양면 인쇄가 되나요?",
+  "runs": [
+    {
+      "repeat": 1,
+      "drafts": [
+        {
+          "index": 0,
+          "model": "DCP-L2605DW",
+          "answer": "네, 자동 양면 인쇄가 됩니다. 자동 양면 인쇄는 A4 용지에 지원되며, 일반 용지·얇은 용지·재생 용지를 사용할 수 있습니다.",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "index": 0,
+          "decision": "keep",
+          "spans": [
+            {
+              "ref": 1,
+              "line": 1
+            },
+            {
+              "ref": 1,
+              "line": 2
+            },
+            {
+              "ref": 2,
+              "line": 1
+            },
+            {
+              "ref": 2,
+              "line": 2
+            },
+            {
+              "ref": 3,
+              "line": 1
+            },
+            {
+              "ref": 3,
+              "line": 2
+            }
+          ]
+        }
+      ],
+      "response": {
+        "answer": "네, 자동 양면 인쇄가 됩니다. 자동 양면 인쇄는 A4 용지에 지원되며, 일반 용지·얇은 용지·재생 용지를 사용할 수 있습니다.",
+        "abstained": false,
+        "evidence": [
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 627,
+            "title": "프린터 사양 > 자동 양면 인쇄",
+            "section": "Home > 부록 > 사양 > 프린터 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+          },
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 625,
+            "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 유형",
+            "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "MAN-LASER-CVL2508#p627#03",
+          "MAN-LASER-CVL2508#p625#09",
+          "MAN-LASER-CVL2508#p625#10",
+          "MAN-LASER-CVL2508#p061#01",
+          "MAN-LASER-CVL2508#p579#01",
+          "MAN-LASER-CVL2508#p079#03",
+          "MAN-LASER-CVL2508#p625#11",
+          "MAN-LASER-CVL2508#p077#02",
+          "MAN-LASER-CVL2508#p077#01",
+          "MAN-LASER-CVL2508#p627#09",
+          "MAN-LASER-CVL2508#p136#01",
+          "MAN-LASER-CVL2508#p010#01",
+          "MAN-LASER-CVL2508#p135#01",
+          "MAN-LASER-CVL2508#p627#07",
+          "MAN-LASER-CVL2508#p473#01",
+          "MAN-LASER-CVL2508#p622#02",
+          "MAN-LASER-CVL2508#p445#01",
+          "MAN-LASER-CVL2508#p063#01",
+          "MAN-LASER-CVL2508#p501#02",
+          "MAN-LASER-CVL2508#p078#01"
+        ]
+      },
+      "score": {
+        "answer": 1,
+        "hit5": 1,
+        "evidence": 1
+      }
+    },
+    {
+      "repeat": 2,
+      "drafts": [
+        {
+          "index": 0,
+          "model": "DCP-L2605DW",
+          "answer": "네. 자동 양면 인쇄를 지원하며, 자동 양면 인쇄 용지는 A4 크기의 일반 용지, 얇은 용지 또는 재생 용지입니다.",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "index": 0,
+          "decision": "quote",
+          "spans": [
+            {
+              "ref": 1,
+              "line": 1
+            },
+            {
+              "ref": 1,
+              "line": 2
+            },
+            {
+              "ref": 2,
+              "line": 1
+            },
+            {
+              "ref": 2,
+              "line": 2
+            },
+            {
+              "ref": 3,
+              "line": 1
+            },
+            {
+              "ref": 3,
+              "line": 2
+            },
+            {
+              "ref": 4,
+              "line": 1
+            },
+            {
+              "ref": 4,
+              "line": 4
+            }
+          ]
+        }
+      ],
+      "response": {
+        "answer": "“항목: 자동 양면 인쇄” (PDF 627쪽)\n“값: 예” (PDF 627쪽)\n“항목: 양면 / 자동 양면 인쇄 / 용지 유형” (PDF 625쪽)\n“값: 일반 용지, 얇은 용지, 재생 용지” (PDF 625쪽)\n“항목: 양면 / 자동 양면 인쇄 / 용지 크기” (PDF 625쪽)\n“값: A4” (PDF 625쪽)\n“자동 양면 인쇄 기능 사용 시 A4 크기 용지를 선택합니다.” (PDF 61쪽)\n“• 일반 용지 또는 얇은 용지를 사용합니다. 본드지는 사용하지 마십시오.” (PDF 61쪽)",
+        "abstained": false,
+        "evidence": [
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 627,
+            "title": "프린터 사양 > 자동 양면 인쇄",
+            "section": "Home > 부록 > 사양 > 프린터 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+          },
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 625,
+            "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 유형",
+            "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+          },
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 61,
+            "title": "용지 양면에 인쇄(Windows)",
+            "section": "Home > 인쇄 > 컴퓨터에서 인쇄(Windows) > 용지 양면에 인쇄(Windows)",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=61"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "MAN-LASER-CVL2508#p627#03",
+          "MAN-LASER-CVL2508#p625#09",
+          "MAN-LASER-CVL2508#p625#10",
+          "MAN-LASER-CVL2508#p061#01",
+          "MAN-LASER-CVL2508#p579#01",
+          "MAN-LASER-CVL2508#p079#03",
+          "MAN-LASER-CVL2508#p625#11",
+          "MAN-LASER-CVL2508#p077#02",
+          "MAN-LASER-CVL2508#p077#01",
+          "MAN-LASER-CVL2508#p627#09",
+          "MAN-LASER-CVL2508#p136#01",
+          "MAN-LASER-CVL2508#p010#01",
+          "MAN-LASER-CVL2508#p135#01",
+          "MAN-LASER-CVL2508#p627#07",
+          "MAN-LASER-CVL2508#p473#01",
+          "MAN-LASER-CVL2508#p622#02",
+          "MAN-LASER-CVL2508#p445#01",
+          "MAN-LASER-CVL2508#p063#01",
+          "MAN-LASER-CVL2508#p501#02",
+          "MAN-LASER-CVL2508#p078#01"
+        ]
+      },
+      "score": {
+        "answer": 0,
+        "hit5": 1,
+        "evidence": 1
+      }
+    },
+    {
+      "repeat": 3,
+      "drafts": [
+        {
+          "index": 0,
+          "model": "DCP-L2605DW",
+          "answer": "네. 자동 양면 인쇄를 지원하며, A4 용지에 일반 용지·얇은 용지·재생 용지를 사용할 수 있습니다.",
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "reviews": [
+        {
+          "index": 0,
+          "decision": "quote",
+          "spans": [
+            {
+              "ref": 1,
+              "line": 1
+            },
+            {
+              "ref": 1,
+              "line": 2
+            },
+            {
+              "ref": 2,
+              "line": 1
+            },
+            {
+              "ref": 2,
+              "line": 2
+            },
+            {
+              "ref": 4,
+              "line": 1
+            },
+            {
+              "ref": 4,
+              "line": 4
+            }
+          ]
+        }
+      ],
+      "response": {
+        "answer": "“항목: 자동 양면 인쇄” (PDF 627쪽)\n“값: 예” (PDF 627쪽)\n“항목: 양면 / 자동 양면 인쇄 / 용지 유형” (PDF 625쪽)\n“값: 일반 용지, 얇은 용지, 재생 용지” (PDF 625쪽)\n“자동 양면 인쇄 기능 사용 시 A4 크기 용지를 선택합니다.” (PDF 61쪽)\n“• 일반 용지 또는 얇은 용지를 사용합니다. 본드지는 사용하지 마십시오.” (PDF 61쪽)",
+        "abstained": false,
+        "evidence": [
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 627,
+            "title": "프린터 사양 > 자동 양면 인쇄",
+            "section": "Home > 부록 > 사양 > 프린터 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+          },
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 625,
+            "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 유형",
+            "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+          },
+          {
+            "document_id": "MAN-LASER-CVL2508",
+            "pdf_page": 61,
+            "title": "용지 양면에 인쇄(Windows)",
+            "section": "Home > 인쇄 > 컴퓨터에서 인쇄(Windows) > 용지 양면에 인쇄(Windows)",
+            "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=61"
+          }
+        ],
+        "retrieved_chunk_ids": [
+          "MAN-LASER-CVL2508#p627#03",
+          "MAN-LASER-CVL2508#p625#09",
+          "MAN-LASER-CVL2508#p625#10",
+          "MAN-LASER-CVL2508#p061#01",
+          "MAN-LASER-CVL2508#p579#01",
+          "MAN-LASER-CVL2508#p079#03",
+          "MAN-LASER-CVL2508#p625#11",
+          "MAN-LASER-CVL2508#p077#02",
+          "MAN-LASER-CVL2508#p077#01",
+          "MAN-LASER-CVL2508#p627#09",
+          "MAN-LASER-CVL2508#p136#01",
+          "MAN-LASER-CVL2508#p010#01",
+          "MAN-LASER-CVL2508#p135#01",
+          "MAN-LASER-CVL2508#p627#07",
+          "MAN-LASER-CVL2508#p473#01",
+          "MAN-LASER-CVL2508#p622#02",
+          "MAN-LASER-CVL2508#p445#01",
+          "MAN-LASER-CVL2508#p063#01",
+          "MAN-LASER-CVL2508#p501#02",
+          "MAN-LASER-CVL2508#p078#01"
+        ]
+      },
+      "score": {
+        "answer": 0,
+        "hit5": 1,
+        "evidence": 1
+      }
+    }
+  ]
+}

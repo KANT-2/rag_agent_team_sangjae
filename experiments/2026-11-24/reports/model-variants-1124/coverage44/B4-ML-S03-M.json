@@ -1,0 +1,74 @@
+{
+  "question_id": "B4-ML-S03-M",
+  "question": "MFC-L2885DW는 NFC와 Microsoft 범용 인쇄(Universal Print)를 지원하나요?",
+  "queries": [
+    "Microsoft 범용 인쇄(Universal Print) 지원 여부"
+  ],
+  "hits": {
+    "Microsoft 범용 인쇄(Universal Print) 지원 여부": [
+      "MAN-LASER-CVL2508#p076#01",
+      "MAN-LASER-CVL2508#p439#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p305#01",
+      "MAN-LASER-CVL2508#p554#01",
+      "MAN-LASER-CVL2508#p615#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p628#01",
+    "MAN-LASER-CVL2508#p021#01"
+  ],
+  "changed": false,
+  "response": {
+    "answer": "NFC는 지원합니다. Microsoft 범용 인쇄(Universal Print) 지원 여부는 제공된 설명서 발췌문에서 확인되지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 628,
+        "title": "인터페이스 사양 > NFC",
+        "section": "Home > 부록 > 사양 > 인터페이스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p628#01",
+      "MAN-LASER-CVL2508#p386#01",
+      "MAN-LASER-CVL2508#p021#01",
+      "MAN-LASER-CVL2508#p390#01",
+      "MAN-LASER-CVL2508#p625#15",
+      "MAN-LASER-CVL2508#p076#01",
+      "MAN-LASER-CVL2508#p625#13",
+      "MAN-LASER-CVL2508#p316#03",
+      "MAN-LASER-CVL2508#p439#01",
+      "MAN-LASER-CVL2508#p010#01",
+      "MAN-LASER-CVL2508#p319#03",
+      "MAN-LASER-CVL2508#p391#01",
+      "MAN-LASER-CVL2508#p625#12",
+      "MAN-LASER-CVL2508#p305#01",
+      "MAN-LASER-CVL2508#p625#16",
+      "MAN-LASER-CVL2508#p387#01",
+      "MAN-LASER-CVL2508#p192#03",
+      "MAN-LASER-CVL2508#p432#01",
+      "MAN-LASER-CVL2508#p615#01",
+      "MAN-LASER-CVL2508#p317#02"
+    ]
+  },
+  "extra_seconds": 5.937000000005355,
+  "elapsed": 9.187000000005355,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 336,
+      "output_tokens": 75
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 3302,
+      "output_tokens": 204
+    }
+  ],
+  "status": "OK"
+}

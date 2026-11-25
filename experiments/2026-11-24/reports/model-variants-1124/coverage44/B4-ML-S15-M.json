@@ -1,0 +1,73 @@
+{
+  "question_id": "B4-ML-S15-M",
+  "question": "DCP-L2640DW에서 `[자가 진단/전원을 껐다가 다시 켜십시오. 15분 동안 기다리십시오.]` 또는 `[자체 진단]` 메시지가 표시되는 원인(퓨저 유니트)과 정확한 복구 절차는 무엇인가요?",
+  "queries": [
+    "DCP-L2640DW 자체 진단 메시지 원인 조치"
+  ],
+  "hits": {
+    "DCP-L2640DW 자체 진단 메시지 원인 조치": [
+      "MAN-LASER-CVL2508#p444#02",
+      "MAN-LASER-CVL2508#p443#02",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p445#02",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p442#02"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p444#02"
+  ],
+  "changed": false,
+  "response": {
+    "answer": "설명서에 나온 `[자가 진단/전원을 껐다가 다시 켜십시오. 15분 동안 기다리십시오.]`의 원인은 퓨저 유니트가 제대로 작동하지 않거나 너무 뜨거운 것입니다. 복구하려면 제품을 끄고 몇 초 기다린 뒤 다시 켜서, 켜진 상태로 공전하며 15분 동안 두십시오. `[자체 진단]`이라는 문구 자체는 발췌문에 명시되어 있지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 444,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=444"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p444#02",
+      "MAN-LASER-CVL2508#p442#02",
+      "MAN-LASER-CVL2508#p442#03",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p543#02",
+      "MAN-LASER-CVL2508#p543#01",
+      "MAN-LASER-CVL2508#p443#02",
+      "MAN-LASER-CVL2508#p078#01",
+      "MAN-LASER-CVL2508#p490#01",
+      "MAN-LASER-CVL2508#p499#01",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p466#01",
+      "MAN-LASER-CVL2508#p541#02",
+      "MAN-LASER-CVL2508#p077#02",
+      "MAN-LASER-CVL2508#p518#01",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p493#02",
+      "MAN-LASER-CVL2508#p529#01",
+      "MAN-LASER-CVL2508#p578#02",
+      "MAN-LASER-CVL2508#p020#01"
+    ]
+  },
+  "extra_seconds": 9.328000000008615,
+  "elapsed": 14.000000000008615,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1451,
+      "output_tokens": 532
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 3749,
+      "output_tokens": 90
+    }
+  ],
+  "status": "OK"
+}

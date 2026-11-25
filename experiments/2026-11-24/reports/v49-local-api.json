@@ -1,0 +1,50 @@
+{
+  "commit": "c8956a55f96cc637dd4d7fade47ae3ce2d70f175",
+  "mode": "hybrid",
+  "version": "v4.9-openai-1024",
+  "status_code": 200,
+  "question": "MFC-T930DW를 처음 설정하는데 QR 코드 화면에서는 어느 방향 버튼을 누르고 [제품에서 설정]에서는 어느 쪽을 눌러요?",
+  "response": {
+    "answer": "QR 코드 화면에서는 ◀을 누르고, [제품에서 설정] 화면에서는 ▶을 누르세요.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 3,
+        "title": "6. 제품의 제어판에서 설정 — MFC-T930DW",
+        "section": "빠른 설정 가이드 > 6. 제품의 제어판에서 설정 — MFC-T930DW",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=3"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p003#03",
+      "QSG-INKJET-CVT830#p007#02",
+      "QSG-INKJET-CVT830#p006#03",
+      "QSG-INKJET-CVT830#p003#01",
+      "QSG-INKJET-CVT830#p001#01",
+      "MAN-INKJET-CVT830#p451#02",
+      "MAN-INKJET-CVT830#p257#03",
+      "MAN-INKJET-CVT830#p451#01",
+      "MAN-INKJET-CVT830#p246#03",
+      "MAN-INKJET-CVT830#p113#02",
+      "MAN-INKJET-CVT830#p245#01",
+      "QSG-INKJET-CVT830#p001#02",
+      "MAN-INKJET-CVT830#p370#03",
+      "MAN-INKJET-CVT830#p452#01",
+      "MAN-INKJET-CVT830#p122#02",
+      "MAN-INKJET-CVT830#p116#02",
+      "MAN-INKJET-CVT830#p012#01",
+      "MAN-INKJET-CVT830#p244#02",
+      "MAN-INKJET-CVT830#p125#02",
+      "MAN-INKJET-CVT830#p131#01"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 1697,
+      "output_tokens": 50,
+      "total_tokens": 1747,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  }
+}

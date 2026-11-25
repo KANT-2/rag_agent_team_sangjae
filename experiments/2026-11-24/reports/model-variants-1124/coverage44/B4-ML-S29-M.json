@@ -1,0 +1,104 @@
+{
+  "question_id": "B4-ML-S29-M",
+  "question": "DCP-L2605DW에서 장치 보안을 위한 인증서 구성에서 지원하는 자체 서명 인증서 생성과 CSR(인증서 서명 요청) 생성 및 CA 발급 인증서 설치 및 서명한 PDF 인증서 구성 절차는 어떻게 되나요?",
+  "queries": [
+    "서명한 PDF 문서 인증서 구성 및 설정 절차"
+  ],
+  "hits": {
+    "서명한 PDF 문서 인증서 구성 및 설정 절차": [
+      "MAN-LASER-CVL2508#p114#01",
+      "MAN-LASER-CVL2508#p345#01",
+      "MAN-LASER-CVL2508#p346#01",
+      "MAN-LASER-CVL2508#p358#01",
+      "MAN-LASER-CVL2508#p373#01",
+      "MAN-LASER-CVL2508#p395#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p346#01",
+    "MAN-LASER-CVL2508#p351#01",
+    "MAN-LASER-CVL2508#p349#01",
+    "MAN-LASER-CVL2508#p349#02",
+    "MAN-LASER-CVL2508#p114#01"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "인증서 구성은 자체 서명 인증서 또는 CA 인증서의 두 방법이 있습니다. **자체 서명 인증서:** 웹 기반 관리에서 자체 서명 인증서를 생성한 뒤 컴퓨터에 설치합니다. **CA 인증서:** 웹 기반 관리에서 CSR을 생성해 CA에 보내고, 발급된 인증서를 제품에 설치한 다음 컴퓨터에도 설치합니다. CSR 생성은 브라우저에서 제품 주소(https://제품 IP)에 접속해 로그인하고 [Network (네트워크)] > [Security (보안)] > [Certificate (인증서)] > [Create CSR (CSR 만들기)]로 이동합니다. 필수 항목인 Common Name (일반 이름)을 입력하고 필요한 선택 정보를 지정한 뒤 [Submit (전송)]을 누릅니다. 표시된 CSR을 파일로 저장하거나 CA의 온라인 CSR 양식에 복사해 붙여넣고 [저장]합니다. CA 인증서 설치는 같은 인증서 메뉴에서 [Install Certificate (인증서 설치)]를 선택하고 CA 발급 인증서 파일을 지정해 [Submit (전송)]을 누릅니다. 제품의 해당 CSR로 발급된 인증서만 설치할 수 있으므로, 새 CSR을 만들기 전에 먼저 인증서를 설치해야 합니다. 서명된 PDF 구성은 브라우저에서 제품에 접속·로그인한 뒤 [Administrator (관리자)] > [Signed PDF (서명된 PDF)]에서 인증서를 선택하고 [Submit (전송)]을 누릅니다. 서명된 PDF를 사용하려면 제품과 컴퓨터 모두에 인증서가 설치되어 있어야 합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 346,
+        "title": "인증서 생성 및 설치 방법",
+        "section": "Home > 보안 > 장치 보안을 위한 인증서 구성 > 인증서 생성 및 설치 방법",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=346"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 351,
+        "title": "제품에 인증서 설치",
+        "section": "Home > 보안 > 장치 보안을 위한 인증서 구성 > CA(인증 기관)에서 CSR(인증서 서명 요청) 생성 및 인증서 설치 > 제품에 인증서 설치",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=351"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 349,
+        "title": "CSR(Certificate Signing Request) 생성",
+        "section": "Home > 보안 > 장치 보안을 위한 인증서 구성 > CA(인증 기관)에서 CSR(인증서 서명 요청) 생성 및 인증서 설치 > CSR(Certificate Signing Request) 생성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=349"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 114,
+        "title": "서명한 PDF에 대한 인증서 구성",
+        "section": "Home > 스캔 > 제품의 스캔 버튼을 사용하여 스캔 > 서명한 PDF에 대한 인증서 구성",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=114"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p346#01",
+      "MAN-LASER-CVL2508#p351#01",
+      "MAN-LASER-CVL2508#p349#01",
+      "MAN-LASER-CVL2508#p349#02",
+      "MAN-LASER-CVL2508#p114#01",
+      "MAN-LASER-CVL2508#p348#01",
+      "MAN-LASER-CVL2508#p344#01",
+      "MAN-LASER-CVL2508#p350#01",
+      "MAN-LASER-CVL2508#p345#01",
+      "MAN-LASER-CVL2508#p347#02",
+      "MAN-LASER-CVL2508#p347#01",
+      "MAN-LASER-CVL2508#p358#01",
+      "MAN-LASER-CVL2508#p355#01",
+      "MAN-LASER-CVL2508#p366#01",
+      "MAN-LASER-CVL2508#p366#02",
+      "MAN-LASER-CVL2508#p352#01",
+      "MAN-LASER-CVL2508#p357#01",
+      "MAN-LASER-CVL2508#p356#01",
+      "MAN-LASER-CVL2508#p374#01",
+      "MAN-LASER-CVL2508#p354#01"
+    ]
+  },
+  "extra_seconds": 11.655999999988126,
+  "elapsed": 18.967999999988127,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 2154,
+      "output_tokens": 207
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 4536,
+      "output_tokens": 188
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 2626,
+      "output_tokens": 377
+    }
+  ],
+  "status": "OK"
+}

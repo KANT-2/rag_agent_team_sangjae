@@ -1,0 +1,14 @@
+{
+  "git": "380601042039ad68df16ebbe47b1904bcb1f95b8",
+  "sha256": {
+    "b400": "b52b5bbf949b845712b9835893e79e36679c62c44e9a21a16351f465187378e0",
+    "refusal": "978071708f9a07269fc5aba6d4a5840c6ef8cfb1d20841a0778903f739c8de4a",
+    "menu": "15262ba6a168685a059ace6e140816846128e79aa80aa67f140eb02451a65caa"
+  },
+  "rows": 235,
+  "graded": 233,
+  "copied_exact": {
+    ".base.gz": 63,
+    ".pair.gz": 63
+  }
+}

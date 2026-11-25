@@ -1,0 +1,61 @@
+{
+  "question_id": "B4-ML-S06-M",
+  "question": "DCP-L2605DW에서 드럼 유니트 제품 코드(DR2530/DR2570/DR2560)와 작업당 1페이지(A4/Letter 단면) 기준 평균 수명은 몇 페이지인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "드럼 유니트 제품 코드는 호주·뉴질랜드용 DR2530, 인도용 DR2570, 기타 국가용 DR2560입니다. 작업당 1페이지(A4/Letter 단면) 기준 이상적인 조건에서 평균 수명은 약 15,000페이지입니다. 실제 수명은 용지 종류·크기 등 여러 요인에 따라 달라질 수 있으며, 최소 페이지 수는 보장되지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 631,
+        "title": "비품",
+        "section": "Home > 부록 > 비품",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=631"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 514,
+        "title": "드럼 유니트 교체",
+        "section": "Home > 일반 유지보수 > 비품 교체 > 드럼 유니트 교체",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=514"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p631#01",
+      "MAN-LASER-CVL2508#p630#02",
+      "MAN-LASER-CVL2508#p630#01",
+      "MAN-LASER-CVL2508#p627#07",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p627#09",
+      "MAN-LASER-CVL2508#p443#01",
+      "MAN-LASER-CVL2508#p630#03",
+      "MAN-LASER-CVL2508#p476#02",
+      "MAN-LASER-CVL2508#p626#13",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p627#04",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p055#01",
+      "MAN-LASER-CVL2508#p522#01",
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p622#04",
+      "MAN-LASER-CVL2508#p520#01",
+      "MAN-LASER-CVL2508#p622#05",
+      "MAN-LASER-CVL2508#p511#01"
+    ]
+  },
+  "extra_seconds": 1.812000000005355,
+  "elapsed": 10.702000000005356,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1292,
+      "output_tokens": 41
+    }
+  ],
+  "status": "OK"
+}

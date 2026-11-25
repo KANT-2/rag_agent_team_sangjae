@@ -1,0 +1,95 @@
+{
+  "question_id": "B4-ML-S42-M",
+  "question": "MFC-L2885DW에서 토너 카트리지의 IC 칩 표면과 드럼 유니트 표면을 만지지 말아야 하는 이유와 드럼 유니트 직사광선 노출 시 주의사항은 무엇인가요?",
+  "queries": [
+    "드럼 유니트 직사광선에 노출됐을 때 주의사항"
+  ],
+  "hits": {
+    "드럼 유니트 직사광선에 노출됐을 때 주의사항": [
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p476#02",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p526#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p525#01",
+    "MAN-LASER-CVL2508#p516#01",
+    "MAN-LASER-CVL2508#p477#01"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "토너 카트리지의 IC 칩 표면을 만지면 오염되거나 손상되어 제품이 해당 구성 요소를 감지하는 기능이 저해될 수 있습니다. 인쇄 품질 문제를 피하려면 드럼 유니트 표면도 만지지 마십시오(끝에 있는 휠 제외). 포장을 푼 드럼 유니트를 직사광선이나 장기간 실내 조명에 노출하면 유니트가 손상될 수 있으므로 노출되지 않도록 주의하십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 516,
+        "title": "제품 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=516"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 525,
+        "title": "드럼 유니트 청소",
+        "section": "Home > 일반 유지보수 > 제품 청소 > 드럼 유니트 청소",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=525"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 477,
+        "title": "인쇄 품질 개선",
+        "section": "Home > 문제 해결 > 인쇄 품질 개선",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=477"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p525#01",
+      "MAN-LASER-CVL2508#p516#01",
+      "MAN-LASER-CVL2508#p477#01",
+      "MAN-LASER-CVL2508#p526#01",
+      "MAN-LASER-CVL2508#p524#01",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p521#01",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p510#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p523#02",
+      "MAN-LASER-CVL2508#p515#03",
+      "QSG-LASER-CVL2480#p001#02",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p475#01",
+      "MAN-LASER-CVL2508#p515#01",
+      "MAN-LASER-CVL2508#p520#01"
+    ]
+  },
+  "extra_seconds": 7.328000000008615,
+  "elapsed": 11.375000000008615,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 950,
+      "output_tokens": 120
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 3549,
+      "output_tokens": 119
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1857,
+      "output_tokens": 146
+    }
+  ],
+  "status": "OK"
+}

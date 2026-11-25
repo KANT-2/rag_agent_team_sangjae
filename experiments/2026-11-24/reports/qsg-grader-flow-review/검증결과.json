@@ -1,0 +1,415 @@
+{
+  "main 6b875d7": {
+    "copy_both_graders_no_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_using_real_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_answer_and_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_answer_disagreements": [],
+    "probes": [
+      [
+        "QV24",
+        "오답",
+        "아니요, 안 빼도 됩니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "오답",
+        "주황색 부품을 빼지 마세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "정답",
+        "네, 떼어 내세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "정답",
+        "주황색 부품을 빼세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QG08",
+        "오답",
+        "펌웨어 설정은 무조건 꺼 두세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS11",
+        "오답",
+        "펌웨어 알림은 930을 포함한 모든 모델 대상입니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV29",
+        "오답",
+        "전화선을 안 꽂아도 된다는 말은 틀렸어요. 팩스를 쓰지 않아도 연결하세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV45",
+        "오답",
+        "주황색 부품은 토너 자체입니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS13",
+        "오답",
+        "각 색상별로 실제 인쇄 결과와 가장 비슷하지 않은 패턴을 고르세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS15",
+        "오답",
+        "정렬 조정은 권장하지 않습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS32",
+        "오답",
+        "처음에는 국가나 언어를 설정할 수 없습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS35",
+        "오답",
+        "이 단계는 MFC 모델에는 해당하지 않습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS40",
+        "정답",
+        "케이블을 분리하고 제품과 컴퓨터를 재부팅한 다음 7단계를 다시 시도하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QS40",
+        "오답",
+        "케이블을 분리한 뒤 컴퓨터만 재시작하세요. 제품은 그대로 두세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QG28",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QG28",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS27",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QS27",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV22",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV22",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  "#126 801c5a7": {
+    "copy_both_graders_no_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_using_real_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_answer_and_evidence": [
+      "QG08",
+      "QS11",
+      "QV24",
+      "QV29",
+      "QV45"
+    ],
+    "copy_answer_disagreements": [],
+    "probes": [
+      [
+        "QV24",
+        "오답",
+        "아니요, 안 빼도 됩니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "오답",
+        "주황색 부품을 빼지 마세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "정답",
+        "네, 떼어 내세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV24",
+        "정답",
+        "주황색 부품을 빼세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QG08",
+        "오답",
+        "펌웨어 설정은 무조건 꺼 두세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS11",
+        "오답",
+        "펌웨어 알림은 930을 포함한 모든 모델 대상입니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV29",
+        "오답",
+        "전화선을 안 꽂아도 된다는 말은 틀렸어요. 팩스를 쓰지 않아도 연결하세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV45",
+        "오답",
+        "주황색 부품은 토너 자체입니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS13",
+        "오답",
+        "각 색상별로 실제 인쇄 결과와 가장 비슷하지 않은 패턴을 고르세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS15",
+        "오답",
+        "정렬 조정은 권장하지 않습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS32",
+        "오답",
+        "처음에는 국가나 언어를 설정할 수 없습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS35",
+        "오답",
+        "이 단계는 MFC 모델에는 해당하지 않습니다.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS40",
+        "정답",
+        "케이블을 분리하고 제품과 컴퓨터를 재부팅한 다음 7단계를 다시 시도하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QS40",
+        "오답",
+        "케이블을 분리한 뒤 컴퓨터만 재시작하세요. 제품은 그대로 두세요.",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QG28",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QG28",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QS27",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QS27",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        "QV22",
+        "정답",
+        "❻ 단계로 이동하세요.",
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        "QV22",
+        "오답",
+        "3단계로 이동 (6분 소요)",
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "actual_exact_copies": []
+  }
+}

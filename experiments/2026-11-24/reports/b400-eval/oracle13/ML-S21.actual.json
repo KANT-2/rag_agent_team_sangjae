@@ -1,0 +1,981 @@
+{
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p454#02",
+      "MAN-LASER-CVL2508#p454#01",
+      "MAN-LASER-CVL2508#p223#01",
+      "MAN-LASER-CVL2508#p196#01",
+      "MAN-LASER-CVL2508#p333#01",
+      "MAN-LASER-CVL2508#p451#01",
+      "MAN-LASER-CVL2508#p334#01",
+      "MAN-LASER-CVL2508#p194#02",
+      "MAN-LASER-CVL2508#p452#01",
+      "MAN-LASER-CVL2508#p194#01",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p194#03",
+      "MAN-LASER-CVL2508#p334#02",
+      "MAN-LASER-CVL2508#p452#02",
+      "MAN-LASER-CVL2508#p023#01",
+      "MAN-LASER-CVL2508#p157#03",
+      "MAN-LASER-CVL2508#p454#03",
+      "MAN-LASER-CVL2508#p157#02",
+      "MAN-LASER-CVL2508#p452#03",
+      "MAN-LASER-CVL2508#p444#01"
+    ]
+  },
+  "status": "NO_EVIDENCE",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1461,
+      "output_tokens": 137
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "MFC-L2805DW와 MFC-L2885DW에서 인쇄·스캔 불가 시 저장된 팩스를 다른 팩스 기기로 전송하는 메뉴 경로는 각각 어떻게 되나요?",
+  "elapsed": 2.2180000000080327,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW에서 인쇄·스캔 불가 시 저장된 팩스를 다른 팩스 기기로 전송하는 메뉴 경로는 각각 어떻게 되나요?",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW"
+            ],
+            "title": "다른 팩스 기기로 팩스 저널 리포트 전송",
+            "text": "MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. ▲ 또는 ▼를 눌러 [보고서 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 팩스 저널의 대상 팩스 번호를 입력합니다.\n6. 시작을 누릅니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "다른 팩스 기기로 팩스 저널 리포트 전송",
+            "text": "팩스 저널 리포트를 다른 팩스 기기로 전송하기 전에 기지국 ID를 설정해야 합니다."
+          },
+          {
+            "ref": 3,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "동보 전송 그룹 설정",
+            "text": "하나의 팩스 메시지를 여러 팩스 번호로 동시에 보내려면 동보 전송 그룹을 만듭니다. 모델에 따라 기기의 주소\n록, 바로 가기 또는 단축 다이얼에 동보 전송 그룹을 저장할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n은 주소록(일부 모델에서 바로 가기 또는 단축 다이얼) 번호를 사용합니다.\n■ 적용 가능한 모델: MFC-L2800DW/MFC-L2805DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 209\n■ 적용 가능한 모델: MFC-L2820DW/MFC-L2885DW/ MFC-L2880DW/MFC-L2880DWXL/ MFC-L2920DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 199"
+          },
+          {
+            "ref": 4,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "수신 팩스를 제품의 메모리에 저장",
+            "text": "수신 팩스를 제품의 메모리에 저장하려면 팩스 저장 기능을 사용합니다. 다른 위치에 있는 경우 원격 검색 명령\n을 사용하여 팩스 기기에서 저장한 팩스 메시지를 검색합니다. 제품에서 저장된 각 팩스를 모두 한 부씩 인쇄합\n니다."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "MFC-L2805DW"
+            ],
+            "title": "서버로 팩스 전송 실행",
+            "text": "MFC-L2800DW/MFC-L2805DW\n팩스 서버의 접두어/접미어 주소를 Brother 제품에 저장합니다.\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [네트워크] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [서버로 팩스] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [설정] 옵션을 표시한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [접두 번호] 옵션을 표시한 다음 OK를 누릅니다.\n6. 제품의 제어판을 사용하여 접두어를 입력한 다음 OK를 누릅니다.\n7. ▲ 또는 ▼를 눌러 [접미 번호] 옵션을 표시한 다음 OK를 누릅니다.\n8. 제품의 제어판을 사용하여 접미어를 입력한 다음 OK를 누릅니다.\n9. 중지/나가기을 누릅니다."
+          }
+        ]
+      },
+      "output": {
+        "parts": []
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": []
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. ▲ 또는 ▼를 눌러 [보고서 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 팩스 저널의 대상 팩스 번호를 입력합니다.\n6. 시작을 누릅니다.",
+      "title": "다른 팩스 기기로 팩스 저널 리포트 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p454#02",
+      "pdf_page": 454,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0352",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. ▲ 또는 ▼를 눌러 [보고서 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 팩스 저널의 대상 팩스 번호를 입력합니다.\n6. 시작을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=454",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 447,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.029827662395050816
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n팩스 저널 리포트를 다른 팩스 기기로 전송하기 전에 기지국 ID를 설정해야 합니다.",
+      "title": "다른 팩스 기기로 팩스 저널 리포트 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p454#01",
+      "pdf_page": 454,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0352",
+      "table_ids": [],
+      "quote_text": "팩스 저널 리포트를 다른 팩스 기기로 전송하기 전에 기지국 ID를 설정해야 합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=454",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 447,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.0288981288981289
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n하나의 팩스 메시지를 여러 팩스 번호로 동시에 보내려면 동보 전송 그룹을 만듭니다. 모델에 따라 기기의 주소\n록, 바로 가기 또는 단축 다이얼에 동보 전송 그룹을 저장할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n은 주소록(일부 모델에서 바로 가기 또는 단축 다이얼) 번호를 사용합니다.\n■ 적용 가능한 모델: MFC-L2800DW/MFC-L2805DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 209\n■ 적용 가능한 모델: MFC-L2820DW/MFC-L2885DW/ MFC-L2880DW/MFC-L2880DWXL/ MFC-L2920DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 199",
+      "title": "동보 전송 그룹 설정",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p223#01",
+      "pdf_page": 223,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0166",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p223#t1"
+      ],
+      "quote_text": "하나의 팩스 메시지를 여러 팩스 번호로 동시에 보내려면 동보 전송 그룹을 만듭니다. 모델에 따라 기기의 주소\n록, 바로 가기 또는 단축 다이얼에 동보 전송 그룹을 저장할 수 있습니다.\n먼저 주소록에 각 팩스 번호를 저장해야 합니다. 그런 다음 그룹에 있는 번호로 포함할 수 있습니다. 각 그룹\n은 주소록(일부 모델에서 바로 가기 또는 단축 다이얼) 번호를 사용합니다.\n■ 적용 가능한 모델: MFC-L2800DW/MFC-L2805DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 209\n■ 적용 가능한 모델: MFC-L2820DW/MFC-L2885DW/ MFC-L2880DW/MFC-L2880DWXL/ MFC-L2920DW / 최대 그룹 수: 20 / 그룹 내 최대 개수: 199",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=223",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 216,
+      "section_path": "Home > 팩스 > 음성 작동 및 팩스 번호 > 동보 전송 그룹 설정",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.02821939586645469
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 제품의 메모리에 저장\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n수신 팩스를 제품의 메모리에 저장하려면 팩스 저장 기능을 사용합니다. 다른 위치에 있는 경우 원격 검색 명령\n을 사용하여 팩스 기기에서 저장한 팩스 메시지를 검색합니다. 제품에서 저장된 각 팩스를 모두 한 부씩 인쇄합\n니다.",
+      "title": "수신 팩스를 제품의 메모리에 저장",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p196#01",
+      "pdf_page": 196,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0141",
+      "table_ids": [],
+      "quote_text": "수신 팩스를 제품의 메모리에 저장하려면 팩스 저장 기능을 사용합니다. 다른 위치에 있는 경우 원격 검색 명령\n을 사용하여 팩스 기기에서 저장한 팩스 메시지를 검색합니다. 제품에서 저장된 각 팩스를 모두 한 부씩 인쇄합\n니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=196",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 189,
+      "section_path": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 제품의 메모리에 저장",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.027984344422700584
+    },
+    {
+      "text": "[흑백 레이저 설명서] 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 실행\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n팩스 서버의 접두어/접미어 주소를 Brother 제품에 저장합니다.\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [네트워크] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [서버로 팩스] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [설정] 옵션을 표시한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [접두 번호] 옵션을 표시한 다음 OK를 누릅니다.\n6. 제품의 제어판을 사용하여 접두어를 입력한 다음 OK를 누릅니다.\n7. ▲ 또는 ▼를 눌러 [접미 번호] 옵션을 표시한 다음 OK를 누릅니다.\n8. 제품의 제어판을 사용하여 접미어를 입력한 다음 OK를 누릅니다.\n9. 중지/나가기을 누릅니다.",
+      "title": "서버로 팩스 전송 실행",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p333#01",
+      "pdf_page": 333,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0249",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n팩스 서버의 접두어/접미어 주소를 Brother 제품에 저장합니다.\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [네트워크] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [서버로 팩스] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [설정] 옵션을 표시한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [접두 번호] 옵션을 표시한 다음 OK를 누릅니다.\n6. 제품의 제어판을 사용하여 접두어를 입력한 다음 OK를 누릅니다.\n7. ▲ 또는 ▼를 눌러 [접미 번호] 옵션을 표시한 다음 OK를 누릅니다.\n8. 제품의 제어판을 사용하여 접미어를 입력한 다음 OK를 누릅니다.\n9. 중지/나가기을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=333",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 326,
+      "section_path": "Home > 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 실행",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.01639344262295082
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\nLCD에 다음이 표시되는 경우:\n• [인쇄 불가] ##\n• [스캔 불가] ##\n팩스를 다른 팩스 기기 또는 컴퓨터로 전송할 것을 권장합니다.\n또한 전송해야 하는 팩스가 있는지 확인하기 위해 팩스 저널 리포트를 전송할 수도 있습니다.\n팩스를 전송한 후 LCD에 오류 메시지가 표시될 경우 몇 분 동안 Brother 제품의 전원을 분리한 다음 다시\n연결합니다.\n관련 정보\n• 오류 및 유지보수 메시지\n• 다른 팩스 기기로 팩스 전송\n• 컴퓨터로 팩스 전송\n• 다른 팩스 기기로 팩스 저널 리포트 전송",
+      "title": "인쇄 또는 스캔할 수 없음 - 팩스 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p451#01",
+      "pdf_page": 451,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0349",
+      "table_ids": [],
+      "quote_text": "LCD에 다음이 표시되는 경우:\n• [인쇄 불가] ##\n• [스캔 불가] ##\n팩스를 다른 팩스 기기 또는 컴퓨터로 전송할 것을 권장합니다.\n또한 전송해야 하는 팩스가 있는지 확인하기 위해 팩스 저널 리포트를 전송할 수도 있습니다.\n팩스를 전송한 후 LCD에 오류 메시지가 표시될 경우 몇 분 동안 Brother 제품의 전원을 분리한 다음 다시\n연결합니다.\n관련 정보\n• 오류 및 유지보수 메시지\n• 다른 팩스 기기로 팩스 전송\n• 컴퓨터로 팩스 전송\n• 다른 팩스 기기로 팩스 저널 리포트 전송",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=451",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 444,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.01639344262295082
+    },
+    {
+      "text": "[흑백 레이저 설명서] 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 작동\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n1. 문서를 ADF에 넣거나 스캐너 유리 위에 놓습니다.\n2. 팩스 번호를 입력합니다.\n3. 시작을 누릅니다.\n제품은 TCP/IP 네트워크를 통해 팩스 서버로 메시지를 송신합니다.",
+      "title": "서버로 팩스 전송 작동",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p334#01",
+      "pdf_page": 334,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0250",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n1. 문서를 ADF에 넣거나 스캐너 유리 위에 놓습니다.\n2. 팩스 번호를 입력합니다.\n3. 시작을 누릅니다.\n제품은 TCP/IP 네트워크를 통해 팩스 서버로 메시지를 송신합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=334",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 327,
+      "section_path": "Home > 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 작동",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.016129032258064516
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [팩스] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [메모리 수신] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [전달/저장] 옵션을 표시한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [팩스 전달] 옵션을 표시한 다음 OK를 누릅니다.\nLCD에 팩스를 발송하려는 팩스 번호를 입력하라는 메시지가 표시됩니다.\n6. 다이얼 패드를 사용하여 착신 번호(최대 20자리)를 입력하고 바로가기 버튼을 누른 상태에서 1자리 코드를\n누르거나 와 3자리 코드를 누른 다음 OK을 누릅니다.\n• 제품이 인터넷 팩스 기능으로 구성된 경우 이메일 주소를 입력할 수 있습니다.\n• 바로가기 키 또는 단축 다이얼 코드에 그룹을 저장한 경우 팩스는 여러 팩스 번호로 전달됩니다.\n7. 백업 인쇄 설정에 대해 ▲ 또는 ▼를 눌러 On 또는 Off를 선택합니다.\n8. 중지/나가기을 누릅니다.",
+      "title": "수신 팩스를 다른 제품으로 발송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p194#02",
+      "pdf_page": 194,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0140",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [팩스] 옵션을 표시한 다음 OK를 누릅니다.\n3. ▲ 또는 ▼를 눌러 [메모리 수신] 옵션을 표시한 다음 OK를 누릅니다.\n4. ▲ 또는 ▼를 눌러 [전달/저장] 옵션을 표시한 다음 OK를 누릅니다.\n5. ▲ 또는 ▼를 눌러 [팩스 전달] 옵션을 표시한 다음 OK를 누릅니다.\nLCD에 팩스를 발송하려는 팩스 번호를 입력하라는 메시지가 표시됩니다.\n6. 다이얼 패드를 사용하여 착신 번호(최대 20자리)를 입력하고 바로가기 버튼을 누른 상태에서 1자리 코드를\n누르거나 와 3자리 코드를 누른 다음 OK을 누릅니다.\n• 제품이 인터넷 팩스 기능으로 구성된 경우 이메일 주소를 입력할 수 있습니다.\n• 바로가기 키 또는 단축 다이얼 코드에 그룹을 저장한 경우 팩스는 여러 팩스 번호로 전달됩니다.\n7. 백업 인쇄 설정에 대해 ▲ 또는 ▼를 눌러 On 또는 Off를 선택합니다.\n8. 중지/나가기을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=194",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 187,
+      "section_path": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.015873015873015872
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n다른 팩스 기기로 팩스를 전송하기 전에 기지국 ID를 설정해야 합니다.",
+      "title": "다른 팩스 기기로 팩스 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p452#01",
+      "pdf_page": 452,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0350",
+      "table_ids": [],
+      "quote_text": "다른 팩스 기기로 팩스를 전송하기 전에 기지국 ID를 설정해야 합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=452",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 445,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.015873015873015872
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송\n적용 모델: MFC-L2805DW, MFC-L2885DW\n\n팩스 발송 기능을 사용하여 수신 팩스를 다른 제품으로 자동 발송합니다.",
+      "title": "수신 팩스를 다른 제품으로 발송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p194#01",
+      "pdf_page": 194,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0140",
+      "table_ids": [],
+      "quote_text": "팩스 발송 기능을 사용하여 수신 팩스를 다른 제품으로 자동 발송합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=194",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 187,
+      "section_path": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: MFC-L2885DW\n\n■ 오류 메시지: [드럼!] / 원인: 드럼 유니트 또는 토너 카트리지 및 드럼 유니트 어셈블리가 올바로 설치되지 않았습니다. / 조치: 토너 카트리지를 드럼 유니트에 장착하십시오. 그런 다음 토너 카트리지 및 드럼 유니트 어셈블리를 제품에 다시 설치하십시오.\n■ 오류 메시지: [메모리 부족] / 원인: 제품의 메모리가 꽉 찼습니다. / 조치: 팩스 전송 또는 복사 작업을 진행 중인 경우 다음 중 하나를 수행합니다. • 또는 [끝내기]를 누르고 진행 중인 다른 작업이 끝날 때까지 기다린 다음 다시 시도하십시오. • [지금 전송]를 눌러 지금까지 스캔된 페이지를 전송합니다. • 메모리에서 데이터를 지우십시오. 추가 메모리를 확보하기 위해 메모리 수신을 끌 수 있습니다. • 메모리에 있는 팩스를 인쇄하십시오. 인쇄 작업이 진행 중인 경우 다음 중 하나를 수행합니다. • 해상도를 줄입니다. • 메모리에서 팩스를 지웁니다.\n■ 오류 메시지: [문서 걸림] / 원인: 문서가 올바로 삽입 또는 공급되지 않았거나 ADF에서 스캔한 문서가 너무 깁니다. / 조치: ADF 유니트에서 걸린 용지를 제거하십시오. ADF 유니트 용지 경로에서 종이 조각이나 이물질을 제거하십시오. 을 누릅니다.\n■ 오류 메시지: [분리됨] / 원인: 다른 사용자 또는 다른 사용자의 팩스 기기가 호출을 중지했습니다. / 조치: 다시 보내거나 받아 보십시오. 반복적으로 호출이 중지되고 VoIP(Voice over IP) 시스템을 사용하는 경우 호환성을 기본(VoIP용)으로 변경해보십시오.\n■ 오류 메시지: [수동 급지] / 원인: 수동 급지 슬롯에 용지가 없는데 프린터 드라이버의 용지 공급 장치로 수동이 선택되었습니다. / 조치: 수동 급지 슬롯에 용지를 넣으십시오.\n■ 오류 메시지: [스캔 불가] / 원인: 양면 스캔하기에 문서가 너무 깁니다. / 조치: 를 누릅니다. 양면 스캔에 적합한 용지 크기를 사용하십시오.",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p447#01",
+      "pdf_page": 447,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0348",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p442#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [드럼!] / 원인: 드럼 유니트 또는 토너 카트리지 및 드럼 유니트 어셈블리가 올바로 설치되지 않았습니다. / 조치: 토너 카트리지를 드럼 유니트에 장착하십시오. 그런 다음 토너 카트리지 및 드럼 유니트 어셈블리를 제품에 다시 설치하십시오.\n■ 오류 메시지: [메모리 부족] / 원인: 제품의 메모리가 꽉 찼습니다. / 조치: 팩스 전송 또는 복사 작업을 진행 중인 경우 다음 중 하나를 수행합니다. • 또는 [끝내기]를 누르고 진행 중인 다른 작업이 끝날 때까지 기다린 다음 다시 시도하십시오. • [지금 전송]를 눌러 지금까지 스캔된 페이지를 전송합니다. • 메모리에서 데이터를 지우십시오. 추가 메모리를 확보하기 위해 메모리 수신을 끌 수 있습니다. • 메모리에 있는 팩스를 인쇄하십시오. 인쇄 작업이 진행 중인 경우 다음 중 하나를 수행합니다. • 해상도를 줄입니다. • 메모리에서 팩스를 지웁니다.\n■ 오류 메시지: [문서 걸림] / 원인: 문서가 올바로 삽입 또는 공급되지 않았거나 ADF에서 스캔한 문서가 너무 깁니다. / 조치: ADF 유니트에서 걸린 용지를 제거하십시오. ADF 유니트 용지 경로에서 종이 조각이나 이물질을 제거하십시오. 을 누릅니다.\n■ 오류 메시지: [분리됨] / 원인: 다른 사용자 또는 다른 사용자의 팩스 기기가 호출을 중지했습니다. / 조치: 다시 보내거나 받아 보십시오. 반복적으로 호출이 중지되고 VoIP(Voice over IP) 시스템을 사용하는 경우 호환성을 기본(VoIP용)으로 변경해보십시오.\n■ 오류 메시지: [수동 급지] / 원인: 수동 급지 슬롯에 용지가 없는데 프린터 드라이버의 용지 공급 장치로 수동이 선택되었습니다. / 조치: 수동 급지 슬롯에 용지를 넣으십시오.\n■ 오류 메시지: [스캔 불가] / 원인: 양면 스캔하기에 문서가 너무 깁니다. / 조치: 를 누릅니다. 양면 스캔에 적합한 용지 크기를 사용하십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=447",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 440,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p447#02",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p446#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [팩스] > [수신 설정] > [메모리 수신]를 누릅니다.\n2. [팩스 전달]을 누릅니다.\n3. 다음 중 하나를 수행합니다.\n• [수동]을 누르고 LCD를 사용하여 발송 팩스 번호(최대 20자)를 입력합니다.\n[OK]을 누릅니다.\n• [주소록]을 누릅니다.\n▲ 또는 ▼를 눌러 팩스를 발송하려는 대상 팩스 번호를 표시합니다.\n원하는 팩스 번호를 누릅니다.\n참고\n[백업 인쇄: 설정] 또는 [백업 인쇄: 해제]를 누릅니다. [백업 인쇄: 설정]을 선택한 경우 제품에서\n수신한 팩스의 사본도 인쇄됩니다.\n이메일 주소를 사용하여 팩스를 발송하려면 를 누르고 이메일 주소를 입력한 다음 [OK]를 누릅니다.\n(특정 모델에서 인터넷 FAX 기능 및 이메일로 스캔 서버 기능을 사용하려면 인터넷 FAX를 다운로드해야\n합니다.)\n4. [홈]를 누릅니다.",
+      "title": "수신 팩스를 다른 제품으로 발송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p194#03",
+      "pdf_page": 194,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0140",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [팩스] > [수신 설정] > [메모리 수신]를 누릅니다.\n2. [팩스 전달]을 누릅니다.\n3. 다음 중 하나를 수행합니다.\n• [수동]을 누르고 LCD를 사용하여 발송 팩스 번호(최대 20자)를 입력합니다.\n[OK]을 누릅니다.\n• [주소록]을 누릅니다.\n▲ 또는 ▼를 눌러 팩스를 발송하려는 대상 팩스 번호를 표시합니다.\n원하는 팩스 번호를 누릅니다.\n참고\n[백업 인쇄: 설정] 또는 [백업 인쇄: 해제]를 누릅니다. [백업 인쇄: 설정]을 선택한 경우 제품에서\n수신한 팩스의 사본도 인쇄됩니다.\n이메일 주소를 사용하여 팩스를 발송하려면 를 누르고 이메일 주소를 입력한 다음 [OK]를 누릅니다.\n(특정 모델에서 인터넷 FAX 기능 및 이메일로 스캔 서버 기능을 사용하려면 인터넷 FAX를 다운로드해야\n합니다.)\n4. [홈]를 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=194",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 187,
+      "section_path": "Home > 팩스 > 팩스 수신 > 메모리 수신 옵션 > 수신 팩스를 다른 제품으로 발송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.015384615384615385
+    },
+    {
+      "text": "[흑백 레이저 설명서] 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 작동\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. 문서를 ADF에 넣거나 스캐너 유리 위에 놓습니다.\n2. 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n제품은 TCP/IP 네트워크를 통해 팩스 서버로 메시지를 송신합니다.\n관련 정보\n• 서버로 팩스 전송 기능 사용",
+      "title": "서버로 팩스 전송 작동",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p334#02",
+      "pdf_page": 334,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0250",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. 문서를 ADF에 넣거나 스캐너 유리 위에 놓습니다.\n2. 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n제품은 TCP/IP 네트워크를 통해 팩스 서버로 메시지를 송신합니다.\n관련 정보\n• 서버로 팩스 전송 기능 사용",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=334",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 327,
+      "section_path": "Home > 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용 > 서버로 팩스 전송 작동",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. ▲ 또는 ▼를 눌러 [팩스 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. 중지/나가기을 누\n릅니다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다. 시작을 누릅니다.",
+      "title": "다른 팩스 기기로 팩스 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p452#02",
+      "pdf_page": 452,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0350",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n1. 메뉴을 누릅니다.\n2. ▲ 또는 ▼를 눌러 [서비스] 옵션을 표시한 다음 OK를 누릅니다.\n3. OK을 눌러 [데이터 전송]를 선택합니다.\n4. ▲ 또는 ▼를 눌러 [팩스 전송] 옵션을 표시한 다음 OK를 누릅니다.\n5. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. 중지/나가기을 누\n릅니다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다. 시작을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=452",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 445,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 설명서] 제품 소개 > 터치스크린 LCD 개요\n적용 모델: MFC-L2885DW\n\n4. [설정]\n설정 메뉴에 액세스하려면 누릅니다.\n설정 잠금이 켜져 있으면 LCD에 잠금 아이콘 이 나타납니다. 설정을 사용하려면 제품의 잠금을 해제해\n야 합니다.\n5.\n(무선 모델용 무선 상태)\n무선 설정을 구성하려면 누릅니다.\n무선 연결을 사용 중인 경우 홈 화면 각각에 있는 4레벨 표시등은 각각 현재 무선 신호 강도를 표시합니다.\n0\n무선 LAN이 비활성화됨\n6. [바로 가기]\n팩스 송신, 복사, 스캔 및 웹 연결 사용 등 자주 사용하는 기능의 바로 가기를 만들려면 누릅니다.\n각 바로 가기 탭에 6개의 바로 가기를 포함한 3개의 바로 가기 탭을 사용할 수 있습니다. 따라서 총 18개의\n바로 가기를 사용할 수 있습니다.\n저장된 팩스\n메모리에서 수신한 팩스 수가 화면 위에 나타납니다.\n[정보]을 누른 다음 [예]을 눌러 팩스를 인쇄합니다.",
+      "title": "터치스크린 LCD 개요",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p023#01",
+      "pdf_page": 23,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0017",
+      "table_ids": [],
+      "quote_text": "4. [설정]\n설정 메뉴에 액세스하려면 누릅니다.\n설정 잠금이 켜져 있으면 LCD에 잠금 아이콘 이 나타납니다. 설정을 사용하려면 제품의 잠금을 해제해\n야 합니다.\n5.\n(무선 모델용 무선 상태)\n무선 설정을 구성하려면 누릅니다.\n무선 연결을 사용 중인 경우 홈 화면 각각에 있는 4레벨 표시등은 각각 현재 무선 신호 강도를 표시합니다.\n0\n무선 LAN이 비활성화됨\n6. [바로 가기]\n팩스 송신, 복사, 스캔 및 웹 연결 사용 등 자주 사용하는 기능의 바로 가기를 만들려면 누릅니다.\n각 바로 가기 탭에 6개의 바로 가기를 포함한 3개의 바로 가기 탭을 사용할 수 있습니다. 따라서 총 18개의\n바로 가기를 사용할 수 있습니다.\n저장된 팩스\n메모리에서 수신한 팩스 수가 화면 위에 나타납니다.\n[정보]을 누른 다음 [예]을 눌러 팩스를 인쇄합니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=23",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 16,
+      "section_path": "Home > 제품 소개 > 터치스크린 LCD 개요",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p024#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p022#01",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "HL-L2480DW",
+        "DCP-L2680DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "section_model_list",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n그룹에 사용할 주소록 번호를 다 쓰지 않은 경우 팩스를 무려 250개나 되는 번호로 동보 전송할 수 있습니\n다.\n1. 문서를 로드합니다.\n2. 다음 중 하나를 수행합니다.\n• 팩스 미리보기가 [해제]로 설정된 경우 ([팩스])를 누릅니다.\n• 팩스 미리보기가 [설정]으로 설정된 경우 ([팩스])를 누르고 [팩스 전송 중]을 누릅니다.\n3. [옵션] > [브로드캐스팅]를 누릅니다.\n4. [번호 추가]을 누릅니다.\n다음과 같은 방식으로 브로드캐스트에 번호를 추가할 수 있습니다.\n• [번호 추가]를 누르고 LCD를 사용하여 팩스 번호를 입력합니다.\n[OK]을 누릅니다.\n• [주소록에서 추가]를 눌러 번호를 선택한 다음 [OK]를 누릅니다.\n• [주소록에서 검색]를 눌러 번호를 검색합니다.\nLCD를 사용하여 이름을 입력한 다음 [OK]를 누릅니다.\n이름을 선택한 다음 추가하려는 번호를 누릅니다.",
+      "title": "둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p157#03",
+      "pdf_page": 157,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0108",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n그룹에 사용할 주소록 번호를 다 쓰지 않은 경우 팩스를 무려 250개나 되는 번호로 동보 전송할 수 있습니\n다.\n1. 문서를 로드합니다.\n2. 다음 중 하나를 수행합니다.\n• 팩스 미리보기가 [해제]로 설정된 경우 ([팩스])를 누릅니다.\n• 팩스 미리보기가 [설정]으로 설정된 경우 ([팩스])를 누르고 [팩스 전송 중]을 누릅니다.\n3. [옵션] > [브로드캐스팅]를 누릅니다.\n4. [번호 추가]을 누릅니다.\n다음과 같은 방식으로 브로드캐스트에 번호를 추가할 수 있습니다.\n• [번호 추가]를 누르고 LCD를 사용하여 팩스 번호를 입력합니다.\n[OK]을 누릅니다.\n• [주소록에서 추가]를 눌러 번호를 선택한 다음 [OK]를 누릅니다.\n• [주소록에서 검색]를 눌러 번호를 검색합니다.\nLCD를 사용하여 이름을 입력한 다음 [OK]를 누릅니다.\n이름을 선택한 다음 추가하려는 번호를 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=157",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 150,
+      "section_path": "Home > 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p158#01",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [보고서 전송]를 누릅니다.\n2. 팩스 저널의 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• 기지국 ID 설정\n• 웹 기반 관리를 사용하여 날짜 및 시간 구성",
+      "title": "다른 팩스 기기로 팩스 저널 리포트 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p454#03",
+      "pdf_page": 454,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0352",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [보고서 전송]를 누릅니다.\n2. 팩스 저널의 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• 기지국 ID 설정\n• 웹 기반 관리를 사용하여 날짜 및 시간 구성",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=454",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 447,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 저널 리포트 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)\n적용 모델: MFC-L2805DW\n\nMFC-L2800DW/MFC-L2805DW\n그룹에 사용할 바로 가기 번호 및 단축 다이얼 번호를 아무 것도 쓰지 않은 경우 팩스를 무려 260개나 되는\n번호로 동보 전송할 수 있습니다.\n1. (팩스)을 누릅니다.\n2. 문서를 로드합니다.\n3. 번호를 입력하고 OK를 누릅니다.\n다이얼 패드를 사용하여 수동으로 입력한 바로 가기, 단축 다이얼, 그룹 번호 및 번호를 사용할 수 있습니다.\n이 단계를 반복하여 동보 전송할 모든 번호를 입력하십시오.\n4. 시작을 누릅니다.",
+      "title": "둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p157#02",
+      "pdf_page": 157,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0108",
+      "table_ids": [],
+      "quote_text": "MFC-L2800DW/MFC-L2805DW\n그룹에 사용할 바로 가기 번호 및 단축 다이얼 번호를 아무 것도 쓰지 않은 경우 팩스를 무려 260개나 되는\n번호로 동보 전송할 수 있습니다.\n1. (팩스)을 누릅니다.\n2. 문서를 로드합니다.\n3. 번호를 입력하고 OK를 누릅니다.\n다이얼 패드를 사용하여 수동으로 입력한 바로 가기, 단축 다이얼, 그룹 번호 및 번호를 사용할 수 있습니다.\n이 단계를 반복하여 동보 전송할 모든 번호를 입력하십시오.\n4. 시작을 누릅니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=157",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 150,
+      "section_path": "Home > 팩스 > 팩스 송신 > 둘 이상의 수신자에게 동일한 팩스 송신(동보 전송)",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 18,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송\n적용 모델: MFC-L2885DW\n\nMFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]를 누릅니다.\n2. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. [닫기]을 누릅니\n다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• 기지국 ID 설정",
+      "title": "다른 팩스 기기로 팩스 전송",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p452#03",
+      "pdf_page": 452,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0350",
+      "table_ids": [],
+      "quote_text": "MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW\n1. [설정] > [모든 설정] > [서비스] > [데이터 전송] > [팩스 전송]를 누릅니다.\n2. 다음 중 하나를 수행합니다.\n• LCD에 [데이터 없음]가 표시되면 제품 메모리에 남아있는 팩스가 없다는 것입니다. [닫기]을 누릅니\n다.\n• 팩스가 전달될 대상 팩스 번호를 입력합니다.\n3. [팩스 시작]을 누릅니다.\n관련 정보\n• 인쇄 또는 스캔할 수 없음 - 팩스 전송\n관련 내용:\n• 기지국 ID 설정",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=452",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 445,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지 > 인쇄 또는 스캔할 수 없음 - 팩스 전송 > 다른 팩스 기기로 팩스 전송",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": [
+        "MFC-L2800DW",
+        "MFC-L2805DW",
+        "MFC-L2820DW",
+        "MFC-L2885DW",
+        "MFC-L2880DW",
+        "MFC-L2880DWXL",
+        "MFC-L2920DW"
+      ],
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 오류 및 유지보수 메시지\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW\n\n■ 오류 메시지: [스캔 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: 제품의 메모리에 있는 수신한 팩스 데이터를 잃지 않으려면 제품을 끄기 전에 데이터를 다른 팩스 기기나 자신의 컴퓨터로 전송하십시오. • 문서를 제거합니다. 을 길게 눌러 제품을 껐다가 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.\n■ 오류 메시지: [양면 비활성화] / 원인: 제품의 뒷면 커버가 제대로 닫히지 않았습니다. / 조치: 닫힘 위치에서 딸깍하고 고정될 때까지 제품의 뒷면 커버를 닫으십시오.\n■ 오류 메시지: [양면 비활성화] / 원인: 양면 용지함이 완전히 장착되지 않았습니다. / 조치: 양면 용지함을 제품에 단단히 장착하십시오.\n■ 오류 메시지: [양면 용지 걸림] / 원인: 양면 용지함에 용지가 걸렸습니다. / 조치: 용지함과 양면 용지함을 완전히 꺼낸 다음 뒷면 커버를 열고 걸린 용지를 모두 제거하십시오. 뒷면 커버를 닫고용지함과 양면 용지함을 제품에 단단히 다시 설치하십시오.\n■ 오류 메시지: [용지 불일치] / 원인: 프린터 드라이버에 지정된 용지 유형이 제품 메뉴에 지정된 용지 유형과 다릅니다. / 조치: LCD에 표시된 용지함에 올바른 용지 유형을 적재하거나 제품의 용지 유형 설정에서 올바른 용지 유형을 선택합니다.\n■ 오류 메시지: [용지함 1 걸림] / 원인: 표시된 용지함에 용지가 걸렸습니다. / 조치: 용지함을 당겨서 완전히 꺼내고 걸린 용지를 모두 천천히 제거하십시오. 제품에 용지함을 다시 확실하게 넣습니다.\n■ 오류 메시지: [응답없음/사용중] / 원인: 전화를 건 번호가 응답하지 않거나 통화 중입니다. / 조치: 번호를 확인하고 다시 시도하십시오.\n■ 오류 메시지: [인쇄 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: • (MFC-L2800DW/ MFC-L2805DW) 제품의 메모리에 있는 수신한 팩스 데이터를 잃지 않으려면 제품을 끄기 전에 데이터를 다른 팩스 기기나 자신의 컴퓨터로 전송하십시오. • 을 길게 눌러 제품을 끄고 몇 초간 기다린 후 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.",
+      "title": "오류 및 유지보수 메시지",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p444#01",
+      "pdf_page": 444,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0348",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p442#t1"
+      ],
+      "quote_text": "■ 오류 메시지: [스캔 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: 제품의 메모리에 있는 수신한 팩스 데이터를 잃지 않으려면 제품을 끄기 전에 데이터를 다른 팩스 기기나 자신의 컴퓨터로 전송하십시오. • 문서를 제거합니다. 을 길게 눌러 제품을 껐다가 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.\n■ 오류 메시지: [양면 비활성화] / 원인: 제품의 뒷면 커버가 제대로 닫히지 않았습니다. / 조치: 닫힘 위치에서 딸깍하고 고정될 때까지 제품의 뒷면 커버를 닫으십시오.\n■ 오류 메시지: [양면 비활성화] / 원인: 양면 용지함이 완전히 장착되지 않았습니다. / 조치: 양면 용지함을 제품에 단단히 장착하십시오.\n■ 오류 메시지: [양면 용지 걸림] / 원인: 양면 용지함에 용지가 걸렸습니다. / 조치: 용지함과 양면 용지함을 완전히 꺼낸 다음 뒷면 커버를 열고 걸린 용지를 모두 제거하십시오. 뒷면 커버를 닫고용지함과 양면 용지함을 제품에 단단히 다시 설치하십시오.\n■ 오류 메시지: [용지 불일치] / 원인: 프린터 드라이버에 지정된 용지 유형이 제품 메뉴에 지정된 용지 유형과 다릅니다. / 조치: LCD에 표시된 용지함에 올바른 용지 유형을 적재하거나 제품의 용지 유형 설정에서 올바른 용지 유형을 선택합니다.\n■ 오류 메시지: [용지함 1 걸림] / 원인: 표시된 용지함에 용지가 걸렸습니다. / 조치: 용지함을 당겨서 완전히 꺼내고 걸린 용지를 모두 천천히 제거하십시오. 제품에 용지함을 다시 확실하게 넣습니다.\n■ 오류 메시지: [응답없음/사용중] / 원인: 전화를 건 번호가 응답하지 않거나 통화 중입니다. / 조치: 번호를 확인하고 다시 시도하십시오.\n■ 오류 메시지: [인쇄 불가] ## / 원인: 제품에 기계적인 문제가 있습니다. / 조치: • (MFC-L2800DW/ MFC-L2805DW) 제품의 메모리에 있는 수신한 팩스 데이터를 잃지 않으려면 제품을 끄기 전에 데이터를 다른 팩스 기기나 자신의 컴퓨터로 전송하십시오. • 을 길게 눌러 제품을 끄고 몇 초간 기다린 후 다시 켜십시오. • 문제가 지속되면 Brother 고객 서비스또는 지역 Brother 대리점에 문의하십시오.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=444",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 437,
+      "section_path": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p444#02",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p443#02",
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "inline_model_block",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.014285714285714285
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": false,
+    "why": "거부; key 없음 ['서비스']"
+  }
+}

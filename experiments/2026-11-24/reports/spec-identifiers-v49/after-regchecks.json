@@ -1,0 +1,710 @@
+[
+  {
+    "id": "QS28",
+    "repeat": 1,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "처음에는 LCD 지침을 보며 설정하면 됩니다. [설정]을 누르고 [초기 설정] → [날짜 및 시간] → [날짜]를 선택해 연도, 월, 날짜를 입력한 뒤 시계 종류와 시간을 설정하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 4,
+          "title": "8. 날짜 및 시간 설정 — MFC-T930DW",
+          "section": "빠른 설정 가이드 > 8. 날짜 및 시간 설정 — MFC-T930DW",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+        },
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 418,
+          "title": "날짜 및 시간 설정",
+          "section": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 날짜 및 시간 설정",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=418"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p004#03",
+        "QSG-INKJET-CVT830#p005#01",
+        "MAN-INKJET-CVT830#p418#03",
+        "MAN-INKJET-CVT830#p419#01",
+        "MAN-INKJET-CVT830#p418#01",
+        "MAN-INKJET-CVT830#p420#03",
+        "MAN-INKJET-CVT830#p182#01",
+        "MAN-INKJET-CVT830#p019#01",
+        "MAN-INKJET-CVT830#p443#01",
+        "MAN-INKJET-CVT830#p106#01",
+        "MAN-INKJET-CVT830#p423#01",
+        "MAN-INKJET-CVT830#p413#01",
+        "MAN-INKJET-CVT830#p179#01",
+        "MAN-INKJET-CVT830#p107#01",
+        "MAN-INKJET-CVT830#p422#01",
+        "MAN-INKJET-CVT830#p443#02",
+        "MAN-INKJET-CVT830#p420#01",
+        "MAN-INKJET-CVT830#p311#01",
+        "QSG-INKJET-CVT830#p003#03",
+        "MAN-INKJET-CVT830#p212#01"
+      ]
+    }
+  },
+  {
+    "id": "QS31",
+    "repeat": 1,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "용지함에는 용지 적재 표시를 넘지 않게 넣으세요. 발췌문에는 장수 기준이 나와 있지 않습니다. 수동 급지 슬롯은 한 번에 한 장씩 넣습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 625,
+          "title": "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량",
+          "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+        },
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "2. 용지함에 용지를 넣으십시오",
+          "section": "빠른 설정 가이드 > 2. 용지함에 용지를 넣으십시오",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p624#19",
+        "MAN-LASER-CVL2508#p622#05",
+        "MAN-LASER-CVL2508#p625#06",
+        "QSG-LASER-CVL2480#p001#03",
+        "MAN-LASER-CVL2508#p074#01",
+        "MAN-LASER-CVL2508#p625#09",
+        "MAN-LASER-CVL2508#p040#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p046#01",
+        "MAN-LASER-CVL2508#p624#18",
+        "MAN-LASER-CVL2508#p075#01",
+        "MAN-LASER-CVL2508#p625#02",
+        "MAN-LASER-CVL2508#p047#01",
+        "MAN-LASER-CVL2508#p625#11",
+        "MAN-LASER-CVL2508#p052#01",
+        "MAN-LASER-CVL2508#p623#10",
+        "MAN-LASER-CVL2508#p473#02",
+        "MAN-LASER-CVL2508#p555#02",
+        "MAN-LASER-CVL2508#p044#01",
+        "MAN-LASER-CVL2508#p625#04"
+      ]
+    }
+  },
+  {
+    "id": "QV25",
+    "repeat": 1,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": false,
+    "hit5": false,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "설명서에는 인박스 토너가 제품과 함께 제공된다고 되어 있지만, 박스 안의 정확한 위치는 안내하지 않습니다. 토너 교체 절차에서는 앞면 커버를 열고 토너 카트리지 및 드럼 유니트 어셈블리를 제품에서 꺼내도록 되어 있습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 630,
+          "title": "비품",
+          "section": "Home > 부록 > 비품",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 510,
+          "title": "토너 카트리지 교체",
+          "section": "Home > 일반 유지보수 > 비품 교체 > 토너 카트리지 교체",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=510"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p442#02",
+        "MAN-LASER-CVL2508#p630#02",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p336#01",
+        "MAN-LASER-CVL2508#p444#02",
+        "MAN-LASER-CVL2508#p475#01",
+        "MAN-LASER-CVL2508#p042#01",
+        "MAN-LASER-CVL2508#p479#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p442#03",
+        "MAN-LASER-CVL2508#p552#01",
+        "MAN-LASER-CVL2508#p582#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p337#01",
+        "QSG-LASER-CVL2480#p001#02"
+      ]
+    }
+  },
+  {
+    "id": "QV42",
+    "repeat": 1,
+    "review_calls": 0,
+    "answer_pass": false,
+    "evidence_pass": false,
+    "hit5": true,
+    "why": "abstained; key 없음 ['뒷면']",
+    "status": "NO_EVIDENCE",
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p453#01",
+        "MAN-LASER-CVL2508#p532#01",
+        "MAN-LASER-CVL2508#p619#01",
+        "MAN-INKJET-CVT830#p235#03",
+        "MAN-INKJET-CVT830#p450#02",
+        "MAN-INKJET-CVT830#p451#02",
+        "MAN-INKJET-CVT830#p454#01",
+        "MAN-LASER-CVL2508#p619#02",
+        "QSG-INKJET-CVT830#p006#02",
+        "MAN-INKJET-CVT830#p143#01",
+        "MAN-LASER-CVL2508#p618#01",
+        "MAN-LASER-CVL2508#p271#01",
+        "QSG-INKJET-CVT830#p006#03",
+        "MAN-INKJET-CVT830#p269#01",
+        "MAN-INKJET-CVT830#p452#01",
+        "MAN-LASER-CVL2508#p403#01",
+        "MAN-INKJET-CVT830#p450#01",
+        "MAN-LASER-CVL2508#p343#01",
+        "MAN-LASER-CVL2508#p389#01"
+      ]
+    }
+  },
+  {
+    "id": "QV45",
+    "repeat": 1,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "처음 설치할 때 분리하는 주황색 포장 부품입니다. 토너 카트리지와 드럼 유니트 어셈블리를 설치하기 전에 제거하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ]
+    }
+  },
+  {
+    "id": "QS28",
+    "repeat": 2,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "처음에는 LCD 지침을 보고 날짜와 시간을 설정하면 됩니다. [설정]을 누른 뒤 [초기 설정] → [날짜 및 시간] → [날짜] 순서로 들어가 연도·월·일을 입력하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-INKJET-CVT830",
+          "pdf_page": 4,
+          "title": "8. 날짜 및 시간 설정 — MFC-T930DW",
+          "section": "빠른 설정 가이드 > 8. 날짜 및 시간 설정 — MFC-T930DW",
+          "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=4"
+        },
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 418,
+          "title": "날짜 및 시간 설정",
+          "section": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 날짜 및 시간 설정",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=418"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p004#03",
+        "QSG-INKJET-CVT830#p005#01",
+        "MAN-INKJET-CVT830#p418#03",
+        "MAN-INKJET-CVT830#p419#01",
+        "MAN-INKJET-CVT830#p418#01",
+        "MAN-INKJET-CVT830#p420#03",
+        "MAN-INKJET-CVT830#p182#01",
+        "MAN-INKJET-CVT830#p019#01",
+        "MAN-INKJET-CVT830#p443#01",
+        "MAN-INKJET-CVT830#p106#01",
+        "MAN-INKJET-CVT830#p423#01",
+        "MAN-INKJET-CVT830#p413#01",
+        "MAN-INKJET-CVT830#p179#01",
+        "MAN-INKJET-CVT830#p107#01",
+        "MAN-INKJET-CVT830#p422#01",
+        "MAN-INKJET-CVT830#p443#02",
+        "MAN-INKJET-CVT830#p420#01",
+        "MAN-INKJET-CVT830#p311#01",
+        "QSG-INKJET-CVT830#p003#03",
+        "MAN-INKJET-CVT830#p212#01"
+      ]
+    }
+  },
+  {
+    "id": "QS31",
+    "repeat": 2,
+    "review_calls": 1,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "표준 용지함은 내부 표시선을 넘지 않게 넣고, 수동 급지 슬롯은 한 번에 1장씩 넣으세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "2. 용지함에 용지를 넣으십시오",
+          "section": "빠른 설정 가이드 > 2. 용지함에 용지를 넣으십시오",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 625,
+          "title": "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량",
+          "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p624#19",
+        "MAN-LASER-CVL2508#p622#05",
+        "MAN-LASER-CVL2508#p625#06",
+        "QSG-LASER-CVL2480#p001#03",
+        "MAN-LASER-CVL2508#p074#01",
+        "MAN-LASER-CVL2508#p625#09",
+        "MAN-LASER-CVL2508#p040#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p046#01",
+        "MAN-LASER-CVL2508#p624#18",
+        "MAN-LASER-CVL2508#p075#01",
+        "MAN-LASER-CVL2508#p625#02",
+        "MAN-LASER-CVL2508#p047#01",
+        "MAN-LASER-CVL2508#p625#11",
+        "MAN-LASER-CVL2508#p052#01",
+        "MAN-LASER-CVL2508#p623#10",
+        "MAN-LASER-CVL2508#p473#02",
+        "MAN-LASER-CVL2508#p555#02",
+        "MAN-LASER-CVL2508#p044#01",
+        "MAN-LASER-CVL2508#p625#04"
+      ]
+    }
+  },
+  {
+    "id": "QV25",
+    "repeat": 2,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": false,
+    "hit5": false,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "토너는 별도 상자에 있는 게 아니라 제품과 함께 제공되며, 제품 안의 토너 카트리지·드럼 유니트 어셈블리에 장착되어 있습니다. 확인하려면 제품을 켠 뒤 앞면 커버를 열고 어셈블리를 꺼내 보세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 630,
+          "title": "비품",
+          "section": "Home > 부록 > 비품",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 510,
+          "title": "토너 카트리지 교체",
+          "section": "Home > 일반 유지보수 > 비품 교체 > 토너 카트리지 교체",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=510"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p442#02",
+        "MAN-LASER-CVL2508#p630#02",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p336#01",
+        "MAN-LASER-CVL2508#p444#02",
+        "MAN-LASER-CVL2508#p475#01",
+        "MAN-LASER-CVL2508#p042#01",
+        "MAN-LASER-CVL2508#p479#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p442#03",
+        "MAN-LASER-CVL2508#p552#01",
+        "MAN-LASER-CVL2508#p582#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p337#01",
+        "QSG-LASER-CVL2480#p001#02"
+      ]
+    }
+  },
+  {
+    "id": "QV42",
+    "repeat": 2,
+    "review_calls": 0,
+    "answer_pass": false,
+    "evidence_pass": false,
+    "hit5": true,
+    "why": "abstained; key 없음 ['뒷면']",
+    "status": "NO_EVIDENCE",
+    "response": {
+      "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+      "abstained": true,
+      "evidence": [],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p453#01",
+        "MAN-LASER-CVL2508#p532#01",
+        "MAN-LASER-CVL2508#p619#01",
+        "MAN-INKJET-CVT830#p235#03",
+        "MAN-INKJET-CVT830#p450#02",
+        "MAN-INKJET-CVT830#p451#02",
+        "MAN-INKJET-CVT830#p454#01",
+        "MAN-LASER-CVL2508#p619#02",
+        "QSG-INKJET-CVT830#p006#02",
+        "MAN-INKJET-CVT830#p143#01",
+        "MAN-LASER-CVL2508#p618#01",
+        "MAN-LASER-CVL2508#p271#01",
+        "QSG-INKJET-CVT830#p006#03",
+        "MAN-INKJET-CVT830#p269#01",
+        "MAN-INKJET-CVT830#p452#01",
+        "MAN-LASER-CVL2508#p403#01",
+        "MAN-INKJET-CVT830#p450#01",
+        "MAN-LASER-CVL2508#p343#01",
+        "MAN-LASER-CVL2508#p389#01"
+      ]
+    }
+  },
+  {
+    "id": "QV45",
+    "repeat": 2,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "설치 전에 제거하라는 주황색 포장 부품입니다. 설명서에는 정확한 부품명이 따로 적혀 있지 않습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ]
+    }
+  },
+  {
+    "id": "QS28",
+    "repeat": 3,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": false,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "[설정]을 누른 뒤 [초기 설정] > [날짜 및 시간] > [날짜] 순으로 선택해 날짜를 입력하세요. 날짜와 시간이 현재 시점이 아니면 다시 입력하면 됩니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 418,
+          "title": "날짜 및 시간 설정",
+          "section": "Home > 제품 설정 > 제어판에서 제품 설정 변경 > 일반 설정 > 날짜 및 시간 설정",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=418"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-INKJET-CVT830#p004#03",
+        "QSG-INKJET-CVT830#p005#01",
+        "MAN-INKJET-CVT830#p418#03",
+        "MAN-INKJET-CVT830#p419#01",
+        "MAN-INKJET-CVT830#p418#01",
+        "MAN-INKJET-CVT830#p420#03",
+        "MAN-INKJET-CVT830#p182#01",
+        "MAN-INKJET-CVT830#p019#01",
+        "MAN-INKJET-CVT830#p443#01",
+        "MAN-INKJET-CVT830#p106#01",
+        "MAN-INKJET-CVT830#p423#01",
+        "MAN-INKJET-CVT830#p413#01",
+        "MAN-INKJET-CVT830#p179#01",
+        "MAN-INKJET-CVT830#p107#01",
+        "MAN-INKJET-CVT830#p422#01",
+        "MAN-INKJET-CVT830#p443#02",
+        "MAN-INKJET-CVT830#p420#01",
+        "MAN-INKJET-CVT830#p311#01",
+        "QSG-INKJET-CVT830#p003#03",
+        "MAN-INKJET-CVT830#p212#01"
+      ]
+    }
+  },
+  {
+    "id": "QS31",
+    "repeat": 3,
+    "review_calls": 0,
+    "answer_pass": false,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "대안 답의 조건 미충족",
+    "status": "OK",
+    "response": {
+      "answer": "수동 급지 슬롯은 한 번에 한 장씩 넣을 수 있습니다. 일반 용지함의 최대 적재량은 제공된 설명서 발췌문에 나와 있지 않습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 625,
+          "title": "인쇄 용지 사양 > 용지 입력 > 수동 급지 슬롯 / 최대 용지 용량",
+          "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p624#19",
+        "MAN-LASER-CVL2508#p622#05",
+        "MAN-LASER-CVL2508#p625#06",
+        "QSG-LASER-CVL2480#p001#03",
+        "MAN-LASER-CVL2508#p074#01",
+        "MAN-LASER-CVL2508#p625#09",
+        "MAN-LASER-CVL2508#p040#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p046#01",
+        "MAN-LASER-CVL2508#p624#18",
+        "MAN-LASER-CVL2508#p075#01",
+        "MAN-LASER-CVL2508#p625#02",
+        "MAN-LASER-CVL2508#p047#01",
+        "MAN-LASER-CVL2508#p625#11",
+        "MAN-LASER-CVL2508#p052#01",
+        "MAN-LASER-CVL2508#p623#10",
+        "MAN-LASER-CVL2508#p473#02",
+        "MAN-LASER-CVL2508#p555#02",
+        "MAN-LASER-CVL2508#p044#01",
+        "MAN-LASER-CVL2508#p625#04"
+      ]
+    }
+  },
+  {
+    "id": "QV25",
+    "repeat": 3,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": false,
+    "hit5": false,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "설명서에는 인박스 토너가 제품과 함께 제공된다고 되어 있지만, 박스 안의 정확한 위치는 안내하지 않습니다. 교체 절차에는 전면 커버를 열고 제품에서 토너 카트리지·드럼 유니트 어셈블리를 꺼내도록 되어 있으니, 프린터 안에 있는지 확인해 보세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 630,
+          "title": "비품",
+          "section": "Home > 부록 > 비품",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630"
+        },
+        {
+          "document_id": "MAN-LASER-CVL2508",
+          "pdf_page": 510,
+          "title": "토너 카트리지 교체",
+          "section": "Home > 일반 유지보수 > 비품 교체 > 토너 카트리지 교체",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=510"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p442#02",
+        "MAN-LASER-CVL2508#p630#02",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p336#01",
+        "MAN-LASER-CVL2508#p444#02",
+        "MAN-LASER-CVL2508#p475#01",
+        "MAN-LASER-CVL2508#p042#01",
+        "MAN-LASER-CVL2508#p479#01",
+        "MAN-LASER-CVL2508#p528#01",
+        "MAN-LASER-CVL2508#p442#03",
+        "MAN-LASER-CVL2508#p552#01",
+        "MAN-LASER-CVL2508#p582#01",
+        "QSG-LASER-CVL2480#p001#01",
+        "MAN-LASER-CVL2508#p337#01",
+        "QSG-LASER-CVL2480#p001#02"
+      ]
+    }
+  },
+  {
+    "id": "QV42",
+    "repeat": 3,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "기본 비밀번호는 프린터 뒷면의 “Pwd”라고 표시된 곳에 적혀 있습니다. 무단 접근을 막기 위해 로그인 후 바로 변경하는 것이 좋습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 411,
+          "title": "제품 암호 확인",
+          "section": "Home > 제품 설정 > 제품 암호 확인",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=411"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p411#01",
+        "MAN-INKJET-CVT830#p453#01",
+        "MAN-LASER-CVL2508#p532#01",
+        "MAN-LASER-CVL2508#p619#01",
+        "MAN-INKJET-CVT830#p235#03",
+        "MAN-INKJET-CVT830#p450#02",
+        "MAN-INKJET-CVT830#p451#02",
+        "MAN-INKJET-CVT830#p454#01",
+        "MAN-LASER-CVL2508#p619#02",
+        "QSG-INKJET-CVT830#p006#02",
+        "MAN-INKJET-CVT830#p143#01",
+        "MAN-LASER-CVL2508#p618#01",
+        "MAN-LASER-CVL2508#p271#01",
+        "QSG-INKJET-CVT830#p006#03",
+        "MAN-INKJET-CVT830#p269#01",
+        "MAN-INKJET-CVT830#p452#01",
+        "MAN-LASER-CVL2508#p403#01",
+        "MAN-INKJET-CVT830#p450#01",
+        "MAN-LASER-CVL2508#p343#01",
+        "MAN-LASER-CVL2508#p389#01"
+      ]
+    }
+  },
+  {
+    "id": "QV45",
+    "repeat": 3,
+    "review_calls": 0,
+    "answer_pass": true,
+    "evidence_pass": true,
+    "hit5": true,
+    "why": "",
+    "status": "OK",
+    "response": {
+      "answer": "설명서에는 따로 이름을 붙이지 않고 ‘주황색 부품’이라고 되어 있어요. 설치할 때 그 부품을 분리한 뒤, 어셈블리를 단단히 눌러 고정하세요.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "QSG-LASER-CVL2480",
+          "pdf_page": 1,
+          "title": "1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "section": "빠른 설정 가이드 > 1. 포장재를 제거하고 토너 카트리지와 드럼 유니트 어셈블리를 설치합니다",
+          "url": "https://download.brother.com/welcome/doc101432/cv_hll2480dw_kor_qsg.pdf#page=1"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "QSG-LASER-CVL2480#p001#02",
+        "MAN-LASER-CVL2508#p513#01",
+        "MAN-LASER-CVL2508#p526#01",
+        "MAN-LASER-CVL2508#p510#01",
+        "MAN-LASER-CVL2508#p524#01",
+        "MAN-LASER-CVL2508#p523#01",
+        "MAN-LASER-CVL2508#p511#01",
+        "MAN-LASER-CVL2508#p445#02",
+        "MAN-LASER-CVL2508#p508#01",
+        "MAN-LASER-CVL2508#p521#02",
+        "MAN-LASER-CVL2508#p468#01",
+        "MAN-LASER-CVL2508#p449#01",
+        "MAN-LASER-CVL2508#p516#01",
+        "MAN-LASER-CVL2508#p630#01",
+        "MAN-LASER-CVL2508#p448#02",
+        "MAN-LASER-CVL2508#p525#01",
+        "MAN-LASER-CVL2508#p445#01",
+        "MAN-LASER-CVL2508#p446#01",
+        "MAN-LASER-CVL2508#p630#03",
+        "MAN-LASER-CVL2508#p520#01"
+      ]
+    }
+  }
+]

@@ -1,0 +1,424 @@
+{
+  "response": {
+    "answer": "HL-L2464DW: 단면 인쇄 속도는 A4 최대 분당 28페이지, Letter 최대 분당 30페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).\nDCP-L2605DW: 단면 인쇄 속도는 A4 최대 분당 30페이지, Letter 최대 분당 32페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).\nDCP-L2640DW: 단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).\nMFC-L2805DW: 단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).\nMFC-L2885DW: 단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1217,
+      "output_tokens": 478
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1329,
+      "output_tokens": 730
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+  "elapsed": 11.797000000005937,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "인쇄 속도 1 2 단면 인쇄 3 • (HL-L2464DW)\n분당 최대 28페이지(A4 크기)\n분당 최대 30페이지(Letter 크기)\n• (DCP-L2605DW)\n분당 최대 30페이지(A4 크기)\n분당 최대 32페이지(Letter 크기)\n• (MFC-L2800DW/MFC-L2820DW)\n분당 최대 32페이지(A4 크기)\n분당 최대 34페이지(Letter 크기)\n• (DCP-L2640DW/HL-L2480DW/DCP-L2680DW/MFC-L2805DW/MFC-L2885DW/\nMFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)\n분당 최대 34페이지(A4 크기)\n분당 최대 36페이지(Letter 크기)\n첫장 인쇄 시간 4 23 °C 에서 8.5초 미만\n1 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n2 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n3 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.\n4 대기 모드 및 표준 용지함에서."
+          }
+        ],
+        "conditions_to_check": [
+          "단면"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 28페이지, Letter 최대 분당 30페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 30페이지, Letter 최대 분당 32페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 28페이지, Letter 최대 분당 30페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 30페이지, Letter 최대 분당 32페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 4,
+            "model": "MFC-L2885DW",
+            "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "인쇄 속도 1 2 단면 인쇄 3 • (HL-L2464DW)",
+              "2": "분당 최대 28페이지(A4 크기)",
+              "3": "분당 최대 30페이지(Letter 크기)",
+              "4": "• (DCP-L2605DW)",
+              "5": "분당 최대 30페이지(A4 크기)",
+              "6": "분당 최대 32페이지(Letter 크기)",
+              "7": "• (MFC-L2800DW/MFC-L2820DW)",
+              "8": "분당 최대 32페이지(A4 크기)",
+              "9": "분당 최대 34페이지(Letter 크기)",
+              "10": "• (DCP-L2640DW/HL-L2480DW/DCP-L2680DW/MFC-L2805DW/MFC-L2885DW/",
+              "11": "MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)",
+              "12": "분당 최대 34페이지(A4 크기)",
+              "13": "분당 최대 36페이지(Letter 크기)",
+              "14": "첫장 인쇄 시간 4 23 °C 에서 8.5초 미만",
+              "15": "1 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.",
+              "16": "2 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+              "17": "3 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+              "18": "4 대기 모드 및 표준 용지함에서."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 14
+              },
+              {
+                "ref": 1,
+                "line": 18
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 14
+              },
+              {
+                "ref": 1,
+                "line": 18
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 10
+              },
+              {
+                "ref": 1,
+                "line": 11
+              },
+              {
+                "ref": 1,
+                "line": 12
+              },
+              {
+                "ref": 1,
+                "line": 13
+              },
+              {
+                "ref": 1,
+                "line": 14
+              },
+              {
+                "ref": 1,
+                "line": 18
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 10
+              },
+              {
+                "ref": 1,
+                "line": 11
+              },
+              {
+                "ref": 1,
+                "line": 12
+              },
+              {
+                "ref": 1,
+                "line": 13
+              },
+              {
+                "ref": 1,
+                "line": 14
+              },
+              {
+                "ref": 1,
+                "line": 18
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 10
+              },
+              {
+                "ref": 1,
+                "line": 11
+              },
+              {
+                "ref": 1,
+                "line": 12
+              },
+              {
+                "ref": 1,
+                "line": 13
+              },
+              {
+                "ref": 1,
+                "line": 14
+              },
+              {
+                "ref": 1,
+                "line": 18
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "HL-L2464DW",
+          "answer": "단면 인쇄 속도는 A4 최대 분당 28페이지, Letter 최대 분당 30페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "DCP-L2605DW",
+          "answer": "단면 인쇄 속도는 A4 최대 분당 30페이지, Letter 최대 분당 32페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "DCP-L2640DW",
+          "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2805DW",
+          "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "단면 인쇄 속도는 A4 최대 분당 34페이지, Letter 최대 분당 36페이지입니다. 23°C에서 첫 장 인쇄 시간은 8.5초 미만입니다(대기 모드, 표준 용지함 기준).",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p627#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 627,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "인쇄 속도 1 2 단면 인쇄 3 • (HL-L2464DW)\n분당 최대 28페이지(A4 크기)\n분당 최대 30페이지(Letter 크기)\n• (DCP-L2605DW)\n분당 최대 30페이지(A4 크기)\n분당 최대 32페이지(Letter 크기)\n• (MFC-L2800DW/MFC-L2820DW)\n분당 최대 32페이지(A4 크기)\n분당 최대 34페이지(Letter 크기)\n• (DCP-L2640DW/HL-L2480DW/DCP-L2680DW/MFC-L2805DW/MFC-L2885DW/\nMFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)\n분당 최대 34페이지(A4 크기)\n분당 최대 36페이지(Letter 크기)\n첫장 인쇄 시간 4 23 °C 에서 8.5초 미만\n1 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n2 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n3 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.\n4 대기 모드 및 표준 용지함에서."
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "단면"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {}
+  },
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "require"
+  }
+}
