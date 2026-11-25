@@ -116,10 +116,28 @@ def fit_response(resp: dict) -> dict:
     return out
 
 
+def mask_secrets(text: str) -> str:
+    """로그에 비밀이 섞이지 않게 DATABASE_URL·비밀번호(인코딩 전후)·API 키를 ***로 바꾼다."""
+    from urllib.parse import unquote, urlsplit
+    secrets = [os.getenv("DATABASE_URL", ""), os.getenv("OPENAI_API_KEY", "")]
+    try:
+        pw = urlsplit(secrets[0]).password or ""
+    except ValueError:
+        pw = ""
+    if not pw and "://" in secrets[0] and "@" in secrets[0]:  # 특수문자 때문에 URL 해석이 깨진 경우
+        pw = secrets[0].split("://", 1)[1].rsplit("@", 1)[0].partition(":")[2]
+    secrets += [pw, unquote(pw)]
+    for s in sorted({x for x in secrets if len(x) >= 4}, key=len, reverse=True):
+        text = text.replace(s, "***")
+    return re.sub(r"postgres(?:ql)?://\S+", "postgresql://***", text)
+
+
 def write_run_log(record: dict, suffix: str = "") -> None:
     """runs/<run_id>.jsonl에 한 줄을 남긴다. 실패해도 응답에는 영향을 주지 않는다."""
     line = json.dumps(record, ensure_ascii=False)
     log.info("run_log %s", line[:500])
+    if record.get("error"):  # 위 줄은 500자에서 잘려 error가 안 보이므로 따로 남긴다 (Vercel 로그 확인용)
+        log.warning("run_error %s", mask_secrets(json.dumps(record["error"], ensure_ascii=False)))
     try:
         os.makedirs(config.RUNS_DIR, exist_ok=True)
         with open(os.path.join(config.RUNS_DIR, f"{config.RUN_ID}{suffix}.jsonl"), "a", encoding="utf-8") as f:
