@@ -5,7 +5,7 @@
 | 팀원이 사용할 자료 | 위치 |
 |---|---|
 | 254문항 질문·정답·허용 인용 | [평가 JSONL](../../../eval/contest254_gold.jsonl) · [열람용 답지](../../../eval/contest254_gold.md) |
-| 표·그림 50문항 | [요청 JSON](../../../eval/table_figure_50_requests.json) · [수정 답지](../../../eval/table_figure_50_gold.jsonl) · [50문항 PDF 대조표](50문항-PDF-검증.md) |
+| 표·그림 50문항 | [기준 사용자형 요청](../../../eval/table_figure_50_paraphrase_requests.json) · [기준 사용자형 답지](../../../eval/table_figure_50_paraphrase_gold.jsonl) · [비교용 원문형](../../../eval/table_figure_50_gold.jsonl) · [50문항 PDF 대조표](50문항-PDF-검증.md) |
 | 변경 이유와 성적 | [수정 33문항과 이전·이후 판정](재채점.md) · [판정이 바뀐 실제 답](delta.jsonl) · [전체 254건의 저장 응답](contest254-once.jsonl) |
 | 실험 경과 | [11/25 전체 기록](../2026-11-25-실험기록.md) · [#145 기준 실패 문항의 단계별 원인](254문항-원인분석.md) · [동료의 224문항 6회 비교](../v5-224-compare/결과.md) |
 
@@ -27,12 +27,12 @@
 
 ```powershell
 python eval/run_eval.py --questions eval/contest254_gold.jsonl --mode hybrid --no-score-log
-python eval/run_eval.py --questions eval/table_figure_50_gold.jsonl --mode hybrid --no-score-log
+python eval/run_eval.py --questions eval/table_figure_50_paraphrase_gold.jsonl --mode hybrid --no-score-log
 ```
 
 ## 저장 응답으로 확인한 기준선
 
-정답표를 바꾸기 전후 같은 v5 응답의 동시 통과는 **181→202/227**이다. 기존 224는 159→180/201, #39는 22→22/26이다. 새 기준에서 답변은 204/227, 인용은 215/227, Hit@5는 214/227, 정상 거부는 27/27, 정답형 오거부는 4건이다. 로컬 P50/P95는 5.56/15.93초다. QI-S31의 과거 응답은 이전 질문으로 생성됐고, 소급 채점에서는 PDF의 SSID·키 입력 단계까지 확인했다. 새 50문항의 PDF 검수는 정답표 검증이며 v5 서버의 시험 성적은 아직 없다.
+정답표를 바꾸기 전후 같은 v5 응답의 동시 통과는 **181→202/227**이다. 기존 224는 159→180/201, #39는 22→22/26이다. 새 기준에서 답변은 204/227, 인용은 215/227, Hit@5는 214/227, 정상 거부는 27/27, 정답형 오거부는 4건이다. 로컬 P50/P95는 5.56/15.93초다. QI-S31의 과거 응답은 이전 질문으로 생성됐고, 소급 채점에서는 PDF의 SSID·키 입력 단계까지 확인했다. 후속 1회 실행에서 Claude의 루브릭 판정과 HTTP 거부를 합친 v5 점수는 원문형 49/50, 사용자형 36/50였다. 사용자형의 거부 문항 5개는 새 질문이다.
 
 v4.13.3과 v5의 저장 응답을 동일 답지로 다시 채점한 동시 통과는 **534/603과 527/603**이다. 차이는 −1.16%p이며 문항 단위 95% 구간은 −2.99~+0.50%p다. 아래 명령은 Git 커밋 `a3c3937`의 원본 답지와 현재 답지를 사용해 저장 응답 1,598건의 두 점수를 재현한다. 네트워크나 DB 연결은 필요 없다.
 
