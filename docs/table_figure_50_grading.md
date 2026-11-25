@@ -1,8 +1,10 @@
 # 표·그림 50문항 채점 기준
 
+팀 회귀 기준은 Claude가 작성한 **사용자형 50문항**이다. TF-01-P~45-P는 원래 질문에 대응하고, TF-N1~N5는 새 거부 질문이다. 원문형 TF-01~50은 비교용으로 보관한다. 두 세트의 점수는 따로 보고한다. [기준 요청](../eval/table_figure_50_paraphrase_requests.json) · [기준 답지](../eval/table_figure_50_paraphrase_gold.jsonl)
+
 2026-11-25: 정답형 45문항은 `reviewed_semantics` 모드를 사용한다. 근거 없음 5문항은 거부 여부를 채점한다.
 
-[50문항 요청](../eval/table_figure_50_requests.json) · [PDF 검수 후 답지](../eval/table_figure_50_gold.jsonl) · [50문항 원문 대조표](../experiments/2026-11-25/v5-mock/50문항-PDF-검증.md)
+[비교용 원문 요청](../eval/table_figure_50_requests.json) · [비교용 원문 답지](../eval/table_figure_50_gold.jsonl) · [50문항 원문 대조표](../experiments/2026-11-25/v5-mock/50문항-PDF-검증.md)
 
 TF-15는 응용 프로그램 공간 1.3 GB와 550 MB가 필수다. TF-35와 TF-38은 각각 가이드 5쪽과 1쪽이 필수다. TF-44는 설명서 49쪽 또는 578+585쪽을 인정한다. TF-05는 각주를 포함한 461쪽 청크 정책을 유지한다.
 
@@ -21,7 +23,7 @@ TF-15는 응용 프로그램 공간 1.3 GB와 550 MB가 필수다. TF-35와 TF-3
 `eval/run_eval.py`는 대기 문항이 있으면 실행 결과 옆에 `<run-id>.review.json`을 만든다. 저장된 응답을 채점할 때도 검토 목록을 내보낼 수 있다.
 
 ```powershell
-.venv\Scripts\python.exe eval/metrics.py --gold eval/table_figure_50_gold.jsonl --run runs/table-figure-50.jsonl --out runs/table-figure-50.report.md --review-out runs/table-figure-50.review.json
+.venv\Scripts\python.exe eval/metrics.py --gold eval/table_figure_50_paraphrase_gold.jsonl --run runs/table-figure-50.jsonl --out runs/table-figure-50.report.md --review-out runs/table-figure-50.review.json
 ```
 
 검토 JSON의 각 문항에는 실제 답변, 원문 페이지, 필수 사실이 포함된다. 원문을 확인한 뒤:
@@ -32,7 +34,7 @@ TF-15는 응용 프로그램 공간 1.3 GB와 550 MB가 필수다. TF-35와 TF-3
 4. 아래 명령으로 다시 채점한다. 검토 파일을 덮어쓰지 않도록 대기 목록 출력 경로는 다르게 지정한다.
 
 ```powershell
-.venv\Scripts\python.exe eval/metrics.py --gold eval/table_figure_50_gold.jsonl --run runs/table-figure-50.jsonl --manual runs/table-figure-50.review.json --out runs/table-figure-50.reviewed.md --review-out runs/table-figure-50.remaining.json
+.venv\Scripts\python.exe eval/metrics.py --gold eval/table_figure_50_paraphrase_gold.jsonl --run runs/table-figure-50.jsonl --manual runs/table-figure-50.review.json --out runs/table-figure-50.reviewed.md --review-out runs/table-figure-50.remaining.json
 ```
 
 검토 결과는 답변과 정답 기준의 SHA-256에 연결된다. 다른 답변, 변경된 기준, 미완료 검토는 점수로 확정하지 않는다. 기존 수동 숫자 점수만 넣어 이 모드를 우회할 수 없다.

@@ -27,6 +27,22 @@ def test_requests_stay_aligned():
     assert [r['question'] for r in requests] == [g['question'] for g in GOLD]
 
 
+def test_user_phrased_baseline():
+    folder = ROOT / 'eval'
+    rows = [json.loads(line) for line in (folder / 'table_figure_50_paraphrase_gold.jsonl').read_text(encoding='utf8').splitlines()]
+    requests = json.loads((folder / 'table_figure_50_paraphrase_requests.json').read_text(encoding='utf8'))
+    assert len(rows) == len({g['question_id'] for g in rows}) == 50
+    assert requests == [{'request_id': g['question_id'], 'question': g['question']} for g in rows]
+    for g, original in zip(rows[:45], GOLD[:45]):
+        assert g['paired_with'] == original['question_id']
+        assert g['question'] != original['question'] == g['original_question']
+        assert g['rubric'] == original['rubric']
+        for answer in g['reviewed_answers']:
+            assert grade_one(g, {'response': {'answer': answer['answer']}}, {}, {})['answer'] == answer['score']
+    assert [g['question_id'] for g in rows[45:]] == [f'TF-N{i}' for i in range(1, 6)]
+    assert all(g['type'] == 'no_evidence' for g in rows[45:])
+
+
 @pytest.mark.parametrize('g', GOLD[:45], ids=lambda g: g['question_id'])
 def test_reference_answers(g):
     result = grade(g['question_id'], '\n'.join(g['key_facts']))

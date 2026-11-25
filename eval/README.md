@@ -1,6 +1,6 @@
 # eval/
 
-현재 팀 회귀는 [254문항 답지](contest254_gold.md)와 별도로 집계하는 [표·그림 50문항](../docs/table_figure_50_grading.md)을 사용한다. v5 조건·실행 명령·11/25 결과는 [팀 인계](../experiments/2026-11-25/v5-mock/README.md)에 있다.
+현재 팀 회귀는 [254문항 답지](contest254_gold.md)와 별도로 집계하는 [표·그림 사용자형 50문항](table_figure_50_paraphrase_gold.jsonl)을 사용한다. v5 조건·실행 명령·11/25 결과는 [팀 인계](../experiments/2026-11-25/v5-mock/README.md)에 있다.
 
 | 파일 | 내용 |
 |---|---|
