@@ -1,0 +1,209 @@
+[
+  {
+    "run": "v4133-224-r1",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 176,
+      "cite": 180,
+      "both": 163,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 181,
+      "cite": 191,
+      "both": 180,
+      "refused": 23
+    },
+    "source_sha": "300842b534e623524788cb2a896fd9da0ee3a4cbde9cd27ce2678d40b8b08759"
+  },
+  {
+    "run": "v4133-224-r2",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 174,
+      "cite": 180,
+      "both": 160,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 180,
+      "cite": 192,
+      "both": 179,
+      "refused": 23
+    },
+    "source_sha": "687c2f1c8beade99ff3849bfd937962c45ec8fe7a1795c54b9def8a7d03264d7"
+  },
+  {
+    "run": "v4133-224-r3",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 171,
+      "cite": 179,
+      "both": 158,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 175,
+      "cite": 191,
+      "both": 175,
+      "refused": 23
+    },
+    "source_sha": "633fee6e2e63302381511e989925c62c54164cc57da5122b42f78d760d078202"
+  },
+  {
+    "run": "v5-224-r1",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 175,
+      "cite": 178,
+      "both": 161,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 180,
+      "cite": 189,
+      "both": 177,
+      "refused": 23
+    },
+    "source_sha": "13073c35659ec2c7894d2109019c8271fef5259256d32f16d17719ea6ca1a2ae"
+  },
+  {
+    "run": "v5-224-r2",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 171,
+      "cite": 177,
+      "both": 155,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 176,
+      "cite": 191,
+      "both": 175,
+      "refused": 23
+    },
+    "source_sha": "35e4e54830e1504af996bf6cc9addb691e4b6c456c5c133fecd616adc36a9e10"
+  },
+  {
+    "run": "v5-224-r3",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 175,
+      "cite": 178,
+      "both": 158,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 178,
+      "cite": 191,
+      "both": 175,
+      "refused": 23
+    },
+    "source_sha": "33f68fd25e37aa1a30a0bcc841028083d54c3528f8ce01e92491f2c244870a2b"
+  },
+  {
+    "run": "contest254-once",
+    "subset": "전체",
+    "old": {
+      "n": 254,
+      "a": 227,
+      "hit": 207,
+      "answer": 196,
+      "cite": 203,
+      "both": 181,
+      "refused": 27
+    },
+    "new": {
+      "n": 254,
+      "a": 227,
+      "hit": 214,
+      "answer": 204,
+      "cite": 215,
+      "both": 202,
+      "refused": 27
+    },
+    "source_sha": "e9b3a4f5fc987102587f9ae53d567c1d06367e498e79fda423fa627838098dec"
+  },
+  {
+    "run": "contest254-once",
+    "subset": "기존 224",
+    "old": {
+      "n": 224,
+      "a": 201,
+      "hit": 185,
+      "answer": 173,
+      "cite": 180,
+      "both": 159,
+      "refused": 23
+    },
+    "new": {
+      "n": 224,
+      "a": 201,
+      "hit": 192,
+      "answer": 181,
+      "cite": 192,
+      "both": 180,
+      "refused": 23
+    },
+    "source_sha": "e9b3a4f5fc987102587f9ae53d567c1d06367e498e79fda423fa627838098dec"
+  },
+  {
+    "run": "contest254-once",
+    "subset": "#39",
+    "old": {
+      "n": 30,
+      "a": 26,
+      "hit": 22,
+      "answer": 23,
+      "cite": 23,
+      "both": 22,
+      "refused": 4
+    },
+    "new": {
+      "n": 30,
+      "a": 26,
+      "hit": 22,
+      "answer": 23,
+      "cite": 23,
+      "both": 22,
+      "refused": 4
+    },
+    "source_sha": "e9b3a4f5fc987102587f9ae53d567c1d06367e498e79fda423fa627838098dec"
+  }
+]

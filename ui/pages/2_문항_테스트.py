@@ -41,7 +41,7 @@ head, srv = st.columns([3, 2])
 with head:
     st.title("문항 테스트")
     theme.muted("세트를 골라 지금 서버로 돌리고 정답표 규칙(eval/metrics.py)으로 바로 채점해요. "
-                "점수용 세트는 질문에 모델명이 있는 문항만 들어 있어요.")
+                "팀 모의고사와 표·그림 세트에서 새 표현은 사실별 검토가 필요해요.")
 with srv:
     base_url = st.text_input("서버", os.getenv("UI_API_URL", "http://127.0.0.1:8000"))
     with httpx.Client() as c:
@@ -105,7 +105,7 @@ with st.expander(f"실행 기록 · {len(runs)}건", expanded=True):
                 with left:
                     theme.muted("세트별 Answer · Evidence")
                     st.markdown("\n".join(f"- **{short(st_)}**  \n  Answer {frac(s['answer'], s['answer_graded_n'])}"
-                                          f" · Evidence {frac(s['evidence'], s['answerable_n'])}"
+                                          f" · 미채점 {s['answer_ungraded_n']} · Evidence {frac(s['evidence'], s['answerable_n'])}"
                                           for st_, (s, _) in sc.items()))
                 with right:
                     theme.muted("틀린 문항 · 직전 실행 대비")

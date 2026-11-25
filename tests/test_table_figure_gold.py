@@ -73,6 +73,20 @@ def test_photo_loading_complete_alternative():
     assert grade('TF-32', answer, g['gold'][1:])['evidence'] == 1
 
 
+@pytest.mark.parametrize(('qid', 'doc', 'pages', 'expected'), [
+    ('TF-35', 'MAN-INKJET-CVT830', [398], 0),
+    ('TF-35', 'QSG-INKJET-CVT830', [5], 1),
+    ('TF-38', 'QSG-INKJET-CVT830', [2], 0),
+    ('TF-38', 'QSG-INKJET-CVT830', [1], 1),
+    ('TF-44', 'MAN-LASER-CVL2508', [578], 0),
+    ('TF-44', 'MAN-LASER-CVL2508', [585], 0),
+    ('TF-44', 'MAN-LASER-CVL2508', [578, 585], 1),
+])
+def test_pdf_reviewed_citations(qid, doc, pages, expected):
+    citations = [{'document_id': doc, 'pdf_page': p} for p in pages]
+    assert grade(qid, '\n'.join(BY_ID[qid]['key_facts']), citations)['evidence'] == expected
+
+
 def test_symbols_page_without_zero_is_insufficient():
     assert grade('TF-45', '0, *, # 버튼', [{'document_id': 'MAN-INKJET-CVT830', 'pdf_page': 21}])['evidence'] == 0
 

@@ -1,0 +1,159 @@
+{
+  "runs": {
+    "context-1": {
+      "answer": 178,
+      "evidence": 181,
+      "hit5": 185,
+      "both": 162,
+      "refused": 2,
+      "official_both": 161,
+      "local_plus_toner_both": 163,
+      "official_plus_toner_both": 162,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 7.05,
+      "p95": 15.15,
+      "tokens_per_request": 7983,
+      "false_refusal_ids": [
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 199,
+        "NO_EVIDENCE": 25
+      }
+    },
+    "context-2": {
+      "answer": 177,
+      "evidence": 184,
+      "hit5": 185,
+      "both": 164,
+      "refused": 2,
+      "official_both": 161,
+      "local_plus_toner_both": 166,
+      "official_plus_toner_both": 163,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 6.6,
+      "p95": 14.83,
+      "tokens_per_request": 7967,
+      "false_refusal_ids": [
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 199,
+        "NO_EVIDENCE": 25
+      }
+    },
+    "context-3": {
+      "answer": 177,
+      "evidence": 178,
+      "hit5": 185,
+      "both": 159,
+      "refused": 3,
+      "official_both": 155,
+      "local_plus_toner_both": 159,
+      "official_plus_toner_both": 155,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 6.72,
+      "p95": 15.72,
+      "tokens_per_request": 7876,
+      "false_refusal_ids": [
+        "B4-ML-S04-M",
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 198,
+        "NO_EVIDENCE": 26
+      }
+    },
+    "ranked-1": {
+      "answer": 182,
+      "evidence": 181,
+      "hit5": 185,
+      "both": 166,
+      "refused": 2,
+      "official_both": 165,
+      "local_plus_toner_both": 165,
+      "official_plus_toner_both": 164,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 6.09,
+      "p95": 14.09,
+      "tokens_per_request": 8000,
+      "false_refusal_ids": [
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 199,
+        "NO_EVIDENCE": 25
+      }
+    },
+    "ranked-2": {
+      "answer": 182,
+      "evidence": 180,
+      "hit5": 185,
+      "both": 165,
+      "refused": 2,
+      "official_both": 164,
+      "local_plus_toner_both": 164,
+      "official_plus_toner_both": 163,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 6.08,
+      "p95": 14.59,
+      "tokens_per_request": 8051,
+      "false_refusal_ids": [
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 199,
+        "NO_EVIDENCE": 25
+      }
+    },
+    "ranked-3": {
+      "answer": 178,
+      "evidence": 179,
+      "hit5": 185,
+      "both": 160,
+      "refused": 2,
+      "official_both": 158,
+      "local_plus_toner_both": 160,
+      "official_plus_toner_both": 158,
+      "normal_refusals": 23,
+      "false_answers": 0,
+      "p50": 7.16,
+      "p95": 16.73,
+      "tokens_per_request": 8045,
+      "false_refusal_ids": [
+        "B4-QI-S06-M",
+        "B4-QL-S35-M"
+      ],
+      "status": {
+        "OK": 199,
+        "NO_EVIDENCE": 25
+      }
+    }
+  },
+  "paired_both_pp_and_ci": [
+    1.0,
+    -1.33,
+    3.48
+  ],
+  "paired_transitions": {
+    "1>1": 463,
+    "1>0": 22,
+    "0>1": 28,
+    "0>0": 90
+  },
+  "paired_toner_adjusted_pp_and_ci": [
+    0.17,
+    -2.32,
+    2.65
+  ]
+}
