@@ -105,3 +105,16 @@ def test_qsg_words_split_at_font_change_are_joined():
     with pdfplumber.open(RAW / "QSG-INKJET-CVT830.pdf") as pdf:
         body = "\n".join(c["body"] for c in qsg_chunks("QSG-INKJET-CVT830", pdf))
     assert "제품이 자동으로 켜집니다." in body and "LCD의 지침" in body and "켜집니다 ." not in body
+
+
+def test_menu_rows_keep_row_model_scope_after_upper_menu():
+    """v4.13.1: '상위 메뉴:' 칸을 붙인 뒤에도 행 첫 칸의 모델 목록으로 범위를 정한다.
+    잉크젯 431~438쪽 '[Tray Setting (용지함설정)] (DCP-T830DW/ DCP-T835DW)' 같은 행이 T530·T730 청크에 들어가던 회귀."""
+    from ingest.chunking import row_models, without_menu
+    line = "■ 상위 메뉴: 복사 / 스캔 옵션 / 레벨 1: [Select Tray (용지함 선택)] (DCP-T830DW/ DCP-T835DW) / 레벨 2: - / 설명: x"
+    assert without_menu(line).startswith("■ 레벨 1: [Select Tray")      # 상위 메뉴 이름 안의 ' / '를 건너뜀
+    assert row_models(line) == ["DCP-T830DW", "DCP-T835DW"]
+    assert row_models("■ 상위 메뉴: 설정 > [네트워크] / 레벨 3: [WLAN(Wi-Fi)] / 레벨 4: [WLAN 활성화]") is None
+    text = _text(INKJET, *range(431, 439))
+    rows = [ln for ln in text.splitlines() if "[Tray Setting (용지함설정)] (DCP-T830DW" in ln]
+    assert rows and all(row_models(ln) == ["DCP-T830DW", "DCP-T835DW"] for ln in rows)

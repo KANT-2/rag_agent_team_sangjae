@@ -223,10 +223,20 @@ def split_model_blocks(lines: list[str], current: list[str] | None = None
 _ROW_FIRST_MODELS = re.compile(r"\((?!※)([^()]*?(?:DCP|MFC|HL)-[LT]\d{3,4}[^()]*)\)")
 
 
+def without_menu(line: str) -> str:
+    """'■ 상위 메뉴: … / 레벨 1: …' → '■ 레벨 1: …'. 상위 메뉴(v4.13)는 행의 칸이 아니라 표 위 제목이다.
+    행 첫 칸으로 판단하는 규칙(행 모델 목록, 메뉴 표 예외)은 이 칸을 건너뛰어야 한다 (v4.13.1 — v4.13에서
+    '[Tray Setting (용지함설정)] (DCP-T830DW/DCP-T835DW)' 같은 행 28개가 모델 범위를 잃었던 회귀).
+    상위 메뉴 이름에도 ' / '가 들어갈 수 있어('복사 / 스캔 옵션') 첫 '레벨 N:' 칸 앞까지를 상위 메뉴로 본다."""
+    m = re.match(r"■ 상위 메뉴: .*? / (?=레벨 \d+: )", line)
+    return ROW_MARK + line[m.end():] if m else line
+
+
 def row_models(line: str) -> list[str] | None:
     """'■ …' 표 행의 첫 칸 괄호 모델 목록. 없으면 None."""
     if not line.startswith(ROW_MARK):
         return None
+    line = without_menu(line)
     first = line[len(ROW_MARK):].split(" / ", 1)[0]
     if ": " in first:
         first = first.split(": ", 1)[1]

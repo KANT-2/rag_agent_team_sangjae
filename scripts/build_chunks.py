@@ -30,13 +30,13 @@ from ingest.chunking import (  # noqa: E402
     DOC_LABEL, MODEL_RE, PRINTER_ONLY, SKIP_CHAPTERS, TARGETS, chapter_of, drop_nested, fill_merged_down, first_row_spans_down,
     footnote_marks, normalize_for_search,
     is_header_row, is_navigation, join_cell, leading_paren_models, parse_page, render_table, resolve_models, split_body, split_groups, split_model_blocks,
-    split_row_models, ROW_MARK,
+    split_row_models, ROW_MARK, without_menu,
     table_columns, trailing_paren_models,
 )
 
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "chunks"
-CHUNKER_VERSION = "chunker-v4.13"
+CHUNKER_VERSION = "chunker-v4.13.1"
 DATASET_VERSION = "BROTHER10-PUBLIC-v2"  # Day-2: 빠른 설정 가이드 2종 추가
 _FOOTDEF_RE = re.compile(r"^(\d{1,2}) (\S.+)$")
 _SUBSECTION_RE = re.compile(r"^[^>\s].*사양$")
@@ -655,7 +655,7 @@ def build_document(doc_id: str, src: dict, report: Counter) -> list[dict]:
                         # 예: p61 '다용도 용지함 (DCP-T830DW/…)' 행 → DCP-T530DW·DCP-T730DW에는 다용도 용지함 없음
                         # 메뉴 경로 표('■ 레벨 1: [Paper Type] (T530/…)', '■ 옵션: …')는 제외: 다른 모델은 같은 설정이
                         # 다른 메뉴 위치에 있을 수 있어(T830의 용지 종류는 [Tray Setting] 아래) '없음'이 틀린 답이 된다
-                        first = sub[0].strip() if sub else ""
+                        first = without_menu(sub[0].strip()) if sub else ""
                         if not re.match(r"■\s*(레벨|옵션)", first):
                             piece_not = [m for m in models if m not in row_ms]
                         piece_basis = "table_row_models"
