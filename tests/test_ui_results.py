@@ -55,3 +55,24 @@ def test_qsg_selfcheck_file_is_read(tmp_path):
     recs = results.read_run(write(tmp_path / "qsg.jsonl", [qsg]))
     assert results.guess_gold(recs, {"dev_gold": GOLD}) == ("dev_gold", 1)
     assert results.read_run(tmp_path / "missing.jsonl") == []
+
+
+def test_unscored_logs_listed_and_compared(tmp_path):
+    """정답표 없는 로그(공식 질문)는 답변만 보기 목록에 나오고, 같은 질문끼리 비교된다."""
+    golds = {"dev_gold": GOLD}
+    off = lambda q, ans, pages, abst=False, seq=None: {
+        **({"sequence": seq} if seq else {}), "question": q, "status": "NO_EVIDENCE" if abst else "OK",
+        "latency_ms": {"total": 2000.0},
+        "response": {"answer": ans, "abstained": abst, "usage": {"total_tokens": 10},
+                     "evidence": [{"document_id": LASER, "pdf_page": p} for p in pages]}}
+    write(tmp_path / "official.jsonl", [off("공식 질문 2", "근거 없음", [], True, 2), off("공식 질문 1", "답 A", [41], seq=1)])
+    write(tmp_path / "rerun.jsonl", [off("공식  질문 1", "답 A", [41]), off("공식 질문 2", "답 B", [55])])
+    write(tmp_path / "good.jsonl", [rec("Q1"), rec("N1", "없음", True)])
+    names = {r["name"] for r in results.list_unscored(golds, tmp_path, tmp_path)}
+    assert names == {"official", "rerun"}  # 채점 가능한 good은 빠진다
+    old, new = results.read_run(tmp_path / "official.jsonl"), results.read_run(tmp_path / "rerun.jsonl")
+    assert [r["질문"] for r in results.answer_rows(old)] == ["공식 질문 1", "공식 질문 2"]  # 수신 순번 순
+    assert results.answers_summary(old)["거부"] == 1
+    pairs = results.side_by_side(old, new)
+    assert [p["바뀜"] for p in pairs] == ["", "●"]  # 공백만 다른 질문도 같은 질문으로 짝지음
+    assert pairs[1]["전 상태"] == "거부" and pairs[1]["후 인용"] == "55"
