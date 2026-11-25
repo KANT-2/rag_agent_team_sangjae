@@ -1,0 +1,74 @@
+{
+  "response": {
+    "answer": "제공된 설명서에서 질문을 뒷받침하는 근거를 찾지 못했습니다.",
+    "abstained": true,
+    "evidence": [],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p002#oracle"
+    ]
+  },
+  "status": "NO_EVIDENCE",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 698,
+      "output_tokens": 64
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "DCP-T530DW가 실린 빠른 설정 가이드에서 대회 대상 잉크젯 모델 중 3단계(전화선 코드 연결)를 수행하는 모델과 조건, 콘센트 표시는 무엇인가요?",
+  "elapsed": 1.5,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "DCP-T530DW가 실린 빠른 설정 가이드에서 대회 대상 잉크젯 모델 중 3단계(전화선 코드 연결)를 수행하는 모델과 조건, 콘센트 표시는 무엇인가요?",
+        "models": [
+          "DCP-T530DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "QSG-INKJET-CVT830",
+            "text": "전화선 코드 연결\nc\n(MFC-T930DW /\nMFC-T935DW)\n이 단계는 MFC-T930DW / MFC-T935DW\n모델과 이 제품을 팩스 기기로 사용하는 경\n우에만 수행하십시오.\nLINE이 표시된 콘센트에 전화선 코드를 꽂아주세\n요."
+          }
+        ]
+      },
+      "output": {
+        "parts": []
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": []
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "QSG-INKJET-CVT830#p002#oracle",
+      "document_id": "QSG-INKJET-CVT830",
+      "pdf_page": 2,
+      "title": "QSG-INKJET-CVT830",
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "not_applicable_models": [
+        "DCP-T530DW"
+      ],
+      "content_type": "text",
+      "text": "전화선 코드 연결\nc\n(MFC-T930DW /\nMFC-T935DW)\n이 단계는 MFC-T930DW / MFC-T935DW\n모델과 이 제품을 팩스 기기로 사용하는 경\n우에만 수행하십시오.\nLINE이 표시된 콘센트에 전화선 코드를 꽂아주세\n요."
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": false,
+    "ev": false,
+    "hit": true,
+    "why": "거부; key 없음 ['MFC-T930DW']"
+  }
+}

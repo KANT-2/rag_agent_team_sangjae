@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S50-M",
+  "question": "HL-L2464DW에서 해외에서 구매한 기기의 사용 승인 및 현지 Brother 대리점 지원 제한 정책은 어떻게 안내되어 있나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "기기는 구매한 국가에서만 사용하도록 승인되어 있으며, 현지 Brother 회사 또는 대리점은 해당 국가에서 구매한 기기만 지원할 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 633,
+        "title": "Brother 도움말 및 고객 지원",
+        "section": "Home > 부록 > Brother 도움말 및 고객 지원",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=633"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p633#01",
+      "MAN-LASER-CVL2508#p632#01",
+      "MAN-LASER-CVL2508#p441#01",
+      "MAN-LASER-CVL2508#p493#01",
+      "MAN-LASER-CVL2508#p495#02",
+      "MAN-LASER-CVL2508#p013#01",
+      "MAN-LASER-CVL2508#p350#01",
+      "MAN-LASER-CVL2508#p012#01",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p056#01",
+      "MAN-LASER-CVL2508#p502#01",
+      "MAN-LASER-CVL2508#p011#01",
+      "QSG-LASER-CVL2480#p001#01",
+      "MAN-LASER-CVL2508#p033#01",
+      "MAN-LASER-CVL2508#p496#01",
+      "MAN-LASER-CVL2508#p440#01",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p372#01",
+      "MAN-LASER-CVL2508#p499#01",
+      "MAN-LASER-CVL2508#p492#01"
+    ]
+  },
+  "extra_seconds": 1.2339999999967404,
+  "elapsed": 3.56199999999674,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 416,
+      "output_tokens": 12
+    }
+  ],
+  "status": "OK"
+}

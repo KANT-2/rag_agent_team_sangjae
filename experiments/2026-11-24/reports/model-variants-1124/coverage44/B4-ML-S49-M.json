@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S49-M",
+  "question": "MFC-L2885DW에서 비정품 공급품 사용으로 인해 제품 손상이 입증된 경우 Brother의 보증 및 수리 비용 정책은 어떻게 명시되어 있나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "Brother는 제품이 보증 대상에 포함되더라도 비정품 공급품으로 인해 손상이 발생했다는 사실이 입증되면 제품 수리 비용을 청구할 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 511,
+        "title": "토너 카트리지 교체",
+        "section": "Home > 일반 유지보수 > 비품 교체 > 토너 카트리지 교체",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=511"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p511#01",
+      "MAN-LASER-CVL2508#p514#01",
+      "MAN-LASER-CVL2508#p056#01",
+      "MAN-LASER-CVL2508#p441#01",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p052#01",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p494#01",
+      "MAN-LASER-CVL2508#p633#01",
+      "MAN-LASER-CVL2508#p013#01",
+      "QSG-LASER-CVL2480#p001#01",
+      "MAN-LASER-CVL2508#p044#01",
+      "MAN-LASER-CVL2508#p632#01",
+      "MAN-LASER-CVL2508#p476#01",
+      "MAN-LASER-CVL2508#p630#01",
+      "MAN-LASER-CVL2508#p079#01",
+      "MAN-LASER-CVL2508#p473#02",
+      "MAN-LASER-CVL2508#p355#01",
+      "MAN-LASER-CVL2508#p456#01",
+      "MAN-LASER-CVL2508#p042#01"
+    ]
+  },
+  "extra_seconds": 1.4220000000059372,
+  "elapsed": 5.063000000005937,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 887,
+      "output_tokens": 36
+    }
+  ],
+  "status": "OK"
+}

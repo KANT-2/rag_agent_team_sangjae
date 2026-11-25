@@ -1,0 +1,155 @@
+[
+  {
+    "id": "after-repair-1-실제수리비",
+    "key": "실제수리비",
+    "question": "DCP-T730DW의 잉크 탱크를 비정품 잉크로 다시 채워 고장이 났다면 보증 기간에도 Brother가 수리 비용을 청구할 수 있는 조건은 뭔가요?",
+    "repeat": 1,
+    "http": 200,
+    "response": {
+      "answer": "Brother는 제품이 보증 대상에 포함되더라도 비정품 공급품으로 인해 손상이 발생했다는 사실이 입증되면 제품 수리 비용을 청구할 수 있습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 372,
+          "title": "잉크 탱크 다시 채우기",
+          "section": "Home > 일반 유지보수 > 잉크 탱크 다시 채우기",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=372"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p372#01",
+        "MAN-INKJET-CVT830#p375#01",
+        "MAN-INKJET-CVT830#p374#01",
+        "QSG-INKJET-CVT830#p004#01",
+        "MAN-INKJET-CVT830#p373#01",
+        "MAN-INKJET-CVT830#p344#01",
+        "MAN-INKJET-CVT830#p464#02",
+        "MAN-INKJET-CVT830#p464#01",
+        "MAN-INKJET-CVT830#p464#03",
+        "MAN-INKJET-CVT830#p390#01",
+        "MAN-INKJET-CVT830#p398#01",
+        "MAN-INKJET-CVT830#p297#03",
+        "MAN-INKJET-CVT830#p401#01",
+        "MAN-INKJET-CVT830#p297#02",
+        "MAN-INKJET-CVT830#p298#03",
+        "MAN-INKJET-CVT830#p109#01",
+        "MAN-INKJET-CVT830#p299#01",
+        "MAN-INKJET-CVT830#p057#01",
+        "MAN-INKJET-CVT830#p298#01",
+        "MAN-INKJET-CVT830#p408#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2366,
+        "output_tokens": 68,
+        "total_tokens": 2434,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-repair-2-실제수리비",
+    "key": "실제수리비",
+    "question": "DCP-T730DW의 잉크 탱크를 비정품 잉크로 다시 채워 고장이 났다면 보증 기간에도 Brother가 수리 비용을 청구할 수 있는 조건은 뭔가요?",
+    "repeat": 2,
+    "http": 200,
+    "response": {
+      "answer": "Brother는 제품이 보증 대상에 포함되더라도 비정품 공급품으로 인해 손상이 발생했다는 사실이 입증되면 제품 수리 비용을 청구할 수 있습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 372,
+          "title": "잉크 탱크 다시 채우기",
+          "section": "Home > 일반 유지보수 > 잉크 탱크 다시 채우기",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=372"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p372#01",
+        "MAN-INKJET-CVT830#p375#01",
+        "MAN-INKJET-CVT830#p374#01",
+        "QSG-INKJET-CVT830#p004#01",
+        "MAN-INKJET-CVT830#p373#01",
+        "MAN-INKJET-CVT830#p344#01",
+        "MAN-INKJET-CVT830#p464#02",
+        "MAN-INKJET-CVT830#p464#01",
+        "MAN-INKJET-CVT830#p464#03",
+        "MAN-INKJET-CVT830#p390#01",
+        "MAN-INKJET-CVT830#p398#01",
+        "MAN-INKJET-CVT830#p297#03",
+        "MAN-INKJET-CVT830#p401#01",
+        "MAN-INKJET-CVT830#p297#02",
+        "MAN-INKJET-CVT830#p298#03",
+        "MAN-INKJET-CVT830#p109#01",
+        "MAN-INKJET-CVT830#p299#01",
+        "MAN-INKJET-CVT830#p057#01",
+        "MAN-INKJET-CVT830#p298#01",
+        "MAN-INKJET-CVT830#p408#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2366,
+        "output_tokens": 68,
+        "total_tokens": 2434,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  },
+  {
+    "id": "after-repair-3-실제수리비",
+    "key": "실제수리비",
+    "question": "DCP-T730DW의 잉크 탱크를 비정품 잉크로 다시 채워 고장이 났다면 보증 기간에도 Brother가 수리 비용을 청구할 수 있는 조건은 뭔가요?",
+    "repeat": 3,
+    "http": 200,
+    "response": {
+      "answer": "Brother는 제품이 보증 대상에 포함되더라도 비정품 공급품으로 인해 손상이 발생했다는 사실이 입증되면 제품 수리 비용을 청구할 수 있습니다.",
+      "abstained": false,
+      "evidence": [
+        {
+          "document_id": "MAN-INKJET-CVT830",
+          "pdf_page": 372,
+          "title": "잉크 탱크 다시 채우기",
+          "section": "Home > 일반 유지보수 > 잉크 탱크 다시 채우기",
+          "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=372"
+        }
+      ],
+      "retrieved_chunk_ids": [
+        "MAN-INKJET-CVT830#p372#01",
+        "MAN-INKJET-CVT830#p375#01",
+        "MAN-INKJET-CVT830#p374#01",
+        "QSG-INKJET-CVT830#p004#01",
+        "MAN-INKJET-CVT830#p373#01",
+        "MAN-INKJET-CVT830#p344#01",
+        "MAN-INKJET-CVT830#p464#02",
+        "MAN-INKJET-CVT830#p464#01",
+        "MAN-INKJET-CVT830#p464#03",
+        "MAN-INKJET-CVT830#p390#01",
+        "MAN-INKJET-CVT830#p398#01",
+        "MAN-INKJET-CVT830#p297#03",
+        "MAN-INKJET-CVT830#p401#01",
+        "MAN-INKJET-CVT830#p297#02",
+        "MAN-INKJET-CVT830#p298#03",
+        "MAN-INKJET-CVT830#p109#01",
+        "MAN-INKJET-CVT830#p299#01",
+        "MAN-INKJET-CVT830#p057#01",
+        "MAN-INKJET-CVT830#p298#01",
+        "MAN-INKJET-CVT830#p408#01"
+      ],
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 2366,
+        "output_tokens": 167,
+        "total_tokens": 2533,
+        "embedding_model": "text-embedding-3-small",
+        "cache_hit": false
+      }
+    },
+    "status": "OK"
+  }
+]

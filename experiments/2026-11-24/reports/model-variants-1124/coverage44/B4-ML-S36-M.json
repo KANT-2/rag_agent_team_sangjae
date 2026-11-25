@@ -1,0 +1,61 @@
+{
+  "question_id": "B4-ML-S36-M",
+  "question": "MFC-L2885DW에서 ADF의 최대 적재 매수(50매) 및 최상의 결과를 위한 권장 온도·습도·용지 무게 조건과 ADF 지원 문서 폭/길이 범위는 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "ADF 최대 적재량은 50매이며, 최상의 결과를 위한 권장 조건은 온도 20~30°C, 습도 50~70%, 용지 80 g/m²입니다. 지원 문서 크기는 너비 105~215.9 mm, 길이 147.3~355.6 mm입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 624,
+        "title": "일반 사양 > 자동 문서 공급장치 ADF",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 52,
+        "title": "자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "section": "Home > 페이지 프린트 방식 > 문서 공급 > 자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=52"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p624#09",
+      "MAN-LASER-CVL2508#p624#10",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p052#01",
+      "MAN-LASER-CVL2508#p624#15",
+      "MAN-LASER-CVL2508#p624#14",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p625#16",
+      "MAN-LASER-CVL2508#p478#01",
+      "MAN-LASER-CVL2508#p626#11",
+      "MAN-LASER-CVL2508#p458#01",
+      "MAN-LASER-CVL2508#p625#18",
+      "MAN-LASER-CVL2508#p133#01",
+      "MAN-LASER-CVL2508#p627#08",
+      "MAN-LASER-CVL2508#p122#02",
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p067#01",
+      "MAN-LASER-CVL2508#p626#09",
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p627#10"
+    ]
+  },
+  "extra_seconds": 1.687000000005355,
+  "elapsed": 11.297000000005355,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1306,
+      "output_tokens": 59
+    }
+  ],
+  "status": "OK"
+}

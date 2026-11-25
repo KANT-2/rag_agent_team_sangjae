@@ -1,0 +1,211 @@
+{
+  "response": {
+    "answer": "모뎀 속도는 자동 폴백 14,400bps, 주소록은 40개 번호, 그룹은 최대 6개입니다. 동보 전송은 최대 90개 수신처(주소록 40개/수동 전화 걸기 50개)이며, 메모리 전송과 용지 부족 수신은 각각 최대 170매입니다. 매수는 ITU-T 테스트 차트 #1(일반적인 비즈니스 레터, 표준 해상도, MMR 코드) 기준입니다.\nMFC-T935DW은 지원 대상 모델 범위 밖입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 460,
+        "title": "MAN-INKJET-CVT830",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p460#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1015,
+      "output_tokens": 143
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 847,
+      "output_tokens": 236
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+  "elapsed": 6.2810000000026776,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "text": "팩스 사양\n이 기능은 MFC-T930DW/MFC-T935DW에서 사용할 수 있습니다.\n호환성 ITU-T 그룹 3\n모뎀 속도 자동 폴백: 14,400bps\n주소록 40개 번호\n그룹 최대 6\n동보 전송 90(40 주소록/50 수동 전화 걸기)\n메모리 전송 최대 170매 1\n용지 부족 수신 최대 170매 1\n1 '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다."
+          }
+        ],
+        "conditions_to_check": [
+          "주소록",
+          "그룹",
+          "동보전송",
+          "메모리전송"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-T930DW",
+            "answer": "모뎀 속도는 자동 폴백 14,400bps, 주소록은 40개 번호, 그룹은 최대 6개입니다. 동보 전송은 최대 90개 수신처(주소록 40개/수동 전화 걸기 50개)이며, 메모리 전송과 용지 부족 수신은 각각 최대 170매입니다. 매수는 ITU-T 테스트 차트 #1(일반적인 비즈니스 레터, 표준 해상도, MMR 코드) 기준입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW의 팩스 사양 중 모뎀 속도, 주소록 저장 개수, 그룹 수, 동보 전송 최대 수신처 수(주소록/수동), 메모리 전송 및 용지 부족 수신 최대 매수는 얼마인가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-T930DW",
+            "answer": "모뎀 속도는 자동 폴백 14,400bps, 주소록은 40개 번호, 그룹은 최대 6개입니다. 동보 전송은 최대 90개 수신처(주소록 40개/수동 전화 걸기 50개)이며, 메모리 전송과 용지 부족 수신은 각각 최대 170매입니다. 매수는 ITU-T 테스트 차트 #1(일반적인 비즈니스 레터, 표준 해상도, MMR 코드) 기준입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "lines": {
+              "1": "팩스 사양",
+              "2": "이 기능은 MFC-T930DW/MFC-T935DW에서 사용할 수 있습니다.",
+              "3": "호환성 ITU-T 그룹 3",
+              "4": "모뎀 속도 자동 폴백: 14,400bps",
+              "5": "주소록 40개 번호",
+              "6": "그룹 최대 6",
+              "7": "동보 전송 90(40 주소록/50 수동 전화 걸기)",
+              "8": "메모리 전송 최대 170매 1",
+              "9": "용지 부족 수신 최대 170매 1",
+              "10": "1 '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 7
+              },
+              {
+                "ref": 1,
+                "line": 8
+              },
+              {
+                "ref": 1,
+                "line": 9
+              },
+              {
+                "ref": 1,
+                "line": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-T930DW",
+          "answer": "모뎀 속도는 자동 폴백 14,400bps, 주소록은 40개 번호, 그룹은 최대 6개입니다. 동보 전송은 최대 90개 수신처(주소록 40개/수동 전화 걸기 50개)이며, 메모리 전송과 용지 부족 수신은 각각 최대 170매입니다. 매수는 ITU-T 테스트 차트 #1(일반적인 비즈니스 레터, 표준 해상도, MMR 코드) 기준입니다.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-INKJET-CVT830#p460#oracle",
+      "document_id": "MAN-INKJET-CVT830",
+      "pdf_page": 460,
+      "title": "MAN-INKJET-CVT830",
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "팩스 사양\n이 기능은 MFC-T930DW/MFC-T935DW에서 사용할 수 있습니다.\n호환성 ITU-T 그룹 3\n모뎀 속도 자동 폴백: 14,400bps\n주소록 40개 번호\n그룹 최대 6\n동보 전송 90(40 주소록/50 수동 전화 걸기)\n메모리 전송 최대 170매 1\n용지 부족 수신 최대 170매 1\n1 '페이지'는 'ITU-T 테스트 차트 #1'(일반적인 비즈니스 레터, 표준 해상도, MMR 코드)을 말합니다."
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "주소록",
+      "그룹",
+      "동보전송",
+      "메모리전송"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {
+      "MAN-INKJET-CVT830#p460#13": [
+        "주소록"
+      ],
+      "MAN-INKJET-CVT830#p460#14": [
+        "그룹"
+      ],
+      "MAN-INKJET-CVT830#p460#15": [
+        "동보전송"
+      ],
+      "MAN-INKJET-CVT830#p460#17": [
+        "메모리전송"
+      ]
+    }
+  },
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

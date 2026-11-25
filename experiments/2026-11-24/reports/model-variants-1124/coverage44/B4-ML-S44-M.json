@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S44-M",
+  "question": "MFC-L2885DW에서 `[덮개 열림]` 오류가 표시될 때 점검해야 하는 세 가지 커버(앞면 커버, 뒷면 커버 안쪽 퓨저 커버, ADF 커버)는 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "[덮개 열림] 오류가 표시되면 앞면 커버, 제품 뒷면 커버 안쪽의 퓨저 커버, ADF 커버가 각각 완전히 닫혔는지 점검하고 닫으십시오. 앞면 커버는 열었다가 꽉 닫고, 퓨저 커버는 닫은 뒤, 오류가 계속되면 제품을 껐다가 몇 초 후 다시 켜십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 446,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=446"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p467#01",
+      "MAN-LASER-CVL2508#p448#01",
+      "MAN-LASER-CVL2508#p460#01",
+      "MAN-LASER-CVL2508#p459#01",
+      "MAN-LASER-CVL2508#p458#01",
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p471#01",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p466#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p515#03",
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p524#01",
+      "MAN-LASER-CVL2508#p165#01",
+      "MAN-LASER-CVL2508#p469#01",
+      "MAN-LASER-CVL2508#p074#01",
+      "MAN-LASER-CVL2508#p046#01",
+      "MAN-LASER-CVL2508#p501#03"
+    ]
+  },
+  "extra_seconds": 1.4840000000112923,
+  "elapsed": 4.312000000011292,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1416,
+      "output_tokens": 40
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,9 @@
+{
+  "pgvector_verified": 1574,
+  "bm25_verified": 1574,
+  "sha256": "58bcdca26ff3602290682d95dd18887ecbcfc075bafe3642b15d59d971e7316b",
+  "previous_payloads_verified": 1574,
+  "model": "text-embedding-3-small",
+  "dimension": 1024,
+  "tokenizer": "kiwi-bm25-v2"
+}

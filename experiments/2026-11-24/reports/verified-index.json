@@ -1,0 +1,17 @@
+{
+  "commit": "ececc9176bdfc3af5d22903cfb0e803e2854d3bb",
+  "version": "v4.8-openai-1024",
+  "sha256": "4adfb4c7163422dcc5784487ad2ddbf3fc01e2d1676b6838bfce704ad83c8637",
+  "chunks": 1574,
+  "all_ids_equal": true,
+  "all_pg_payloads_equal": true,
+  "all_embedding_keys_and_dimensions_match": true,
+  "all_bm25_models_and_documents_match": true,
+  "new_embeddings": 52,
+  "documents": {
+    "MAN-INKJET-CVT830": 639,
+    "MAN-LASER-CVL2508": 898,
+    "QSG-INKJET-CVT830": 26,
+    "QSG-LASER-CVL2480": 11
+  }
+}

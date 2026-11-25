@@ -1,0 +1,650 @@
+{
+  "response": {
+    "answer": "HL-L2464DW: “소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)\nDCP-L2605DW: “소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)\nDCP-L2640DW: “소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)\nMFC-L2805DW: “소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)\nMFC-L2885DW: 피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 비교하면 최대 절전 소비 전력만 0.1 W 높습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 623,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p622#oracle",
+      "MAN-LASER-CVL2508#p623#oracle",
+      "MAN-LASER-CVL2508#p624#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1281,
+      "output_tokens": 741
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1414,
+      "output_tokens": 1233
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+  "elapsed": 18.140999999988708,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "소비 전력 피크 약 920 W"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "대기 2 25 °C에서 약 43 W\n절전 2 약 4.1 W\n최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/\nMFC-L2800DW/MFC-L2805DW)\n약 0.6 W\n• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/\nMFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW)\n약 0.7 W\n전원 Off 2 3 4 약 0.08 W"
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "2 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.\n3 IEC 62301 Edition 2.0에 따라 측정\n4 소비 전력은 사용 환경에 따라 약간씩 다릅니다."
+          }
+        ],
+        "conditions_to_check": [
+          "피크",
+          "대기",
+          "최대절전",
+          "전원off"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 비교하면 최대 절전 소비 전력만 0.1 W 높습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 피크·대기·절전·최대 절전·전원 Off 소비 전력은 얼마이며 어느 모델끼리 차이가 있나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.6 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 값이 모두 같습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "index": 4,
+            "model": "MFC-L2885DW",
+            "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 비교하면 최대 절전 소비 전력만 0.1 W 높습니다.",
+            "refs": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "소비 전력 피크 약 920 W"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "대기 2 25 °C에서 약 43 W",
+              "2": "절전 2 약 4.1 W",
+              "3": "최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/",
+              "4": "MFC-L2800DW/MFC-L2805DW)",
+              "5": "약 0.6 W",
+              "6": "• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/",
+              "7": "MFC-L2885DW/MFC-L2880DW/",
+              "8": "MFC-L2880DWXL/MFC-L2920DW)",
+              "9": "약 0.7 W",
+              "10": "전원 Off 2 3 4 약 0.08 W"
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "2 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+              "2": "3 IEC 62301 Edition 2.0에 따라 측정",
+              "3": "4 소비 전력은 사용 환경에 따라 약간씩 다릅니다."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 2,
+                "line": 7
+              },
+              {
+                "ref": 2,
+                "line": 8
+              },
+              {
+                "ref": 2,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 10
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 2,
+                "line": 7
+              },
+              {
+                "ref": 2,
+                "line": 8
+              },
+              {
+                "ref": 2,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 10
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 2,
+                "line": 7
+              },
+              {
+                "ref": 2,
+                "line": 8
+              },
+              {
+                "ref": 2,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 10
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "quote",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 2,
+                "line": 7
+              },
+              {
+                "ref": 2,
+                "line": 8
+              },
+              {
+                "ref": 2,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 10
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 2,
+                "line": 7
+              },
+              {
+                "ref": 2,
+                "line": 8
+              },
+              {
+                "ref": 2,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "HL-L2464DW",
+          "answer": "“소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "model": "DCP-L2605DW",
+          "answer": "“소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "model": "DCP-L2640DW",
+          "answer": "“소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "model": "MFC-L2805DW",
+          "answer": "“소비 전력 피크 약 920 W” (PDF 622쪽)\n“대기 2 25 °C에서 약 43 W” (PDF 623쪽)\n“절전 2 약 4.1 W” (PDF 623쪽)\n“최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/” (PDF 623쪽)\n“MFC-L2800DW/MFC-L2805DW)” (PDF 623쪽)\n“약 0.6 W” (PDF 623쪽)\n“• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/” (PDF 623쪽)\n“MFC-L2885DW/MFC-L2880DW/” (PDF 623쪽)\n“MFC-L2880DWXL/MFC-L2920DW)” (PDF 623쪽)\n“약 0.7 W” (PDF 623쪽)\n“전원 Off 2 3 4 약 0.08 W” (PDF 623쪽)",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "피크 약 920 W, 대기(25°C) 약 43 W, 절전 약 4.1 W, 최대 절전 약 0.7 W, 전원 Off 약 0.08 W입니다. 다른 네 모델과 비교하면 최대 절전 소비 전력만 0.1 W 높습니다.",
+          "refs": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p622#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 622,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "소비 전력 피크 약 920 W"
+    },
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p623#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 623,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "대기 2 25 °C에서 약 43 W\n절전 2 약 4.1 W\n최대 절전 2 • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/\nMFC-L2800DW/MFC-L2805DW)\n약 0.6 W\n• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/\nMFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW)\n약 0.7 W\n전원 Off 2 3 4 약 0.08 W"
+    },
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p624#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 624,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "2 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.\n3 IEC 62301 Edition 2.0에 따라 측정\n4 소비 전력은 사용 환경에 따라 약간씩 다릅니다."
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "피크",
+      "대기",
+      "최대절전",
+      "전원off"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {
+      "MAN-LASER-CVL2508#p622#08": [
+        "피크"
+      ],
+      "MAN-LASER-CVL2508#p623#03": [
+        "대기"
+      ],
+      "MAN-LASER-CVL2508#p623#05": [
+        "최대절전"
+      ],
+      "MAN-LASER-CVL2508#p623#06": [
+        "최대절전"
+      ],
+      "MAN-LASER-CVL2508#p623#07": [
+        "전원off"
+      ]
+    }
+  },
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "require"
+  }
+}

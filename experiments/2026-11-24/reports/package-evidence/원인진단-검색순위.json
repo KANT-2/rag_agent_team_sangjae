@@ -1,0 +1,53 @@
+{
+  "QS28": {
+    "same": true,
+    "ranks": {
+      "bm25": {
+        "QSG-INKJET-CVT830#p004#03": 1,
+        "QSG-INKJET-CVT830#p005#01": 2
+      },
+      "vector": {
+        "QSG-INKJET-CVT830#p004#03": 2,
+        "QSG-INKJET-CVT830#p005#01": 1
+      },
+      "rrf": {
+        "QSG-INKJET-CVT830#p004#03": 1,
+        "QSG-INKJET-CVT830#p005#01": 2
+      }
+    }
+  },
+  "QS31": {
+    "same": true,
+    "ranks": {
+      "bm25": {
+        "MAN-LASER-CVL2508#p625#02": null,
+        "MAN-LASER-CVL2508#p625#06": null
+      },
+      "vector": {
+        "MAN-LASER-CVL2508#p625#02": 6,
+        "MAN-LASER-CVL2508#p625#06": 2
+      },
+      "rrf": {
+        "MAN-LASER-CVL2508#p625#02": 12,
+        "MAN-LASER-CVL2508#p625#06": 3
+      }
+    }
+  },
+  "QV31": {
+    "same": true,
+    "ranks": {
+      "bm25": {
+        "QSG-LASER-CVL2480#p002#05": 1,
+        "MAN-LASER-CVL2508#p029#01": null
+      },
+      "vector": {
+        "QSG-LASER-CVL2480#p002#05": null,
+        "MAN-LASER-CVL2508#p029#01": null
+      },
+      "rrf": {
+        "QSG-LASER-CVL2480#p002#05": 11,
+        "MAN-LASER-CVL2508#p029#01": null
+      }
+    }
+  }
+}

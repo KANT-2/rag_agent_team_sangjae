@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S16-M",
+  "question": "MFC-L2885DW에서 `[터치스크린 초기화 실패]` 오류가 발생했을 때 두 가지 원인과 터치스크린 하단부와 프레임 사이 부스러기를 제거하는 공식 조치 방법은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "두 가지 원인은 ① 전원 켬 초기화가 완료되기 전에 터치스크린을 누른 경우, ② 터치스크린 하단부와 프레임 사이에 부스러기가 낀 경우입니다. 부스러기가 원인이라면 터치스크린 하단부와 프레임 사이에 빳빳한 종이를 넣고 앞뒤로 움직여 부스러기를 꺼내십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 449,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=449"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p449#01",
+      "MAN-LASER-CVL2508#p448#01",
+      "MAN-LASER-CVL2508#p622#06",
+      "MAN-LASER-CVL2508#p025#01",
+      "MAN-LASER-CVL2508#p447#01",
+      "QSG-LASER-CVL2480#p002#02",
+      "QSG-LASER-CVL2480#p002#07",
+      "MAN-LASER-CVL2508#p515#03",
+      "MAN-LASER-CVL2508#p446#01",
+      "MAN-LASER-CVL2508#p594#02",
+      "MAN-LASER-CVL2508#p503#02",
+      "MAN-LASER-CVL2508#p455#01",
+      "MAN-LASER-CVL2508#p519#01",
+      "MAN-LASER-CVL2508#p456#01",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p447#02",
+      "MAN-LASER-CVL2508#p488#02",
+      "MAN-LASER-CVL2508#p024#01",
+      "MAN-LASER-CVL2508#p026#01",
+      "MAN-LASER-CVL2508#p021#01"
+    ]
+  },
+  "extra_seconds": 1.562999999994645,
+  "elapsed": 4.4689999999946455,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1462,
+      "output_tokens": 47
+    }
+  ],
+  "status": "OK"
+}

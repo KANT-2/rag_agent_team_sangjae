@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S18-M",
+  "question": "MFC-L2885DW에서 `[인쇄 데이터 가득 참]` 오류가 표시되는 원인과 이를 해제하기 위해 삭제해야 하는 데이터 유형은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "제품 메모리가 꽉 차면 `[인쇄 데이터 가득 참]` 오류가 표시됩니다. 해제하려면 이전에 저장된 보안 인쇄 데이터를 삭제하십시오.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 448,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=448"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p448#02",
+      "MAN-LASER-CVL2508#p447#01",
+      "MAN-LASER-CVL2508#p452#03",
+      "MAN-LASER-CVL2508#p448#01",
+      "MAN-LASER-CVL2508#p064#01",
+      "MAN-LASER-CVL2508#p446#02",
+      "MAN-LASER-CVL2508#p078#02",
+      "MAN-LASER-CVL2508#p200#03",
+      "MAN-LASER-CVL2508#p449#02",
+      "MAN-LASER-CVL2508#p199#01",
+      "MAN-LASER-CVL2508#p456#01",
+      "MAN-LASER-CVL2508#p160#01",
+      "MAN-LASER-CVL2508#p314#01",
+      "MAN-LASER-CVL2508#p625#13",
+      "MAN-LASER-CVL2508#p441#01",
+      "MAN-LASER-CVL2508#p489#01",
+      "MAN-LASER-CVL2508#p554#01",
+      "MAN-LASER-CVL2508#p625#15",
+      "MAN-LASER-CVL2508#p189#02",
+      "MAN-LASER-CVL2508#p501#03"
+    ]
+  },
+  "extra_seconds": 1.8280000000086147,
+  "elapsed": 4.203000000008615,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1394,
+      "output_tokens": 72
+    }
+  ],
+  "status": "OK"
+}

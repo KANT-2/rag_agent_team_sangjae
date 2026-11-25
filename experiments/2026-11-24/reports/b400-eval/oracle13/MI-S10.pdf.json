@@ -1,0 +1,212 @@
+{
+  "response": {
+    "answer": "지원 파일 시스템은 FAT12, FAT16, FAT32 및 exFAT입니다. 사진 파일은 .JPG 확장자만 인식하며 Progressive JPEG 형식은 지원되지 않습니다. USB 플래시 드라이브에서 폴더를 포함해 최대 999개 파일을 읽을 수 있습니다.\nMFC-T935DW은 지원 대상 모델 범위 밖입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 461,
+        "title": "MAN-INKJET-CVT830",
+        "section": null,
+        "url": null
+      },
+      {
+        "document_id": "MAN-INKJET-CVT830",
+        "pdf_page": 99,
+        "title": "MAN-INKJET-CVT830",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-INKJET-CVT830#p099#oracle",
+      "MAN-INKJET-CVT830#p461#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 924,
+      "output_tokens": 94
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 949,
+      "output_tokens": 194
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-T930DW/MFC-T935DW에서 USB 플래시 드라이브 직접 사진 인쇄 시 지원하는 파일 시스템 형식(FAT 등)과 파일 확장자, 최대 인식 가능 파일 수(폴더 포함)는 무엇인가요?",
+  "elapsed": 6.60899999999674,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW에서 USB 플래시 드라이브 직접 사진 인쇄 시 지원하는 파일 시스템 형식(FAT 등)과 파일 확장자, 최대 인식 가능 파일 수(폴더 포함)는 무엇인가요?",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "text": "사진 인쇄에 대한 중요 정보\n관련 모델: MFC-T930DW/MFC-T935DW\n구입하신 제품은 최신 디지털 카메라 이미지 파일 및 USB 플래시 드라이브와 호환되도록 설계되었습니다. 사진\n인쇄 문제를 방지하려면 아래 사항을 읽으십시오.\n• 이미지 파일 확장자는 .JPG여야 합니다(.JPEG, .TIF, .GIF 등의 다른 이미지 파일 확장자는 인식되지 않음).\n• 제품에서는 USB 플래시 드라이브에 저장된 1 파일을 최대 999개까지 읽을 수 있습니다.\n1 USB 플래시 드라이브 내의 폴더도 계산에 포함됩니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "text": "USB 플래시 드라이브 사양\n이 기능은 MFC-T930DW/MFC-T935DW에 사용할 수 있습니다.\n호환 가능 미디어 1 USB 플래시 드라이브 2\n파일 형식 JPEG(Progressive JPEG 형식은 지원되지 않음)\n1 USB 플래시 드라이브는 제품과 함께 제공되지 않습니다.\n2 고속 USB 2.0. USB 대용량 저장소 표준. 지원 형식: FAT12/FAT16/FAT32/exFAT"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-T930DW",
+            "answer": "지원 파일 시스템은 FAT12, FAT16, FAT32 및 exFAT입니다. 사진 파일은 .JPG 확장자만 인식하며 Progressive JPEG 형식은 지원되지 않습니다. USB 플래시 드라이브에서 폴더를 포함해 최대 999개 파일을 읽을 수 있습니다.",
+            "refs": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-T930DW/MFC-T935DW에서 USB 플래시 드라이브 직접 사진 인쇄 시 지원하는 파일 시스템 형식(FAT 등)과 파일 확장자, 최대 인식 가능 파일 수(폴더 포함)는 무엇인가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-T930DW",
+            "answer": "지원 파일 시스템은 FAT12, FAT16, FAT32 및 exFAT입니다. 사진 파일은 .JPG 확장자만 인식하며 Progressive JPEG 형식은 지원되지 않습니다. USB 플래시 드라이브에서 폴더를 포함해 최대 999개 파일을 읽을 수 있습니다.",
+            "refs": [
+              1,
+              2
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "lines": {
+              "1": "사진 인쇄에 대한 중요 정보",
+              "2": "관련 모델: MFC-T930DW/MFC-T935DW",
+              "3": "구입하신 제품은 최신 디지털 카메라 이미지 파일 및 USB 플래시 드라이브와 호환되도록 설계되었습니다. 사진",
+              "4": "인쇄 문제를 방지하려면 아래 사항을 읽으십시오.",
+              "5": "• 이미지 파일 확장자는 .JPG여야 합니다(.JPEG, .TIF, .GIF 등의 다른 이미지 파일 확장자는 인식되지 않음).",
+              "6": "• 제품에서는 USB 플래시 드라이브에 저장된 1 파일을 최대 999개까지 읽을 수 있습니다.",
+              "7": "1 USB 플래시 드라이브 내의 폴더도 계산에 포함됩니다."
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-T930DW"
+            ],
+            "title": "MAN-INKJET-CVT830",
+            "lines": {
+              "1": "USB 플래시 드라이브 사양",
+              "2": "이 기능은 MFC-T930DW/MFC-T935DW에 사용할 수 있습니다.",
+              "3": "호환 가능 미디어 1 USB 플래시 드라이브 2",
+              "4": "파일 형식 JPEG(Progressive JPEG 형식은 지원되지 않음)",
+              "5": "1 USB 플래시 드라이브는 제품과 함께 제공되지 않습니다.",
+              "6": "2 고속 USB 2.0. USB 대용량 저장소 표준. 지원 형식: FAT12/FAT16/FAT32/exFAT"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 7
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-T930DW",
+          "answer": "지원 파일 시스템은 FAT12, FAT16, FAT32 및 exFAT입니다. 사진 파일은 .JPG 확장자만 인식하며 Progressive JPEG 형식은 지원되지 않습니다. USB 플래시 드라이브에서 폴더를 포함해 최대 999개 파일을 읽을 수 있습니다.",
+          "refs": [
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-INKJET-CVT830#p099#oracle",
+      "document_id": "MAN-INKJET-CVT830",
+      "pdf_page": 99,
+      "title": "MAN-INKJET-CVT830",
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "사진 인쇄에 대한 중요 정보\n관련 모델: MFC-T930DW/MFC-T935DW\n구입하신 제품은 최신 디지털 카메라 이미지 파일 및 USB 플래시 드라이브와 호환되도록 설계되었습니다. 사진\n인쇄 문제를 방지하려면 아래 사항을 읽으십시오.\n• 이미지 파일 확장자는 .JPG여야 합니다(.JPEG, .TIF, .GIF 등의 다른 이미지 파일 확장자는 인식되지 않음).\n• 제품에서는 USB 플래시 드라이브에 저장된 1 파일을 최대 999개까지 읽을 수 있습니다.\n1 USB 플래시 드라이브 내의 폴더도 계산에 포함됩니다."
+    },
+    {
+      "chunk_id": "MAN-INKJET-CVT830#p461#oracle",
+      "document_id": "MAN-INKJET-CVT830",
+      "pdf_page": 461,
+      "title": "MAN-INKJET-CVT830",
+      "applicable_models": [
+        "MFC-T930DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "USB 플래시 드라이브 사양\n이 기능은 MFC-T930DW/MFC-T935DW에 사용할 수 있습니다.\n호환 가능 미디어 1 USB 플래시 드라이브 2\n파일 형식 JPEG(Progressive JPEG 형식은 지원되지 않음)\n1 USB 플래시 드라이브는 제품과 함께 제공되지 않습니다.\n2 고속 USB 2.0. USB 대용량 저장소 표준. 지원 형식: FAT12/FAT16/FAT32/exFAT"
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

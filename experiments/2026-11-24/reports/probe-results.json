@@ -1,0 +1,62 @@
+[
+  {
+    "id": "D2-I",
+    "answer": "팩스기로 사용할 경우 전화선 코드를 [LINE]이라고 표시된 단자에 꽂으세요. 팩스를 사용하지 않는다면 이 작업은 필요하지 않습니다.",
+    "abstained": false,
+    "top5_hit": true,
+    "evidence_match": true,
+    "evidence": [
+      [
+        "QSG-INKJET-CVT830",
+        2
+      ]
+    ],
+    "top5": [
+      "QSG-INKJET-CVT830#p002#02",
+      "MAN-INKJET-CVT830#p351#01",
+      "MAN-INKJET-CVT830#p353#01",
+      "MAN-INKJET-CVT830#p352#01",
+      "MAN-INKJET-CVT830#p200#01"
+    ]
+  },
+  {
+    "id": "D2-L",
+    "answer": "드럼과 토너를 넣기 전에 주황색 부품을 분리하십시오.",
+    "abstained": false,
+    "top5_hit": true,
+    "evidence_match": true,
+    "evidence": [
+      [
+        "QSG-LASER-CVL2480",
+        1
+      ]
+    ],
+    "top5": [
+      "QSG-LASER-CVL2480#p001#02",
+      "MAN-LASER-CVL2508#p513#01",
+      "MAN-LASER-CVL2508#p510#01",
+      "MAN-LASER-CVL2508#p523#01",
+      "QSG-LASER-CVL2480#p001#01"
+    ]
+  },
+  {
+    "id": "D2-M",
+    "answer": "IPv6에서 지원되는 인쇄 프로토콜 두 가지는 LPR/LPD와 IPP/IPPS입니다.",
+    "abstained": false,
+    "top5_hit": true,
+    "evidence_match": true,
+    "evidence": [
+      [
+        "MAN-LASER-CVL2508",
+        628
+      ]
+    ],
+    "top5": [
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p628#06",
+      "MAN-LASER-CVL2508#p492#01",
+      "MAN-LASER-CVL2508#p628#04"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "question_id": "B4-ML-S11-M",
+  "question": "HL-L2464DW에서 자동 양면 인쇄가 지원하는 용지 유형, 용지 크기, 용지 무게 범위(g/m²)는 무엇이며, 부적합한 용지 크기를 지정했을 때 표시되는 오류 메시지(`[크기 오류 DX]` / `[양면 크기 오류]`)의 해결 방법은 무엇인가요?",
+  "queries": [
+    "[크기 오류 DX] 해결 방법",
+    "[양면 크기 오류] 해결 방법"
+  ],
+  "hits": {
+    "[크기 오류 DX] 해결 방법": [
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p300#01",
+      "MAN-LASER-CVL2508#p301#01",
+      "MAN-LASER-CVL2508#p300#02",
+      "MAN-LASER-CVL2508#p442#01",
+      "MAN-LASER-CVL2508#p301#02"
+    ],
+    "[양면 크기 오류] 해결 방법": [
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p300#01",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p301#01",
+      "MAN-LASER-CVL2508#p300#02",
+      "MAN-LASER-CVL2508#p442#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p625#10",
+    "MAN-LASER-CVL2508#p625#11",
+    "MAN-LASER-CVL2508#p061#01",
+    "MAN-LASER-CVL2508#p445#01"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "자동 양면 인쇄에는 일반 용지 또는 얇은 용지를 사용하며, 본드지는 사용하지 마십시오. 용지 크기는 A4, 무게는 60–105 g/m²입니다. `[크기 오류 DX]`가 프린터 드라이버와 제품의 용지 크기 설정 때문에 표시되면 [중지/나가기]를 누른 뒤 A4를 선택하십시오. 용지함의 크기가 잘못되어 표시되면 A4 용지를 넣고 용지함 크기도 A4로 설정하십시오. 발췌문에는 `[양면 크기 오류]`라는 메시지 항목은 없고 `[크기 오류 DX]`로 안내되어 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 크기",
+        "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 61,
+        "title": "용지 양면에 인쇄(Windows)",
+        "section": "Home > 인쇄 > 컴퓨터에서 인쇄(Windows) > 용지 양면에 인쇄(Windows)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=61"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 445,
+        "title": "오류 및 유지보수 메시지",
+        "section": "Home > 문제 해결 > 오류 및 유지보수 메시지",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=445"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p625#10",
+      "MAN-LASER-CVL2508#p625#11",
+      "MAN-LASER-CVL2508#p061#01",
+      "MAN-LASER-CVL2508#p445#01",
+      "MAN-LASER-CVL2508#p039#01",
+      "MAN-LASER-CVL2508#p049#01",
+      "MAN-LASER-CVL2508#p049#02",
+      "MAN-LASER-CVL2508#p625#05",
+      "MAN-LASER-CVL2508#p625#01",
+      "MAN-LASER-CVL2508#p041#01",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p044#01",
+      "MAN-LASER-CVL2508#p462#01",
+      "MAN-LASER-CVL2508#p625#09",
+      "MAN-LASER-CVL2508#p444#01",
+      "MAN-LASER-CVL2508#p442#02",
+      "MAN-LASER-CVL2508#p473#01",
+      "MAN-LASER-CVL2508#p625#03",
+      "MAN-LASER-CVL2508#p050#01",
+      "MAN-LASER-CVL2508#p624#18"
+    ]
+  },
+  "extra_seconds": 22.171999999991385,
+  "elapsed": 38.952999999991384,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1746,
+      "output_tokens": 181
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 5476,
+      "output_tokens": 162
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1895,
+      "output_tokens": 437
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 2097,
+      "output_tokens": 1384
+    }
+  ],
+  "status": "OK"
+}

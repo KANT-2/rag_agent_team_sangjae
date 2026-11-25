@@ -1,0 +1,61 @@
+{
+  "question_id": "B4-ML-S37-M",
+  "question": "MFC-L2885DW에서 스캐너 유리와 ADF 각각의 광학 스캔 해상도(dpi), 보간 최대 해상도, Windows 10/11 WIA 최대 해상도, 그리고 색 심도(입력/출력 비트)는 어떻게 되나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "스캐너 유리 광학 해상도는 최대 1200 × 1200 dpi, ADF는 최대 600 × 600 dpi이며, 보간 최대 해상도는 19200 × 19200 dpi입니다. Windows 10/11의 WIA 드라이버 최대 해상도는 1200 × 1200 dpi이고, 스캐너 유틸리티를 사용하면 19200 × 19200 dpi 이하의 해상도를 선택할 수 있습니다. 색 심도는 입력 30비트, 출력 24비트입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "스캐너 사양 > Resolution 해상도 2",
+        "section": "Home > 부록 > 사양 > 스캐너 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "스캐너 사양 > Resolution 해상도 2",
+        "section": "Home > 부록 > 사양 > 스캐너 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p626#22",
+      "MAN-LASER-CVL2508#p126#01",
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p626#20",
+      "MAN-LASER-CVL2508#p625#21",
+      "MAN-LASER-CVL2508#p626#14",
+      "MAN-LASER-CVL2508#p625#20",
+      "MAN-LASER-CVL2508#p121#01",
+      "MAN-LASER-CVL2508#p124#01",
+      "MAN-LASER-CVL2508#p626#18",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p123#01",
+      "MAN-LASER-CVL2508#p627#08",
+      "MAN-LASER-CVL2508#p500#01",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p626#17",
+      "MAN-LASER-CVL2508#p112#01",
+      "MAN-LASER-CVL2508#p626#09",
+      "MAN-LASER-CVL2508#p606#03",
+      "MAN-LASER-CVL2508#p090#02"
+    ]
+  },
+  "extra_seconds": 1.687999999994645,
+  "elapsed": 12.656999999994644,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1195,
+      "output_tokens": 58
+    }
+  ],
+  "status": "OK"
+}

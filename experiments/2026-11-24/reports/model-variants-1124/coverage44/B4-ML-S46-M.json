@@ -1,0 +1,88 @@
+{
+  "question_id": "B4-ML-S46-M",
+  "question": "MFC-L2805DW와 MFC-L2885DW의 제품 무게와 크기(폭·깊이·높이)는 각각 어떻게 되나요?",
+  "queries": [
+    "제품 크기 폭 깊이 높이 치수"
+  ],
+  "hits": {
+    "제품 크기 폭 깊이 높이 치수": [
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p624#14",
+      "MAN-LASER-CVL2508#p122#02",
+      "MAN-LASER-CVL2508#p122#01",
+      "MAN-LASER-CVL2508#p571#02",
+      "MAN-LASER-CVL2508#p589#02"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p623#13",
+    "MAN-LASER-CVL2508#p623#14",
+    "MAN-LASER-CVL2508#p623#10",
+    "MAN-LASER-CVL2508#p623#08"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "MFC-L2805DW: 무게는 11.6 kg입니다. 크기 수치는 410, 319, 399 mm로 제시되어 있지만, 발췌문에는 폭·깊이·높이의 대응 순서가 명시되어 있지 않습니다.\nMFC-L2885DW: 무게는 11.8 kg입니다. 크기 수치는 410, 319, 399 mm로 제시되어 있지만, 발췌문에는 폭·깊이·높이의 대응 순서가 명시되어 있지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 623,
+        "title": "일반 사양 > 중량 비품 포함",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p623#13",
+      "MAN-LASER-CVL2508#p623#14",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p623#08",
+      "MAN-LASER-CVL2508#p624#14",
+      "MAN-LASER-CVL2508#p625#18",
+      "MAN-LASER-CVL2508#p625#11",
+      "MAN-LASER-CVL2508#p625#17",
+      "MAN-LASER-CVL2508#p625#04",
+      "MAN-LASER-CVL2508#p625#01",
+      "MAN-LASER-CVL2508#p625#05",
+      "MAN-LASER-CVL2508#p624#16",
+      "MAN-LASER-CVL2508#p052#01",
+      "MAN-LASER-CVL2508#p054#01",
+      "MAN-LASER-CVL2508#p023#01",
+      "MAN-LASER-CVL2508#p624#15",
+      "MAN-LASER-CVL2508#p074#01",
+      "MAN-LASER-CVL2508#p046#01",
+      "MAN-LASER-CVL2508#p625#14",
+      "MAN-LASER-CVL2508#p042#01"
+    ]
+  },
+  "extra_seconds": 15.031000000002678,
+  "elapsed": 23.51500000000268,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 608,
+      "output_tokens": 167
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 3059,
+      "output_tokens": 48
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 857,
+      "output_tokens": 480
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 947,
+      "output_tokens": 458
+    }
+  ],
+  "status": "OK"
+}

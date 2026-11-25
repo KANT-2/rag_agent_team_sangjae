@@ -1,0 +1,68 @@
+{
+  "question_id": "B4-ML-S31-M",
+  "question": "DCP-L2640DW에서 글로벌 네트워크 감지 기능의 역할(글로벌 IP 주소 감지 및 글로벌 네트워크 통신 차단)은 무엇인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "개인 네트워크에서 글로벌 네트워크의 예기치 않은 공격 위험을 줄이기 위해 글로벌 IP 주소 감지를 실행하고, 글로벌 IP 주소를 가진 장치에서 수신하는 작업을 제한합니다. 제품이 글로벌 IP 주소에 할당되면 경고가 표시됩니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 408,
+        "title": "글로벌 네트워크 감지 기능 사용",
+        "section": "Home > 보안 > 글로벌 네트워크 감지 기능 사용",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=408"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 410,
+        "title": "글로벌 네트워크에서 통신 차단",
+        "section": "Home > 보안 > 글로벌 네트워크 감지 기능 사용 > 글로벌 네트워크에서 통신 차단",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=410"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 409,
+        "title": "글로벌 IP 주소 감지 실행",
+        "section": "Home > 보안 > 글로벌 네트워크 감지 기능 사용 > 글로벌 IP 주소 감지 실행",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=409"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p408#01",
+      "MAN-LASER-CVL2508#p410#01",
+      "MAN-LASER-CVL2508#p409#01",
+      "MAN-LASER-CVL2508#p409#02",
+      "MAN-LASER-CVL2508#p410#02",
+      "MAN-LASER-CVL2508#p582#03",
+      "MAN-LASER-CVL2508#p271#01",
+      "MAN-LASER-CVL2508#p495#02",
+      "MAN-LASER-CVL2508#p343#01",
+      "MAN-LASER-CVL2508#p342#01",
+      "MAN-LASER-CVL2508#p306#01",
+      "MAN-LASER-CVL2508#p628#07",
+      "MAN-LASER-CVL2508#p581#01",
+      "MAN-LASER-CVL2508#p490#01",
+      "MAN-LASER-CVL2508#p628#09",
+      "MAN-LASER-CVL2508#p364#01",
+      "MAN-LASER-CVL2508#p581#02",
+      "MAN-LASER-CVL2508#p628#08"
+    ]
+  },
+  "extra_seconds": 3.2810000000026776,
+  "elapsed": 5.828000000002678,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 996,
+      "output_tokens": 61
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,105 @@
+{
+  "question_id": "B4-ML-S10-M",
+  "question": "MFC-L2885DW에서 표준 용지함과 수동 급지 슬롯 각각의 지원 용지 무게(g/m²), 최대 적재 용량, 그리고 105g/m² 이상 용지 사용 시 배지 방식은 어떻게 되나요?",
+  "queries": [
+    "수동 급지 슬롯 최대 용지 용량 한 번에 몇 장씩 급지",
+    "105 g/m² 이상 용지 배지 방식 페이스업 페이스다운 배지"
+  ],
+  "hits": {
+    "수동 급지 슬롯 최대 용지 용량 한 번에 몇 장씩 급지": [
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p473#02",
+      "MAN-LASER-CVL2508#p044#01",
+      "MAN-LASER-CVL2508#p042#01",
+      "MAN-LASER-CVL2508#p074#01",
+      "MAN-LASER-CVL2508#p046#01"
+    ],
+    "105 g/m² 이상 용지 배지 방식 페이스업 페이스다운 배지": [
+      "MAN-LASER-CVL2508#p625#07",
+      "MAN-LASER-CVL2508#p625#08",
+      "MAN-LASER-CVL2508#p625#11",
+      "MAN-LASER-CVL2508#p052#01",
+      "MAN-LASER-CVL2508#p178#01",
+      "MAN-LASER-CVL2508#p040#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p625#05",
+    "MAN-LASER-CVL2508#p625#01",
+    "MAN-LASER-CVL2508#p625#02",
+    "MAN-LASER-CVL2508#p625#06",
+    "MAN-LASER-CVL2508#p044#01"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "표준 용지함은 60~163 g/m²이며, 일반 용지(80 g/m²)는 최대 250매 적재할 수 있습니다. 수동 급지 슬롯은 60~230 g/m²를 지원하고 한 번에 한 장씩 급지합니다. 두꺼운 용지 인쇄 절차에서는 후면 커버를 열어 페이스업 배지용지함으로 출력합니다. 수동 급지 슬롯에는 용지를 두 장 이상 넣지 마십시오. 용지 걸림이 발생할 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "인쇄 용지 사양 > 용지 입력 > 용지함 (표준) / 용지 무게",
+        "section": "Home > 부록 > 사양 > 인쇄 용지 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 44,
+        "title": "수동 공급 슬롯을 사용하여 두꺼운 용지와 라벨 적재 및 인쇄",
+        "section": "Home > 페이지 프린트 방식 > 용지 적재 > 수동 공급 슬롯을 사용하여 두꺼운 용지와 라벨 적재 및 인쇄",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=44"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p625#05",
+      "MAN-LASER-CVL2508#p625#01",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p044#01",
+      "MAN-LASER-CVL2508#p625#07",
+      "MAN-LASER-CVL2508#p625#11",
+      "MAN-LASER-CVL2508#p043#01",
+      "MAN-LASER-CVL2508#p042#01",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p040#01",
+      "MAN-LASER-CVL2508#p052#01",
+      "MAN-LASER-CVL2508#p178#01",
+      "MAN-LASER-CVL2508#p625#03",
+      "MAN-LASER-CVL2508#p623#14",
+      "MAN-LASER-CVL2508#p046#01",
+      "MAN-LASER-CVL2508#p625#09",
+      "MAN-LASER-CVL2508#p624#18",
+      "MAN-LASER-CVL2508#p047#01",
+      "MAN-LASER-CVL2508#p041#03"
+    ]
+  },
+  "extra_seconds": 29.046999999991385,
+  "elapsed": 60.03099999999139,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1305,
+      "output_tokens": 383
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 4022,
+      "output_tokens": 333
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1451,
+      "output_tokens": 637
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1566,
+      "output_tokens": 1141
+    }
+  ],
+  "status": "OK"
+}

@@ -1,0 +1,384 @@
+{
+  "response": {
+    "answer": "HL-L2464DW: 문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nDCP-L2605DW: 문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nDCP-L2640DW: 문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nMFC-L2805DW: 문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.\nMFC-L2885DW: 2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p622#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 822,
+      "output_tokens": 550
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1102,
+      "output_tokens": 701
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+  "elapsed": 12.53200000000652,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "액정 디스플레이(LCD) • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/\nMFC-L2800DW/MFC-L2805DW)\n(한국의 경우)\n10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄\n(한국 제외)\n16자 x 2줄\n• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/\nMFC-L2885DW)\n2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 LCD 종류와 터치스크린 크기를 모델별로 알려주세요.",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+            "refs": [
+              1
+            ]
+          },
+          {
+            "index": 4,
+            "model": "MFC-L2885DW",
+            "answer": "2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD입니다.",
+            "refs": [
+              1
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "액정 디스플레이(LCD) • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/",
+              "2": "MFC-L2800DW/MFC-L2805DW)",
+              "3": "(한국의 경우)",
+              "4": "10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄",
+              "5": "(한국 제외)",
+              "6": "16자 x 2줄",
+              "7": "• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/",
+              "8": "MFC-L2885DW)",
+              "9": "2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 7
+              },
+              {
+                "ref": 1,
+                "line": 8
+              },
+              {
+                "ref": 1,
+                "line": 9
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "HL-L2464DW",
+          "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "DCP-L2605DW",
+          "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "DCP-L2640DW",
+          "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2805DW",
+          "answer": "문자 LCD: 한국에서는 10자(2바이트)×2줄 또는 20자(1바이트)×2줄, 한국 제외 지역에서는 16자×2줄입니다. 터치스크린 크기는 발췌문에 명시되어 있지 않습니다.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD입니다.",
+          "refs": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p622#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 622,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "액정 디스플레이(LCD) • (HL-L2464DW/DCP-L2605DW/DCP-L2640DW/\nMFC-L2800DW/MFC-L2805DW)\n(한국의 경우)\n10자(2바이트) x 2줄 / 20자 (1바이트) x 2줄\n(한국 제외)\n16자 x 2줄\n• (HL-L2480DW/DCP-L2680DW/MFC-L2820DW/\nMFC-L2885DW)\n2.7인치(67.5 mm) TFT 컬러 터치스크린 LCD 1"
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

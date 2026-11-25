@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S01-M",
+  "question": "MFC-L2805DW와 HL-L2464DW의 메모리 용량은 각각 얼마인가요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "MFC-L2805DW: 메모리 용량은 256 MB입니다.\nHL-L2464DW: 메모리 용량은 128 MB입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 622,
+        "title": "일반 사양 > 메모리 용량 > 표준",
+        "section": "Home > 부록 > 사양 > 일반 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p622#03",
+      "MAN-LASER-CVL2508#p622#04",
+      "MAN-LASER-CVL2508#p625#02",
+      "MAN-LASER-CVL2508#p625#06",
+      "MAN-LASER-CVL2508#p623#08",
+      "MAN-LASER-CVL2508#p630#01",
+      "MAN-LASER-CVL2508#p623#09",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p630#02",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p630#03",
+      "MAN-LASER-CVL2508#p439#01",
+      "MAN-LASER-CVL2508#p623#10",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p631#01",
+      "MAN-LASER-CVL2508#p624#12",
+      "MAN-LASER-CVL2508#p625#07",
+      "MAN-LASER-CVL2508#p534#01",
+      "MAN-LASER-CVL2508#p623#04"
+    ]
+  },
+  "extra_seconds": 1.2970000000059372,
+  "elapsed": 6.7500000000059375,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 657,
+      "output_tokens": 12
+    }
+  ],
+  "status": "OK"
+}

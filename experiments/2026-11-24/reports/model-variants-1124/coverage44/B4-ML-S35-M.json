@@ -1,0 +1,106 @@
+{
+  "question_id": "B4-ML-S35-M",
+  "question": "MFC-L2885DW에서 지정된 시간에 팩스를 보내는 '지연 팩스'와 인터넷을 통해 팩스를 송수신하는 'I-Fax', 그리고 '서버로 팩스 전송' 기능의 차이는 무엇인가요?",
+  "queries": [
+    "지연 팩스 지정된 시간에 팩스 전송 작동 방식",
+    "서버로 팩스 전송 기능 작동 방식"
+  ],
+  "hits": {
+    "지연 팩스 지정된 시간에 팩스 전송 작동 방식": [
+      "MAN-LASER-CVL2508#p161#03",
+      "MAN-LASER-CVL2508#p161#01",
+      "MAN-LASER-CVL2508#p168#02",
+      "MAN-LASER-CVL2508#p603#01",
+      "MAN-LASER-CVL2508#p541#01",
+      "MAN-LASER-CVL2508#p534#01"
+    ],
+    "서버로 팩스 전송 기능 작동 방식": [
+      "MAN-LASER-CVL2508#p334#02",
+      "MAN-LASER-CVL2508#p331#01",
+      "MAN-LASER-CVL2508#p333#02",
+      "MAN-LASER-CVL2508#p332#01",
+      "MAN-LASER-CVL2508#p097#01",
+      "MAN-LASER-CVL2508#p323#01"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p308#01",
+    "MAN-LASER-CVL2508#p161#03",
+    "MAN-LASER-CVL2508#p161#01",
+    "MAN-LASER-CVL2508#p334#02",
+    "MAN-LASER-CVL2508#p331#01"
+  ],
+  "changed": true,
+  "response": {
+    "answer": "- **지연 팩스:** 팩스를 제품 메모리에 저장해 지정한 시간에 전화 팩스로 송신합니다. 다음 24시간 안에 최대 50개까지 저장할 수 있습니다. [옵션] > [지연된 팩스] > [지연된 팩스]에서 [설정]을 선택하고 시간을 입력한 뒤 팩스 번호와 [팩스 시작]을 누릅니다.\n- **I-Fax:** 인터넷을 이용해 이메일에 첨부된 TIFF-F 문서로 팩스를 송수신합니다. Letter 또는 A4 크기의 흑백 문서만 지원합니다.\n- **서버로 팩스 전송:** 문서를 네트워크를 통해 별도의 팩스 서버로 보내고, 서버가 표준 전화선으로 대상 번호에 팩스를 전달합니다. 이 기능이 켜져 있으면 자동 팩스 송신은 서버로 전송되며, 수동 팩스는 제품에서 직접 보낼 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 308,
+        "title": "인터넷을 사용하여 팩스 송수신(I-Fax)",
+        "section": "Home > 네트워크 > 네트워크 기능 > 인터넷을 사용하여 팩스 송수신(I-Fax)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=308"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 161,
+        "title": "지정된 시간에 팩스 송신(지연 팩스)",
+        "section": "Home > 팩스 > 팩스 송신 > 지정된 시간에 팩스 송신(지연 팩스)",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=161"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 331,
+        "title": "서버로 팩스 전송 기능 사용",
+        "section": "Home > 네트워크 > 네트워크 기능 > 서버로 팩스 전송 기능 사용",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=331"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p308#01",
+      "MAN-LASER-CVL2508#p161#03",
+      "MAN-LASER-CVL2508#p161#01",
+      "MAN-LASER-CVL2508#p334#02",
+      "MAN-LASER-CVL2508#p331#01",
+      "MAN-LASER-CVL2508#p309#01",
+      "MAN-LASER-CVL2508#p316#03",
+      "MAN-LASER-CVL2508#p316#01",
+      "MAN-LASER-CVL2508#p315#01",
+      "MAN-LASER-CVL2508#p317#02",
+      "MAN-LASER-CVL2508#p319#01",
+      "MAN-LASER-CVL2508#p310#01",
+      "MAN-LASER-CVL2508#p327#02",
+      "MAN-LASER-CVL2508#p323#01",
+      "MAN-LASER-CVL2508#p319#03",
+      "MAN-LASER-CVL2508#p313#01",
+      "MAN-LASER-CVL2508#p321#01",
+      "MAN-LASER-CVL2508#p326#01",
+      "MAN-LASER-CVL2508#p314#01",
+      "MAN-LASER-CVL2508#p311#01"
+    ]
+  },
+  "extra_seconds": 8.875,
+  "elapsed": 12.109,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 725,
+      "output_tokens": 100
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 5176,
+      "output_tokens": 258
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1766,
+      "output_tokens": 254
+    }
+  ],
+  "status": "OK"
+}

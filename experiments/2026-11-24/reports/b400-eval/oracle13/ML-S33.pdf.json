@@ -1,0 +1,295 @@
+{
+  "response": {
+    "answer": "MFC-L2805DW: 팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 260개 위치입니다.\nMFC-L2885DW: 팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 250개 위치입니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 625,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "MAN-LASER-CVL2508",
+        "section": null,
+        "url": null
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p625#oracle",
+      "MAN-LASER-CVL2508#p626#oracle"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 864,
+      "output_tokens": 168
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 970,
+      "output_tokens": 653
+    }
+  ],
+  "error": null,
+  "arm": "pdf",
+  "question": "MFC-L2805DW와 MFC-L2885DW의 팩스 모뎀 속도, 코딩 체계, 주소록 용량, 그룹 수와 동보 전송 위치 수는 어떻게 되나요?",
+  "elapsed": 10.578000000008615,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 팩스 모뎀 속도, 코딩 체계, 주소록 용량, 그룹 수와 동보 전송 위치 수는 어떻게 되나요?",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "팩스 사양\n참고\n이 기능은 MFC 모델에서 사용할 수 있습니다.\n호환성 ITU-T 수퍼 그룹 3\n코딩 체계 MH / MR / MMR / JBIG\n모뎀 속도 33,600 bps(자동 폴백)\n주소록 (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW)\n200 위치"
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "text": "그룹 최대 20\n동보 전송 • (MFC-L2800DW/MFC-L2805DW)\n260 위치\n• (MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)\n250 위치"
+          }
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "MFC-L2805DW",
+            "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 260개 위치입니다.",
+            "refs": [
+              1,
+              2
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 250개 위치입니다.",
+            "refs": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "MFC-L2805DW와 MFC-L2885DW의 팩스 모뎀 속도, 코딩 체계, 주소록 용량, 그룹 수와 동보 전송 위치 수는 어떻게 되나요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "MFC-L2805DW",
+            "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 260개 위치입니다.",
+            "refs": [
+              1,
+              2
+            ]
+          },
+          {
+            "index": 1,
+            "model": "MFC-L2885DW",
+            "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 250개 위치입니다.",
+            "refs": [
+              1,
+              2
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "팩스 사양",
+              "2": "참고",
+              "3": "이 기능은 MFC 모델에서 사용할 수 있습니다.",
+              "4": "호환성 ITU-T 수퍼 그룹 3",
+              "5": "코딩 체계 MH / MR / MMR / JBIG",
+              "6": "모뎀 속도 33,600 bps(자동 폴백)",
+              "7": "주소록 (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/",
+              "8": "MFC-L2880DWXL/MFC-L2920DW)",
+              "9": "200 위치"
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "MAN-LASER-CVL2508",
+            "lines": {
+              "1": "그룹 최대 20",
+              "2": "동보 전송 • (MFC-L2800DW/MFC-L2805DW)",
+              "3": "260 위치",
+              "4": "• (MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)",
+              "5": "250 위치"
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 7
+              },
+              {
+                "ref": 1,
+                "line": 8
+              },
+              {
+                "ref": 1,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 1,
+                "line": 7
+              },
+              {
+                "ref": 1,
+                "line": 8
+              },
+              {
+                "ref": 1,
+                "line": 9
+              },
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "MFC-L2805DW",
+          "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 260개 위치입니다.",
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "팩스 모뎀 속도는 33,600 bps(자동 폴백), 코딩 체계는 MH/MR/MMR/JBIG, 주소록은 200개 위치, 그룹은 최대 20개, 동보 전송은 250개 위치입니다.",
+          "refs": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p625#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 625,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "팩스 사양\n참고\n이 기능은 MFC 모델에서 사용할 수 있습니다.\n호환성 ITU-T 수퍼 그룹 3\n코딩 체계 MH / MR / MMR / JBIG\n모뎀 속도 33,600 bps(자동 폴백)\n주소록 (MFC-L2800DW/MFC-L2805DW/MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/\nMFC-L2880DWXL/MFC-L2920DW)\n200 위치"
+    },
+    {
+      "chunk_id": "MAN-LASER-CVL2508#p626#oracle",
+      "document_id": "MAN-LASER-CVL2508",
+      "pdf_page": 626,
+      "title": "MAN-LASER-CVL2508",
+      "applicable_models": [
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "not_applicable_models": [],
+      "content_type": "spec_row",
+      "text": "그룹 최대 20\n동보 전송 • (MFC-L2800DW/MFC-L2805DW)\n260 위치\n• (MFC-L2820DW/MFC-L2885DW/MFC-L2880DW/MFC-L2880DWXL/MFC-L2920DW)\n250 위치"
+    }
+  ],
+  "scope": null,
+  "score": {
+    "ans": true,
+    "ev": true,
+    "hit": true,
+    "why": ""
+  }
+}

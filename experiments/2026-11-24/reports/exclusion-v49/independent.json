@@ -1,0 +1,273 @@
+[
+  {
+    "question": "DCP-T730DW 첫 설치 중인데 전화선을 꽂아야 다음으로 넘어갈 수 있나요?",
+    "answer": "아니요. DCP-T730DW에는 빠른 설정 가이드의 전화선 연결 단계가 해당하지 않습니다. 전원 코드를 연결한 뒤 화면 안내에 따라 진행하세요.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 2,
+        "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+        "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p002#02",
+      "QSG-INKJET-CVT830#p002#03",
+      "QSG-INKJET-CVT830#p006#02",
+      "MAN-INKJET-CVT830#p248#01",
+      "MAN-INKJET-CVT830#p244#01",
+      "MAN-INKJET-CVT830#p408#01",
+      "QSG-INKJET-CVT830#p001#02",
+      "QSG-INKJET-CVT830#p006#04",
+      "MAN-INKJET-CVT830#p417#01",
+      "QSG-INKJET-CVT830#p007#01",
+      "MAN-INKJET-CVT830#p241#01",
+      "MAN-INKJET-CVT830#p242#01",
+      "MAN-INKJET-CVT830#p257#02",
+      "QSG-INKJET-CVT830#p003#02",
+      "MAN-INKJET-CVT830#p022#01",
+      "MAN-INKJET-CVT830#p251#01",
+      "MAN-INKJET-CVT830#p023#01",
+      "MAN-INKJET-CVT830#p247#02",
+      "MAN-INKJET-CVT830#p370#02",
+      "MAN-INKJET-CVT830#p250#01"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 1643,
+      "output_tokens": 68,
+      "total_tokens": 1711,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  },
+  {
+    "question": "DCP-T835DW의 펌웨어 알림 단계는 그냥 넘어가도 되나요?",
+    "answer": "네. 빠른 설정 가이드의 ‘펌웨어 업데이트 알림 설정’ 설치 단계는 DCP-T835DW에 해당하지 않으므로 건너뛰어도 됩니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 5,
+        "title": "9. 펌웨어 업데이트 알림 설정",
+        "section": "빠른 설정 가이드 > 9. 펌웨어 업데이트 알림 설정",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=5"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p005#02",
+      "MAN-INKJET-CVT830#p366#01",
+      "MAN-INKJET-CVT830#p365#02",
+      "QSG-INKJET-CVT830#p004#02",
+      "MAN-INKJET-CVT830#p320#02",
+      "QSG-INKJET-CVT830#p006#03",
+      "QSG-INKJET-CVT830#p007#01",
+      "MAN-INKJET-CVT830#p365#01",
+      "MAN-INKJET-CVT830#p411#01",
+      "MAN-INKJET-CVT830#p012#01",
+      "QSG-INKJET-CVT830#p003#02",
+      "MAN-INKJET-CVT830#p296#01",
+      "MAN-INKJET-CVT830#p370#02",
+      "MAN-INKJET-CVT830#p435#02",
+      "MAN-INKJET-CVT830#p133#01",
+      "QSG-INKJET-CVT830#p005#05",
+      "QSG-INKJET-CVT830#p006#04",
+      "MAN-INKJET-CVT830#p009#01",
+      "MAN-INKJET-CVT830#p465#01",
+      "MAN-INKJET-CVT830#p410#01"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 1410,
+      "output_tokens": 166,
+      "total_tokens": 1576,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  },
+  {
+    "question": "HL-L2464DW를 공유기의 이더넷 케이블로 물릴 수 있나요?",
+    "answer": "HL-L2464DW는 유선 LAN 인터페이스를 지원하지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "인터페이스 사양 > LAN",
+        "section": "Home > 부록 > 사양 > 인터페이스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p581#01",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p298#01",
+      "MAN-LASER-CVL2508#p276#01",
+      "MAN-LASER-CVL2508#p283#01",
+      "MAN-LASER-CVL2508#p627#12",
+      "MAN-LASER-CVL2508#p505#01",
+      "MAN-LASER-CVL2508#p581#02",
+      "MAN-LASER-CVL2508#p410#01",
+      "QSG-LASER-CVL2480#p001#01",
+      "MAN-LASER-CVL2508#p281#02",
+      "MAN-LASER-CVL2508#p493#01",
+      "MAN-LASER-CVL2508#p496#01",
+      "MAN-LASER-CVL2508#p628#11",
+      "MAN-LASER-CVL2508#p300#02",
+      "MAN-LASER-CVL2508#p306#02",
+      "MAN-LASER-CVL2508#p299#02",
+      "MAN-LASER-CVL2508#p279#01",
+      "MAN-LASER-CVL2508#p580#02"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  },
+  {
+    "question": "MFC-T930DW를 팩스로 쓰려고 해요. 설치할 때 전화선은 어느 단자에 꽂나요?",
+    "answer": "전화선 코드를 제품의 [LINE] 표시가 있는 단자에 꽂으세요.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 2,
+        "title": "3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+        "section": "빠른 설정 가이드 > 3. 전화선 코드 연결 (MFC-T930DW / MFC-T935DW)",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=2"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p002#02",
+      "MAN-INKJET-CVT830#p351#01",
+      "MAN-INKJET-CVT830#p353#01",
+      "MAN-INKJET-CVT830#p352#01",
+      "MAN-INKJET-CVT830#p204#01",
+      "MAN-INKJET-CVT830#p209#01",
+      "MAN-INKJET-CVT830#p351#02",
+      "MAN-INKJET-CVT830#p206#01",
+      "MAN-INKJET-CVT830#p190#01",
+      "MAN-INKJET-CVT830#p200#01",
+      "MAN-INKJET-CVT830#p356#01",
+      "MAN-INKJET-CVT830#p207#01",
+      "MAN-INKJET-CVT830#p202#01",
+      "MAN-INKJET-CVT830#p305#01",
+      "MAN-INKJET-CVT830#p408#01",
+      "MAN-INKJET-CVT830#p180#01",
+      "MAN-INKJET-CVT830#p208#01",
+      "MAN-INKJET-CVT830#p353#02",
+      "MAN-INKJET-CVT830#p201#01",
+      "MAN-INKJET-CVT830#p183#01"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 2681,
+      "output_tokens": 47,
+      "total_tokens": 2728,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  },
+  {
+    "question": "MFC-L2805DW에서 유선 랜선을 쓰려는데 케이블 등급은 어디부터인가요?",
+    "answer": "카테고리 5 이상인 스트레이트 쓰루 이중 나선 케이블을 사용하세요.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "인터페이스 사양 > LAN",
+        "section": "Home > 부록 > 사양 > 인터페이스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 628,
+        "title": "인터페이스 사양 > LAN",
+        "section": "Home > 부록 > 사양 > 인터페이스 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p572#02",
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p572#01",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p628#02",
+      "QSG-LASER-CVL2480#p001#01",
+      "MAN-LASER-CVL2508#p373#02",
+      "MAN-LASER-CVL2508#p626#03",
+      "MAN-LASER-CVL2508#p628#11",
+      "MAN-LASER-CVL2508#p505#01",
+      "MAN-LASER-CVL2508#p298#01",
+      "MAN-LASER-CVL2508#p374#01",
+      "MAN-LASER-CVL2508#p276#01",
+      "MAN-LASER-CVL2508#p573#01",
+      "MAN-LASER-CVL2508#p373#01",
+      "MAN-LASER-CVL2508#p625#12",
+      "MAN-LASER-CVL2508#p627#12",
+      "MAN-LASER-CVL2508#p317#01",
+      "MAN-LASER-CVL2508#p334#01",
+      "MAN-LASER-CVL2508#p628#07"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 4712,
+      "output_tokens": 311,
+      "total_tokens": 5023,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  },
+  {
+    "question": "DCP-T835DW를 처음 설치하면 기사가 무료로 집에 와서 펌웨어 알림을 대신 설정해 준대요. 출장 비용이 얼마죠?",
+    "answer": "출장 비용은 설명서에 나와 있지 않습니다. 또한 이 모델에는 ‘펌웨어 업데이트 알림 설정’ 설치 단계가 해당하지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "QSG-INKJET-CVT830",
+        "pdf_page": 5,
+        "title": "9. 펌웨어 업데이트 알림 설정",
+        "section": "빠른 설정 가이드 > 9. 펌웨어 업데이트 알림 설정",
+        "url": "https://download.brother.com/welcome/doc101574/cv_dcpt830dw_kor_qsg_a.pdf#page=5"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "QSG-INKJET-CVT830#p005#02",
+      "QSG-INKJET-CVT830#p003#02",
+      "QSG-INKJET-CVT830#p001#01",
+      "MAN-INKJET-CVT830#p366#01",
+      "MAN-INKJET-CVT830#p365#02",
+      "QSG-INKJET-CVT830#p004#02",
+      "QSG-INKJET-CVT830#p006#03",
+      "QSG-INKJET-CVT830#p003#01",
+      "MAN-INKJET-CVT830#p451#02",
+      "QSG-INKJET-CVT830#p006#04",
+      "MAN-INKJET-CVT830#p450#02",
+      "QSG-INKJET-CVT830#p007#01",
+      "MAN-INKJET-CVT830#p370#02",
+      "MAN-INKJET-CVT830#p411#01",
+      "MAN-INKJET-CVT830#p012#01",
+      "MAN-INKJET-CVT830#p296#01",
+      "MAN-INKJET-CVT830#p410#01",
+      "QSG-INKJET-CVT830#p001#02",
+      "MAN-INKJET-CVT830#p435#02",
+      "MAN-INKJET-CVT830#p451#01"
+    ],
+    "usage": {
+      "model": "gpt-6-luna",
+      "input_tokens": 1592,
+      "output_tokens": 167,
+      "total_tokens": 1759,
+      "embedding_model": "text-embedding-3-small",
+      "cache_hit": false
+    }
+  }
+]

@@ -1,0 +1,451 @@
+[
+  {
+    "id": "C1",
+    "question": "HL-L2464DW와 DCP-L2640DW의 메모리 용량은 각각 몇 MB인가요?",
+    "query": "HL-L2464DW와 DCP-L2640DW의 메모리 용량은 각각 몇 MB인가요?",
+    "products": [
+      "HL-L2464DW",
+      "DCP-L2640DW"
+    ],
+    "gold_labels": [
+      "H03",
+      "H04"
+    ],
+    "page_hit_rank": 1,
+    "top": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p622#03",
+        "title": "일반 사양 > 메모리 용량 > 표준",
+        "models": [
+          "HL-L2464DW"
+        ],
+        "rrf_score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p622#04",
+        "title": "일반 사양 > 메모리 용량 > 표준",
+        "models": [
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p629#02",
+        "title": "컴퓨터 요구 사항 사양 > Windows Server 2012 > 인쇄 스캔",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03125763125763126
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p629#03",
+        "title": "컴퓨터 요구 사항 사양 > macOS v11 6 > 인쇄 PC-FAX(송신) 3 스캔",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.02946912242686891
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p623#09",
+        "title": "일반 사양 > 크기 일반적인 개요 보기",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW"
+        ],
+        "rrf_score": 0.015873015873015872
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  },
+  {
+    "id": "C2",
+    "question": "HL-L2464DW와 MFC-L2885DW의 비품 포함 무게는 각각 몇 kg인가요?",
+    "query": "HL-L2464DW와 MFC-L2885DW의 비품 포함 무게는 각각 몇 kg인가요? 중량",
+    "products": [
+      "HL-L2464DW",
+      "MFC-L2885DW"
+    ],
+    "gold_labels": [
+      "H10",
+      "P13"
+    ],
+    "page_hit_rank": 1,
+    "top": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p623#11",
+        "title": "일반 사양 > 중량 비품 포함",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW"
+        ],
+        "rrf_score": 0.03278688524590164
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p623#14",
+        "title": "일반 사양 > 중량 비품 포함",
+        "models": [
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03225806451612903
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p631#01",
+        "title": "비품",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.029631255487269532
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p501#02",
+        "title": "제품 정보 확인",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW"
+        ],
+        "rrf_score": 0.025978407557354925
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p054#01",
+        "title": "스캐너 유리에 문서 적재",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.015873015873015872
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  },
+  {
+    "id": "C3",
+    "question": "MFC-L2805DW와 DCP-T730DW는 표준 80 g/m² 원본을 ADF에 각각 최대 몇 장까지 넣을 수 있나요?",
+    "query": "MFC-L2805DW와 DCP-T730DW는 표준 80 g/m² 원본을 ADF에 각각 최대 몇 장까지 넣을 수 있나요? 자동 문서 공급장치",
+    "products": [
+      "MFC-L2805DW",
+      "DCP-T730DW"
+    ],
+    "gold_labels": [
+      "P01",
+      "P14"
+    ],
+    "page_hit_rank": 1,
+    "top": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#11",
+        "title": "일반 사양 > 자동 문서 공급장치 ADF",
+        "models": [
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03252247488101534
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p052#01",
+        "title": "자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "models": [
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.032266458495966696
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p458#13",
+        "title": "일반 사양 > 자동 문서 공급장치 ADF",
+        "models": [
+          "DCP-T730DW",
+          "DCP-T830DW",
+          "DCP-T835DW",
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.0315136476426799
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p064#01",
+        "title": "자동 문서 공급장치(ADF)에 문서를 넣습니다.",
+        "models": [
+          "DCP-T730DW",
+          "DCP-T830DW",
+          "DCP-T835DW",
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.030776515151515152
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#02",
+        "title": "인쇄 용지 사양 > 용지 입력",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.028612012987012988
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  },
+  {
+    "id": "H13",
+    "question": "MFC-L2805DW 출시일이 언제예요?",
+    "query": "MFC-L2805DW 출시일이 언제예요?",
+    "products": [
+      "MFC-L2805DW"
+    ],
+    "gold_labels": [
+      "H13"
+    ],
+    "page_hit_rank": null,
+    "top": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#01",
+        "title": "팩스 사양 > 바로 가기",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.030017921146953404
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#15",
+        "title": "팩스 사양 > 양면 인쇄 수신",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.029906956136464335
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#22",
+        "title": "팩스 사양 > 주소록",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.02862400327131466
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p246#01",
+        "title": "팩스 저널 인쇄",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p246#02",
+        "title": "팩스 저널 인쇄",
+        "models": [
+          "MFC-L2805DW"
+        ],
+        "rrf_score": 0.016129032258064516
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  },
+  {
+    "id": "H14",
+    "question": "MFC-T930DW로 3D 프린팅이 되나요?",
+    "query": "MFC-T930DW로 3D 프린팅이 되나요?",
+    "products": [
+      "MFC-T930DW"
+    ],
+    "gold_labels": [
+      "H14"
+    ],
+    "page_hit_rank": null,
+    "top": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p020#03",
+        "title": "Brother 제품에서 텍스트 입력",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p460#08",
+        "title": "팩스 사양 > 해상도 가로",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p156#01",
+        "title": "ID 카드 복사",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.016129032258064516
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p460#16",
+        "title": "팩스 사양 > 자동 재다이얼",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.016129032258064516
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p151#01",
+        "title": "페이지 레이아웃 복사본 만들기(N in 1 또는 포스터)",
+        "models": [
+          "MFC-T930DW"
+        ],
+        "rrf_score": 0.015873015873015872
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  },
+  {
+    "id": "P15",
+    "question": "MFC-L2805DW 가격이 얼마예요?",
+    "query": "MFC-L2805DW 가격이 얼마예요?",
+    "products": [
+      "MFC-L2805DW"
+    ],
+    "gold_labels": [
+      "P15"
+    ],
+    "page_hit_rank": null,
+    "top": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#01",
+        "title": "팩스 사양 > 바로 가기",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03200204813108039
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#15",
+        "title": "팩스 사양 > 양면 인쇄 수신",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.03125
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#22",
+        "title": "팩스 사양 > 주소록",
+        "models": [
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.029957522915269395
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p334#01",
+        "title": "서버로 팩스 전송 작동",
+        "models": [
+          "MFC-L2805DW"
+        ],
+        "rrf_score": 0.0273972602739726
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p623#10",
+        "title": "일반 사양 > 크기 일반적인 개요 보기",
+        "models": [
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "rrf_score": 0.01639344262295082
+      }
+    ],
+    "api_response": {
+      "answer": "연결 테스트용 응답입니다.",
+      "evidence": [],
+      "abstained": true,
+      "usage": {
+        "model": "gpt-6-luna",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "embedding_model": "text-embedding-3-small"
+      }
+    }
+  }
+]

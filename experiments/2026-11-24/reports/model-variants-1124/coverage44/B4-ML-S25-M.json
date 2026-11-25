@@ -1,0 +1,54 @@
+{
+  "question_id": "B4-ML-S25-M",
+  "question": "MFC-L2885DW에서 무선 LAN 2.4GHz와 5GHz 각각의 지원 규격(인프라 모드 및 Wi-Fi Direct)은 어떻게 되나요?",
+  "queries": [],
+  "hits": {},
+  "selected": [],
+  "changed": false,
+  "response": {
+    "answer": "무선 LAN 2.4GHz: 인프라 모드는 IEEE 802.11b/g/n, Wi‑Fi Direct는 IEEE 802.11g/n을 지원합니다. 5GHz: 인프라 모드와 Wi‑Fi Direct 모두 IEEE 802.11a/n을 지원합니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 628,
+        "title": "지원되는 프로토콜 및 보안 기능 > 무선 LAN 2.4GHz",
+        "section": "Home > 부록 > 사양 > 지원되는 프로토콜 및 보안 기능",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=628"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p628#04",
+      "MAN-LASER-CVL2508#p628#03",
+      "MAN-LASER-CVL2508#p627#14",
+      "MAN-LASER-CVL2508#p591#01",
+      "MAN-LASER-CVL2508#p295#02",
+      "MAN-LASER-CVL2508#p493#01",
+      "MAN-LASER-CVL2508#p294#01",
+      "MAN-LASER-CVL2508#p296#02",
+      "MAN-LASER-CVL2508#p298#02",
+      "MAN-LASER-CVL2508#p628#10",
+      "MAN-LASER-CVL2508#p590#03",
+      "MAN-LASER-CVL2508#p591#02",
+      "MAN-LASER-CVL2508#p628#09",
+      "MAN-LASER-CVL2508#p281#03",
+      "MAN-LASER-CVL2508#p493#02",
+      "MAN-LASER-CVL2508#p609#01",
+      "MAN-LASER-CVL2508#p282#01",
+      "MAN-LASER-CVL2508#p300#02",
+      "MAN-LASER-CVL2508#p627#13",
+      "MAN-LASER-CVL2508#p590#02"
+    ]
+  },
+  "extra_seconds": 2.202999999994063,
+  "elapsed": 8.639999999994064,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 796,
+      "output_tokens": 12
+    }
+  ],
+  "status": "OK"
+}

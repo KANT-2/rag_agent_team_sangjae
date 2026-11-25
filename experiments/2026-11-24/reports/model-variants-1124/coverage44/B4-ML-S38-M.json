@@ -1,0 +1,90 @@
+{
+  "question_id": "B4-ML-S38-M",
+  "question": "HL-L2464DW에서 Chrome OS 및 macOS(v11, v12, v13)에서 지원하는 기능 범위와 macOS 드라이버 제공 여부(AirPrint 고지 사항)는 어떻게 되나요?",
+  "queries": [
+    "macOS v11 v12 v13 Brother 드라이버 제공 여부 AirPrint 전용"
+  ],
+  "hits": {
+    "macOS v11 v12 v13 Brother 드라이버 제공 여부 AirPrint 전용": [
+      "MAN-LASER-CVL2508#p433#01",
+      "MAN-LASER-CVL2508#p626#19",
+      "MAN-LASER-CVL2508#p437#01",
+      "MAN-LASER-CVL2508#p370#01",
+      "MAN-LASER-CVL2508#p629#03",
+      "MAN-LASER-CVL2508#p622#07"
+    ]
+  },
+  "selected": [
+    "MAN-LASER-CVL2508#p433#01",
+    "MAN-LASER-CVL2508#p626#19",
+    "MAN-LASER-CVL2508#p629#04",
+    "MAN-LASER-CVL2508#p437#01"
+  ],
+  "changed": false,
+  "response": {
+    "answer": "Chrome OS 항목에는 인쇄·스캔이 기재되어 있습니다. macOS v11·v12·v13은 AirPrint 호환으로 표시되어 있고, 인쇄 설정은 v11에서 [AirPrint], v12·v13에서 모델 이름을 선택합니다. 다만 Brother의 macOS 드라이버 제공 여부 자체는 발췌문에 명시되어 있지 않습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 629,
+        "title": "컴퓨터 요구 사항 사양 > Chrome OS > 인쇄 스캔 / 해당 사항 없음 / 해당 사항 없음",
+        "section": "Home > 부록 > 사양 > 컴퓨터 요구 사항 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=629"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 626,
+        "title": "스캐너 사양 > AirPrint 호환",
+        "section": "Home > 부록 > 사양 > 스캐너 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626"
+      },
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 433,
+        "title": "AirPrint(macOS)를 사용하기 전에",
+        "section": "Home > 모바일/웹 연결 > AirPrint > AirPrint(macOS)를 사용하기 전에",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=433"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p433#01",
+      "MAN-LASER-CVL2508#p626#19",
+      "MAN-LASER-CVL2508#p437#01",
+      "MAN-LASER-CVL2508#p629#03",
+      "MAN-LASER-CVL2508#p629#04",
+      "MAN-LASER-CVL2508#p436#01",
+      "MAN-LASER-CVL2508#p432#01",
+      "MAN-LASER-CVL2508#p498#01",
+      "MAN-LASER-CVL2508#p628#11",
+      "MAN-LASER-CVL2508#p034#01",
+      "MAN-LASER-CVL2508#p370#01",
+      "MAN-LASER-CVL2508#p628#06",
+      "MAN-LASER-CVL2508#p628#05",
+      "MAN-LASER-CVL2508#p622#07",
+      "MAN-LASER-CVL2508#p629#01",
+      "MAN-LASER-CVL2508#p110#01",
+      "MAN-LASER-CVL2508#p628#08",
+      "MAN-LASER-CVL2508#p271#01",
+      "MAN-LASER-CVL2508#p013#01",
+      "MAN-LASER-CVL2508#p476#01"
+    ]
+  },
+  "extra_seconds": 10.75,
+  "elapsed": 33.688,
+  "additional_calls": [
+    {
+      "kind": "coverage",
+      "model": "gpt-6-luna",
+      "input_tokens": 1225,
+      "output_tokens": 425
+    },
+    {
+      "kind": "rerank",
+      "model": "gpt-6-luna",
+      "input_tokens": 2268,
+      "output_tokens": 442
+    }
+  ],
+  "status": "OK"
+}

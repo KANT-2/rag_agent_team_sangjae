@@ -1,0 +1,1432 @@
+{
+  "response": {
+    "answer": "HL-L2464DW: 단면 인쇄 속도는 A4 최대 28페이지/분, Letter 최대 30페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.\nDCP-L2605DW: 단면 인쇄 속도는 A4 최대 30페이지/분, Letter 최대 32페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.\nDCP-L2640DW: 단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.\nMFC-L2805DW: 단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.\nMFC-L2885DW: 단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+    "abstained": false,
+    "evidence": [
+      {
+        "document_id": "MAN-LASER-CVL2508",
+        "pdf_page": 627,
+        "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+        "section": "Home > 부록 > 사양 > 프린터 사양",
+        "url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627"
+      }
+    ],
+    "retrieved_chunk_ids": [
+      "MAN-LASER-CVL2508#p627#06",
+      "MAN-LASER-CVL2508#p627#07",
+      "MAN-LASER-CVL2508#p627#08",
+      "MAN-LASER-CVL2508#p627#11",
+      "MAN-LASER-CVL2508#p626#15",
+      "MAN-LASER-CVL2508#p627#09",
+      "MAN-LASER-CVL2508#p627#10",
+      "MAN-LASER-CVL2508#p623#03",
+      "MAN-LASER-CVL2508#p625#10",
+      "MAN-LASER-CVL2508#p623#02",
+      "MAN-LASER-CVL2508#p622#12",
+      "MAN-LASER-CVL2508#p622#11",
+      "MAN-LASER-CVL2508#p630#02",
+      "MAN-LASER-CVL2508#p624#19",
+      "MAN-LASER-CVL2508#p630#01",
+      "MAN-LASER-CVL2508#p630#03",
+      "MAN-LASER-CVL2508#p055#01",
+      "MAN-LASER-CVL2508#p624#13",
+      "MAN-LASER-CVL2508#p473#01",
+      "MAN-LASER-CVL2508#p622#10"
+    ]
+  },
+  "status": "OK",
+  "calls": [
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1611,
+      "output_tokens": 623
+    },
+    {
+      "kind": "generation",
+      "model": "gpt-6-luna",
+      "input_tokens": 1872,
+      "output_tokens": 823
+    }
+  ],
+  "error": null,
+  "arm": "actual",
+  "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+  "elapsed": 12.922000000005937,
+  "trace": [
+    {
+      "stage": "manual_answer",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+        "models": [
+          "HL-L2464DW",
+          "DCP-L2605DW",
+          "DCP-L2640DW",
+          "MFC-L2805DW",
+          "MFC-L2885DW"
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 28페이지(A4 크기)\n분당 최대 30페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-L2605DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 30페이지(A4 크기)\n분당 최대 32페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 34페이지(A4 크기)\n분당 최대 36페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "프린터 사양 > 첫장 인쇄 시간 4",
+            "text": "항목: 첫장 인쇄 시간 4\n값: 23 °C 에서 8.5초 미만\n각주 4: 대기 모드 및 표준 용지함에서."
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "복사 사양 > 첫 복사본 출력 시간 1",
+            "text": "항목: 첫 복사본 출력 시간 1\n값: 23 °C 에서 10초 미만\n각주 1: 대기 모드 및 표준 용지함에서."
+          }
+        ],
+        "conditions_to_check": [
+          "단면"
+        ]
+      },
+      "output": {
+        "parts": [
+          {
+            "model": "HL-L2464DW",
+            "answer": "단면 인쇄 속도는 A4 최대 28페이지/분, Letter 최대 30페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              1,
+              4
+            ]
+          },
+          {
+            "model": "DCP-L2605DW",
+            "answer": "단면 인쇄 속도는 A4 최대 30페이지/분, Letter 최대 32페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              2,
+              4
+            ]
+          },
+          {
+            "model": "DCP-L2640DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          },
+          {
+            "model": "MFC-L2805DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          },
+          {
+            "model": "MFC-L2885DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "spec_review",
+      "inputs": {
+        "question": "HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW의 A4와 Letter 단면 인쇄 속도와 23°C 대기 상태에서 첫 장 인쇄 시간은 얼마인가요?",
+        "drafts": [
+          {
+            "index": 0,
+            "model": "HL-L2464DW",
+            "answer": "단면 인쇄 속도는 A4 최대 28페이지/분, Letter 최대 30페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              1,
+              4
+            ]
+          },
+          {
+            "index": 1,
+            "model": "DCP-L2605DW",
+            "answer": "단면 인쇄 속도는 A4 최대 30페이지/분, Letter 최대 32페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              2,
+              4
+            ]
+          },
+          {
+            "index": 2,
+            "model": "DCP-L2640DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          },
+          {
+            "index": 3,
+            "model": "MFC-L2805DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          },
+          {
+            "index": 4,
+            "model": "MFC-L2885DW",
+            "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+            "refs": [
+              3,
+              4
+            ]
+          }
+        ],
+        "excerpts": [
+          {
+            "ref": 1,
+            "models": [
+              "HL-L2464DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "lines": {
+              "1": "항목: 인쇄 속도 1 2 / 단면 인쇄 3",
+              "2": "값: 분당 최대 28페이지(A4 크기)",
+              "3": "분당 최대 30페이지(Letter 크기)",
+              "4": "각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.",
+              "5": "각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+              "6": "각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+            }
+          },
+          {
+            "ref": 2,
+            "models": [
+              "DCP-L2605DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "lines": {
+              "1": "항목: 인쇄 속도 1 2 / 단면 인쇄 3",
+              "2": "값: 분당 최대 30페이지(A4 크기)",
+              "3": "분당 최대 32페이지(Letter 크기)",
+              "4": "각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.",
+              "5": "각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+              "6": "각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+            }
+          },
+          {
+            "ref": 3,
+            "models": [
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+            "lines": {
+              "1": "항목: 인쇄 속도 1 2 / 단면 인쇄 3",
+              "2": "값: 분당 최대 34페이지(A4 크기)",
+              "3": "분당 최대 36페이지(Letter 크기)",
+              "4": "각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.",
+              "5": "각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+              "6": "각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다."
+            }
+          },
+          {
+            "ref": 4,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "프린터 사양 > 첫장 인쇄 시간 4",
+            "lines": {
+              "1": "항목: 첫장 인쇄 시간 4",
+              "2": "값: 23 °C 에서 8.5초 미만",
+              "3": "각주 4: 대기 모드 및 표준 용지함에서."
+            }
+          },
+          {
+            "ref": 5,
+            "models": [
+              "HL-L2464DW",
+              "DCP-L2605DW",
+              "DCP-L2640DW",
+              "MFC-L2805DW",
+              "MFC-L2885DW"
+            ],
+            "title": "복사 사양 > 첫 복사본 출력 시간 1",
+            "lines": {
+              "1": "항목: 첫 복사본 출력 시간 1",
+              "2": "값: 23 °C 에서 10초 미만",
+              "3": "각주 1: 대기 모드 및 표준 용지함에서."
+            }
+          }
+        ]
+      },
+      "output": {
+        "reviews": [
+          {
+            "index": 0,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 1,
+                "line": 1
+              },
+              {
+                "ref": 1,
+                "line": 2
+              },
+              {
+                "ref": 1,
+                "line": 3
+              },
+              {
+                "ref": 1,
+                "line": 4
+              },
+              {
+                "ref": 1,
+                "line": 5
+              },
+              {
+                "ref": 1,
+                "line": 6
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 2,
+                "line": 1
+              },
+              {
+                "ref": 2,
+                "line": 2
+              },
+              {
+                "ref": 2,
+                "line": 3
+              },
+              {
+                "ref": 2,
+                "line": 4
+              },
+              {
+                "ref": 2,
+                "line": 5
+              },
+              {
+                "ref": 2,
+                "line": 6
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 3
+              },
+              {
+                "ref": 3,
+                "line": 4
+              },
+              {
+                "ref": 3,
+                "line": 5
+              },
+              {
+                "ref": 3,
+                "line": 6
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 3
+              },
+              {
+                "ref": 3,
+                "line": 4
+              },
+              {
+                "ref": 3,
+                "line": 5
+              },
+              {
+                "ref": 3,
+                "line": 6
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "decision": "keep",
+            "spans": [
+              {
+                "ref": 3,
+                "line": 1
+              },
+              {
+                "ref": 3,
+                "line": 2
+              },
+              {
+                "ref": 3,
+                "line": 3
+              },
+              {
+                "ref": 3,
+                "line": 4
+              },
+              {
+                "ref": 3,
+                "line": 5
+              },
+              {
+                "ref": 3,
+                "line": 6
+              },
+              {
+                "ref": 4,
+                "line": 1
+              },
+              {
+                "ref": 4,
+                "line": 2
+              },
+              {
+                "ref": 4,
+                "line": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "after_review",
+      "parts": [
+        {
+          "model": "HL-L2464DW",
+          "answer": "단면 인쇄 속도는 A4 최대 28페이지/분, Letter 최대 30페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+          "refs": [
+            1,
+            4
+          ]
+        },
+        {
+          "model": "DCP-L2605DW",
+          "answer": "단면 인쇄 속도는 A4 최대 30페이지/분, Letter 최대 32페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+          "refs": [
+            2,
+            4
+          ]
+        },
+        {
+          "model": "DCP-L2640DW",
+          "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        {
+          "model": "MFC-L2805DW",
+          "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+          "refs": [
+            3,
+            4
+          ]
+        },
+        {
+          "model": "MFC-L2885DW",
+          "answer": "단면 인쇄 속도는 A4 최대 34페이지/분, Letter 최대 36페이지/분이며, 첫 장 인쇄 시간은 23°C에서 8.5초 미만입니다(대기 모드, 표준 용지함). 문서 종류에 따라 속도가 달라질 수 있고, 무선 LAN 연결 시 느려질 수 있습니다.",
+          "refs": [
+            3,
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: HL-L2464DW\n항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 28페이지(A4 크기)\n분당 최대 30페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#06",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 28페이지(A4 크기)\n분당 최대 30페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2,
+        3
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 5,
+      "score": 0.029910714285714284
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: DCP-L2605DW\n항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 30페이지(A4 크기)\n분당 최대 32페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#07",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 30페이지(A4 크기)\n분당 최대 32페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2,
+        3
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2605DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 6,
+      "score": 0.029273504273504274
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 34페이지(A4 크기)\n분당 최대 36페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "title": "프린터 사양 > 인쇄 속도 1 2 > 단면 인쇄 3",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#08",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 인쇄 속도 1 2 / 단면 인쇄 3\n값: 분당 최대 34페이지(A4 크기)\n분당 최대 36페이지(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.\n각주 3: 이러한 인쇄 속도는 단면 인쇄용이며 ISO/IEC 24734 표준에 따라 측정됩니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2,
+        3
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 3,
+      "score": 0.031746031746031744
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 첫장 인쇄 시간 4\n값: 23 °C 에서 8.5초 미만\n각주 4: 대기 모드 및 표준 용지함에서.",
+      "title": "프린터 사양 > 첫장 인쇄 시간 4",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#11",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 첫장 인쇄 시간 4\n값: 23 °C 에서 8.5초 미만\n각주 4: 대기 모드 및 표준 용지함에서.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        4
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 1,
+      "score": 0.03278688524590164
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 복사 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 첫 복사본 출력 시간 1\n값: 23 °C 에서 10초 미만\n각주 1: 대기 모드 및 표준 용지함에서.",
+      "title": "복사 사양 > 첫 복사본 출력 시간 1",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p626#15",
+      "pdf_page": 626,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:복사 사양"
+      ],
+      "quote_text": "항목: 첫 복사본 출력 시간 1\n값: 23 °C 에서 10초 미만\n각주 1: 대기 모드 및 표준 용지함에서.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=626",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1
+      ],
+      "printed_page": 619,
+      "section_path": "Home > 부록 > 사양 > 복사 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        626
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 2,
+      "score": 0.03225806451612903
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: HL-L2464DW, DCP-L2605DW\n항목: 인쇄 속도 1 2 / 양면 인쇄\n값: 최대 15면/분(최대 7.5매/분)(Letter 또는 A4 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+      "title": "프린터 사양 > 인쇄 속도 1 2 > 양면 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#09",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 인쇄 속도 1 2 / 양면 인쇄\n값: 최대 15면/분(최대 7.5매/분)(Letter 또는 A4 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 4,
+      "score": 0.030536130536130537
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 프린터 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 인쇄 속도 1 2 / 양면 인쇄\n값: 최대 16페이지/분(최대 8매/분)(A4 크기)\n최대 17페이지/분(최대 8.5매/분)(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+      "title": "프린터 사양 > 인쇄 속도 1 2 > 양면 인쇄",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p627#10",
+      "pdf_page": 627,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:프린터 사양"
+      ],
+      "quote_text": "항목: 인쇄 속도 1 2 / 양면 인쇄\n값: 최대 16페이지/분(최대 8매/분)(A4 크기)\n최대 17페이지/분(최대 8.5매/분)(Letter 크기)\n각주 1: 인쇄 속도는 인쇄하는 문서 종류에 따라 다를 수 있습니다.\n각주 2: 제품이 무선 LAN으로 연결되면 인쇄 속도가 느려질 수 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=627",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        1,
+        2
+      ],
+      "printed_page": 620,
+      "section_path": "Home > 부록 > 사양 > 프린터 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        627
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 7,
+      "score": 0.02900988017658188
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 대기 2\n값: 25 °C에서 약 43 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 대기 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#03",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 대기 2\n값: 25 °C에서 약 43 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 8,
+      "score": 0.028790389395194696
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인쇄 용지 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 양면 / 자동 양면 인쇄 / 용지 크기\n값: A4",
+      "title": "인쇄 용지 사양 > 양면 > 자동 양면 인쇄 / 용지 크기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p625#10",
+      "pdf_page": 625,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인쇄 용지 사양"
+      ],
+      "quote_text": "항목: 양면 / 자동 양면 인쇄 / 용지 크기\n값: A4",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=625",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 618,
+      "section_path": "Home > 부록 > 사양 > 인쇄 용지 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 9,
+      "score": 0.027479766610201392
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 복사 (저소음 모드) 2\n값: 25 °C에서 약 280 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 복사 (저소음 모드) 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p623#02",
+      "pdf_page": 623,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 복사 (저소음 모드) 2\n값: 25 °C에서 약 280 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=623",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 616,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 10,
+      "score": 0.015625
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, MFC-L2805DW\n항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 480 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 복사 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#12",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 복사 2\n값: 25 °C에서 약 480 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "MFC-L2805DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 11,
+      "score": 0.015151515151515152
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 인쇄 (저소음 모드) 2\n값: 25 °C에서 약 270 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 인쇄 (저소음 모드) 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#11",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 인쇄 (저소음 모드) 2\n값: 25 °C에서 약 270 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 12,
+      "score": 0.014925373134328358
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 비품\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n■ 인박스 토너: (제품과 함께 제공됨) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2640DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 1,500페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2920DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 5,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2880DWXL\n■ 기타 국가의 경우\n■ 비품 제품 코드 / 대략적인 수명 (페이지 출력량) / 적용 가능한 모델\n■ 표준 토너: TN2570 (인도의 경우) TN2560 (기타 국가의 경우) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2605DW/DCP-L2640DW/ DCP-L2680DW/MFC-L2805DW/ MFC-L2885DW\n■ 대용량 토너: TN2570XL (인도의 경우) TN2560XL (기타 국가의 경우) / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2605DW/DCP-L2640DW/ DCP-L2680DW/MFC-L2805DW/ MFC-L2885DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / (인도, 한국 및 필리핀 제외) DCP-L2640DW/DCP-L2680DW/ MFC-L2805DW/MFC-L2885DW",
+      "title": "비품",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p630#02",
+      "pdf_page": 630,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0442",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p630#t1",
+        "MAN-LASER-CVL2508#p630#t2"
+      ],
+      "quote_text": "■ 인박스 토너: (제품과 함께 제공됨) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2640DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 1,500페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2920DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 5,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2880DWXL\n■ 기타 국가의 경우\n■ 비품 제품 코드 / 대략적인 수명 (페이지 출력량) / 적용 가능한 모델\n■ 표준 토너: TN2570 (인도의 경우) TN2560 (기타 국가의 경우) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2605DW/DCP-L2640DW/ DCP-L2680DW/MFC-L2805DW/ MFC-L2885DW\n■ 대용량 토너: TN2570XL (인도의 경우) TN2560XL (기타 국가의 경우) / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / DCP-L2605DW/DCP-L2640DW/ DCP-L2680DW/MFC-L2805DW/ MFC-L2885DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / (인도, 한국 및 필리핀 제외) DCP-L2640DW/DCP-L2680DW/ MFC-L2805DW/MFC-L2885DW",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 623,
+      "section_path": "Home > 부록 > 비품",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p630#03",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p630#01",
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 13,
+      "score": 0.014705882352941176
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 인쇄 용지 사양\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 용지 입력 / 용지함 (표준) / 용지 크기\n값: A4, Letter, B5(JIS), B5(ISO), A5, A5(긴 쪽), B6(JIS), A6, Executive,\n16K(195x270mm), A4 짧음 (270mm 종이)",
+      "title": "인쇄 용지 사양 > 용지 입력 > 용지함 (표준) / 용지 크기",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#19",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:인쇄 용지 사양"
+      ],
+      "quote_text": "항목: 용지 입력 / 용지함 (표준) / 용지 크기\n값: A4, Letter, B5(JIS), B5(ISO), A5, A5(긴 쪽), B6(JIS), A6, Executive,\n16K(195x270mm), A4 짧음 (270mm 종이)",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 인쇄 용지 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_table",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 14,
+      "score": 0.014492753623188406
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 비품\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n토너 카트리지나 드럼 유니트 같은 비품을 교체할 시기가 되면 제품의 제어판이나 Status Monitor에 오류 메시\n지가 나타납니다. 본 제품의 비품에 대한 자세한 내용을 보려면 www.brother.com/original을 방문하거나 가까\n운 Brother 대리점에 문의하십시오.\n비품 제품 코드는 국가 및 지역에 따라 다릅니다.\n토너 카트리지\n■ 호주 및 뉴질랜드의 경우\n■ 비품 제품 코드 / 대략적인 수명 (페이지 출력량) / 적용 가능한 모델\n■ 표준 토너: TN2530 / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/DCP-L2640DW/ HL-L2480DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW/ MFC-L2880DWXL/MFC-L2920DW\n■ 대용량 토너: TN2530XL / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/DCP-L2640DW/ HL-L2480DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW/ MFC-L2880DWXL/MFC-L2920DW\n■ 초대용량 토너: TN2530XXL / 약 5,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2880DW/MFC-L2880DWXL/ MFC-L2920DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 700페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/HL-L2480DW",
+      "title": "비품",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p630#01",
+      "pdf_page": 630,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0442",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p630#t1",
+        "MAN-LASER-CVL2508#p630#t2"
+      ],
+      "quote_text": "토너 카트리지나 드럼 유니트 같은 비품을 교체할 시기가 되면 제품의 제어판이나 Status Monitor에 오류 메시\n지가 나타납니다. 본 제품의 비품에 대한 자세한 내용을 보려면 www.brother.com/original을 방문하거나 가까\n운 Brother 대리점에 문의하십시오.\n비품 제품 코드는 국가 및 지역에 따라 다릅니다.\n토너 카트리지\n■ 호주 및 뉴질랜드의 경우\n■ 비품 제품 코드 / 대략적인 수명 (페이지 출력량) / 적용 가능한 모델\n■ 표준 토너: TN2530 / 약 1,200페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/DCP-L2640DW/ HL-L2480DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW/ MFC-L2880DWXL/MFC-L2920DW\n■ 대용량 토너: TN2530XL / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/DCP-L2640DW/ HL-L2480DW/MFC-L2800DW/ MFC-L2820DW/MFC-L2880DW/ MFC-L2880DWXL/MFC-L2920DW\n■ 초대용량 토너: TN2530XXL / 약 5,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / MFC-L2880DW/MFC-L2880DWXL/ MFC-L2920DW\n■ 인박스 토너: (제품과 함께 제공됨) / 약 700페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / HL-L2464DW/HL-L2480DW",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 623,
+      "section_path": "Home > 부록 > 비품",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p630#02",
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "HL-L2464DW",
+        "DCP-L2640DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 15,
+      "score": 0.014285714285714285
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 비품\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n■ 인박스 토너: (제품과 함께 제공됨) / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / (인도의 경우) DCP-L2605DW/ DCP-L2640DW/DCP-L2680DW (필리핀의 경우) DCP-L2640DW (한국의 경우) MFC-L2805DW",
+      "title": "비품",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p630#03",
+      "pdf_page": 630,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0442",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p630#t2"
+      ],
+      "quote_text": "■ 인박스 토너: (제품과 함께 제공됨) / 약 3,000페이지 (※ 대략적인 카트리지 용량은 ISO/IEC 19752에 따라 공언된 것입니다.) (※ A4/Letter 단면 페이지) / (인도의 경우) DCP-L2605DW/ DCP-L2640DW/DCP-L2680DW (필리핀의 경우) DCP-L2640DW (한국의 경우) MFC-L2805DW",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=630",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 623,
+      "section_path": "Home > 부록 > 비품",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p631#01",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p630#02",
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW"
+      ],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 16,
+      "score": 0.013888888888888888
+    },
+    {
+      "text": "[흑백 레이저 설명서] 페이지 프린트 방식 > 스캔 불가능 및 인쇄 불가능 영역\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n아래 표의 영역은 가장 일반적으로 사용되는 용지 크기의 가장자리에서 최대 스캔 불가능 및 인쇄 불가능 영역을\n나타냅니다. 이러한 영역은 용지 크기 또는 사용 중인 응용 프로그램의 설정에 따라 달라질 수 있습니다.\n1\n2 4\n3\n이러한 영역에서는 스캔, 복사 또는 인쇄를 시도하지 마십시오. 해당 영역에 포함된 내용은 출력에 반영되\n지 않습니다.\n■ 용도: 팩스(송신) / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 2.9 mm / 왼쪽 (2) 오른쪽 (4): 3.9 mm\n■ 용도: 팩스(송신) / 문서 크기: A4 / 상단 (1) 하단 (3): 2.9 mm / 왼쪽 (2) 오른쪽 (4): (ADF) 1.0 mm (스캐너 유리) 3.0 mm\n■ 용도: 복사 (※ 1-in-1 복사본 및 100% 문서 크기 복사본) / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 4.0 mm / 왼쪽 (2) 오른쪽 (4): 4.0 mm\n■ 용도: 복사 (※ 1-in-1 복사본 및 100% 문서 크기 복사본) / 문서 크기: A4 / 상단 (1) 하단 (3): 4.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: Letter / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: A4 / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: Legal / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: 인쇄 / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 4.2 mm / 왼쪽 (2) 오른쪽 (4): 4.2 mm\n■ 용도: 인쇄 / 문서 크기: A4 / 상단 (1) 하단 (3): 4.2 mm / 왼쪽 (2) 오른쪽 (4): 4.2 mm\n관련 정보\n• 페이지 프린트 방식",
+      "title": "스캔 불가능 및 인쇄 불가능 영역",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p055#01",
+      "pdf_page": 55,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0039",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p055#t1"
+      ],
+      "quote_text": "아래 표의 영역은 가장 일반적으로 사용되는 용지 크기의 가장자리에서 최대 스캔 불가능 및 인쇄 불가능 영역을\n나타냅니다. 이러한 영역은 용지 크기 또는 사용 중인 응용 프로그램의 설정에 따라 달라질 수 있습니다.\n1\n2 4\n3\n이러한 영역에서는 스캔, 복사 또는 인쇄를 시도하지 마십시오. 해당 영역에 포함된 내용은 출력에 반영되\n지 않습니다.\n■ 용도: 팩스(송신) / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 2.9 mm / 왼쪽 (2) 오른쪽 (4): 3.9 mm\n■ 용도: 팩스(송신) / 문서 크기: A4 / 상단 (1) 하단 (3): 2.9 mm / 왼쪽 (2) 오른쪽 (4): (ADF) 1.0 mm (스캐너 유리) 3.0 mm\n■ 용도: 복사 (※ 1-in-1 복사본 및 100% 문서 크기 복사본) / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 4.0 mm / 왼쪽 (2) 오른쪽 (4): 4.0 mm\n■ 용도: 복사 (※ 1-in-1 복사본 및 100% 문서 크기 복사본) / 문서 크기: A4 / 상단 (1) 하단 (3): 4.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: Letter / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: A4 / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: Scan (스캔) / 문서 크기: Legal / 상단 (1) 하단 (3): 3.0 mm / 왼쪽 (2) 오른쪽 (4): 3.0 mm\n■ 용도: 인쇄 / 문서 크기: Letter, Legal / 상단 (1) 하단 (3): 4.2 mm / 왼쪽 (2) 오른쪽 (4): 4.2 mm\n■ 용도: 인쇄 / 문서 크기: A4 / 상단 (1) 하단 (3): 4.2 mm / 왼쪽 (2) 오른쪽 (4): 4.2 mm\n관련 정보\n• 페이지 프린트 방식",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=55",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 48,
+      "section_path": "Home > 페이지 프린트 방식 > 스캔 불가능 및 인쇄 불가능 영역",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 17,
+      "score": 0.0136986301369863
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 자동 문서 공급장치 ADF\n값: 최대 50매\n최상의 결과를 위한 권장 사항:\n• 온도: 20°C~30°C\n• 습도: 50%~70%\n• 용지: 80 g/m²",
+      "title": "일반 사양 > 자동 문서 공급장치 ADF",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p624#13",
+      "pdf_page": 624,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 자동 문서 공급장치 ADF\n값: 최대 50매\n최상의 결과를 위한 권장 사항:\n• 온도: 20°C~30°C\n• 습도: 50%~70%\n• 용지: 80 g/m²",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=624",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [],
+      "printed_page": 617,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW"
+      ],
+      "rank": 18,
+      "score": 0.0136986301369863
+    },
+    {
+      "text": "[흑백 레이저 설명서] 문제 해결 > 인쇄 문제\n적용 모델: HL-L2464DW, DCP-L2605DW, DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n\n■ 문제: 제품이 갑자기 인쇄되거나 왜곡된 텍스트가 인쇄됩니다. / 제안: 응용 프로그램의 설정이 본 제품에서 작동하도록 설정되어 있는지 확인하십시오.\n■ 문제: 제품이 갑자기 인쇄되거나 왜곡된 텍스트가 인쇄됩니다. / 제안: Brother 프린터 드라이버가 응용 프로그램의 인쇄 창에서 선택되었는지 확인합니다.\n■ 문제: 제품이 처음 몇 페이지는 올바로 인쇄하지만 그 다음 일부 페이지에서 텍스트가 누락됩니다. / 제안: 응용 프로그램의 설정이 본 제품에서 작동하도록 설정되어 있는지 확인하십시오.\n■ 문제: 제품이 처음 몇 페이지는 올바로 인쇄하지만 그 다음 일부 페이지에서 텍스트가 누락됩니다. / 제안: 제품이 컴퓨터에서 보낸 모든 데이터를 수신하지 않습니다. 인터페이스 케이블을 제대로 연결했는지 확인하십시오.\n■ 문제: 단면 또는 양면으로 인쇄할 수 없습니다. / 제안: (Windows) 프린터 드라이버에서 양면 옵션을 변경합니다. • 일시적으로 변경하려면 애플리케이션의 프린터 드라이버에서 없음 또는 양면인쇄를 선택합니다. → 관련 정보: 문서 인쇄(Windows) • 영구적으로 변경하려면 기본 프린터 드라이버 설정을 변경합니다. → 관련 정보:기본 인쇄 설정 변경 (Windows)\n■ 문제: 프린터 드라이버 설정이 양면이고 제품이 자동 양면 인쇄를 지원하지만 제품이 용지 양면에 인쇄하지 않습니다. / 제안: 프린터 드라이버에서 용지 크기 설정을 확인하십시오. A4 용지를 선택해야 합니다. 지원되는 용지 무게는 60~105g/m²입니다\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 프린터 드라이버에서 해상도를 줄입니다.\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 조용한 모드를 실행한 경우 프린터 드라이버나 제품 메뉴에서 해제하십시오.\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 계속 인쇄할 경우 인쇄 속도가 자동으로 저하되어 제품 내부의 온도를 낮출 수 있습니다.",
+      "title": "인쇄 문제",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p473#01",
+      "pdf_page": 473,
+      "page_span": null,
+      "parent_id": "MAN-LASER-CVL2508#sec0365",
+      "table_ids": [
+        "MAN-LASER-CVL2508#p472#t1"
+      ],
+      "quote_text": "■ 문제: 제품이 갑자기 인쇄되거나 왜곡된 텍스트가 인쇄됩니다. / 제안: 응용 프로그램의 설정이 본 제품에서 작동하도록 설정되어 있는지 확인하십시오.\n■ 문제: 제품이 갑자기 인쇄되거나 왜곡된 텍스트가 인쇄됩니다. / 제안: Brother 프린터 드라이버가 응용 프로그램의 인쇄 창에서 선택되었는지 확인합니다.\n■ 문제: 제품이 처음 몇 페이지는 올바로 인쇄하지만 그 다음 일부 페이지에서 텍스트가 누락됩니다. / 제안: 응용 프로그램의 설정이 본 제품에서 작동하도록 설정되어 있는지 확인하십시오.\n■ 문제: 제품이 처음 몇 페이지는 올바로 인쇄하지만 그 다음 일부 페이지에서 텍스트가 누락됩니다. / 제안: 제품이 컴퓨터에서 보낸 모든 데이터를 수신하지 않습니다. 인터페이스 케이블을 제대로 연결했는지 확인하십시오.\n■ 문제: 단면 또는 양면으로 인쇄할 수 없습니다. / 제안: (Windows) 프린터 드라이버에서 양면 옵션을 변경합니다. • 일시적으로 변경하려면 애플리케이션의 프린터 드라이버에서 없음 또는 양면인쇄를 선택합니다. → 관련 정보: 문서 인쇄(Windows) • 영구적으로 변경하려면 기본 프린터 드라이버 설정을 변경합니다. → 관련 정보:기본 인쇄 설정 변경 (Windows)\n■ 문제: 프린터 드라이버 설정이 양면이고 제품이 자동 양면 인쇄를 지원하지만 제품이 용지 양면에 인쇄하지 않습니다. / 제안: 프린터 드라이버에서 용지 크기 설정을 확인하십시오. A4 용지를 선택해야 합니다. 지원되는 용지 무게는 60~105g/m²입니다\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 프린터 드라이버에서 해상도를 줄입니다.\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 조용한 모드를 실행한 경우 프린터 드라이버나 제품 메뉴에서 해제하십시오.\n■ 문제: 인쇄 속도가 너무 느립니다. / 제안: 계속 인쇄할 경우 인쇄 속도가 자동으로 저하되어 제품 내부의 온도를 낮출 수 있습니다.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=473",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "text",
+      "footnote_ids": [],
+      "printed_page": 466,
+      "section_path": "Home > 문제 해결 > 인쇄 문제",
+      "document_type": "manual",
+      "next_chunk_id": "MAN-LASER-CVL2508#p473#02",
+      "prev_chunk_id": "MAN-LASER-CVL2508#p472#02",
+      "footnote_pages": [],
+      "label_confidence": "medium",
+      "mentioned_models": [],
+      "applicable_models": [
+        "HL-L2464DW",
+        "DCP-L2605DW",
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "chapter_default",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 19,
+      "score": 0.013513513513513514
+    },
+    {
+      "text": "[흑백 레이저 설명서] 부록 > 사양 > 일반 사양\n적용 모델: DCP-L2640DW, MFC-L2805DW, MFC-L2885DW\n항목: 소비 전력 평균 / 인쇄 2\n값: 25 °C에서 약 470 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "title": "일반 사양 > 소비 전력 평균 > 인쇄 2",
+      "version": "BROTHER10-PUBLIC-v2+chunker-v4.10",
+      "chunk_id": "MAN-LASER-CVL2508#p622#10",
+      "pdf_page": 622,
+      "page_span": null,
+      "parent_id": null,
+      "table_ids": [
+        "MAN-LASER-CVL2508#spec:일반 사양"
+      ],
+      "quote_text": "항목: 소비 전력 평균 / 인쇄 2\n값: 25 °C에서 약 470 W\n각주 2: 제품이 ENERGY STAR Ver. 3.1 테스트 방법과 동일한 네트워크 연결을 사용하여 연결된 경우 측정.",
+      "source_url": "https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpl2508dw/kor/PDF/PDF.pdf#page=622",
+      "document_id": "MAN-LASER-CVL2508",
+      "file_sha256": "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
+      "collected_at": "2026-11-20T17:47:18+09:00",
+      "content_type": "spec_row",
+      "footnote_ids": [
+        2
+      ],
+      "printed_page": 615,
+      "section_path": "Home > 부록 > 사양 > 일반 사양",
+      "document_type": "manual",
+      "next_chunk_id": null,
+      "prev_chunk_id": null,
+      "footnote_pages": [
+        624
+      ],
+      "label_confidence": "high",
+      "mentioned_models": [],
+      "applicable_models": [
+        "DCP-L2640DW",
+        "MFC-L2805DW",
+        "MFC-L2885DW"
+      ],
+      "related_models_raw": null,
+      "applicability_basis": "spec_row_group",
+      "unresolved_footnotes": [],
+      "not_applicable_models": [],
+      "rank": 20,
+      "score": 0.013513513513513514
+    }
+  ],
+  "scope": {
+    "conditions": [
+      "단면"
+    ],
+    "context_limit": 5,
+    "source_rows": [],
+    "exclusions": [],
+    "row_conditions": {}
+  },
+  "score": {
+    "ans": false,
+    "ev": true,
+    "hit": true,
+    "why": "require"
+  }
+}
