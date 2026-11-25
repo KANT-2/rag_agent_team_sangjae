@@ -1,0 +1,3377 @@
+[
+  {
+    "n": 1,
+    "q": "DCP-L2640DW 스캐너 유리에 올려놓고 복사·스캔할 수 있는 원고 길이는 최대 몇 mm인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p054#01",
+        "rank": 1,
+        "score": 39.3496
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#17",
+        "rank": 2,
+        "score": 25.2892
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p052#01",
+        "rank": 3,
+        "score": 24.2414
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p055#01",
+        "rank": 4,
+        "score": 21.8642
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p143#02",
+        "rank": 5,
+        "score": 21.2583
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#16",
+        "rank": 6,
+        "score": 19.1862
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#22",
+        "rank": 7,
+        "score": 19.106
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p142#02",
+        "rank": 8,
+        "score": 18.8799
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p136#01",
+        "rank": 9,
+        "score": 18.3757
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#01",
+        "rank": 10,
+        "score": 17.7628
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p140#02",
+        "rank": 11,
+        "score": 17.7065
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#15",
+        "rank": 12,
+        "score": 17.5015
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p518#01",
+        "rank": 13,
+        "score": 16.5022
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p132#01",
+        "rank": 14,
+        "score": 16.4824
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#10",
+        "rank": 15,
+        "score": 15.4222
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p135#01",
+        "rank": 16,
+        "score": 15.2342
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p437#01",
+        "rank": 17,
+        "score": 13.775
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p500#01",
+        "rank": 18,
+        "score": 13.6687
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p093#02",
+        "rank": 19,
+        "score": 13.5023
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p124#01",
+        "rank": 20,
+        "score": 13.4999
+      }
+    ],
+    "refs": {
+      "L54": [
+        1
+      ],
+      "L624": [
+        2,
+        6,
+        12
+      ]
+    }
+  },
+  {
+    "n": 2,
+    "q": "DCP-T830DW로 봉투에 인쇄할 때 봉투 위쪽 가장자리에서 인쇄되지 않는 영역은 몇 mm인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p051#01",
+        "rank": 1,
+        "score": 35.7946
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p060#02",
+        "rank": 2,
+        "score": 21.9325
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p058#01",
+        "rank": 3,
+        "score": 21.5287
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p067#01",
+        "rank": 4,
+        "score": 19.2873
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p042#01",
+        "rank": 5,
+        "score": 18.0597
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#07",
+        "rank": 6,
+        "score": 18.0321
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#03",
+        "rank": 7,
+        "score": 17.7372
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p080#01",
+        "rank": 8,
+        "score": 17.2219
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#01",
+        "rank": 9,
+        "score": 16.9701
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#01",
+        "rank": 10,
+        "score": 16.7454
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#02",
+        "rank": 11,
+        "score": 16.6931
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#06",
+        "rank": 12,
+        "score": 16.0031
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p043#01",
+        "rank": 13,
+        "score": 15.9677
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p041#01",
+        "rank": 14,
+        "score": 14.9898
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p049#01",
+        "rank": 15,
+        "score": 13.3286
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#02",
+        "rank": 16,
+        "score": 12.9577
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p064#01",
+        "rank": 17,
+        "score": 12.8364
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p459#09",
+        "rank": 18,
+        "score": 12.1904
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p409#01",
+        "rank": 19,
+        "score": 11.0407
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p459#12",
+        "rank": 20,
+        "score": 10.816
+      }
+    ],
+    "refs": {
+      "I51": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 3,
+    "q": "MFC-L2805DW를 PaperPort 같은 Windows 프로그램에서 TWAIN 드라이버로 스캔할 때, 스캔 유형을 \"텍스트\"로 고르면 어떤 해상도와 컬러 설정이 적용되나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p121#01",
+        "rank": 1,
+        "score": 42.7358
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p119#01",
+        "rank": 2,
+        "score": 36.007
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p122#02",
+        "rank": 3,
+        "score": 29.9055
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p123#01",
+        "rank": 4,
+        "score": 29.0739
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p500#01",
+        "rank": 5,
+        "score": 27.7673
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p122#01",
+        "rank": 6,
+        "score": 26.3032
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p120#01",
+        "rank": 7,
+        "score": 24.612
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p124#01",
+        "rank": 8,
+        "score": 22.3417
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p126#01",
+        "rank": 9,
+        "score": 22.2697
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p091#01",
+        "rank": 10,
+        "score": 21.4098
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p112#01",
+        "rank": 11,
+        "score": 20.8308
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p473#01",
+        "rank": 12,
+        "score": 20.7453
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p113#01",
+        "rank": 13,
+        "score": 19.8559
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p093#01",
+        "rank": 14,
+        "score": 19.7324
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p089#01",
+        "rank": 15,
+        "score": 19.5526
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p093#02",
+        "rank": 16,
+        "score": 18.8007
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p127#01",
+        "rank": 17,
+        "score": 18.022
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p109#01",
+        "rank": 18,
+        "score": 17.7025
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p117#01",
+        "rank": 19,
+        "score": 17.3146
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p111#02",
+        "rank": 20,
+        "score": 17.1849
+      }
+    ],
+    "refs": {
+      "L121": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 4,
+    "q": "주소록 번호를 묶어 동보 전송용 그룹을 만들려고 합니다. 그룹 한 개에 등록할 수 있는 번호 수 한도가 MFC-L2805DW와 MFC-L2885DW에서 같은가요? 각 모델의 한도를 알려 주세요.",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p223#01",
+        "rank": 1,
+        "score": 39.8825
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#01",
+        "rank": 2,
+        "score": 37.4603
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#02",
+        "rank": 3,
+        "score": 34.0727
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p224#01",
+        "rank": 4,
+        "score": 33.5495
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p227#02",
+        "rank": 5,
+        "score": 32.6338
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#03",
+        "rank": 6,
+        "score": 32.5253
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p228#02",
+        "rank": 7,
+        "score": 31.9538
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p227#01",
+        "rank": 8,
+        "score": 30.4684
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p223#02",
+        "rank": 9,
+        "score": 30.3807
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p229#01",
+        "rank": 10,
+        "score": 30.3077
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p228#01",
+        "rank": 11,
+        "score": 30.0203
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p225#02",
+        "rank": 12,
+        "score": 29.9512
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p254#01",
+        "rank": 13,
+        "score": 28.7242
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p225#01",
+        "rank": 14,
+        "score": 28.6005
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p260#01",
+        "rank": 15,
+        "score": 24.6447
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p323#02",
+        "rank": 16,
+        "score": 24.4875
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p184#01",
+        "rank": 17,
+        "score": 23.7976
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p602#01",
+        "rank": 18,
+        "score": 23.4705
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p324#01",
+        "rank": 19,
+        "score": 22.6032
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p386#01",
+        "rank": 20,
+        "score": 21.271
+      }
+    ],
+    "refs": {
+      "L223": [
+        1,
+        9
+      ]
+    }
+  },
+  {
+    "n": 5,
+    "q": "DCP-L2605DW 화면에 \"토너 부족\"이 떴어요. 바로 인쇄를 멈춰야 하나요? 지금 해 둘 일은 무엇인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p445#01",
+        "rank": 1,
+        "score": 15.1278
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p475#01",
+        "rank": 2,
+        "score": 11.9703
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p511#01",
+        "rank": 3,
+        "score": 11.6658
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p479#01",
+        "rank": 4,
+        "score": 10.6342
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p442#02",
+        "rank": 5,
+        "score": 10.5318
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p552#01",
+        "rank": 6,
+        "score": 9.7334
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p069#01",
+        "rank": 7,
+        "score": 9.3254
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p033#01",
+        "rank": 8,
+        "score": 8.8709
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p510#01",
+        "rank": 9,
+        "score": 8.4838
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p508#01",
+        "rank": 10,
+        "score": 8.3751
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p445#02",
+        "rank": 11,
+        "score": 8.3051
+      },
+      {
+        "chunk_id": "QSG-LASER-CVL2480#p001#02",
+        "rank": 12,
+        "score": 7.974
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p443#01",
+        "rank": 13,
+        "score": 7.8527
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p516#01",
+        "rank": 14,
+        "score": 7.8337
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p552#02",
+        "rank": 15,
+        "score": 7.7738
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p513#01",
+        "rank": 16,
+        "score": 7.7698
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p521#02",
+        "rank": 17,
+        "score": 7.6803
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p477#01",
+        "rank": 18,
+        "score": 7.6011
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p478#02",
+        "rank": 19,
+        "score": 7.2782
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p523#01",
+        "rank": 20,
+        "score": 7.2004
+      }
+    ],
+    "refs": {
+      "L445": [
+        1,
+        11
+      ],
+      "L511": [
+        3
+      ]
+    }
+  },
+  {
+    "n": 6,
+    "q": "DCP-T730DW의 수동 급지 슬롯으로 인쇄하다가 \"Paper Jam\" 메시지가 떴습니다. 안에 걸린 종이가 보이지 않는다면 어떤 원인을 의심해야 하고, 용지는 어떻게 넣어야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p300#01",
+        "rank": 1,
+        "score": 48.3335
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p299#02",
+        "rank": 2,
+        "score": 45.9031
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p045#01",
+        "rank": 3,
+        "score": 36.0606
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p046#01",
+        "rank": 4,
+        "score": 30.4187
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p044#01",
+        "rank": 5,
+        "score": 28.4774
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p301#01",
+        "rank": 6,
+        "score": 27.5949
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p320#01",
+        "rank": 7,
+        "score": 26.8373
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p300#02",
+        "rank": 8,
+        "score": 26.1342
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p459#14",
+        "rank": 9,
+        "score": 26.0383
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p460#01",
+        "rank": 10,
+        "score": 25.2631
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#01",
+        "rank": 11,
+        "score": 25.0336
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p318#01",
+        "rank": 12,
+        "score": 23.4533
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p459#15",
+        "rank": 13,
+        "score": 22.4141
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p032#01",
+        "rank": 14,
+        "score": 22.2928
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p035#01",
+        "rank": 15,
+        "score": 22.2511
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p342#01",
+        "rank": 16,
+        "score": 21.0503
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#05",
+        "rank": 17,
+        "score": 20.5482
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p061#04",
+        "rank": 18,
+        "score": 20.4978
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p053#02",
+        "rank": 19,
+        "score": 19.2418
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#02",
+        "rank": 20,
+        "score": 18.8017
+      }
+    ],
+    "refs": {
+      "I45": [
+        3
+      ],
+      "I300": [
+        1,
+        8
+      ]
+    }
+  },
+  {
+    "n": 7,
+    "q": "MFC-L2805DW 제어판의 Wi-Fi 조명이 깜박이고 있으면 무슨 뜻인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p018#01",
+        "rank": 1,
+        "score": 20.5674
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p542#01",
+        "rank": 2,
+        "score": 9.6092
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p294#01",
+        "rank": 3,
+        "score": 9.093
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p296#01",
+        "rank": 4,
+        "score": 8.8015
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p295#01",
+        "rank": 5,
+        "score": 8.7536
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p628#10",
+        "rank": 6,
+        "score": 8.5576
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p573#04",
+        "rank": 7,
+        "score": 8.2402
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#02",
+        "rank": 8,
+        "score": 8.167
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p573#03",
+        "rank": 9,
+        "score": 8.1285
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p493#02",
+        "rank": 10,
+        "score": 8.095
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p016#01",
+        "rank": 11,
+        "score": 8.0428
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p573#02",
+        "rank": 12,
+        "score": 7.7674
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p298#01",
+        "rank": 13,
+        "score": 7.7102
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p573#01",
+        "rank": 14,
+        "score": 7.5027
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p572#03",
+        "rank": 15,
+        "score": 7.2936
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p010#01",
+        "rank": 16,
+        "score": 7.1813
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p494#01",
+        "rank": 17,
+        "score": 7.1594
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p572#04",
+        "rank": 18,
+        "score": 7.1142
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p281#01",
+        "rank": 19,
+        "score": 7.0217
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p273#01",
+        "rank": 20,
+        "score": 6.9533
+      }
+    ],
+    "refs": {
+      "L18": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 8,
+    "q": "DCP-T730DW와 DCP-T835DW에 USB 케이블을 연결하려고 합니다. USB 포트는 각각 제품의 어디에 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p026#03",
+        "rank": 1,
+        "score": 58.9852
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p026#01",
+        "rank": 2,
+        "score": 55.9966
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p462#05",
+        "rank": 3,
+        "score": 55.6228
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p026#02",
+        "rank": 4,
+        "score": 50.9062
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p027#01",
+        "rank": 5,
+        "score": 46.9186
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p006#03",
+        "rank": 6,
+        "score": 36.574
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p463#02",
+        "rank": 7,
+        "score": 35.4257
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p463#03",
+        "rank": 8,
+        "score": 31.2255
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p463#01",
+        "rank": 9,
+        "score": 29.3922
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p462#12",
+        "rank": 10,
+        "score": 28.5867
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p417#01",
+        "rank": 11,
+        "score": 26.0638
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p006#02",
+        "rank": 12,
+        "score": 22.5411
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p360#02",
+        "rank": 13,
+        "score": 22.085
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p014#01",
+        "rank": 14,
+        "score": 21.703
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p408#01",
+        "rank": 15,
+        "score": 20.0136
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p456#10",
+        "rank": 16,
+        "score": 19.9003
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p456#11",
+        "rank": 17,
+        "score": 19.8056
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p361#01",
+        "rank": 18,
+        "score": 19.5177
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p001#02",
+        "rank": 19,
+        "score": 19.4587
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#02",
+        "rank": 20,
+        "score": 17.6177
+      }
+    ],
+    "refs": {
+      "I26": [
+        1,
+        2,
+        4
+      ],
+      "Q6": [
+        6,
+        12
+      ]
+    }
+  },
+  {
+    "n": 9,
+    "q": "DCP-T530DW의 잉크가 얼마나 남았는지는 어디로 확인하고, 어느 수준이 되면 다시 채워야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#03",
+        "rank": 1,
+        "score": 29.7808
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#01",
+        "rank": 2,
+        "score": 29.7006
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p344#01",
+        "rank": 3,
+        "score": 24.3795
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p297#03",
+        "rank": 4,
+        "score": 24.2631
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p374#01",
+        "rank": 5,
+        "score": 24.0356
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p297#02",
+        "rank": 6,
+        "score": 23.3438
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p372#01",
+        "rank": 7,
+        "score": 22.7484
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p373#01",
+        "rank": 8,
+        "score": 20.3346
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p375#01",
+        "rank": 9,
+        "score": 17.9316
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p299#01",
+        "rank": 10,
+        "score": 16.9407
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p004#01",
+        "rank": 11,
+        "score": 16.6528
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p464#02",
+        "rank": 12,
+        "score": 13.6375
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#02",
+        "rank": 13,
+        "score": 12.3995
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p379#02",
+        "rank": 14,
+        "score": 11.4002
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p081#01",
+        "rank": 15,
+        "score": 9.7622
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#03",
+        "rank": 16,
+        "score": 9.5172
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p003#04",
+        "rank": 17,
+        "score": 8.5938
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p079#01",
+        "rank": 18,
+        "score": 8.4713
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p464#01",
+        "rank": 19,
+        "score": 8.4349
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p408#01",
+        "rank": 20,
+        "score": 7.8824
+      }
+    ],
+    "refs": {
+      "I372": [
+        7
+      ],
+      "I344": [
+        3
+      ],
+      "I298": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "n": 10,
+    "q": "MFC-L2885DW로 ADF를 이용해 스캔할 때 스캔 속도는 분당 몇 매(ipm)인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#10",
+        "rank": 1,
+        "score": 29.4623
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#08",
+        "rank": 2,
+        "score": 21.0004
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p484#03",
+        "rank": 3,
+        "score": 15.1502
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#14",
+        "rank": 4,
+        "score": 14.9297
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p473#01",
+        "rank": 5,
+        "score": 13.3842
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p101#01",
+        "rank": 6,
+        "score": 12.82
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p067#01",
+        "rank": 7,
+        "score": 12.3925
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p105#01",
+        "rank": 8,
+        "score": 12.3173
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p052#01",
+        "rank": 9,
+        "score": 12.309
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p136#02",
+        "rank": 10,
+        "score": 12.1958
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p559#01",
+        "rank": 11,
+        "score": 12.0238
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p097#01",
+        "rank": 12,
+        "score": 12.0152
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p122#02",
+        "rank": 13,
+        "score": 11.7874
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p447#01",
+        "rank": 14,
+        "score": 11.0384
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#02",
+        "rank": 15,
+        "score": 10.8
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p144#02",
+        "rank": 16,
+        "score": 10.7993
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p276#01",
+        "rank": 17,
+        "score": 10.7701
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p451#01",
+        "rank": 18,
+        "score": 10.5862
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#13",
+        "rank": 19,
+        "score": 10.5702
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p142#03",
+        "rank": 20,
+        "score": 10.4153
+      }
+    ],
+    "refs": {}
+  },
+  {
+    "n": 11,
+    "q": "DCP-L2605DW가 인쇄할 때 나오는 오존 배출량은 시간당 몇 mg인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p472#01",
+        "rank": 1,
+        "score": 9.2008
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p045#01",
+        "rank": 2,
+        "score": 8.7688
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p042#01",
+        "rank": 3,
+        "score": 7.9085
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p541#01",
+        "rank": 4,
+        "score": 7.8856
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p461#01",
+        "rank": 5,
+        "score": 7.5399
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p074#01",
+        "rank": 6,
+        "score": 7.4436
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p336#01",
+        "rank": 7,
+        "score": 7.3471
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p075#01",
+        "rank": 8,
+        "score": 7.3318
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p047#01",
+        "rank": 9,
+        "score": 7.2371
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p046#01",
+        "rank": 10,
+        "score": 7.2055
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#11",
+        "rank": 11,
+        "score": 6.9884
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#08",
+        "rank": 12,
+        "score": 6.9222
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p044#01",
+        "rank": 13,
+        "score": 6.892
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#01",
+        "rank": 14,
+        "score": 6.861
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p069#01",
+        "rank": 15,
+        "score": 6.807
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p540#01",
+        "rank": 16,
+        "score": 6.5874
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p335#01",
+        "rank": 17,
+        "score": 6.5026
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#03",
+        "rank": 18,
+        "score": 6.4299
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p625#07",
+        "rank": 19,
+        "score": 6.3601
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p040#01",
+        "rank": 20,
+        "score": 6.309
+      }
+    ],
+    "refs": {}
+  },
+  {
+    "n": 12,
+    "q": "HL-L2464DW의 퓨저 유니트는 몇 페이지 정도 인쇄하면 교체해야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p475#01",
+        "rank": 1,
+        "score": 17.4636
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p477#01",
+        "rank": 2,
+        "score": 17.3904
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p444#02",
+        "rank": 3,
+        "score": 16.4637
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p476#01",
+        "rank": 4,
+        "score": 16.3336
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p514#01",
+        "rank": 5,
+        "score": 13.9268
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p510#01",
+        "rank": 6,
+        "score": 13.7081
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p443#01",
+        "rank": 7,
+        "score": 13.501
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p513#01",
+        "rank": 8,
+        "score": 12.5713
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p445#02",
+        "rank": 9,
+        "score": 12.5383
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p466#01",
+        "rank": 10,
+        "score": 10.5411
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p010#01",
+        "rank": 11,
+        "score": 9.6441
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p476#02",
+        "rank": 12,
+        "score": 9.6141
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p467#01",
+        "rank": 13,
+        "score": 8.6705
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p442#03",
+        "rank": 14,
+        "score": 8.4952
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p511#01",
+        "rank": 15,
+        "score": 8.483
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p515#01",
+        "rank": 16,
+        "score": 8.4625
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p471#01",
+        "rank": 17,
+        "score": 8.409
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p143#01",
+        "rank": 18,
+        "score": 8.2096
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p013#01",
+        "rank": 19,
+        "score": 8.06
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p508#01",
+        "rank": 20,
+        "score": 8.0521
+      }
+    ],
+    "refs": {}
+  },
+  {
+    "n": 13,
+    "q": "HL-L2464DW에서 절전 모드로 들어가기까지의 대기 시간은 최대 몇 분까지 설정할 수 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p542#01",
+        "rank": 1,
+        "score": 28.6683
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p541#02",
+        "rank": 2,
+        "score": 28.6469
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p541#01",
+        "rank": 3,
+        "score": 24.6793
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p543#01",
+        "rank": 4,
+        "score": 22.34
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p578#02",
+        "rank": 5,
+        "score": 20.5939
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p623#05",
+        "rank": 6,
+        "score": 17.3714
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p069#01",
+        "rank": 7,
+        "score": 15.4651
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p617#02",
+        "rank": 8,
+        "score": 15.0299
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#11",
+        "rank": 9,
+        "score": 13.3849
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#15",
+        "rank": 10,
+        "score": 13.2564
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p578#01",
+        "rank": 11,
+        "score": 12.5129
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p543#02",
+        "rank": 12,
+        "score": 11.6917
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#09",
+        "rank": 13,
+        "score": 10.7753
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p534#01",
+        "rank": 14,
+        "score": 10.4832
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p540#01",
+        "rank": 15,
+        "score": 9.567
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p122#01",
+        "rank": 16,
+        "score": 9.3775
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p627#06",
+        "rank": 17,
+        "score": 9.0325
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p019#01",
+        "rank": 18,
+        "score": 8.8203
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#03",
+        "rank": 19,
+        "score": 8.7384
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p553#01",
+        "rank": 20,
+        "score": 8.043
+      }
+    ],
+    "refs": {
+      "L541": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "n": 14,
+    "q": "DCP-T530DW 잉크병을 한 번 뜯은 뒤에는 얼마 안에 다 써야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p375#01",
+        "rank": 1,
+        "score": 9.8726
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p374#01",
+        "rank": 2,
+        "score": 9.284
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p373#01",
+        "rank": 3,
+        "score": 8.46
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p347#01",
+        "rank": 4,
+        "score": 7.9969
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p042#01",
+        "rank": 5,
+        "score": 7.4329
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p317#01",
+        "rank": 6,
+        "score": 7.3033
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p300#01",
+        "rank": 7,
+        "score": 7.2244
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p006#02",
+        "rank": 8,
+        "score": 5.9593
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p393#01",
+        "rank": 9,
+        "score": 5.5026
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p007#01",
+        "rank": 10,
+        "score": 5.4626
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#02",
+        "rank": 11,
+        "score": 5.4335
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p035#01",
+        "rank": 12,
+        "score": 5.4109
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p465#01",
+        "rank": 13,
+        "score": 5.3228
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p243#02",
+        "rank": 14,
+        "score": 5.1408
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p379#01",
+        "rank": 15,
+        "score": 5.0222
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p403#01",
+        "rank": 16,
+        "score": 4.9451
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p464#02",
+        "rank": 17,
+        "score": 4.9435
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p008#01",
+        "rank": 18,
+        "score": 4.9188
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p372#01",
+        "rank": 19,
+        "score": 4.875
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p246#02",
+        "rank": 20,
+        "score": 4.8165
+      }
+    ],
+    "refs": {
+      "I375": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 15,
+    "q": "HL-L2464DW 뒤쪽에 종이가 걸렸을 때, 뒷면 커버를 열기 전에 먼저 얼마나 기다려야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p466#01",
+        "rank": 1,
+        "score": 49.7749
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p467#01",
+        "rank": 2,
+        "score": 43.4218
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p468#01",
+        "rank": 3,
+        "score": 42.2888
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p444#01",
+        "rank": 4,
+        "score": 39.3153
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p471#01",
+        "rank": 5,
+        "score": 37.602
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p470#01",
+        "rank": 6,
+        "score": 37.0015
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p461#01",
+        "rank": 7,
+        "score": 34.6028
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p442#02",
+        "rank": 8,
+        "score": 31.1433
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p469#01",
+        "rank": 9,
+        "score": 30.9294
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p465#01",
+        "rank": 10,
+        "score": 30.2941
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p442#03",
+        "rank": 11,
+        "score": 29.7426
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p463#01",
+        "rank": 12,
+        "score": 29.6648
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p044#01",
+        "rank": 13,
+        "score": 27.7045
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p445#02",
+        "rank": 14,
+        "score": 26.5288
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p462#01",
+        "rank": 15,
+        "score": 25.5322
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p075#01",
+        "rank": 16,
+        "score": 25.0473
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p047#01",
+        "rank": 17,
+        "score": 24.8728
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p056#01",
+        "rank": 18,
+        "score": 24.3941
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p061#01",
+        "rank": 19,
+        "score": 23.4799
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p441#01",
+        "rank": 20,
+        "score": 22.626
+      }
+    ],
+    "refs": {
+      "L466": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 16,
+    "q": "DCP-T835DW의 Windows 프린터 드라이버에서 내가 만든 설정으로 인쇄 프로파일을 새로 추가한다면 최대 몇 개까지 가능한가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p083#01",
+        "rank": 1,
+        "score": 29.3508
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p082#01",
+        "rank": 2,
+        "score": 23.8268
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p085#01",
+        "rank": 3,
+        "score": 21.8176
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p139#01",
+        "rank": 4,
+        "score": 18.4399
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#01",
+        "rank": 5,
+        "score": 17.9436
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p345#02",
+        "rank": 6,
+        "score": 17.5234
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p087#01",
+        "rank": 7,
+        "score": 17.4722
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p071#01",
+        "rank": 8,
+        "score": 17.2401
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p088#01",
+        "rank": 9,
+        "score": 17.1498
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p078#01",
+        "rank": 10,
+        "score": 16.682
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p084#01",
+        "rank": 11,
+        "score": 16.6418
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p137#01",
+        "rank": 12,
+        "score": 15.7828
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p128#01",
+        "rank": 13,
+        "score": 15.4589
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p074#01",
+        "rank": 14,
+        "score": 15.4557
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p012#01",
+        "rank": 15,
+        "score": 15.3622
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p076#01",
+        "rank": 16,
+        "score": 14.9786
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p344#01",
+        "rank": 17,
+        "score": 14.8623
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p073#01",
+        "rank": 18,
+        "score": 14.392
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p071#02",
+        "rank": 19,
+        "score": 14.0873
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p070#01",
+        "rank": 20,
+        "score": 14.0696
+      }
+    ],
+    "refs": {
+      "I83": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 17,
+    "q": "MFC-L2885DW에서 특정 번호의 팩스·전화를 막는 차단 목록에는 번호를 최대 몇 개까지 등록할 수 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p188#01",
+        "rank": 1,
+        "score": 43.6608
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p188#03",
+        "rank": 2,
+        "score": 33.9197
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p182#01",
+        "rank": 3,
+        "score": 30.4773
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p184#01",
+        "rank": 4,
+        "score": 27.1547
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p189#02",
+        "rank": 5,
+        "score": 27.0931
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p190#02",
+        "rank": 6,
+        "score": 26.452
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p214#01",
+        "rank": 7,
+        "score": 21.8925
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p185#01",
+        "rank": 8,
+        "score": 20.0981
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p186#01",
+        "rank": 9,
+        "score": 19.1038
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#01",
+        "rank": 10,
+        "score": 18.9391
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p216#01",
+        "rank": 11,
+        "score": 16.9696
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p233#01",
+        "rank": 12,
+        "score": 16.8449
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p206#01",
+        "rank": 13,
+        "score": 16.0678
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p194#03",
+        "rank": 14,
+        "score": 15.8238
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p215#01",
+        "rank": 15,
+        "score": 15.2494
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p207#01",
+        "rank": 16,
+        "score": 14.6231
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p208#01",
+        "rank": 17,
+        "score": 14.3882
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p565#01",
+        "rank": 18,
+        "score": 14.3736
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p223#01",
+        "rank": 19,
+        "score": 13.6913
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p231#01",
+        "rank": 20,
+        "score": 13.6781
+      }
+    ],
+    "refs": {
+      "L188": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "n": 18,
+    "q": "MFC-T930DW로 팩스를 자동으로 보냈는데 상대방 회선이 통화 중이면 기계가 알아서 다시 거나요? 다시 건다면 몇 분 간격으로 몇 번까지인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p183#01",
+        "rank": 1,
+        "score": 25.0964
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p201#01",
+        "rank": 2,
+        "score": 21.9312
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p165#01",
+        "rank": 3,
+        "score": 21.6632
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p305#01",
+        "rank": 4,
+        "score": 20.9227
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p170#01",
+        "rank": 5,
+        "score": 20.8986
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p351#01",
+        "rank": 6,
+        "score": 19.8717
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p190#01",
+        "rank": 7,
+        "score": 19.3675
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p162#01",
+        "rank": 8,
+        "score": 18.8829
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p460#16",
+        "rank": 9,
+        "score": 18.0242
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p189#01",
+        "rank": 10,
+        "score": 17.1227
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p016#01",
+        "rank": 11,
+        "score": 17.0178
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p302#02",
+        "rank": 12,
+        "score": 16.9696
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p212#01",
+        "rank": 13,
+        "score": 16.1265
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p351#02",
+        "rank": 14,
+        "score": 15.9134
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p204#01",
+        "rank": 15,
+        "score": 15.6871
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p353#02",
+        "rank": 16,
+        "score": 15.5306
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p178#01",
+        "rank": 17,
+        "score": 15.2765
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p302#01",
+        "rank": 18,
+        "score": 15.2376
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p444#01",
+        "rank": 19,
+        "score": 15.2198
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p460#15",
+        "rank": 20,
+        "score": 15.1102
+      }
+    ],
+    "refs": {
+      "I170": [
+        5
+      ],
+      "I460": [
+        9,
+        20
+      ]
+    }
+  },
+  {
+    "n": 19,
+    "q": "MFC-L2805DW로 보내는 팩스 표지에 넣을 메모를 직접 만들어 두고 싶습니다. 몇 개까지 만들 수 있고, 어느 번호 자리에 저장하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p218#01",
+        "rank": 1,
+        "score": 26.1649
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p260#01",
+        "rank": 2,
+        "score": 23.4076
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p165#02",
+        "rank": 3,
+        "score": 22.4538
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p163#01",
+        "rank": 4,
+        "score": 21.3633
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p223#01",
+        "rank": 5,
+        "score": 19.7405
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p217#01",
+        "rank": 6,
+        "score": 18.9435
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p569#02",
+        "rank": 7,
+        "score": 18.6407
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p221#01",
+        "rank": 8,
+        "score": 16.0521
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#01",
+        "rank": 9,
+        "score": 15.2638
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p228#01",
+        "rank": 10,
+        "score": 15.2609
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p223#02",
+        "rank": 11,
+        "score": 14.9429
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p227#01",
+        "rank": 12,
+        "score": 14.8875
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p332#01",
+        "rank": 13,
+        "score": 14.4361
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p554#01",
+        "rank": 14,
+        "score": 14.1779
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p325#01",
+        "rank": 15,
+        "score": 13.8218
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p225#01",
+        "rank": 16,
+        "score": 13.7888
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p165#01",
+        "rank": 17,
+        "score": 13.2851
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p161#01",
+        "rank": 18,
+        "score": 13.1321
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p194#02",
+        "rank": 19,
+        "score": 13.1109
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p319#02",
+        "rank": 20,
+        "score": 13.0874
+      }
+    ],
+    "refs": {
+      "L165": [
+        3,
+        17
+      ]
+    }
+  },
+  {
+    "n": 20,
+    "q": "MFC-T930DW로 받은 팩스를 PC에서 받도록 PC-FAX 수신을 켜려 합니다. 이때 제품 화면에 나타날 PC 표시 이름은 길이 제한이 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p230#01",
+        "rank": 1,
+        "score": 39.2442
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p228#01",
+        "rank": 2,
+        "score": 39.0489
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p229#01",
+        "rank": 3,
+        "score": 35.5136
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p227#01",
+        "rank": 4,
+        "score": 33.8358
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p185#01",
+        "rank": 5,
+        "score": 33.7643
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p226#01",
+        "rank": 6,
+        "score": 33.4776
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p309#01",
+        "rank": 7,
+        "score": 32.9677
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p231#01",
+        "rank": 8,
+        "score": 31.4476
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p232#01",
+        "rank": 9,
+        "score": 31.3417
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p218#01",
+        "rank": 10,
+        "score": 30.8578
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p219#01",
+        "rank": 11,
+        "score": 30.6619
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p221#01",
+        "rank": 12,
+        "score": 30.2062
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p222#01",
+        "rank": 13,
+        "score": 29.7599
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p224#01",
+        "rank": 14,
+        "score": 29.2328
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p220#01",
+        "rank": 15,
+        "score": 29.1922
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p225#01",
+        "rank": 16,
+        "score": 28.9135
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p184#01",
+        "rank": 17,
+        "score": 28.5101
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p361#01",
+        "rank": 18,
+        "score": 28.1202
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p223#01",
+        "rank": 19,
+        "score": 28.0616
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p216#01",
+        "rank": 20,
+        "score": 28.0456
+      }
+    ],
+    "refs": {
+      "I230": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 21,
+    "q": "DCP-L2640DW 시계를 SNTP 시간 서버와 맞추려 합니다. 웹 기반 관리에서 서버와 동기화하는 간격은 몇 시간 범위로 입력할 수 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p337#02",
+        "rank": 1,
+        "score": 57.7989
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p335#01",
+        "rank": 2,
+        "score": 55.1245
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p336#01",
+        "rank": 3,
+        "score": 48.42
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p337#01",
+        "rank": 4,
+        "score": 47.7498
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#03",
+        "rank": 5,
+        "score": 39.5646
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p617#02",
+        "rank": 6,
+        "score": 21.0632
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p394#01",
+        "rank": 7,
+        "score": 20.7674
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p130#01",
+        "rank": 8,
+        "score": 19.5726
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p374#01",
+        "rank": 9,
+        "score": 19.0848
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p628#06",
+        "rank": 10,
+        "score": 18.3849
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p628#05",
+        "rank": 11,
+        "score": 17.8945
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p395#01",
+        "rank": 12,
+        "score": 17.1935
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p373#01",
+        "rank": 13,
+        "score": 16.8071
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p373#02",
+        "rank": 14,
+        "score": 16.7936
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p340#01",
+        "rank": 15,
+        "score": 16.6719
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p619#02",
+        "rank": 16,
+        "score": 16.6309
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p614#01",
+        "rank": 17,
+        "score": 16.5129
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p364#01",
+        "rank": 18,
+        "score": 16.2653
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p617#01",
+        "rank": 19,
+        "score": 16.0109
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p365#01",
+        "rank": 20,
+        "score": 15.8057
+      }
+    ],
+    "refs": {
+      "L337": [
+        1,
+        4
+      ]
+    }
+  },
+  {
+    "n": 22,
+    "q": "DCP-T835DW로 인쇄한 결과물 품질이 고르지 않습니다. 설명서가 권장하는 사용 환경 온도는 몇 도 범위인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p458#10",
+        "rank": 1,
+        "score": 19.0397
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p347#01",
+        "rank": 2,
+        "score": 17.8112
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p298#03",
+        "rank": 3,
+        "score": 16.0632
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p057#01",
+        "rank": 4,
+        "score": 13.856
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p056#01",
+        "rank": 5,
+        "score": 13.3982
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p458#09",
+        "rank": 6,
+        "score": 13.0897
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#05",
+        "rank": 7,
+        "score": 12.0449
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p136#01",
+        "rank": 8,
+        "score": 11.2179
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p406#01",
+        "rank": 9,
+        "score": 11.0743
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p347#02",
+        "rank": 10,
+        "score": 10.8397
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p348#01",
+        "rank": 11,
+        "score": 10.7453
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p087#01",
+        "rank": 12,
+        "score": 10.6575
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p261#02",
+        "rank": 13,
+        "score": 10.6417
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p085#01",
+        "rank": 14,
+        "score": 10.5432
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p398#01",
+        "rank": 15,
+        "score": 10.4703
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p299#01",
+        "rank": 16,
+        "score": 10.2691
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p464#02",
+        "rank": 17,
+        "score": 10.1286
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p397#02",
+        "rank": 18,
+        "score": 9.8499
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p458#12",
+        "rank": 19,
+        "score": 9.8124
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p137#01",
+        "rank": 20,
+        "score": 9.6458
+      }
+    ],
+    "refs": {
+      "I347": [
+        2,
+        10
+      ],
+      "I458": [
+        1,
+        6,
+        19
+      ]
+    }
+  },
+  {
+    "n": 23,
+    "q": "MFC-T930DW에서 펌웨어를 제품 제어판으로 직접 업데이트하려고 합니다. [설정]을 누른 뒤 어떤 메뉴를 차례로 선택해야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p366#01",
+        "rank": 1,
+        "score": 27.1737
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#02",
+        "rank": 2,
+        "score": 22.102
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p365#03",
+        "rank": 3,
+        "score": 19.3979
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p015#01",
+        "rank": 4,
+        "score": 17.9632
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p443#01",
+        "rank": 5,
+        "score": 15.0642
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p003#03",
+        "rank": 6,
+        "score": 13.0931
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p101#01",
+        "rank": 7,
+        "score": 13.0383
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p237#01",
+        "rank": 8,
+        "score": 12.6532
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p413#01",
+        "rank": 9,
+        "score": 12.5079
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p445#02",
+        "rank": 10,
+        "score": 12.3134
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p420#03",
+        "rank": 11,
+        "score": 11.7993
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p426#03",
+        "rank": 12,
+        "score": 11.7296
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p446#02",
+        "rank": 13,
+        "score": 11.6352
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p429#02",
+        "rank": 14,
+        "score": 11.5594
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p425#03",
+        "rank": 15,
+        "score": 11.5502
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p421#03",
+        "rank": 16,
+        "score": 11.5435
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p365#01",
+        "rank": 17,
+        "score": 11.539
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p416#03",
+        "rank": 18,
+        "score": 11.5228
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p444#02",
+        "rank": 19,
+        "score": 11.4511
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p284#01",
+        "rank": 20,
+        "score": 11.4404
+      }
+    ],
+    "refs": {
+      "I366": [
+        1
+      ],
+      "I365": [
+        3,
+        17
+      ],
+      "I443": [
+        5
+      ]
+    }
+  },
+  {
+    "n": 24,
+    "q": "HL-L2464DW와 MFC-L2885DW에서 Wi-Fi Direct를 수동으로 설정하는 중에 스마트폰에서 연결 요청이 오면, 각각 화면에 어떤 메시지가 나타나나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p295#02",
+        "rank": 1,
+        "score": 57.0258
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p295#01",
+        "rank": 2,
+        "score": 54.4044
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p493#02",
+        "rank": 3,
+        "score": 47.0139
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#02",
+        "rank": 4,
+        "score": 43.8141
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p296#02",
+        "rank": 5,
+        "score": 43.7086
+      },
+      {
+        "chunk_id": "QSG-LASER-CVL2480#p002#06",
+        "rank": 6,
+        "score": 38.6601
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p294#01",
+        "rank": 7,
+        "score": 38.2436
+      },
+      {
+        "chunk_id": "QSG-LASER-CVL2480#p002#07",
+        "rank": 8,
+        "score": 38.2413
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p296#01",
+        "rank": 9,
+        "score": 36.5479
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p440#01",
+        "rank": 10,
+        "score": 36.116
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p488#02",
+        "rank": 11,
+        "score": 36.009
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p591#02",
+        "rank": 12,
+        "score": 35.1428
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p279#02",
+        "rank": 13,
+        "score": 33.0835
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p487#04",
+        "rank": 14,
+        "score": 32.7171
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p582#02",
+        "rank": 15,
+        "score": 32.0513
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p493#01",
+        "rank": 16,
+        "score": 31.4576
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p582#03",
+        "rank": 17,
+        "score": 31.2066
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p278#01",
+        "rank": 18,
+        "score": 30.4549
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p439#01",
+        "rank": 19,
+        "score": 30.2975
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p494#01",
+        "rank": 20,
+        "score": 30.0934
+      }
+    ],
+    "refs": {
+      "L295": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "n": 25,
+    "q": "DCP-T830DW와 MFC-T930DW에서 절전 모드로 들어가는 시간을 바꿀 때, 거치는 메뉴와 시간 값을 정하는 방식은 각각 어떻게 다른가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p416#01",
+        "rank": 1,
+        "score": 22.115
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p416#02",
+        "rank": 2,
+        "score": 21.3595
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p416#03",
+        "rank": 3,
+        "score": 20.0755
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p432#03",
+        "rank": 4,
+        "score": 18.1533
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p443#01",
+        "rank": 5,
+        "score": 18.017
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p440#01",
+        "rank": 6,
+        "score": 17.3181
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p417#03",
+        "rank": 7,
+        "score": 16.8421
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p413#01",
+        "rank": 8,
+        "score": 16.0083
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p417#01",
+        "rank": 9,
+        "score": 13.1461
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p019#01",
+        "rank": 10,
+        "score": 12.7724
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p418#02",
+        "rank": 11,
+        "score": 12.615
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p004#02",
+        "rank": 12,
+        "score": 12.5756
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p040#01",
+        "rank": 13,
+        "score": 12.3856
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p418#01",
+        "rank": 14,
+        "score": 12.3066
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p043#01",
+        "rank": 15,
+        "score": 12.2005
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p417#02",
+        "rank": 16,
+        "score": 11.9852
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p004#03",
+        "rank": 17,
+        "score": 11.7876
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#01",
+        "rank": 18,
+        "score": 11.7129
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p435#03",
+        "rank": 19,
+        "score": 11.6741
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p055#02",
+        "rank": 20,
+        "score": 11.6579
+      }
+    ],
+    "refs": {
+      "I416": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "n": 26,
+    "q": "DCP-T730DW와 MFC-T930DW에서 LCD 화면 밝기를 조정할 때 고를 수 있는 값은 각각 무엇인가요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p421#01",
+        "rank": 1,
+        "score": 21.7294
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p421#02",
+        "rank": 2,
+        "score": 15.3588
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p421#03",
+        "rank": 3,
+        "score": 14.6528
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p141#01",
+        "rank": 4,
+        "score": 11.7923
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p126#01",
+        "rank": 5,
+        "score": 11.3312
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p107#01",
+        "rank": 6,
+        "score": 10.7242
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p440#01",
+        "rank": 7,
+        "score": 10.5949
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p443#01",
+        "rank": 8,
+        "score": 10.2657
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p113#02",
+        "rank": 9,
+        "score": 9.5501
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p006#01",
+        "rank": 10,
+        "score": 9.5162
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p045#01",
+        "rank": 11,
+        "score": 9.5154
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#05",
+        "rank": 12,
+        "score": 9.2145
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p374#01",
+        "rank": 13,
+        "score": 8.7931
+      },
+      {
+        "chunk_id": "QSG-INKJET-CVT830#p005#06",
+        "rank": 14,
+        "score": 8.7831
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p118#01",
+        "rank": 15,
+        "score": 8.6512
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p405#02",
+        "rank": 16,
+        "score": 8.3609
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p039#01",
+        "rank": 17,
+        "score": 8.2424
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p405#01",
+        "rank": 18,
+        "score": 8.1914
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p401#02",
+        "rank": 19,
+        "score": 8.1237
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p405#03",
+        "rank": 20,
+        "score": 8.0772
+      }
+    ],
+    "refs": {
+      "I421": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "n": 27,
+    "q": "MFC-L2805DW에서 팩스 저널을 정해진 간격으로 자동 출력하게 하려 합니다. 고를 수 있는 간격은 무엇이고, \"50개의 팩스마다\"를 고르면 언제 인쇄되나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p246#01",
+        "rank": 1,
+        "score": 37.805
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p246#02",
+        "rank": 2,
+        "score": 21.654
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p569#03",
+        "rank": 3,
+        "score": 21.2695
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p626#05",
+        "rank": 4,
+        "score": 20.8098
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p521#01",
+        "rank": 5,
+        "score": 17.704
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p314#01",
+        "rank": 6,
+        "score": 16.5332
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p161#01",
+        "rank": 7,
+        "score": 15.1474
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p454#01",
+        "rank": 8,
+        "score": 13.6024
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p565#01",
+        "rank": 9,
+        "score": 13.3188
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p454#02",
+        "rank": 10,
+        "score": 12.972
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p337#02",
+        "rank": 11,
+        "score": 12.1831
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p451#01",
+        "rank": 12,
+        "score": 11.9835
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p157#01",
+        "rank": 13,
+        "score": 11.5046
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p477#01",
+        "rank": 14,
+        "score": 11.1633
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p624#13",
+        "rank": 15,
+        "score": 10.8903
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p173#01",
+        "rank": 16,
+        "score": 10.7025
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p345#01",
+        "rank": 17,
+        "score": 9.6981
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p041#01",
+        "rank": 18,
+        "score": 9.685
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p554#01",
+        "rank": 19,
+        "score": 9.2097
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p052#01",
+        "rank": 20,
+        "score": 9.0828
+      }
+    ],
+    "refs": {
+      "L246": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "n": 28,
+    "q": "MFC-T930DW에서 USB 메모리 사진을 색인 시트로 확인한 뒤 이미지 번호로 골라 인쇄하려 합니다. 번호 입력은 쉼표·하이픈 포함 최대 몇 자까지 가능하고, 색인 시트에 파일 이름이 제대로 찍히려면 파일 이름이 몇 자 이하여야 하나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p103#01",
+        "rank": 1,
+        "score": 90.9983
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p102#01",
+        "rank": 2,
+        "score": 90.3424
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p099#01",
+        "rank": 3,
+        "score": 68.384
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p445#02",
+        "rank": 4,
+        "score": 45.654
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p101#01",
+        "rank": 5,
+        "score": 42.6956
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p097#01",
+        "rank": 6,
+        "score": 40.9128
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p098#01",
+        "rank": 7,
+        "score": 38.5803
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p105#01",
+        "rank": 8,
+        "score": 37.1506
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p106#01",
+        "rank": 9,
+        "score": 36.9333
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p104#01",
+        "rank": 10,
+        "score": 36.6568
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p120#01",
+        "rank": 11,
+        "score": 36.4855
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p461#05",
+        "rank": 12,
+        "score": 35.675
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p118#01",
+        "rank": 13,
+        "score": 34.669
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p107#01",
+        "rank": 14,
+        "score": 34.5687
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p461#01",
+        "rank": 15,
+        "score": 31.9319
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p461#02",
+        "rank": 16,
+        "score": 30.1337
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p461#06",
+        "rank": 17,
+        "score": 29.3151
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p108#01",
+        "rank": 18,
+        "score": 29.0863
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p305#01",
+        "rank": 19,
+        "score": 28.3201
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p444#02",
+        "rank": 20,
+        "score": 27.2411
+      }
+    ],
+    "refs": {
+      "I102": [
+        2
+      ],
+      "I103": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 29,
+    "q": "MFC-L2885DW를 인터넷 팩스(I-Fax) 동보 전송 릴레이 장치로 쓰려면 제품에 무엇을 지정해야 하고, 그것은 최대 몇 개까지 등록할 수 있나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p321#01",
+        "rank": 1,
+        "score": 44.7575
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p323#03",
+        "rank": 2,
+        "score": 33.9278
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p324#01",
+        "rank": 3,
+        "score": 32.3185
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p323#01",
+        "rank": 4,
+        "score": 30.9328
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p325#01",
+        "rank": 5,
+        "score": 28.8121
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p316#01",
+        "rank": 6,
+        "score": 25.4415
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p308#01",
+        "rank": 7,
+        "score": 23.8364
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p316#03",
+        "rank": 8,
+        "score": 23.2723
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p311#01",
+        "rank": 9,
+        "score": 21.6905
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p313#01",
+        "rank": 10,
+        "score": 21.3647
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p326#01",
+        "rank": 11,
+        "score": 21.2907
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p319#03",
+        "rank": 12,
+        "score": 20.9174
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p315#01",
+        "rank": 13,
+        "score": 20.4861
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p266#01",
+        "rank": 14,
+        "score": 20.3079
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p310#01",
+        "rank": 15,
+        "score": 20.1296
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p309#01",
+        "rank": 16,
+        "score": 19.9403
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p330#01",
+        "rank": 17,
+        "score": 19.6994
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p161#01",
+        "rank": 18,
+        "score": 19.2527
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p327#02",
+        "rank": 19,
+        "score": 19.2353
+      },
+      {
+        "chunk_id": "MAN-LASER-CVL2508#p319#01",
+        "rank": 20,
+        "score": 19.0209
+      }
+    ],
+    "refs": {
+      "L321": [
+        1
+      ]
+    }
+  },
+  {
+    "n": 30,
+    "q": "DCP-T830DW의 이메일 첨부 파일 인쇄 기능을 쓰려고 합니다. 메일 하나에 첨부할 수 있는 문서 수와 총 용량 한도는 얼마이고, 기본 설정에서는 무엇이 인쇄되나요?",
+    "hits": [
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p108#01",
+        "rank": 1,
+        "score": 38.8041
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p124#01",
+        "rank": 2,
+        "score": 35.66
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p124#02",
+        "rank": 3,
+        "score": 31.6911
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p125#01",
+        "rank": 4,
+        "score": 25.9711
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p437#01",
+        "rank": 5,
+        "score": 20.4342
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p082#01",
+        "rank": 6,
+        "score": 15.1504
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p083#01",
+        "rank": 7,
+        "score": 14.4689
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p115#02",
+        "rank": 8,
+        "score": 14.244
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p115#01",
+        "rank": 9,
+        "score": 13.2596
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p121#02",
+        "rank": 10,
+        "score": 12.7109
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p088#01",
+        "rank": 11,
+        "score": 11.8275
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p085#01",
+        "rank": 12,
+        "score": 11.7585
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p269#01",
+        "rank": 13,
+        "score": 11.515
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p074#01",
+        "rank": 14,
+        "score": 11.4065
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p071#01",
+        "rank": 15,
+        "score": 11.3968
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p079#01",
+        "rank": 16,
+        "score": 11.364
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p087#01",
+        "rank": 17,
+        "score": 11.3161
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p459#10",
+        "rank": 18,
+        "score": 11.2748
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p077#01",
+        "rank": 19,
+        "score": 11.1022
+      },
+      {
+        "chunk_id": "MAN-INKJET-CVT830#p084#01",
+        "rank": 20,
+        "score": 10.9542
+      }
+    ],
+    "refs": {
+      "I108": [
+        1
+      ]
+    }
+  }
+]

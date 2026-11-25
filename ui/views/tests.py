@@ -22,7 +22,8 @@ CARD = {"dev_gold": "공개 DEV", "holdout_gold": "팀 확인용", "practice_gol
         "qsg_selfcheck_gold": "빠른 설정 · 평이형", "qsg_user_gold": "빠른 설정 · 사용자형",
         "qsg_vague_gold": "빠른 설정 · 모호형", "brother400_contest_gold": "B4 상세형 · 대회판",
         "brother400_gold": "B4 상세형 · PDF판", "brother_refusal_gold": "거절",
-        "contest254_gold": "팀 모의고사", "table_figure_50_paraphrase_gold": "표·그림 · 사용자형",
+        "contest254_gold": "팀 모의고사 254 (이전)", "contest284_gold": "팀 모의고사 284",
+        "table_figure_50_paraphrase_gold": "표·그림 · 사용자형",
         "table_figure_50_gold": "표·그림 · 원문형"}
 CHANGE_COLOR = {"새로 틀림": theme.FAIL, "고쳐짐": theme.OK, "그대로": theme.MUTED}
 
@@ -77,7 +78,7 @@ with srv:
 
 # ── 세트 카드 ───────────────────────────────────────────────────────────────
 if not any(f"pick-{s}" in st.session_state for s in stems) and stems:
-    for s in base:  # 처음 열면 팀 회귀 기준 세트(254 · 표·그림 사용자형 50)를 고른다
+    for s in base:  # 처음 열면 현재 팀 회귀 기준 세트를 고른다
         st.session_state[f"pick-{s}"] = True
 
 
