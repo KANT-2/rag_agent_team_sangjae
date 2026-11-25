@@ -165,3 +165,24 @@ def log_chips(record: dict | None, request_id: str | None = None) -> list[str]:
 
 def evidence_labels(evidence: list[dict]) -> list[str]:
     return [f"{DOC_SHORT.get(e.get('document_id'), e.get('document_id'))} p.{e.get('pdf_page')}" for e in evidence]
+
+
+def gold_ranks(stages: list[dict], gold: list[dict] | None) -> str:
+    """정답 쪽이 단계별로 몇 위였는지: 'bm25 1 · vector 20위 밖 · rrf 6'. 정답 쪽이나 기록이 없으면 빈 문자열."""
+    pages = {(g.get("document_id"), g.get("pdf_page")) for g in gold or []}
+    if not pages or not stages:
+        return ""
+    bits = []
+    for s in stages:
+        cands = s.get("candidates") or []
+        if not cands:
+            continue
+        hit = min((c.get("rank") or 99 for c in cands if chunk_page(c.get("chunk_id", "")) in pages), default=None)
+        bits.append(f"{s.get('stage', '?')} {hit if hit is not None else f'{len(cands)}위 밖'}")
+    return " · ".join(bits)
+
+
+def verdict_counts(kinds: list[str]) -> dict[str, int]:
+    """판정 분포: 정확(ok) · 부분(part) · 오답/오거부(fail)."""
+    return {k: sum(1 for x in kinds if x == k) for k in ("ok", "part", "fail")}
+

@@ -1,6 +1,6 @@
 """대시보드가 읽는 데이터의 계약 + 파일 기반 임시 구현.
 
-화면(ui/pages/0_공식_제출.py, 2_문항_테스트.py)은 이 모듈의 함수만 부른다.
+화면(ui/views/official.py, tests.py)은 이 모듈의 함수만 부른다.
 저장소(DB)가 붙으면 아래 함수들만 같은 반환 형태로 바꿔 끼우면 된다. 지금은 저장소의 파일을 읽는다.
 
   list_rounds()            → [Round]      공식 제출 회차, 오래된 순
@@ -79,7 +79,10 @@ def _official_logs(d: Path) -> list[Path]:
 
 
 def round_items(round_id: str, root: Path = ROOT) -> list[dict]:
+    """문항별 원문·인용·검색 기록 + 팀 PDF 검토(있으면 audit: 판정·PDF 대조·정답 쪽)."""
+    from ui import audit  # 지연 import: 검토 파일이 없는 회차에는 영향 없음
     d = root / "experiments" / round_id
+    reviews = audit.load(d)
     items = []
     for log in _official_logs(d):
         stages: dict = {}
@@ -100,6 +103,8 @@ def round_items(round_id: str, root: Path = ROOT) -> list[dict]:
                 "products": r.get("products") or [],
                 "rewrite": r.get("rewrite"),
                 "stages": stages.get(r.get("sequence"), []),
+                "audit": reviews.get(r.get("sequence")),
+                "config": r.get("config") or {},
             })
     return items
 
