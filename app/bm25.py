@@ -114,3 +114,43 @@ class BM25Index:
         cand.sort(key=lambda i: (-scores[i], i))
         return [{"chunk_id": self.ids[i], "rank": r, "score": round(float(scores[i]), 4), "stage": "bm25"}
                 for r, i in enumerate(cand[:k], start=1)]
+
+
+class FusedBM25Index:
+    """v6 카드(색인 시점 추출)를 '찾기'에만 쓰는 어휘 색인 (11/25 v6c5).
+
+    청크 BM25 순위 + 카드 BM25 순위(카드 → 원 청크)를 RRF로 합쳐 청크 순위를 돌려준다. 생성 입력·인용은 원 청크 그대로.
+    keep: "top1" = 청크 BM25 1위는 카드가 밀어내지 못함, "qsg" = 양쪽 상위 3 안의 QSG 청크를 위로.
+    """
+
+    def __init__(self, base: BM25Index, cards: BM25Index, card_chunk: dict, keep: str = "", meta: dict | None = None):
+        self.base, self.cards, self.card_chunk, self.keep = base, cards, card_chunk, keep
+        self.ids, self.models, self.docs = base.ids, base.models, base.docs
+        self.meta = meta or base.meta
+
+    def allowed(self, products=None, documents=None):
+        return self.base.allowed(products, documents)
+
+    def search(self, query: str, products: list[str] | None = None, documents: list[str] | None = None,
+               k: int = 20) -> list[dict]:
+        sc: dict[str, float] = {}
+        base = self.base.search(query, products=products, documents=documents, k=30)
+        for h in base:
+            sc[h["chunk_id"]] = sc.get(h["chunk_id"], 0) + 1 / (60 + h["rank"])
+        seen: list[str] = []
+        if not documents:
+            for h in self.cards.search(query, products=products, k=60):
+                cid = self.card_chunk[h["chunk_id"]]
+                if cid not in seen:
+                    seen.append(cid)
+        for r, cid in enumerate(seen[:30], 1):
+            sc[cid] = sc.get(cid, 0) + 1 / (60 + r)
+        if "top1" in self.keep and base:
+            sc[base[0]["chunk_id"]] += 1.0
+        if "qsg" in self.keep:
+            for cid in [h["chunk_id"] for h in base[:3]] + seen[:3]:
+                if cid.startswith("QSG-"):
+                    sc[cid] += 0.5
+                    break
+        top = sorted(sc.items(), key=lambda x: (-x[1], x[0]))[:k]
+        return [{"chunk_id": c, "rank": i, "score": round(v, 6), "stage": "bm25"} for i, (c, v) in enumerate(top, 1)]
