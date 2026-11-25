@@ -107,7 +107,7 @@ def test_v48_quick_setup_guides_are_step_chunks(chunks):
     # v4.13: 표 세로 병합(조치·설명)·상위 메뉴·각주로 길어진 청크 분할(+26), 그림 속 가짜 치수 표·머리글 행 제거(-6)
     # v4.13.1: 메뉴 표 행의 모델 범위 복원으로 행 모델별 청크가 다시 나뉨(+6)
     version = chunks[0]["version"].rsplit("chunker-", 1)[-1]
-    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569}.get(version, 1537)
+    expected_manual = {"v4.12": 1543, "v4.13": 1563, "v4.13.1": 1569, "v4.13.2": 1569}.get(version, 1537)
     assert sum(c["document_id"].startswith("MAN-") for c in chunks) == expected_manual
     # v4.13부터 글꼴 경계 공백이 빠져 '연결 ( 필요한 경우 )' → '연결(필요한 경우)'(원문 추출과 같음). 공백을 지운 제목으로 찾는다
     ink_by = {re.sub(r"\s+", "", c["title"]): c for c in qsg if c["document_id"] == "QSG-INKJET-CVT830"}

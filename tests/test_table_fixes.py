@@ -118,3 +118,13 @@ def test_menu_rows_keep_row_model_scope_after_upper_menu():
     text = _text(INKJET, *range(431, 439))
     rows = [ln for ln in text.splitlines() if "[Tray Setting (용지함설정)] (DCP-T830DW" in ln]
     assert rows and all(row_models(ln) == ["DCP-T830DW", "DCP-T835DW"] for ln in rows)
+
+
+def test_header_only_in_value_column_is_a_header_not_a_caption():
+    """v4.13.2: 첫 행에 칸 하나만 있어도 첫 열이 비어 있으면 제목이 아니라 그 열의 머리글이다.
+    레이저 358쪽 '| Brother 제품에 저장되는 최대 인증서 수' 표가 '자체 서명 인증서 또는 CA 인증서: CA Certificate / 6: 9'로
+    뒤엉키던 회귀. 첫 열 제목('드럼 유니트:', 631쪽)은 그대로 제목."""
+    text = _text(LASER, 358)
+    assert "■ 자체 서명 인증서 또는 CA 인증서 / Brother 제품에 저장되는 최대 인증서 수: 6" in text
+    assert "■ CA Certificate (CA 인증서) / Brother 제품에 저장되는 최대 인증서 수: 9" in text
+    assert "■ 비품 제품 코드: DR2530" in _text(LASER, 631)
