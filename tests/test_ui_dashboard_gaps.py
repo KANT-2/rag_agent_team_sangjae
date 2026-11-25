@@ -89,3 +89,31 @@ def test_attempt_hits_counts_each_attempt(tmp_path):
     run = {"id": "t1", "sets": ["g"]}
     data.save_test_run(run, {"g": [rec("50매", 1), rec("30매", 2), rec("최대 50매", 3)]}, tmp_path)
     assert testrun.attempt_hits(run, gold, tmp_path) == {"g": {"Q1": (2, 3)}}
+
+
+def test_card_sets_split_rounds_in_submission_order(tmp_path):
+    from ui import testrun
+    team = [{"question_id": f"B4-{i}", "question": f"t{i}", "type": "answerable"} for i in range(3)]
+    s39 = [{"question_id": f"D2-S39-{i:02d}", "question": f"a{i}", "type": "answerable"} for i in (1, 2)]
+    s44 = [{"question_id": "D3-S44-01", "question": "b", "type": "unanswerable"}]
+    (tmp_path / "day1_submission_1_questions.txt").write_text("첫 질문\n\n둘째 질문\n", encoding="utf-8")
+    (tmp_path / "day2_submission_1_questions.txt").write_text("셋째\n", encoding="utf-8")
+    sets = testrun.card_sets({"contest284_gold": team + s39 + s44}, tmp_path)
+    assert list(sets) == list(testrun.CARDS)
+    assert [g["question_id"] for g in sets["team224"]] == ["B4-0", "B4-1", "B4-2"]
+    assert [g["question"] for g in sets["official_1123"]] == ["첫 질문", "둘째 질문"]
+    assert sets["official_1123"][0]["question_id"] == "D1-S08-01"
+    assert [g["question_id"] for g in sets["official_39"]] == ["D2-S39-01", "D2-S39-02"]
+    assert len(sets["mock344"]) == 3 + 2 + 1 + 2 + 1
+    assert sets["mock344"][3]["question_id"] == "D1-S08-01"  # 팀 합성 뒤에 회차 순서
+
+
+def test_unscored_question_is_not_a_miss_and_not_in_denominator():
+    from ui import dash, results, testrun
+    row = {"question_id": "D1-S08-01", "question": "q", "type": testrun.UNSCORED, "exclude_reason": "정답표 없음"}
+    rec = {"question_id": "D1-S08-01", "status": "OK", "error": None, "latency_ms": {"total": 900},
+           "response": {"answer": "답", "abstained": False, "evidence": [], "retrieved_chunk_ids": []}}
+    summary, rows = results.score([row], [rec])
+    assert dash.verdict(rows[0]) == ("채점 안 함", "none")
+    assert not dash.is_miss(rows[0])
+    assert summary["answerable_n"] == 0 and summary["negative_n"] == 0

@@ -299,9 +299,9 @@ def pre_json(obj) -> str:
     return f'<pre>{escape(json.dumps(obj, ensure_ascii=False, indent=2))}</pre>'
 
 
-def fold(title: str, note: str, right: str, inner: str) -> str:
+def fold(title: str, note: str, right: str, inner: str, open: bool = True) -> str:
     """섹션 전체 접기: 제목 줄 오른쪽 '접기 ▴ / 펼치기 ▾'를 누르면 안쪽(표)이 접힌다. 새로 고침 없음."""
-    return (f'<details class="fold" open><summary><div class="sec"><h4>{escape(title)}</h4>'
+    return (f'<details class="fold"{" open" if open else ""}><summary><div class="sec"><h4>{escape(title)}</h4>'
             f'<span class="muted">{escape(note)}</span></div><span class="fr"><span class="muted">{escape(right)}</span>'
             '<span class="tg"><span class="o">접기 ▴</span><span class="x">펼치기 ▾</span></span></span></summary>'
             f'{inner}</details>')

@@ -24,6 +24,34 @@ from ui import dash, data, results  # noqa: E402
 SCOPES = {"all": "전체", "rand": "무작위 10", "miss": "지난번 틀린 것"}
 REPEATS = {1: "1회", 3: "3회 다수결"}
 
+# 문항 테스트 카드 (11/25 상재님): 팀 합성 문항과 공식 기출을 회차별로 나눈다. 이 순서대로 카드를 보여 준다.
+CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_1123": "11/23 공식 1·2차 (#8·#17)",
+         "official_30": "11/24 공식 1차 (#30)", "official_39": "11/24 공식 2차 (#39)",
+         "official_44": "11/25 공식 1차 (#44)"}
+# 정답표가 없는 회차는 서버가 받은 질문 원문(수신 순서)만 있다. 실행·답변 확인은 되고 점수 분모에서는 빠진다.
+QUESTION_ONLY = {"official_1123": ("day1_submission_1_questions.txt", "D1-S08"),
+                 "official_30": ("day2_submission_1_questions.txt", "D2-S30")}
+UNSCORED = "unscored"
+
+
+def question_only(path: Path, prefix: str) -> list[dict]:
+    lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
+    return [{"question_id": f"{prefix}-{i:02d}", "question": q, "type": UNSCORED,
+             "exclude_reason": "정답표 없음 (질문 원문만)"} for i, q in enumerate(lines, 1)]
+
+
+def card_sets(golds: dict, gold_dir: Path = results.GOLD_DIR) -> dict[str, list[dict]]:
+    """팀 모의고사 284(팀 합성 224 + #39 + #44)를 나누고, 11/23·#30 질문 원문을 더해 회차별 세트를 만든다."""
+    c284 = golds.get("contest284_gold") or []
+    sets = {"team224": [g for g in c284 if not g["question_id"].startswith(("D2-S39-", "D3-S44-"))],
+            **{k: question_only(gold_dir / f, pre) for k, (f, pre) in QUESTION_ONLY.items()},
+            "official_39": [g for g in c284 if g["question_id"].startswith("D2-S39-")],
+            "official_44": [g for g in c284 if g["question_id"].startswith("D3-S44-")]}
+    sets = {k: v for k, v in sets.items() if v}
+    if not sets:
+        return {}
+    return {"mock344": [g for k in CARDS if k in sets for g in sets[k]], **{k: sets[k] for k in CARDS if k in sets}}
+
 
 def plan(golds: dict, stems: list[str], scope: str, missed: dict[str, set] | None = None) -> dict[str, list[dict]]:
     return {s: dash.pick_questions(golds[s], scope, (missed or {}).get(s)) for s in stems if s in golds}
