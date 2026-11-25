@@ -110,6 +110,8 @@ ngrok http 8000
 
 저장소 루트의 `index.py`·`vercel.json`(리전 `bom1`, 최대 60초)으로 Git 연결 배포가 돼요. main에 머지하면 Production에 배포돼요.
 
+- `vercel.json`이 `framework: fastapi`를 지정해요 (대시보드 프리셋이 Other라 없으면 `index.py`를 함수로 못 찾음). 설치는 `deploy/vercel/requirements.txt`(서버용)만 해요. 루트 `requirements.txt`는 streamlit·pdfplumber 포함이라 함수 500MB를 넘어요. 서버에 패키지를 추가하면 두 파일 모두에 같은 버전으로 넣어 주세요.
+
 - **BM25 색인**은 Git에 없어서 Supabase `DB_SCHEMA.bm25_index` 표에 올려 두고, 서버가 처음 켜질 때 받아 `/tmp`에 둬요 (`app/bm25_store.py`). 로컬에 `index/bm25.pkl`이 있으면 그 파일을 먼저 써요.
 - **비밀이 아닌 설정**(스키마·색인 버전·로그 폴더·모드·캐시)은 `deploy/vercel/vercel.env`에 있고 Vercel(`VERCEL` 환경)에서만 읽혀요. 비밀 2개(`OPENAI_API_KEY`, `DATABASE_URL`)는 프로젝트 환경변수에만 둬요.
 - **청크를 다시 만들 때 순서**: `build_chunks` → `build_bm25` → Supabase에 `index_chunks load data/chunks/chunks.jsonl --index-version <이름>` → `index_chunks bm25 --index-version <이름>` → `deploy/vercel/vercel.env`의 `INDEX_VERSION`을 같은 이름으로 바꿔 커밋.
