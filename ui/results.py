@@ -15,6 +15,8 @@ import metrics  # noqa: E402
 
 RUNS_DIR = ROOT / "runs"
 GOLD_DIR = ROOT / "eval"
+# 팀 회귀 기준 세트 (11/25 상재님): 문항 테스트에서 맨 앞에 두고 기본으로 고른다
+BASELINE = ("contest254_gold", "table_figure_50_paraphrase_gold")
 GOLD_NAMES = {
     "dev_gold": "공개 DEV 10",
     "holdout_gold": "확인용 H 14",

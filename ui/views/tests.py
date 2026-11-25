@@ -21,7 +21,9 @@ theme.apply("문항 테스트")
 CARD = {"dev_gold": "공개 DEV", "holdout_gold": "팀 확인용", "practice_gold": "팀 연습",
         "qsg_selfcheck_gold": "빠른 설정 · 평이형", "qsg_user_gold": "빠른 설정 · 사용자형",
         "qsg_vague_gold": "빠른 설정 · 모호형", "brother400_contest_gold": "B4 상세형 · 대회판",
-        "brother400_gold": "B4 상세형 · PDF판", "brother_refusal_gold": "거절"}
+        "brother400_gold": "B4 상세형 · PDF판", "brother_refusal_gold": "거절",
+        "contest254_gold": "팀 모의고사", "table_figure_50_paraphrase_gold": "표·그림 · 사용자형",
+        "table_figure_50_gold": "표·그림 · 원문형"}
 CHANGE_COLOR = {"새로 틀림": theme.FAIL, "고쳐짐": theme.OK, "그대로": theme.MUTED}
 
 
@@ -51,7 +53,8 @@ def logs_for(run_id: str, request_ids: tuple, since: float) -> dict:
 
 
 G = golds()
-stems = [s for s in results.GOLD_NAMES if s in G]
+stems = [s for s in results.BASELINE if s in G] + [s for s in results.GOLD_NAMES if s in G and s not in results.BASELINE]
+base = [s for s in stems if s in results.BASELINE] or stems[:1]
 title = lambda s: CARD.get(s, results.GOLD_NAMES.get(s, s).split(" (")[0])
 stem_name = lambda s: s.removesuffix("_gold")
 runs = data.list_test_runs()
@@ -74,12 +77,13 @@ with srv:
 
 # ── 세트 카드 ───────────────────────────────────────────────────────────────
 if not any(f"pick-{s}" in st.session_state for s in stems) and stems:
-    st.session_state[f"pick-{stems[0]}"] = True
+    for s in base:  # 처음 열면 팀 회귀 기준 세트(254 · 표·그림 사용자형 50)를 고른다
+        st.session_state[f"pick-{s}"] = True
 
 
 def pick_all(on: bool) -> None:
-    for i, s in enumerate(stems):
-        st.session_state[f"pick-{s}"] = on or i == 0
+    for s in stems:
+        st.session_state[f"pick-{s}"] = on or s in base
 
 
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
@@ -87,13 +91,14 @@ h, btn1, btn2 = st.columns([8, 1, 1], vertical_alignment="bottom")
 h.markdown(theme.sec("세트", f"여러 개 선택 가능 · {len(sel)}개 · {sum(len(G[s]) for s in sel)}문항"),
            unsafe_allow_html=True)
 btn1.button("모두 선택", on_click=pick_all, args=(True,), use_container_width=True)
-btn2.button("첫 세트만", on_click=pick_all, args=(False,), use_container_width=True)
+btn2.button("기준 세트만", on_click=pick_all, args=(False,), use_container_width=True)
 for row in range(0, len(stems), 6):
     cols = st.columns(6)
     for col, s in zip(cols, stems[row:row + 6]):
         with col.container(border=True, key=f"card-{s}"):
             st.checkbox("선택", key=f"pick-{s}", label_visibility="collapsed")
-            st.markdown(f'<div class="card"><div class="s">{escape(stem_name(s))}</div>'
+            badge = '<span class="badge">기준</span>' if s in results.BASELINE else ""
+            st.markdown(f'<div class="card"><div class="s">{escape(stem_name(s))}{badge}</div>'
                         f'<div class="t">{escape(title(s))}</div><div class="n">{len(G[s])}</div></div>',
                         unsafe_allow_html=True)
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
