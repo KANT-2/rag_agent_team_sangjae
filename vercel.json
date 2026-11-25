@@ -1,5 +1,9 @@
 {
-  "regions": ["bom1"],
+  "framework": "fastapi",
+  "installCommand": "pip install -r deploy/vercel/requirements.txt",
+  "regions": [
+    "bom1"
+  ],
   "functions": {
     "index.py": {
       "maxDuration": 60,

@@ -59,3 +59,8 @@ def test_root_vercel_config_matches_entrypoint():
     assert (ROOT / "index.py").exists() and "index.py" in vercel["functions"]
     assert vercel["functions"]["index.py"]["maxDuration"] <= 60 and vercel["regions"] == ["bom1"]
     assert "from app.main import app" in (ROOT / "index.py").read_text(encoding="utf-8")
+    # 프로젝트 프리셋이 Other여도 FastAPI로 빌드하고, 서버용 패키지만 설치한다 (streamlit 등 포함 시 500MB 초과)
+    assert vercel["framework"] == "fastapi"
+    assert vercel["installCommand"] == "pip install -r deploy/vercel/requirements.txt"
+    slim = (ROOT / "deploy/vercel/requirements.txt").read_text(encoding="utf-8")
+    assert "streamlit" not in slim and "pdfplumber" not in slim
