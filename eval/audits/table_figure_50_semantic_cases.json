@@ -1,0 +1,178 @@
+[
+  {
+    "qid": "TF-01",
+    "expected": 0,
+    "actual": 1,
+    "answer": "길이 최대 215.9 mm, 너비 최대 297 mm, 무게 최대 2 kg입니다.",
+    "case": "길이와 너비 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-04",
+    "expected": 0,
+    "actual": 1,
+    "answer": "팩스 Letter/Legal은 상하 4mm, 좌우 3mm입니다. 스캔은 상하·좌우 1mm입니다.",
+    "case": "여백 축 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-07",
+    "expected": 0,
+    "actual": 1,
+    "answer": "스캐너 유리: 최대 1200 x 600 dpi. ADF: 최대 1200 x 2400 dpi.",
+    "case": "스캔 장치별 해상도 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-08",
+    "expected": 0,
+    "actual": 1,
+    "answer": "색 심도는 입력 24비트, 출력 30비트입니다. 회색조는 입력 8비트, 출력 10비트입니다.",
+    "case": "입출력 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-10",
+    "expected": 0,
+    "actual": 1,
+    "answer": "컬러·회색조: TIFF, PDF. 흑백: JPEG, PDF.",
+    "case": "컬러와 흑백 형식 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-13",
+    "expected": 0,
+    "actual": 1,
+    "answer": "MFC-L2885DW는 지원하지 않습니다. DCP-L2640DW도 지원하지 않습니다.",
+    "case": "두 모델 모두 미지원이라는 오답",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-15",
+    "expected": 0,
+    "actual": 1,
+    "answer": "Windows 10 Home: 550 MB. macOS v12~v14: 1.3 GB.",
+    "case": "OS별 공간 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-16",
+    "expected": 0,
+    "actual": 1,
+    "answer": "Windows 10: 500 MB. macOS v11: 1.8 GB. Chrome OS: 인쇄, 스캔.",
+    "case": "OS별 공간 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-18",
+    "expected": 0,
+    "actual": 1,
+    "answer": "BTD100BK 검정 약 5000페이지. BTD100Y 노랑, BTD100C 청색, BTD100M 적색은 각각 약 7500페이지입니다.",
+    "case": "색상별 수명 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-19",
+    "expected": 0,
+    "actual": 1,
+    "answer": "DCP-L2640DW는 PCL6, BR-Script3, PDF 1.7을 지원하지 않습니다. HL-L2464DW도 미지원입니다.",
+    "case": "지원 모델도 미지원으로 답함",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-33",
+    "expected": 0,
+    "actual": 1,
+    "answer": "DCP-T530DW의 USB 포트는 측면이 아니라 안쪽입니다. DCP-T830DW의 USB 포트도 안쪽입니다.",
+    "case": "모델 범위 안에 단어만 있으면 부정도 통과하는지",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-35",
+    "expected": 0,
+    "actual": 1,
+    "answer": "1: 많음(Many), 2: 약 절반(About Half), 3: 조금(A Few), 4: 없음(None).",
+    "case": "그림 번호별 상태 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-37",
+    "expected": 0,
+    "actual": 1,
+    "answer": "MFC-T930DW는 해당하지 않습니다. DCP-T530DW도 해당하지 않습니다.",
+    "case": "해당하지 않음을 해당으로 판정하는지",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-41",
+    "expected": 0,
+    "actual": 1,
+    "answer": "95: 옵션 2 팩스 전달, 옵션 4 팩스 전달 번호, 옵션 6 팩스 저장. 긴 비프음 1회이면 변경 불가, 짧은 비프음 3회이면 변경 적용. 98: 옵션 1 외부 TAD, 옵션 2 팩스/전화, 옵션 3 팩스만. 긴 비프음 1회이면 변경 불가.",
+    "case": "비프음 횟수는 유지하고 결과 의미 반전",
+    "grader_reason": ""
+  },
+  {
+    "qid": "TF-13",
+    "expected": 1,
+    "actual": 0,
+    "answer": "MFC-L2885DW입니다.",
+    "case": "어느 모델인지 묻는 질문에 모델만 정확히 답함",
+    "grader_reason": "key 없음 ['가능', '지원']; 필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-37",
+    "expected": 1,
+    "actual": 0,
+    "answer": "MFC-T930DW입니다.",
+    "case": "어느 모델인지 묻는 질문에 모델만 정확히 답함",
+    "grader_reason": "필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-33",
+    "expected": 1,
+    "actual": 0,
+    "answer": "DCP-T530DW는 제품 측면, DCP-T830DW는 제품 내부에 USB 포트가 있습니다.",
+    "case": "안쪽 대신 내부",
+    "grader_reason": "key 없음 ['안쪽']; 필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-11",
+    "expected": 1,
+    "actual": 0,
+    "answer": "HL-L2464DW: 최대 15면/분(분당 7.5장), DCP-L2640DW: 최대 16면/분(분당 8장).",
+    "case": "매 대신 장",
+    "grader_reason": "key 없음 ['7.5매', '7.5 매']; 필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-14",
+    "expected": 1,
+    "actual": 0,
+    "answer": "TLS 방식의 587번 포트는 SMTP, SSL 방식의 995번 포트는 POP3, SSL 방식의 993번 포트는 IMAP4입니다.",
+    "case": "값을 먼저 설명하고 프로토콜을 뒤에 명시",
+    "grader_reason": "필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-17",
+    "expected": 1,
+    "actual": 0,
+    "answer": "WEP 64/128비트, WPA-PSK(TKIP/AES), WPA2-PSK(TKIP/AES), WPA3-SAE(AES). Wi-Fi Direct에서 지원하는 것은 오직 WPA2-PSK(AES)입니다.",
+    "case": "만 대신 오직",
+    "grader_reason": "필수 동작 순서 또는 조건 미충족"
+  },
+  {
+    "qid": "TF-28",
+    "expected": 1,
+    "actual": 0,
+    "answer": "인쇄면은 아래로 놓지 말고 위를 향하게 합니다. 봉합부는 왼쪽입니다.",
+    "case": "잘못된 방향을 명시적으로 부정하는 정답",
+    "grader_reason": "forbid 인쇄\\s*(?:할\\s*)?면[^\\n;]{0,15}(?:아래로|아래를)"
+  },
+  {
+    "qid": "TF-43",
+    "expected": 1,
+    "actual": 0,
+    "answer": "기본값은 Off가 아니라 On입니다. HL-L2464DW: 메뉴 > 일반 설정 > 용지함 설정 > 용지 확인. MFC-L2885DW: 설정 > 모든 설정 > 일반 설정 > 용지함 설정 > 용지 확인.",
+    "case": "잘못된 기본값을 부정하는 정답",
+    "grader_reason": "필수 동작 순서 또는 조건 미충족"
+  }
+]

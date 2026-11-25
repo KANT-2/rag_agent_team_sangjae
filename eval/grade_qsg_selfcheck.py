@@ -29,7 +29,7 @@ def judge(g, r, meta=None):
     if g["type"] != "answerable":
         ok = row["abstention_ok"]
         return ok, "" if ok else "abstained≠true"
-    return bool(row["answer"]), bool(row["evidence"]), bool(row["hit5"]), row.get("answer_reason", "")
+    return (None if row['answer'] is None else bool(row['answer'])), bool(row["evidence"]), bool(row["hit5"]), row.get("answer_reason", "")
 
 
 def check_ids(gold_ids, run_ids):
@@ -75,10 +75,11 @@ def main(gold_path, run_path, chunks_path=DEFAULT_CHUNKS):
             continue
         if g["type"] == "answerable":
             ans, ev, hit, why = judge(g, r, meta)
-            tot["n"] += 1; tot["ans"] += ans; tot["ev"] += ev; tot["hit5"] += hit
+            tot["n"] += 1; tot["ans"] += int(ans is True); tot["ev"] += ev; tot["hit5"] += hit
+            tot['pending'] = tot.get('pending', 0) + int(ans is None)
             keys = sorted({(x["document_id"], x["pdf_page"]) for x in g["gold"]})
             flag = "" if ans and ev else f"  << {why}"
-            rows.append(f"{r['question_id']} A={'O' if ans else 'X'} E={'O' if ev else 'X'} H={'O' if hit else 'X'} "
+            rows.append(f"{r['question_id']} A={'검토 대기' if ans is None else ('O' if ans else 'X')} E={'O' if ev else 'X'} H={'O' if hit else 'X'} "
                         f"cited={[d[4:7]+str(p) for d,p in cited]} gold={[d[4:7]+str(p) for d,p in keys]}{flag}\n"
                         f"    Q: {g['question']}\n    A: {text[:230]}")
         else:
@@ -88,7 +89,7 @@ def main(gold_path, run_path, chunks_path=DEFAULT_CHUNKS):
                         f"cited={[d[4:7]+str(p) for d,p in cited]}\n    Q: {g['question']}\n    A: {text[:200]}")
     print("\n".join(rows))
     n = tot["n"]
-    print(f"\n정답형 {n}: Answer {tot['ans']}/{n}  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
+    print(f"\n정답형 {n}: Answer {tot['ans']}/{n - tot.get('pending', 0)} (검토 대기 {tot.get('pending', 0)})  Evidence {tot['ev']}/{n}  Hit@5(후보) {tot['hit5']}/{n}")
     print(f"거부형 {tot['rej_n']}: 올바른 거부 {tot['rej_ok']}/{tot['rej_n']}")
     if tot.get("excluded"):
         print(f"점수 제외 {tot['excluded']}문항 (exclude_reason)")

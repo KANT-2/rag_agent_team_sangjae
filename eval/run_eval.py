@@ -281,6 +281,11 @@ def main(argv=None) -> int:
         hit5, answer = metrics.score_cells(m)
         report = Path(a.runs_dir) / f"{run_id}.report.md"
         report.write_text(metrics.render_markdown(run_id, m, rows), encoding="utf-8")
+        pending = {r['question_id']: r['semantic_review'] for r in rows if r.get('semantic_review')}
+        if pending:
+            review_path = Path(a.runs_dir) / f"{run_id}.review.json"
+            review_path.write_text(json.dumps(pending, ensure_ascii=False, indent=2), encoding='utf-8')
+            print(f"의미 검토 대기 {len(pending)}건: {review_path}")
         print(f"Hit@5 {hit5}  Evidence {m['evidence']}/{m['answerable_n']}  Answer {answer}  "
               f"Abstention {m['abstention']}/{m['negative_n']}  → {report}")
     if not a.no_score_log:
