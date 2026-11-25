@@ -31,8 +31,8 @@ CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_11
 # 정답표가 없는 회차는 서버가 받은 질문 원문(수신 순서)만 있다. 실행·답변 확인은 되고 점수 분모에서는 빠진다.
 QUESTION_ONLY = {"official_1123": ("day1_submission_1_questions.txt", "D1-S08"),
                  "official_30": ("day2_submission_1_questions.txt", "D2-S30")}
-# 답지가 있는 회차는 답지를 쓴다 (#30: 11/24 상재님 PDF 대조 → eval/official30_gold.jsonl, 같은 D2-S30-NN ID)
-ROUND_GOLD = {"official_30": "official30_gold.jsonl"}
+# 답지가 있는 회차는 답지를 쓴다 (같은 ID). #30: 11/24 상재님 PDF 대조, 11/23: 11/25 PDF 재대조
+ROUND_GOLD = {"official_1123": "official1123_gold.jsonl", "official_30": "official30_gold.jsonl"}
 UNSCORED = "unscored"
 
 

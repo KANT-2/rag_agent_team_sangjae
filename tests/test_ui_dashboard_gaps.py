@@ -137,3 +137,14 @@ def test_official30_gold_matches_received_questions():
     assert [r["question"] for r in rows] == qs
     assert [r["question_id"] for r in rows] == [f"D2-S30-{i:02d}" for i in range(1, 31)]
     assert sum(r["type"] == "answerable" for r in rows) == 26
+
+
+def test_official1123_gold_matches_received_questions():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "eval"
+    qs = [l.strip() for l in (root / "day1_submission_1_questions.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [json.loads(l) for l in (root / "official1123_gold.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["question"] for r in rows] == qs
+    assert [r["question_id"] for r in rows] == [f"D1-S08-{i:02d}" for i in range(1, 31)]
+    assert {r["question_id"] for r in rows if r["type"] != "answerable"} == {"D1-S08-03", "D1-S08-10", "D1-S08-18", "D1-S08-24"}

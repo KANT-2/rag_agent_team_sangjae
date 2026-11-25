@@ -139,7 +139,7 @@ if sel:
                                 open=len(sel) == 1))
     theme.html("".join(folds) + '<div style="height:10px"></div>')
     if any(g.get("type") == testrun.UNSCORED for x in sel for g in G[x]):
-        theme.muted("11/23 회차는 정답표가 없어 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
+        theme.muted("정답표가 없는 문항은 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
 
 # ── 범위·반복·실행 ──────────────────────────────────────────────────────────
 with st.container(border=True, key="ctrlbar"):
