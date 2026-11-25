@@ -68,3 +68,15 @@ def test_footnote_uses_kept_chunk_document_and_remaining_evidence_slots():
         (L, 52), ("QSG-LASER", 53), (L, 53)]
     limited = check_citations(["MFC-L2805DW"], cited, max_evidence=2, used_footnotes=selected)
     assert limited.evidence == result.evidence[:2]
+
+
+def test_page_span_row_cites_both_pages():
+    """두 쪽에 걸친 행은 이어지는 쪽도 인용한다 (잉크젯 456~457쪽 소비 전력, 224문항 B4-MI-S41)."""
+    row = {"chunk_id": "MAN-INKJET-CVT830#p456#12", "document_id": "MAN-INKJET-CVT830", "pdf_page": 456,
+           "page_span": [456, 457], "applicable_models": ["MFC-T930DW"], "title": "일반 사양 > 소비 전력",
+           "section_path": "Home > 부록 > 사양", "source_url": "https://x/PDF.pdf#page=456"}
+    r = check_citations(["MFC-T930DW"], [row])
+    assert [(e["pdf_page"], e["url"]) for e in r.evidence] == [(456, "https://x/PDF.pdf#page=456"),
+                                                                (457, "https://x/PDF.pdf#page=457")]
+    one = dict(row, page_span=None)
+    assert [e["pdf_page"] for e in check_citations(["MFC-T930DW"], [one]).evidence] == [456]

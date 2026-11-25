@@ -81,6 +81,24 @@ def check_citations(products: list[str] | None, cited: list[dict],
         seen_pages.add(key)
         out.kept_chunk_ids.append(cid)
         out.evidence.append(evidence_item(c))
+    # 두 쪽에 걸친 행(page_span)은 이어지는 쪽도 근거다: 잉크젯 456~457쪽 MFC-T930DW 소비 전력 행처럼
+    # 값이 다음 쪽에 있으면 시작 쪽만 인용해서는 그 값을 뒷받침하지 못한다 (224문항 B4-MI-S41 인용 0/3).
+    for c in cited:
+        if len(out.evidence) >= max_evidence:
+            break
+        span = c.get("page_span")
+        if c.get("chunk_id") not in out.kept_chunk_ids or not span or len(span) != 2:
+            continue
+        for page in range(span[0], span[1] + 1):
+            key = (c["document_id"], page)
+            if key in seen_pages or len(out.evidence) >= max_evidence:
+                continue
+            item = evidence_item(c)
+            item["pdf_page"] = page
+            if item["url"]:
+                item["url"] = f"{item['url'].partition('#')[0]}#page={page}"
+            seen_pages.add(key)
+            out.evidence.append(item)
     # 표의 모델별 주 근거를 먼저 보존한 뒤, 실제 사용한 각주의 PDF 쪽을 추가한다.
     for c in cited:
         if len(out.evidence) >= max_evidence:

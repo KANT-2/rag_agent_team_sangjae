@@ -76,7 +76,9 @@ PIPELINE_CONFIG = {
     "index_version": INDEX_VERSION,
     "candidate_limits": {"bm25": 20, "vector": 20, "rrf": 20},
     "rrf_k": 60,
-    "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
+    # BM25 1위는 RRF 뒤에도 상위 k에 남긴다. 벡터 상위 20에 없는 BM25 1위가 RRF에서 6~14위로 밀려
+    # Hit@5를 놓치던 문항(224문항 중 3개, 잃는 문항 0 — 저장 순위 모의 실험). 끄려면 BM25_TOP1_GUARD=0
+    "bm25_top1_guard": os.getenv("BM25_TOP1_GUARD", "1") == "1",    "scope_completion": os.getenv("SCOPE_COMPLETION", "1") == "1",
     "selective_supplement": os.getenv("SELECTIVE_SUPPLEMENT", "0") == "1",
     "rewrite": REWRITE,
     "answer_cache": ANSWER_CACHE,

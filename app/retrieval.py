@@ -330,6 +330,18 @@ def ranked(scores, limit):
     return [{"chunk_id": cid, "rank": i, "score": scores[cid]} for i, cid in enumerate(ids, 1)]
 
 
+def guard_top1(candidates: list[dict], top1_id: str, k: int) -> list[dict]:
+    """BM25 1위가 RRF 상위 k 밖이면 k번째 자리로 올린다 (나머지 순서는 그대로, 순위 번호만 다시 매김).
+    RRF는 두 검색기에 모두 나온 청크를 앞세워, 벡터 상위 20에 없는 BM25 1위(정확한 용어 일치)를 6~14위로 미뤘다."""
+    pos = next((i for i, c in enumerate(candidates) if c["chunk_id"] == top1_id), None)
+    if pos is not None and pos < k:
+        return candidates
+    item = candidates[pos] if pos is not None else {"chunk_id": top1_id, "score": None}
+    rest = [c for c in candidates if c["chunk_id"] != top1_id]
+    out = rest[:k - 1] + [item] + rest[k - 1:]
+    return [{**c, "rank": i} for i, c in enumerate(out[:len(candidates)], 1)]
+
+
 def _excluded_sources(db, question, product):
     """명시적으로 제외된 설치 단계나 인터페이스만 그 항목의 부정 근거로 읽는다."""
     q = re.sub(r"\s+", "", question.lower())
@@ -519,6 +531,12 @@ def retrieve(question, products, mode="hybrid", k=20, *, calls=None, stages=None
                 scores[hit["chunk_id"]] += 1 / (config.PIPELINE_CONFIG["rrf_k"] + hit["rank"])
             candidates = ranked(scores, 20)
             record("rrf", candidates, started)
+            if config.PIPELINE_CONFIG.get("bm25_top1_guard") and lexical:
+                # k는 반환 ID 수(20)라, 보장 자리는 생성 문맥·Hit@5 기준인 상위 PIPELINE_CONFIG["k"](5)
+                guarded = guard_top1(candidates, lexical[0]["chunk_id"], config.PIPELINE_CONFIG["k"])
+                if guarded != candidates:
+                    candidates = guarded
+                    record("bm25_top1_guard", candidates, started)
         if mode != "rerank":
             candidates = candidates[:k]
         character_hits = []
