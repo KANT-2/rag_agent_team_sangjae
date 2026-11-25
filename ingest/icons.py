@@ -16,6 +16,11 @@ from pathlib import Path
 
 ICONS_PATH = Path(__file__).with_name("icons.json")
 PARTICLES = {"을", "를", "가"}  # 가: 잉크젯 p425 "홈 화면에 [저소음 모드]가 나타납니다" (v4.13.3)
+# v5 전수 검수: 그림 바로 뒤 글자가 조사·낱말 첫 글자인 자리 — '[≡]부터/에서 탐색'(웹 관리 46쪽),
+# '[Windows] 키를 … [R] 키를'(16쪽), '잠금·경고 아이콘 [잠금]이', '0, # 및 [*]의', '[주소록]와', '[Wi-Fi] > [WLAN 복구]',
+# '[Status Monitor] 아이콘을'. 사전에 있는 그림이 4pt 안에 붙어 있을 때만 이름을 넣으므로 일반 글자는 건드리지 않는다.
+PARTICLES |= {"이", "의", "와", "에", "부", "키", ">", "아"}
+SPACED = {"또", "키", ">", "아"}  # 이름 뒤에 띄어 쓰는 자리 ('[Windows] 키를', '[Wi-Fi] > [WLAN 복구]')
 # '아이콘 또는 아이콘를'처럼 조사 대신 '또는'이 붙는 자리 (잉크젯 p20 '[<] 또는 [>]를', p21 '[*] 또는 #를', v4.13)
 CONJUNCTION = ("또", "는")
 KINDS = ("rect", "curve", "image", "line")
@@ -43,6 +48,20 @@ def icon_objects(page, ch: dict) -> list[tuple[str, dict]]:
             if o["x0"] >= left - 0.5 and o["x1"] <= x0 + 0.8 and _near(o, x0, mid) and (k, o) not in out:
                 out.append((k, o))
     return out
+
+
+def wrapped_objects(page, ch: dict, before: list[dict]) -> list[tuple[str, dict]]:
+    """줄 첫 글자인 조사의 그림이 윗줄 끝에 찍힌 경우 (v5 전수 검수): 레이저 472·499쪽 표 칸
+    '… 누른 상태에서 [R]⏎키를 눌러'. 윗줄(같은 칸 안, ch보다 9~16pt 위)의 마지막 글자 오른쪽에 붙은 그림 묶음."""
+    line = [c for c in before if 6 < ch["top"] - c["top"] < 18 and c["text"].strip() and c["x0"] < ch["x0"] + 300]
+    if not line:
+        return []
+    top = max(c["top"] for c in line)
+    line = [c for c in line if abs(c["top"] - top) < 2]
+    last = max(line, key=lambda c: c["x1"])
+    mid = (last["top"] + last["bottom"]) / 2
+    return [(k, o) for k in KINDS for o in getattr(page, k + "s")
+            if 0 <= o["x0"] - last["x1"] < 6 and o["x1"] - o["x0"] <= 41 and _near(o, o["x0"], mid)]
 
 
 def signature(objs: list[tuple[str, dict]]) -> str:
@@ -74,6 +93,8 @@ def icon_marks(page) -> list[tuple[dict, str]]:
         if prev and abs(prev["top"] - ch["top"]) < 2 and ch["x0"] - prev["x1"] < 1.5 and prev["text"].strip():
             continue
         objs = icon_objects(page, ch)
+        if not objs and (prev is None or prev["top"] < ch["top"] - 4):
+            objs = wrapped_objects(page, ch, chars[:i])
         name = names.get(signature(objs)) if objs else None
         if name in ("<", ">"):
             name = _chevron(objs) or name
@@ -150,7 +171,7 @@ def annotate_lines(lines: list[dict], marks: list[tuple[dict, str]]) -> list[str
             for _ in range(nth + 1):
                 pos = text.find(part, pos + 1)
             if pos >= 0:
-                text = text[:pos] + f"[{name}]" + (" " if part == CONJUNCTION[0] else "") + text[pos:]
+                text = text[:pos] + f"[{name}]" + (" " if part in SPACED else "") + text[pos:]
         out.append(text)
     return out
 
@@ -183,6 +204,6 @@ def annotate_table(table, raw: list[list[str | None]], marks: list[tuple[dict, s
             for _ in range(nth + 1):
                 pos = text.find(part, pos + 1)
             if pos >= 0:
-                text = text[:pos] + f"[{name}]" + (" " if part == CONJUNCTION[0] else "") + text[pos:]
+                text = text[:pos] + f"[{name}]" + (" " if part in SPACED else "") + text[pos:]
         out[i][j] = text
     return out

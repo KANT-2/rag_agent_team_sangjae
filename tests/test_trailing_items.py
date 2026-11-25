@@ -20,7 +20,9 @@ def test_wrapped_sentence_start_on_previous_line():
 
 
 def test_leaves_uncertain_or_normal_lines():
-    two_gaps = "• 이메일 주소\n를 입력한 후 를 누릅니다.[OK]"
+    # 줄 첫 '를'은 윗줄 '이메일 주소'에서 넘어온 조사 → 남은 빈자리 하나에 [OK] (v5, 레이저 214쪽)
+    assert fix_trailing_items("• 이메일 주소\n를 입력한 후 를 누릅니다.[OK]") == "• 이메일 주소\n를 입력한 후 [OK]를 누릅니다."
+    two_gaps = "• 주소를 입력합니다.\n를 누른 후 를 누릅니다.[OK]"  # 윗줄이 문장 끝이라 넘어온 조사가 아님 → 위치 불확실, 그대로
     assert fix_trailing_items(two_gaps) == two_gaps
     normal = "1. [설정] > [모든 설정]를 누릅니다.\n2. [홈]를 누릅니다."
     assert fix_trailing_items(normal) == normal
