@@ -18,7 +18,16 @@ for name in ("selfcheck", "user", "vague"):
         if line.strip():
             r = json.loads(line)
             GOLD[r["question_id"]] = r
-CONTROLS = json.loads((ROOT / "tests" / "fixtures" / "qsg120_controls.json").read_text(encoding="utf-8"))
+ALL_CONTROLS = json.loads((ROOT / "tests" / "fixtures" / "qsg120_controls.json").read_text(encoding="utf-8"))
+# 11/25: 질문에 모델명이 없는 QV42~QV46은 점수용 정답표에서 뺐다 (eval/model_named.py) → 그 문항 통제 입력은 대상 없음
+REMOVED = {"QV42", "QV43", "QV44", "QV45", "QV46"}
+CONTROLS = [c for c in ALL_CONTROLS if c["question_id"] not in REMOVED]
+
+
+def test_only_removed_questions_lose_controls():
+    missing = {c["question_id"] for c in ALL_CONTROLS if c["question_id"] not in GOLD}
+    assert missing == {"QV42", "QV45"} and missing <= REMOVED
+    assert len(CONTROLS) == len(ALL_CONTROLS) - 2
 
 
 @pytest.mark.parametrize("c", CONTROLS, ids=[f"{c['question_id']}-{i}" for i, c in enumerate(CONTROLS)])

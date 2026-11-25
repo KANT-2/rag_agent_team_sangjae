@@ -15,7 +15,7 @@ CASES = load_jsonl(ROOT / "tests" / "fixtures" / "brother400_facts.jsonl")
 
 @pytest.mark.parametrize("edition", ["pdf", "contest"])
 def test_independent_answers_and_counterexamples(edition):
-    filename = "brother400_gold.jsonl" if edition == "pdf" else "brother400_contest_gold.jsonl"
+    filename = "brother400_gold_all.jsonl" if edition == "pdf" else "brother400_contest_gold_all.jsonl"
     gold = load_jsonl(ROOT / "eval" / filename)
     assert len(CASES) == len({g["question_id"] for g in gold}) == 200
     assert [s["id"] for s in CASES] == [g["question_id"] for g in gold]

@@ -38,13 +38,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.products import extract_products  # noqa: E402
 import b400_repairs_mi_s
+from model_named import named_only, write_jsonl
 import b400_repairs_mi_v
 import b400_repairs_ml_s
 import b400_repairs_ml_v
 import b400_repairs_qi
 import b400_repairs_ql
 
-PATH = ROOT / "eval" / "brother400_gold.jsonl"
+PATH = ROOT / "eval" / "brother400_gold_all.jsonl"   # 전체 200문항 (생성기 입력·규칙 테스트용)
+NAMED = ROOT / "eval" / "brother400_gold.jsonl"      # 점수용: 질문에 모델명이 있는 문항만 (eval/model_named.py)
 MI, ML, QL = "MAN-INKJET-CVT830", "MAN-LASER-CVL2508", "QSG-LASER-CVL2480"
 NOTE = "kixxuya 11/24: PDF 원문 대조 보정 (eval/fix_brother400_gold.py)"
 
@@ -294,6 +296,7 @@ def main() -> None:
         if "forbid" in row:
             row["forbid"] = row.pop("forbid")
     PATH.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    write_jsonl(NAMED, named_only(rows))
     scopes = {}
     for r in rows:
         scopes[r["contest_scope"]] = scopes.get(r["contest_scope"], 0) + 1

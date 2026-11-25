@@ -18,8 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from app.products import extract_products  # noqa: E402
+sys.path.insert(0, str(ROOT / "eval"))
+from model_named import has_model_name, named_only  # noqa: E402
 
-OUT = ROOT / "eval" / "brother_refusal_gold.jsonl"
+OUT =ROOT / "eval" / "brother_refusal_gold.jsonl"
 PAGES = ROOT / "data" / "derived" / "pages.json"
 
 # 기준: 질문이 요구하는 값(가격·날짜·시각·연수·장소·시세)을 PDF로 도출할 수 없어야 한다 (공식 DEV-09 A/S 운영 시각,
@@ -93,8 +95,11 @@ def main() -> None:
     if errors:
         print("ERROR\n" + "\n".join(errors))
         sys.exit(1)
+    # 질문에 모델명이 없는 문항은 점수에서 뺀다 (11/25, eval/model_named.py) — RJ-N11 '브라더 주가'
+    dropped = [r["question_id"] for r in rows if not has_model_name(r["question"])]
+    rows = named_only(rows)
     OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
-    print(f"{len(rows)}문항 저장 (근거 없음 {len(NO_EVIDENCE)}, 범위 밖 {len(OUT_OF_SCOPE)})")
+    print(f"{len(rows)}문항 저장 (근거 없음 {len(NO_EVIDENCE)}, 범위 밖 {len(OUT_OF_SCOPE)}, 모델명 없어 제외 {dropped})")
 
 
 if __name__ == "__main__":

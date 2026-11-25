@@ -18,10 +18,12 @@ import b400_repairs_ml_s
 import b400_repairs_ml_v
 import b400_repairs_qi
 import b400_repairs_ql
+from model_named import named_only, write_jsonl
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "eval" / "brother400_gold.jsonl"
-OUT = ROOT / "eval" / "brother400_contest_gold.jsonl"
+SRC = ROOT / "eval" / "brother400_gold_all.jsonl"
+OUT_ALL = ROOT / "eval" / "brother400_contest_gold_all.jsonl"  # 전체 200문항 (생성기·규칙 테스트용)
+OUT = ROOT / "eval" / "brother400_contest_gold.jsonl"          # 점수용: 대회판 질문에 모델명이 있는 문항만 (11/25)
 
 TARGETS = {"DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW", "MFC-T930DW",
            "HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"}
@@ -86,7 +88,8 @@ def main() -> None:
     for qid in list(VALUE_DROPS) + list(NO_TARGET_ANSWER) + list(EVIDENCE_OVERRIDE):
         if "-S" in qid:
             assert any(r["question_id"] == qid for r in rows), qid
-    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    OUT_ALL.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    write_jsonl(OUT, named_only(rows))
     changed = sum(1 for r in rows if r.get("contest_note") and r["type"] == "answerable")
     print(f"{len(rows)}문항 저장: 거절형 {sum(r['type'] != 'answerable' for r in rows)}, key 조정 {changed}, "
           f"점수 제외 {sum(bool(r.get('exclude_reason')) for r in rows)}")

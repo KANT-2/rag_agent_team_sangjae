@@ -128,6 +128,10 @@ print("\n".join(report))
 if errors:
     print("\nERROR\n" + "\n".join(errors)); sys.exit(1)
 print("보정:", apply_fixes(out))
+# 모델을 생략한 문항(QV42~QV46)은 점수에서 뺀다 — 공식 질문은 모두 모델명을 포함 (11/25, eval/model_named.py)
+from model_named import has_model_name, named_only  # noqa: E402
+print("모델명 없어 제외:", [r["question_id"] for r in out if not has_model_name(r["question"])])
+out = named_only(out)
 with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as f:
     for r in out:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
