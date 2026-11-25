@@ -1,0 +1,202 @@
+[
+  {
+    "question": "DCP-T530DW의 스캐너 유리에 올려놓을 수 있는 문서의 최대 길이, 최대 너비, 최대 무게는 각각 얼마입니까?",
+    "request_id": "r-4a91c3e8f20b71d4"
+  },
+  {
+    "question": "MFC-L2805DW의 자동 문서 공급장치(ADF)에 넣을 수 있는 문서의 길이, 너비, 무게(평량) 범위는 각각 얼마입니까?",
+    "request_id": "r-7e20b5d9a14c83f2"
+  },
+  {
+    "question": "DCP-L2605DW의 스캐너 유리에 올려놓을 수 있는 문서의 최대 길이, 최대 너비, 최대 무게는 각각 얼마입니까?",
+    "request_id": "r-c38f1a64e9025b7d"
+  },
+  {
+    "question": "MFC-T930DW에서 Letter 및 Legal 크기 문서를 팩스로 보낼 때 상하·좌우 스캔 불가능 영역(여백)은 각각 몇 mm이고, 일반 스캔 시에는 모든 용지 크기에서 상하·좌우가 몇 mm입니까?",
+    "request_id": "r-91d4f6a20b8e3c51"
+  },
+  {
+    "question": "DCP-T830DW로 A4 용지에 인쇄할 때 일반 인쇄 폭과 여백 없이 인쇄(테두리 없음 On) 시 인쇄 폭은 각각 몇 mm입니까?",
+    "request_id": "r-5b82e0c719a4f36e"
+  },
+  {
+    "question": "DCP-T530DW와 DCP-T730DW의 복사 최대 해상도는 각각 얼마입니까?",
+    "request_id": "r-2f7a9d41c6b08e35"
+  },
+  {
+    "question": "DCP-T835DW와 MFC-T930DW의 스캐너 광학 해상도는 스캐너 유리에서와 ADF에서 각각 최대 몇 dpi입니까?",
+    "request_id": "r-8c15e3b740d9a26f"
+  },
+  {
+    "question": "DCP-T730DW 스캐너 사양표에서 컬러 색 심도와 회색조의 입력·출력 비트 수는 각각 몇 비트입니까?",
+    "request_id": "r-6d04a9f283e1b7c8"
+  },
+  {
+    "question": "MFC-T930DW에서 USB 플래시 드라이브로 직접 사진을 인쇄할 때 지원하는 용지 종류, 용지 크기, 파일 형식은 무엇이며, 지원하지 않는 JPEG 형식은 무엇입니까?",
+    "request_id": "r-e19b37c52a80f4d6"
+  },
+  {
+    "question": "MFC-T930DW에서 미디어로 스캔(USB 플래시 드라이브 저장)할 때 컬러·회색조와 흑백에서 각각 지원하는 파일 형식은 무엇입니까?",
+    "request_id": "r-3a6e81d0f54c29b7"
+  },
+  {
+    "question": "HL-L2464DW와 DCP-L2640DW의 자동 양면 인쇄 속도는 A4 기준으로 각각 분당 최대 몇 면(몇 매)입니까?",
+    "request_id": "r-b47c29e618d05a3f"
+  },
+  {
+    "question": "HL-L2464DW와 DCP-L2605DW의 단면 인쇄 속도는 A4 크기와 Letter 크기 기준으로 각각 분당 최대 몇 페이지입니까?",
+    "request_id": "r-1f85d2a94c73e6b0"
+  },
+  {
+    "question": "DCP-L2640DW와 MFC-L2885DW 중 ADF를 이용한 자동 양면 스캔을 지원하는 모델은 어느 쪽입니까?",
+    "request_id": "r-a03e74b19d62c8f5"
+  },
+  {
+    "question": "MFC-L2885DW의 설명서에서 안전한 웹메일 이용을 위해 제시한 SMTP, POP3, IMAP4의 포트 번호와 보안 방식(TLS/SSL)은 각각 무엇입니까?",
+    "request_id": "r-d82f50c361a9e4b2"
+  },
+  {
+    "question": "DCP-T830DW의 컴퓨터 요구 사항 사양표에서 Windows 10 Home과 macOS v12~v14에 필요한 응용 프로그램(드라이버 포함) 디스크 공간은 각각 얼마입니까?",
+    "request_id": "r-49c1b7e835f0a2d9"
+  },
+  {
+    "question": "MFC-L2805DW의 컴퓨터 요구 사항 사양표에서 Windows 10과 macOS v11에 필요한 응용 프로그램 디스크 공간은 각각 얼마이고, Chrome OS에서 지원하는 기능은 무엇입니까?",
+    "request_id": "r-f26a83d409c17e5b"
+  },
+  {
+    "question": "DCP-T530DW와 MFC-L2885DW가 지원하는 무선 네트워크 보안 방식은 무엇이며, Wi-Fi Direct에서 지원하는 보안 방식은 무엇입니까?",
+    "request_id": "r-73e9c1b524a80f6d"
+  },
+  {
+    "question": "DCP-T835DW의 교체용 검정·노랑·청색·적색 잉크병 모델명과 각 색상별 대략적인 출력 수명은 몇 페이지입니까?",
+    "request_id": "r-0b5d42f8e71a9c36"
+  },
+  {
+    "question": "HL-L2464DW와 DCP-L2640DW의 프린터 에뮬레이션 지원 여부는 어떻게 다르며, 지원하는 모델의 에뮬레이션 종류는 무엇입니까?",
+    "request_id": "r-c91a68e34f20b5d7"
+  },
+  {
+    "question": "DCP-T730DW의 복사 사양표에서 다중 복사 최대 매수와 확대·축소 비율 범위(증분 단위 포함)는 얼마입니까?",
+    "request_id": "r-5e38f0a712c94b81"
+  },
+  {
+    "question": "MFC-T930DW 제어판 개요 그림에서 액정 디스플레이(LCD)의 크기는 몇 cm(몇 인치)이며, 모드 버튼에는 어떤 네 가지 모드가 있나요?",
+    "request_id": "r-84b2d9c601f73e5a"
+  },
+  {
+    "question": "MFC-T930DW의 LCD 개요 홈 화면 그림에서 1번 '저소음 모드' 아이콘은 언제 표시되며, 이 기능을 켜면 인쇄 소음과 인쇄 속도는 각각 어떻게 달라지나요?",
+    "request_id": "r-2c71a5f983e04d6b"
+  },
+  {
+    "question": "DCP-T530DW 제어판 개요 도해에서 9번 '복사 버튼' 영역에 포함된 세부 기능 버튼 세 가지는 무엇인가요?",
+    "request_id": "r-6f90e3b417d28a5c"
+  },
+  {
+    "question": "MFC-L2805DW 제어판 개요에서 제품이 팩스 모드일 때 LCD에 표시되는 두 가지 항목은 무엇이며, Wi-Fi 조명이 켜져 있을 때와 깜박일 때는 각각 어떤 상태인가요?",
+    "request_id": "r-e54d18a09c36b7f2"
+  },
+  {
+    "question": "MFC-L2885DW 제어판 개요 그림에서 터치패널에 있는 세 가지 버튼(뒤로, 홈, 취소)은 각각 어떤 역할을 하며, 홈 화면의 무선 상태 표시등은 몇 레벨로 신호 강도를 보여 주나요?",
+    "request_id": "r-19a7c4e26b850f3d"
+  },
+  {
+    "question": "MFC-L2885DW 터치스크린 LCD 개요 그림에서 [설정] 메뉴 영역에 잠금 아이콘이 표시되는 것은 어떤 상태이며, 설정을 사용하려면 어떻게 해야 하나요?",
+    "request_id": "r-a82e56d13f49c0b7"
+  },
+  {
+    "question": "HL-L2464DW와 DCP-L2605DW 제어판 개요에서 전원 버튼을 길게 눌러 제품을 끌 때 LCD가 꺼지기 전 화면에 표시되는 메시지는 무엇인가요?",
+    "request_id": "r-3d6f02b958a14c7e"
+  },
+  {
+    "question": "DCP-T830DW와 MFC-T930DW의 다용도 용지함에 봉투용지를 넣을 때 그림 기준으로 인쇄할 면과 봉합부는 각각 어느 방향을 향해야 하나요?",
+    "request_id": "r-90c4e7f12b638a5d"
+  },
+  {
+    "question": "DCP-T835DW의 다용도 용지함에 용지를 넣기 어려울 때 그림에 표시된 릴리스 레버(1)는 어느 방향으로 밀어야 하며, Legal 크기 용지는 한 번에 몇 장씩 넣을 수 있나요?",
+    "request_id": "r-7b15a8d30e42c6f9"
+  },
+  {
+    "question": "DCP-T530DW의 용지함에 봉투용지를 넣을 때 인쇄면은 어느 방향을 향해야 하며, 용지 걸림을 막기 위해 최대 몇 매까지 넣을 수 있나요?",
+    "request_id": "r-4e89c2f51a70b3d6"
+  },
+  {
+    "question": "DCP-T730DW의 인쇄 불가능 영역 그림에서 낱장 용지의 음영 표시된 영역까지 인쇄하려면 어떤 기능을 켜야 하나요?",
+    "request_id": "r-d13a76b840f9e2c5"
+  },
+  {
+    "question": "DCP-T530DW와 DCP-T830DW 중 인화지를 용지함에 넣는 절차에서 출력 용지함 커버를 닫도록 안내된 모델은 어느 쪽이며, 용지함을 제품에 넣은 뒤 용지 지지대와 용지 지지 플랩은 어떤 순서로 펴나요?",
+    "request_id": "r-62f8b0c934d17a5e"
+  },
+  {
+    "question": "빠른 설정 가이드 그림 기준으로 DCP-T530DW와 DCP-T830DW의 USB 포트 위치는 각각 어디에 있나요?",
+    "request_id": "r-f70e31a485c29b6d"
+  },
+  {
+    "question": "DCP-T730DW 빠른 설정 가이드의 '기본 제공 잉크로 잉크 탱크 채우기' 그림에서 잉크병을 꽂을 때 무엇과 무엇을 정렬해 삽입해야 하나요?",
+    "request_id": "r-85a1d9e360b42f7c"
+  },
+  {
+    "question": "DCP-T830DW 빠른 설정 가이드의 인쇄 품질 확인 시트 그림에서 누락된 선 정도를 고르는 1~4번 선택지는 각각 어떤 상태를 뜻하나요?",
+    "request_id": "r-20b6c8f473e15a9d"
+  },
+  {
+    "question": "HL-L2464DW 빠른 설정 가이드 1단계와 2단계 그림에서 토너·드럼 어셈블리를 설치할 때 분리해야 하는 부품 색상은 무엇이고, 용지를 넣을 때 초과하지 말아야 하는 기준은 무엇인가요?",
+    "request_id": "r-c49e72a158d03f6b"
+  },
+  {
+    "question": "DCP-T530DW와 MFC-T930DW의 빠른 설정 가이드에서 펌웨어 업데이트 알림 설정 단계(9단계)를 수행해야 하는 모델은 어느 쪽인가요?",
+    "request_id": "r-51d3f8b026a94e7c"
+  },
+  {
+    "question": "DCP-T730DW와 DCP-T830DW의 빠른 설정 가이드에서 일반 A4 용지 넣기(2단계) 그림은 각각 2-A와 2-B 중 어느 절차를 따르나요?",
+    "request_id": "r-9a40e6c217f85b3d"
+  },
+  {
+    "question": "MFC-T930DW의 빠른 설정 가이드에서 제어판 설정(6단계)을 진행할 때 QR 코드 화면과 [제품에서 설정] 화면에서 각각 어느 방향 버튼을 눌러야 하나요?",
+    "request_id": "r-3f82b5d904c16a7e"
+  },
+  {
+    "question": "DCP-T730DW의 1줄 LCD 설정 테이블에서 메뉴 > [Maintenance (유지 관리)] > [ImproveQuality (품질 향상)] 아래의 [Check Quality], [Alignment], [Correct Feed]가 공유하는 설명과 헤드 청소 하위 옵션들의 설명은 무엇입니까?",
+    "request_id": "r-b61c94e083a27f5d"
+  },
+  {
+    "question": "MFC-L2805DW의 원격 액세스 코드 표에서 팩스 전달 상태 변경(95)의 옵션 2, 4, 6과 원격 수신 설정(98)의 옵션 1, 2, 3은 각각 어떤 기능이며 비프음 결과 안내가 어떻게 되어 있습니까?",
+    "request_id": "r-0e75a3f192d48c6b"
+  },
+  {
+    "question": "DCP-L2640DW의 오류 및 유지 보수 메시지 표에서 [감지가 안됩니다.]의 원인이 드럼 유니트 감지 불가 또는 토너 카트리지 감지 불가일 때, 공통으로 안내하는 조치는 무엇입니까?",
+    "request_id": "r-e82d41b750f63a9c"
+  },
+  {
+    "question": "HL-L2464DW와 MFC-L2885DW에서 용지함을 뺄 때마다 용지 크기·종류 변경 안내가 뜨게 하는 [용지 확인] 설정의 기본값은 무엇이며, 두 모델에서 이 설정을 바꾸는 메뉴 경로는 각각 어떻게 되나요?",
+    "request_id": "r-74c9f0a618b35e2d"
+  },
+  {
+    "question": "DCP-L2605DW와 MFC-L2885DW에서 제어판으로 용지 종류 및 용지 크기를 변경할 때 각각 어떤 메뉴 경로를 거쳐 들어가나요?",
+    "request_id": "r-1b58e2d749a06c3f"
+  },
+  {
+    "question": "MFC-T930DW에서 제어판 다이얼 패드로 특수 문자나 기호를 입력할 때 인쇄된 문자가 없어 특수 문자 입력에 사용하는 버튼 세 가지는 무엇인가요?",
+    "request_id": "r-a36f19c482e70b5d"
+  },
+  {
+    "question": "DCP-T730DW 소모품 사양표에서 정품 잉크병(BTD100BK/Y/C/M) 각각의 잉크 용량(mL)과 권장 소비자가격은 얼마입니까?",
+    "request_id": "r-68d0b4e921f57a3c"
+  },
+  {
+    "question": "HL-L2464DW 제품 후면 인터페이스 도해에서 HDMI 포트는 어느 위치에 있으며 지원하는 HDMI 버전은 무엇입니까?",
+    "request_id": "r-f14a87c305e92b6d"
+  },
+  {
+    "question": "DCP-L2640DW 사양표에 기재된 한국 내 공식 무상 보증 기간은 몇 년입니까?",
+    "request_id": "r-42e9c6b173a08d5f"
+  },
+  {
+    "question": "MFC-L2805DW의 에너지소비효율 등급표에 표시된 효율 등급과 연간 소비전력량은 얼마입니까?",
+    "request_id": "r-8d35f2a964c10e7b"
+  },
+  {
+    "question": "DCP-T835DW와 MFC-L2885DW의 국내 공식 출고가 비교표에서 두 모델의 가격 차이는 얼마입니까?",
+    "request_id": "r-c07b51e839d42f6a"
+  }
+]

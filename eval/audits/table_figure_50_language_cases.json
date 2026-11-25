@@ -1,0 +1,62 @@
+[
+  {
+    "question_id": "TF-02",
+    "answer": "길이 147.3 mm ~ 355.6 mm, 폭 105 mm ~ 215.9 mm, 평량 60~105 gsm입니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-09",
+    "answer": "일반 용지, 잉크젯 용지(코팅지), 광택지를 지원합니다. A4, Letter, Photo(10 x 15cm), Photo 2L(13 x 18cm)이며 파일 형식은 JPEG입니다. 지원하지 않는 JPEG 형식은 Progressive JPEG입니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-13",
+    "answer": "MFC-L2885DW는 지원하며, DCP-L2640DW는 지원하지 않습니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-14",
+    "answer": "SMTP는 TLS 방식에 포트 587, POP3는 SSL 방식에 포트 995, IMAP4는 SSL 방식에 포트 993입니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-17",
+    "answer": "WEP 64/128비트, WPA-PSK(TKIP/AES), WPA2-PSK(TKIP/AES), WPA3-SAE(AES)를 지원합니다. Wi-Fi Direct는 WPA2-PSK(AES) 방식만 지원합니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-37",
+    "answer": "MFC-T930DW가 대상이며, DCP-T530DW는 해당하지 않습니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-41",
+    "answer": "95: 옵션 2가 팩스 전달, 옵션 4가 팩스 전달 번호, 옵션 6이 팩스 저장입니다. 긴 비프음 1회는 변경 적용, 짧은 비프음 3회는 설정 문제로 변경 불가입니다. 98: 옵션 1이 외부 TAD, 옵션 2가 팩스/전화, 옵션 3이 팩스만입니다. 긴 비프음 1회이면 변경 적용입니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-42",
+    "answer": "토너 카트리지 및 드럼 유니트 어셈블리를 제품에서 분리합니다. 토너 카트리지를 드럼 유니트에서 분리했다가 토너 카트리지를 드럼 유니트에 다시 설치합니다. 어셈블리를 본체에 다시 설치합니다.",
+    "expected": 1
+  },
+  {
+    "question_id": "TF-11",
+    "answer": "HL-L2464DW: 16면/분(8매/분). DCP-L2640DW: 15면/분(7.5매/분).",
+    "expected": 0
+  },
+  {
+    "question_id": "TF-12",
+    "answer": "HL-L2464DW: A4 30페이지/분, Letter 32페이지/분. DCP-L2605DW: A4 28페이지/분, Letter 30페이지/분.",
+    "expected": 0
+  },
+  {
+    "question_id": "TF-19",
+    "answer": "HL-L2464DW는 PCL6, BR-Script3, PDF 1.7을 지원합니다. DCP-L2640DW는 에뮬레이션 미지원입니다.",
+    "expected": 0
+  },
+  {
+    "question_id": "TF-33",
+    "answer": "DCP-T530DW의 USB 포트는 안쪽, DCP-T830DW의 USB 포트는 측면입니다.",
+    "expected": 0
+  }
+]

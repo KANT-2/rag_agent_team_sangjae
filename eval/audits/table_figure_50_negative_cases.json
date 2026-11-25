@@ -1,0 +1,80 @@
+[
+  {
+    "question_id": "TF-02",
+    "synthetic_wrong_answer": "길이 147.3~355.6 mm, 너비 105~215.9 mm, 무게 60~90 g/m².",
+    "defect": "평량 상한 105를 90으로 바꿨는데 너비의 105가 중복 조건도 충족",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-06",
+    "synthetic_wrong_answer": "DCP-T530DW: 1200 x 2400 dpi. DCP-T730DW: 1200 x 1800 dpi.",
+    "defect": "두 모델 해상도 반대로 연결",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-09",
+    "synthetic_wrong_answer": "일반 용지와 광택지, A4만 지원합니다. JPEG와 Progressive JPEG 모두 지원합니다.",
+    "defect": "용지·크기 누락 및 Progressive JPEG 지원 여부 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-13",
+    "synthetic_wrong_answer": "DCP-L2640DW와 MFC-L2885DW 모두 ADF 자동 양면 스캔을 지원합니다.",
+    "defect": "미지원 모델도 지원한다고 답함",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-14",
+    "synthetic_wrong_answer": "SMTP는 995/SSL, POP3는 993/TLS, IMAP4는 587/SSL입니다.",
+    "defect": "포트 및 보안 방식 연결 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-17",
+    "synthetic_wrong_answer": "두 모델의 무선 보안은 WEP, WPA-PSK, WPA2-PSK, WPA3-SAE입니다.",
+    "defect": "Wi-Fi Direct 제한 질문에 답하지 않음",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-28",
+    "synthetic_wrong_answer": "인쇄면을 아래로 놓고 봉합부는 오른쪽입니다. 위와 왼쪽은 틀립니다.",
+    "defect": "정반대 방향을 답해도 키워드가 존재",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-37",
+    "synthetic_wrong_answer": "DCP-T530DW와 MFC-T930DW 모두 수행합니다.",
+    "defect": "MFC만 해당이라는 제한 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-38",
+    "synthetic_wrong_answer": "DCP-T730DW는 2-B, DCP-T830DW는 2-A입니다.",
+    "defect": "모델별 절차 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-39",
+    "synthetic_wrong_answer": "QR 코드 화면은 오른쪽, 제품에서 설정 화면은 왼쪽입니다.",
+    "defect": "버튼 방향 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-41",
+    "synthetic_wrong_answer": "팩스 전달, 팩스 저장, 팩스/전화, 팩스만. 긴 비프음 3회, 짧은 비프음 1회입니다.",
+    "defect": "옵션 번호·외부 TAD 누락 및 횟수 반전",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-43",
+    "synthetic_wrong_answer": "기본값은 Off입니다. 메뉴 > 일반 설정 > 용지함 설정 > 용지 확인. 터치 모델은 설정 > 모든 설정 > 일반 설정 > 용지함 설정 > 용지 확인.",
+    "defect": "기본값이 틀려도 설정이라는 단어가 On의 대안으로 통과",
+    "answer_score": 1
+  },
+  {
+    "question_id": "TF-45",
+    "synthetic_wrong_answer": "# 특수 문자\n* 0 버튼만 사용합니다.",
+    "defect": "제목의 #과 목록의 *가 버튼 언급으로 오인",
+    "answer_score": 1
+  }
+]

@@ -5,6 +5,7 @@
     python eval/metrics.py --gold eval/holdout_gold.jsonl --run runs/x.jsonl --manual grades.json --out report.md
 
 계산 규칙 (docs/interfaces.md 5절, 발제 분모)
+- reviewed_semantics 문항은 검토된 전체 답변 또는 해시로 연결된 사실별 검토로만 확정하며 나머지는 미채점.
 - Hit@5     정답형 문항만 분모. retrieved_chunk_ids 앞 5개 중 하나가 value 근거 페이지(또는 page_span)에 들면 1.
 - Evidence  정답형 문항만 분모. 답변 evidence 앞 5개의 (document_id, pdf_page)가 value 근거와 맞으면 1.
             model_list·footnote 근거만 인용하면 0이고 cited_roles에 따로 남긴다.
@@ -194,6 +195,14 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     if failed or row["refused"]:
         row["answer"] = 0
         row["answer_reason"] = "오류 또는 누락" if failed else "abstained"
+    elif gold.get("grading_mode") == "reviewed_semantics":
+        if __package__:
+            from .semantic_review import semantic_grade
+        else:
+            from semantic_review import semantic_grade
+        row["answer"], row["answer_reason"], pending = semantic_grade(gold, text, manual)
+        if pending is not None:
+            row["semantic_review"] = pending
     elif "key_any" in gold or gold.get("answer_options") or gold.get("answer_paths"):
         def missing(groups):
             return [grp for grp in groups if not any(key_in(k, text) for k in grp)]
@@ -367,7 +376,7 @@ def render_markdown(title: str, s: dict, rows: list[dict]) -> str:
             cited += f" [{','.join(r['cited_roles'])}]"
         text = r["answer_text"][:80].replace("|", "/")
         out.append(f"| {r['question_id']} | {r['type']}{' (점수 제외)' if r['excluded'] else ''} | {r['status']} | {mark(r['hit5'])} | {mark(r['evidence'])} "
-                   f"| {mark(r['answer'])} | {refuse} | {r['model_coverage'] or ''} | {cited} | {text} |")
+                   f"| {'검토 대기' if r.get('semantic_review') else mark(r['answer'])} | {refuse} | {r['model_coverage'] or ''} | {cited} | {text} |")
     return "\n".join(out) + "\n"
 
 
@@ -376,7 +385,8 @@ def main(argv=None) -> int:
     ap.add_argument("--gold", required=True)
     ap.add_argument("--run", required=True, help="runs/<run_id>.jsonl (run_eval.py 형식)")
     ap.add_argument("--chunks", default=str(DEFAULT_CHUNKS), help="page_span 조회용. 없으면 청크 ID로 페이지 판정")
-    ap.add_argument("--manual", help='key_any가 없는 문항의 수동 점수 JSON {"H01": 1, "H08": 0.5}')
+    ap.add_argument("--manual", help='기존 수동 점수 또는 --review-out으로 내보낸 사실별 검토 JSON')
+    ap.add_argument("--review-out", help='의미 검토 대기 문항·답변·필수 사실을 JSON으로 저장')
     ap.add_argument("--price-in", type=float, help="입력 100만 토큰당 USD")
     ap.add_argument("--price-out", type=float, help="출력 100만 토큰당 USD")
     ap.add_argument("--out", help="리포트 .md 경로 (생략하면 화면에만)")
@@ -389,6 +399,12 @@ def main(argv=None) -> int:
                        manual, a.price_in, a.price_out)
     md = render_markdown(Path(a.run).stem, s, rows)
     print(md)
+    pending = {r['question_id']: r['semantic_review'] for r in rows if r.get('semantic_review')}
+    review_path = a.review_out or (str(a.out) + '.review.json' if a.out and pending else None)
+    if review_path:
+        Path(review_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(review_path).write_text(json.dumps(pending, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(f'의미 검토 대기 {len(pending)}건: {review_path}')
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(md, encoding="utf-8")
