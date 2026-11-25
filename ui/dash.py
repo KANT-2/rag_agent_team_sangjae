@@ -81,6 +81,8 @@ def verdict(row: dict) -> tuple[str, str]:
     """metrics.evaluate 문항 행 → (판정, 색 종류 ok/part/fail)."""
     if row.get("status") not in ("OK", "NO_EVIDENCE"):
         return row.get("status") or "실패", "fail"
+    if row.get("type") == "unscored":  # 정답표 없는 공식 회차 질문: 답변만 보고 맞다/틀리다는 따지지 않는다
+        return "채점 안 함", "none"
     if not row.get("answerable"):
         return ("올바른 거부", "ok") if row.get("abstention_ok") else ("거부 실패", "fail")
     if row.get("refused"):
@@ -93,7 +95,7 @@ def verdict(row: dict) -> tuple[str, str]:
 
 
 def is_miss(row: dict) -> bool:
-    return verdict(row)[1] != "ok"
+    return verdict(row)[1] not in ("ok", "none")
 
 
 def pick_questions(gold_rows: list[dict], scope: str, missed: set[str] | None = None,

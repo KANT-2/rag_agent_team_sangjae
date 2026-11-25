@@ -30,7 +30,8 @@ CHANGE_COLOR = {"새로 틀림": theme.FAIL, "고쳐짐": theme.OK, "그대로":
 
 @st.cache_data
 def golds() -> dict:
-    return results.load_golds()
+    g = results.load_golds()
+    return {**g, **testrun.card_sets(g)}  # 회차 카드 세트(팀 합성·공식 회차)도 같은 이름으로 채점한다
 
 
 @st.cache_data(show_spinner=False)
@@ -54,8 +55,13 @@ def logs_for(run_id: str, request_ids: tuple, since: float) -> dict:
 
 
 G = golds()
-stems = [s for s in results.BASELINE if s in G] + [s for s in results.GOLD_NAMES if s in G and s not in results.BASELINE]
-base = [s for s in stems if s in results.BASELINE] or stems[:1]
+CARD.update(testrun.CARDS)
+TF = ("table_figure_50_paraphrase_gold", "table_figure_50_gold")
+main = [s for s in testrun.CARDS if s in G] + [s for s in TF if s in G]  # 회차 카드 6개 + 표·그림 (별도 세트)
+others = [s for s in results.GOLD_NAMES if s in G and s not in main]
+stems = main + others
+# 처음 고르는 세트: 이전 기준(팀 모의고사 284 + 표·그림 사용자형 50)과 같은 문항
+base = [s for s in ("team224", "official_39", "official_44", "table_figure_50_paraphrase_gold") if s in G] or stems[:1]
 title = lambda s: CARD.get(s, results.GOLD_NAMES.get(s, s).split(" (")[0])
 stem_name = lambda s: s.removesuffix("_gold")
 runs = data.list_test_runs()
@@ -83,8 +89,26 @@ if not any(f"pick-{s}" in st.session_state for s in stems) and stems:
 
 
 def pick_all(on: bool) -> None:
+    """모두 선택 = 전체 모의고사 344 + 표·그림 (겹치는 회차 카드는 뺀다). 기준 세트만 = 처음 고른 세트."""
+    every = [s for s in ("mock344", *TF) if s in G] if on else base
     for s in stems:
-        st.session_state[f"pick-{s}"] = on or s in base
+        st.session_state[f"pick-{s}"] = s in every
+
+
+def kind_of(g: dict) -> str:
+    return {"answerable": "정답형", testrun.UNSCORED: "정답표 없음"}.get(g.get("type"), "거부형")
+
+
+def cards(group: list[str]) -> None:
+    for row in range(0, len(group), 6):
+        cols = st.columns(6)
+        for col, s in zip(cols, group[row:row + 6]):
+            with col.container(border=True, key=f"card-{s}"):
+                st.checkbox("선택", key=f"pick-{s}", label_visibility="collapsed")
+                badge = '<span class="badge">기준</span>' if s in base else ""
+                st.markdown(f'<div class="card"><div class="s">{escape(stem_name(s))}{badge}</div>'
+                            f'<div class="t">{escape(title(s))}</div><div class="n">{len(G[s])}문항</div></div>',
+                            unsafe_allow_html=True)
 
 
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
@@ -93,16 +117,29 @@ h.markdown(theme.sec("세트", f"여러 개 선택 가능 · {len(sel)}개 · {s
            unsafe_allow_html=True)
 btn1.button("모두 선택", on_click=pick_all, args=(True,), use_container_width=True)
 btn2.button("기준 세트만", on_click=pick_all, args=(False,), use_container_width=True)
-for row in range(0, len(stems), 6):
-    cols = st.columns(6)
-    for col, s in zip(cols, stems[row:row + 6]):
-        with col.container(border=True, key=f"card-{s}"):
-            st.checkbox("선택", key=f"pick-{s}", label_visibility="collapsed")
-            badge = '<span class="badge">기준</span>' if s in results.BASELINE else ""
-            st.markdown(f'<div class="card"><div class="s">{escape(stem_name(s))}{badge}</div>'
-                        f'<div class="t">{escape(title(s))}</div><div class="n">{len(G[s])}</div></div>',
-                        unsafe_allow_html=True)
+cards(main)
+if others:
+    with st.expander(f"다른 세트 · {len(others)}개 (DEV·확인용·연습·QSG·B4·거절·이전 모의고사)",
+                     expanded=any(st.session_state.get(f"pick-{s}") for s in others)):
+        cards(others)
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
+if "mock344" in sel and len(set(sel) & set(testrun.CARDS)) > 1:
+    theme.muted("전체 모의고사에는 회차 카드 문항이 모두 들어 있어요. 같이 고르면 같은 질문을 두 번 보내요.")
+
+# ── 고른 세트의 질문 원문 (서버 실행 전에도 볼 수 있다) ───────────────────────
+if sel:
+    folds = []
+    for s in sel:
+        rows = [{"cells": [f'<span class="num">{i}</span>', f'<span class="m">{escape(g["question_id"])}</span>',
+                           f'<span class="muted">{kind_of(g)}</span>', f'<span class="q">{escape(g["question"])}</span>']}
+                for i, g in enumerate(G[s], 1)]
+        note = "제출 당시 수신 순서" if s.startswith("official_") else stem_name(s)
+        folds.append(theme.fold(f"질문 원문 · {title(s)}", note, f"{len(rows)}문항",
+                                theme.table("44px 120px 90px minmax(0,1fr)", ["#", "ID", "유형", "질문"], rows),
+                                open=len(sel) == 1))
+    theme.html("".join(folds) + '<div style="height:10px"></div>')
+    if any(g.get("type") == testrun.UNSCORED for x in sel for g in G[x]):
+        theme.muted("정답표가 없는 문항은 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
 
 # ── 범위·반복·실행 ──────────────────────────────────────────────────────────
 with st.container(border=True, key="ctrlbar"):
