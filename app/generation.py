@@ -1,3 +1,4 @@
+import os
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
 import re
 from time import monotonic
@@ -53,6 +54,15 @@ PART = {"type": "object", "properties": {
     "model": {"type": "string"}, "answer": {"type": "string"},
     "refs": {"type": "array", "items": {"type": "integer"}}},
     "required": ["model", "answer", "refs"], "additionalProperties": False}
+DIRECT_SUPPORT = os.getenv("TOK_DIRECT_SUPPORT") == "1"
+SUPPORT = """각 part에서 원질문이 요구한 항목을 그 모델·조건에 맞춰 직접 답할 수 있는지 먼저 판정한다.
+support=direct는 근거가 물은 값·동작·여부를 직접 증명할 때만 쓴다. 원문이 명시한 미지원·적용 제외도 직접 답이다.
+발췌에 없어서 판단할 수 없다는 설명은 unknown, 관련 기능이나 일반 절차·다른 모드의 값만 있으면 background다.
+여럿을 물으면 항목별로 구분한다. 직접 답한 항목은 남기고 근거가 없는 항목의 안내나 추측은 분리한다."""
+if DIRECT_SUPPORT:
+    PART["properties"] = {"support": {"type": "string", "enum": ["direct", "unknown", "background"]},
+                          **PART["properties"]}
+    PART["required"] = list(PART["properties"])
 FORMAT = {"type": "json_schema", "name": "manual_answer", "strict": True,
           "schema": {"type": "object", "properties": {"parts": {"type": "array", "items": PART}},
                      "required": ["parts"], "additionalProperties": False}}
@@ -105,6 +115,105 @@ def _render_connection_flow(question, row, answer):
     return re.sub(r"\[(\d+)\](?:으로|로)", r"\1단계로", " ".join(cells))
 
 
+
+# --- 실험(tok-iter): 표·쪽 조각 보완. 색인 구조만 쓰는 규칙이라 LLM 호출이 없다. ---
+_SIB = None
+def _siblings_index():
+    global _SIB
+    if _SIB is None:
+        import json as _json
+        if os.getenv("TOK_CHUNKS"):   # 로컬 실험용 (청크 jsonl)
+            rows = [_json.loads(l) for l in open(os.environ["TOK_CHUNKS"], encoding="utf-8")]
+        else:                          # 서버: 같은 INDEX_VERSION 청크를 DB에서 한 번 읽어 둔다 (약 1.6천 행)
+            import psycopg
+            from app import config
+            with psycopg.connect(os.environ["DATABASE_URL"], connect_timeout=4) as db:
+                got = db.execute(config.sql("SELECT payload FROM rag.chunks WHERE index_version=%s"),
+                                 (config.INDEX_VERSION,)).fetchall()
+            rows = [g[0] if isinstance(g[0], dict) else _json.loads(g[0]) for g in got]
+        _SIB = {r["chunk_id"]: r for r in rows}
+    return _SIB
+
+def _parent(title):
+    return (title or "").rsplit(">", 1)[0].strip()
+
+def _sibling_rows(question, products, source_chunks, per_anchor_spec=6, per_anchor_text=2, cap=8, char_cap=3000):
+    from app.bm25 import tokenize
+    idx = _siblings_index(); q = set(tokenize(question)); have = {c["chunk_id"] for c in source_chunks}
+    want = set(products or [])
+    def ok(r):
+        return r["chunk_id"] not in have and (not want or want & set(r["applicable_models"]))
+    def score(r):
+        return (-len(q & set(tokenize((r.get("title") or "") + " " + (r.get("quote_text") or r["text"])))), r["chunk_id"])
+    extra, chars = [], 0
+    for c in source_chunks:
+        full = idx.get(c["chunk_id"], c)
+        if full.get("content_type") == "spec_row":
+            tids = set(full.get("table_ids") or []); par = _parent(full.get("title")); ttl = full.get("title")
+            cands = [r for r in idx.values() if r.get("content_type") == "spec_row" and tids & set(r.get("table_ids") or [])
+                     and (r.get("title") == ttl or _parent(r.get("title")) == par) and ok(r)]
+            k = per_anchor_spec
+        else:
+            mode = os.getenv("TOK_SIB_TEXT", "none")
+            if mode == "none" or (mode == "section" and full.get("document_type") == "quick_setup_guide"):
+                cands = []
+            else:
+                cands = [r for r in idx.values() if r.get("content_type") != "spec_row" and r["document_id"] == full["document_id"]
+                         and r["pdf_page"] == full["pdf_page"] and ok(r)
+                         and (mode == "page" or (r.get("section_path") or "") == (full.get("section_path") or ""))]
+            k = per_anchor_text
+        for r in sorted(cands, key=score)[:k]:
+            t = r.get("quote_text") or r["text"]
+            if len(extra) >= cap or chars + len(t) > char_cap: break
+            extra.append(dict(r)); have.add(r["chunk_id"]); chars += len(t)
+    return extra
+
+def _model_blocks(products, source_chunks, cap=4):
+    """같은 문서·같은 제목(±1쪽)으로 모델별로 나뉜 절차 블록 중, 질문 모델을 덮는 블록이 문맥에 없으면 추가한다."""
+    idx = _siblings_index(); have = {c["chunk_id"] for c in source_chunks}; want = set(products or [])
+    extra = []
+    for c in source_chunks:
+        full = idx.get(c["chunk_id"], c)
+        if full.get("content_type") == "spec_row" or not want:
+            continue
+        base = lambda t: (t or "").split(" — ")[0].strip()
+        same = [r for r in idx.values() if r["document_id"] == full["document_id"] and base(r.get("title")) == base(full.get("title"))
+                and abs(r["pdf_page"] - full["pdf_page"]) <= 1]
+        union = {m for r in same for m in r["applicable_models"]}
+        blocks = [r for r in same if set(r["applicable_models"]) < union]   # 모델 일부에만 해당하는 절차 블록
+        if not blocks:
+            continue
+        covered = {m for r in blocks if r["chunk_id"] in have for m in r["applicable_models"]} & want
+        for r in sorted(blocks, key=lambda r: (r["pdf_page"], r["chunk_id"])):
+            if len(extra) >= cap: return extra
+            new = (set(r["applicable_models"]) & want) - covered
+            if r["chunk_id"] not in have and new:
+                extra.append(dict(r)); have.add(r["chunk_id"]); covered |= new
+    return extra
+
+
+_CLAUSE_SPLIT = re.compile(r"\s*(?:그리고|또한|및|,|와\s|과\s|하고\s|이랑\s|랑\s|\?)\s*")
+
+def _clause_rows(question, products, source_chunks, cap=3):
+    """여러 사실을 묻는 질문: 하위 질문마다 BM25 1위 중 문맥에 없는 청크를 하나씩 더한다 (LLM 없음)."""
+    from app import retrieval
+    parts = [x.strip() for x in _CLAUSE_SPLIT.split(question) if x and len(x.strip()) >= 4]
+    if len(parts) < 2:
+        return []
+    idx, rows = retrieval._bm25(), _siblings_index()
+    have = {c["chunk_id"] for c in source_chunks}; extra = []
+    for part in parts:
+        hits = []
+        for p in (products or [None]):
+            hits += idx.search(part, products=[p] if p else None, k=3)
+        hits.sort(key=lambda h: -h["score"])
+        for h in hits:
+            if h["chunk_id"] not in have and h["chunk_id"] in rows:
+                extra.append(rows[h["chunk_id"]]); have.add(h["chunk_id"]); break
+        if len(extra) >= cap:
+            break
+    return extra
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -138,7 +247,33 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if (flow or firmware_notice) and not additional:
             source_chunks = source_chunks[:1]
     extra = []
-    if verify_specs and not scope and not service and len(source_chunks) == 5:
+    if os.getenv("TOK_QSG_ROUTE") == "1" and not service and re.search(r"초기\s*설정|처음\s*(?:설치|설정|켜)|설치\s*(?:과정|중|할\s*때)|빠른\s*설정|포장", question):
+        have = {c["chunk_id"] for c in source_chunks}
+        q = next((c for c in chunks if c.get("document_type") == "quick_setup_guide" and c["chunk_id"] not in have
+                  and (not products or set(products) & set(c["applicable_models"]))), None)
+        if q and not any(c.get("document_type") == "quick_setup_guide" for c in source_chunks):
+            source_chunks = [q] + source_chunks
+    if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope:
+        _cl = _clause_rows(question, products, source_chunks)
+        source_chunks = source_chunks + _cl
+        if _cl:   # 이번 요청에서 검색한 청크이므로 인용 허용 목록에 넣는다 (20개 유지, 상위 5는 그대로)
+            new_ids = [c["chunk_id"] for c in _cl if c["chunk_id"] not in ids]
+            ids[:] = ids[:20 - len(new_ids)] + new_ids
+    if os.getenv("TOK_MODEL_BLOCK", "1") == "1" and not service:
+        source_chunks = source_chunks + _model_blocks(products, source_chunks)
+    if os.getenv("TOK_MODEL_BAL") == "1" and len(products or []) > 1 and not service:
+        # 실험: 질문 모델마다 그 모델에 적용되는 최상위 검색 청크가 문맥에 최소 1개 있게 한다(규칙, LLM 없음).
+        have = {c["chunk_id"] for c in source_chunks}
+        for p in products:
+            if not any(p in c["applicable_models"] for c in source_chunks):
+                best = next((c for c in chunks if p in c["applicable_models"] and c["chunk_id"] not in have), None)
+                if best:
+                    source_chunks = source_chunks + [best]; have.add(best["chunk_id"])
+    if os.getenv("TOK_SIBLING", "1") == "1" and not service and not (scope and scope.get("procedure")):
+        source_chunks = source_chunks + _sibling_rows(question, products, source_chunks)
+    if os.getenv("TOK_CTX_K") and not scope and not service:
+        source_chunks = source_chunks[:int(os.environ["TOK_CTX_K"])]
+    if verify_specs and not scope and not service and len(source_chunks) == 5 and os.getenv("TOK_NO_EVSEL", "1") != "1":
         extra = missing_evidence(question, products, chunks, calls=calls, timeout=timeout)
         source_chunks += extra
     # 제외 모델에는 다른 모델의 절차·수치·각주 대신 적용 범위만 제공한다.
@@ -146,10 +281,16 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         dict(c, quote_text=c["exclusion_claim"], applicable_models=products, footnote_pages=[])
         if not service and c.get("exclusion_claim") and len(products) == 1 and products[0] in c["not_applicable_models"]
         else c for c in source_chunks])
+    _cap = int(os.getenv("TOK_CTX_CHARS", "0"))
     excerpts = [{"ref": i, "models": c["applicable_models"], "title": c.get("title"),
-                 "text": c.get("quote_text") or c["text"]} for i, c in enumerate(context, 1)]
+                 "text": (c.get("quote_text") or c["text"])[:_cap] if _cap else (c.get("quote_text") or c["text"])}
+                for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if os.getenv("TOK_G1", "1") == "1":
+        instructions += ("\n질문이 여러 항목(값·단위·조건·모델별 값·위치·메뉴 경로·절차·선택지)을 물으면 답하기 전에 항목을 빠짐없이 정하고, "
+                         "발췌에 근거가 있는 항목은 하나도 빠뜨리지 않고 각각 답한다. 여러 절차나 여러 설정 위치를 함께 물으면 모두 안내한다. "
+                         "발췌가 더 구체적인 표현을 담고 있으면 그 표현을 쓴다.")
     if extra:
         instructions += ("\n각 모델·항목별로 직접 근거가 있는 값·단계와 그 조건을 한 번씩 답한다. "
                          "기종 공통 운영체제 표에 나열된 기능은 그 기능을 갖춘 모델에서의 범위다. "
@@ -276,9 +417,14 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         inputs["models"] = remaining
         inputs["already_answered"] = answers.copy()
         instructions += "\nalready_answered에 명시된 모델·항목은 이미 안내했다. 남은 모델·조건에만 답한다."
-    parts = (structured_response(model, SERVICE_PROMPT if service else instructions, inputs, FORMAT, kind="generation",
+    instructions = SERVICE_PROMPT if service else instructions
+    if DIRECT_SUPPORT:
+        instructions += "\n" + SUPPORT
+    parts = (structured_response(model, instructions, inputs, FORMAT, kind="generation",
                                  calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
-    if verify_specs and not service and not (scope and scope.get("procedure")):
+    if DIRECT_SUPPORT:
+        parts = [part for part in parts if part["support"] == "direct"]
+    if verify_specs and not service and not (scope and scope.get("procedure")) and os.getenv("TOK_NO_SPEC") != "1":
         parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
