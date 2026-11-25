@@ -111,6 +111,14 @@ a.linkbtn { display:inline-block; margin-top:10px; padding:4px 10px; border:1px 
 .rtabs:has(> label:nth-of-type(1) input:checked) > .pane:nth-of-type(1),
 .rtabs:has(> label:nth-of-type(2) input:checked) > .pane:nth-of-type(2),
 .rtabs:has(> label:nth-of-type(3) input:checked) > .pane:nth-of-type(3) { display:block; }
+/* 섹션 전체 접기 (실행 기록) */
+.fold > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:flex-end; }
+.fold > summary::-webkit-details-marker { display:none; }
+.fold .fr { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.fold .tg { font-size:12px; color:#C9CEE3; border:1px solid #2B314A; border-radius:6px; padding:2px 9px; }
+.fold .tg .x { display:none; }
+.fold:not([open]) .tg .o { display:none; }
+.fold:not([open]) .tg .x { display:inline; }
 /* 세트 카드: 체크하면 청록 테두리 */
 [class*="st-key-card-"] { position:relative; min-height:86px; gap:2px !important; }
 [class*="st-key-card-"]:has(input:checked) { border-color:#2E7F8C !important; background:rgba(103,232,249,0.05); }
@@ -287,3 +295,11 @@ def tiles_html(items: list[dict]) -> str:
 def pre_json(obj) -> str:
     import json
     return f'<pre>{escape(json.dumps(obj, ensure_ascii=False, indent=2))}</pre>'
+
+
+def fold(title: str, note: str, right: str, inner: str) -> str:
+    """섹션 전체 접기: 제목 줄 오른쪽 '접기 ▴ / 펼치기 ▾'를 누르면 안쪽(표)이 접힌다. 새로 고침 없음."""
+    return (f'<details class="fold" open><summary><div class="sec"><h4>{escape(title)}</h4>'
+            f'<span class="muted">{escape(note)}</span></div><span class="fr"><span class="muted">{escape(right)}</span>'
+            '<span class="tg"><span class="o">접기 ▴</span><span class="x">펼치기 ▾</span></span></span></summary>'
+            f'{inner}</details>')

@@ -212,9 +212,6 @@ def run_body(run: dict, sc: dict) -> str:
 
 shown_id = st.query_params.get("shown")
 shown = next((r for r in runs if r["id"] == shown_id), runs[0])
-h, r_ = st.columns([4, 1], vertical_alignment="bottom")
-h.markdown(theme.sec("실행 기록", "실행할 때마다 한 줄씩 쌓여요 · 누르면 펼쳐져요"), unsafe_allow_html=True)
-r_.markdown(f'<div class="right muted">{len(runs)}건 · runs/tests/</div>', unsafe_allow_html=True)
 hist = []
 for run in runs[:30]:
     sc = scored(run["id"], run)
@@ -229,8 +226,9 @@ for run in runs[:30]:
                            f'<span class="num">{frac(t["a"], t["an"])}</span>', f'<span class="num">{frac(t["e"], t["en"])}</span>',
                            f'<span class="m">{"-" if m["P95_ms"] is None else f"{round(m["P95_ms"]):,} ms"}</span>'],
                  "body": run_body(run, sc), "open": run["id"] == shown["id"] and run is runs[0]})
-theme.html(theme.table("110px minmax(0,1fr) 80px 80px 80px 90px", ["시각", "세트", "청크", "Answer", "Evidence", "P95"],
-                       hist, right=frozenset({3, 4, 5})))
+theme.html(theme.fold("실행 기록", "실행할 때마다 한 줄씩 쌓여요 · 누르면 펼쳐져요", f"{len(runs)}건 · runs/tests/",
+                      theme.table("110px minmax(0,1fr) 80px 80px 80px 90px",
+                                  ["시각", "세트", "청크", "Answer", "Evidence", "P95"], hist, right=frozenset({3, 4, 5}))))
 
 # ── 선택한 실행의 결과 ─────────────────────────────────────────────────────
 sc = scored(shown["id"], shown)
