@@ -106,8 +106,10 @@ def cards(group: list[str]) -> None:
             with col.container(border=True, key=f"card-{s}"):
                 st.checkbox("선택", key=f"pick-{s}", label_visibility="collapsed")
                 badge = '<span class="badge">기준</span>' if s in base else ""
-                st.markdown(f'<div class="card"><div class="s">{escape(stem_name(s))}{badge}</div>'
-                            f'<div class="t">{escape(title(s))}</div><div class="n">{len(G[s])}문항</div></div>',
+                st.markdown(f'<div class="card"><div class="s"><span class="id" title="{escape(stem_name(s))}">'
+                            f'{escape(stem_name(s))}</span>{badge}</div>'
+                            f'<div class="t" title="{escape(title(s))}">{escape(title(s))}</div>'
+                            f'<div class="n"><b>{len(G[s])}</b><span class="u">문항</span></div></div>',
                             unsafe_allow_html=True)
 
 
