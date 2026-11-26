@@ -61,7 +61,7 @@ main = [s for s in testrun.CARDS if s in G] + [s for s in TF if s in G]  # 회�
 others = [s for s in results.GOLD_NAMES if s in G and s not in main]
 stems = main + others
 # 처음 고르는 세트: 이전 기준(팀 모의고사 284 + 표·그림 사용자형 50)과 같은 문항
-base = [s for s in ("team224", "official_39", "official_44", "table_figure_50_paraphrase_gold") if s in G] or stems[:1]
+base = [s for s in ("team224", "official_39", "official_44", "table_figure_50_paraphrase_gold", *results.REASONING_SETS) if s in G] or stems[:1]
 title = lambda s: CARD.get(s, results.GOLD_NAMES.get(s, s).split(" (")[0])
 stem_name = lambda s: s.removesuffix("_gold")
 runs = data.list_test_runs()
@@ -126,7 +126,7 @@ if others:
         cards(others)
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
 if "mock344" in sel and len(set(sel) & set(testrun.CARDS)) > 1:
-    theme.muted("전체 모의고사에는 회차 카드 문항이 모두 들어 있어요. 같이 고르면 같은 질문을 두 번 보내요.")
+    theme.muted("전체 모의고사에는 회차 카드와 Day-4 추론 카드의 문항이 모두 들어 있어요. 같이 고르면 같은 질문을 두 번 보내요.")
 
 # ── 고른 세트의 질문 원문 (서버 실행 전에도 볼 수 있다) ───────────────────────
 if sel:
@@ -209,7 +209,7 @@ def frac(a, n) -> str:
 
 def sums(sc: dict) -> dict:
     t = lambda k: sum(s.get(k) or 0 for s, _ in sc.values())
-    return {"a": t("answer"), "an": t("answer_graded_n"), "e": t("evidence"), "en": t("answerable_n")}
+    return {"a": t("answer"), "an": t("answer_graded_n"), "e": t("evidence"), "en": t("evidence_n")}
 
 
 def prev_of(run: dict, stem: str) -> dict | None:
@@ -240,7 +240,7 @@ def run_body(run: dict, sc: dict) -> str:
                                 f"commit {run.get('commit') or '-'}", run["base_url"]])
             + '<div class="lbl"><span>세트별 · 정답 · 근거</span></div>'
             + "".join(f'<div class="kv"><span>{escape(title(s))}</span><span class="num">{frac(v["answer"], v["answer_graded_n"])}</span>'
-                      f'<span class="num" style="color:#9097B6">{frac(v["evidence"], v["answerable_n"])}</span></div>'
+                      f'<span class="num" style="color:#9097B6">{frac(v["evidence"], v["evidence_n"])}</span></div>'
                       for s, (v, _) in sc.items()))
     ch = changes_of(run, sc)
     miss = [r for _, rows in sc.values() for r in rows if dash.is_miss(r)]
@@ -287,11 +287,13 @@ r_.markdown('<div class="right">' + theme.chips_html([f"청크 {shown.get('chunk
 set_rows = []
 for s, (v, rows) in sc.items():
     pa = None if not v["answer_graded_n"] else 100 * v["answer"] / v["answer_graded_n"]
-    pe = None if not v["answerable_n"] else 100 * v["evidence"] / v["answerable_n"]
+    for qid, (found, total) in v["separate_evidence"].items():
+        st.caption(f"{title(s)} · {qid} 별도 근거 {found}/{total}쪽 (앞 5개 인용)")
+    pe = None if not v["evidence_n"] else 100 * v["evidence"] / v["evidence_n"]
     cell = lambda a, n_, p: (f'<div class="sbar"><span class="num">{frac(a, n_)}'
                              + (f" · {p:.1f}%" if p is not None else "") + f"</span>{theme.bar_html(p)}</div>")
     set_rows.append({"cells": [f'<div class="q">{escape(title(s))}</div><div class="muted mono">{escape(stem_name(s))}</div>',
-                               cell(v["answer"], v["answer_graded_n"], pa), cell(v["evidence"], v["answerable_n"], pe),
+                               cell(v["answer"], v["answer_graded_n"], pa), cell(v["evidence"], v["evidence_n"], pe),
                                f'<span class="num">{len(rows)}</span>']})
 theme.html(theme.table("minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.2fr) 60px", ["세트별", "정답", "근거", "문항"],
                        set_rows, right=frozenset({3})))

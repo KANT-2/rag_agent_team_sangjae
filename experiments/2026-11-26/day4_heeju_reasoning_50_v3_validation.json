@@ -1,0 +1,51 @@
+{
+  "version": "v3",
+  "date": "2026-11-26",
+  "request_gold_match": 50,
+  "answerable": 45,
+  "no_evidence": 5,
+  "reference_entries_validated": 169,
+  "pytest": {
+    "passed": 82,
+    "failed": 0
+  },
+  "changed_questions": [
+    "R4-01",
+    "R4-02",
+    "R4-03",
+    "R4-04",
+    "R4-06",
+    "R4-08",
+    "R4-11",
+    "R4-12",
+    "R4-14",
+    "R4-19",
+    "R4-22",
+    "R4-25",
+    "R4-28",
+    "R4-30",
+    "R4-32",
+    "R4-33",
+    "R4-35",
+    "R4-38",
+    "R4-44",
+    "R4-46"
+  ],
+  "validation_scope": [
+    "독립 검수표 지적 전체 반영",
+    "변경된 질문/참고답/필수 루브릭 및 근거 재대조",
+    "QSG 무선 상태 아이콘은 그림 확인",
+    "파일 규격·페이지 유효성·근거 대안·의미 검토 기록 회귀 검증"
+  ],
+  "limitations": [
+    "모델 API 재실행 없음",
+    "회귀 검증은 자동 의미 판정의 정확도를 입증하지 않음",
+    "실제 새 응답의 Answer 확정에는 해시 기반 사실별 검토 필요"
+  ],
+  "sha256": {
+    "eval/day4_reasoning_50_requests.json": "ce5a27bb3c5e0e9687d4ea070b93200b030c3ba195e132f89410735abcb0b866",
+    "eval/day4_reasoning_50_gold.jsonl": "a64264f7ca3d368569c330570a4d5fce5fd823403c5af223a1da014e9d099a80",
+    "eval/day4_reasoning_50_README.txt": "e10d70eb619150b208053730721b357344e7314ee3d3777c74297ff4a539af98",
+    "tests/test_day4_reasoning_gold.py": "92808f3e6261218d18ca7217985d7b0ce264cf3a74945696590a68c61c689a33"
+  }
+}

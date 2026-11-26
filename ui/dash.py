@@ -65,7 +65,7 @@ def test_metrics(scores: list[dict]) -> dict:
     tot = lambda k: sum(s.get(k) or 0 for s in scores)
     pct = lambda a, n: None if not n else 100 * a / n
     answer = pct(tot("answer"), tot("answer_graded_n"))
-    evidence = pct(tot("evidence"), tot("answerable_n"))
+    evidence = pct(tot("evidence"), sum(s.get("evidence_n", s.get("answerable_n", 0)) for s in scores))
     p95 = max((s["p95_ms"] for s in scores if s.get("p95_ms") is not None), default=None)
     return {
         "Composite": None if answer is None or evidence is None else 0.7 * answer + 0.3 * evidence,
@@ -90,6 +90,8 @@ def verdict(row: dict) -> tuple[str, str]:
     if row.get("answer") is None:
         return ("근거 맞음 · 답 미채점", "part") if row.get("evidence") else ("답 미채점", "part")
     if row["answer"] >= 1:
+        if "reference_pages_total" in row:
+            return "정답 · 근거 별도", "ok"
         return ("정답", "ok") if (row.get("evidence") or 0) >= 1 else ("근거 부족", "part")
     return "오답", "fail"
 

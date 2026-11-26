@@ -27,7 +27,8 @@ REPEATS = {1: "1회", 3: "3회 다수결"}
 # 문항 테스트 카드 (11/25 상재님): 팀 합성 문항과 공식 기출을 회차별로 나눈다. 이 순서대로 카드를 보여 준다.
 CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_1123": "11/23 공식 1·2차 (#8·#17)",
          "official_30": "11/24 공식 1차 (#30)", "official_39": "11/24 공식 2차 (#39)",
-         "official_44": "11/25 공식 1차 (#44)", "official_2200": "11/25 공식 2차 (22:00)"}
+         "official_44": "11/25 공식 1차 (#44)", "official_2200": "11/25 공식 2차 (22:00)",
+         **results.REASONING_SETS}
 # 정답표가 없는 회차는 서버가 받은 질문 원문(수신 순서)만 있다. 실행·답변 확인은 되고 점수 분모에서는 빠진다.
 QUESTION_ONLY = {"official_1123": ("day1_submission_1_questions.txt", "D1-S08"),
                  "official_30": ("day2_submission_1_questions.txt", "D2-S30")}
@@ -56,6 +57,7 @@ def card_sets(golds: dict, gold_dir: Path = results.GOLD_DIR) -> dict[str, list[
             "official_39": [g for g in c284 if g["question_id"].startswith("D2-S39-")],
             "official_44": [g for g in c284 if g["question_id"].startswith("D3-S44-")],
             **{k: round_gold(gold_dir, k) for k in ROUND_GOLD if k not in QUESTION_ONLY}}
+    sets.update({k: golds[k] for k in results.REASONING_SETS if k in golds})
     sets = {k: v for k, v in sets.items() if v}
     if not sets:
         return {}
