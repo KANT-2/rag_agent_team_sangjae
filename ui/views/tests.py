@@ -89,7 +89,7 @@ if not any(f"pick-{s}" in st.session_state for s in stems) and stems:
 
 
 def pick_all(on: bool) -> None:
-    """모두 선택 = 전체 모의고사 344 + 표·그림 (겹치는 회차 카드는 뺀다). 기준 세트만 = 처음 고른 세트."""
+    """모두 선택 = 전체 모의고사 + 표·그림 (겹치는 회차 카드는 뺀다). 기준 세트만 = 처음 고른 세트."""
     every = [s for s in ("mock344", *TF) if s in G] if on else base
     for s in stems:
         st.session_state[f"pick-{s}"] = s in every

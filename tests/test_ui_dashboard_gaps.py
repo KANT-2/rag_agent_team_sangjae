@@ -99,7 +99,7 @@ def test_card_sets_split_rounds_in_submission_order(tmp_path):
     (tmp_path / "day1_submission_1_questions.txt").write_text("첫 질문\n\n둘째 질문\n", encoding="utf-8")
     (tmp_path / "day2_submission_1_questions.txt").write_text("셋째\n", encoding="utf-8")
     sets = testrun.card_sets({"contest284_gold": team + s39 + s44}, tmp_path)
-    assert list(sets) == list(testrun.CARDS)
+    assert list(sets) == [k for k in testrun.CARDS if k != "official_2200"]  # 답지 파일이 없는 회차는 빠진다
     assert [g["question_id"] for g in sets["team224"]] == ["B4-0", "B4-1", "B4-2"]
     assert [g["question"] for g in sets["official_1123"]] == ["첫 질문", "둘째 질문"]
     assert sets["official_1123"][0]["question_id"] == "D1-S08-01"
@@ -148,3 +148,13 @@ def test_official1123_gold_matches_received_questions():
     assert [r["question"] for r in rows] == qs
     assert [r["question_id"] for r in rows] == [f"D1-S08-{i:02d}" for i in range(1, 31)]
     assert {r["question_id"] for r in rows if r["type"] != "answerable"} == {"D1-S08-03", "D1-S08-10", "D1-S08-18", "D1-S08-24"}
+
+
+def test_official2200_gold_matches_received_questions():
+    import json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    qs = [l.strip() for l in (root / "experiments/2026-11-25/submission-2200/questions.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [json.loads(l) for l in (root / "eval/official2200_gold.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["question"] for r in rows] == qs
+    assert {r["question_id"] for r in rows if r["type"] != "answerable"} == {"D3-S2200-10", "D3-S2200-11", "D3-S2200-12"}
