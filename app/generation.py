@@ -358,7 +358,7 @@ def _not_found(answer):
     return not re.search(r"[가-힣](?:고|며)[,\s]", first[:m.start()])
 
 
-def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
+def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False, review=True):
     started = monotonic()
     if model != "gpt-6-luna":
         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
@@ -370,7 +370,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if service:
         # 모델 제외나 표 행이 서비스 제공 여부까지 자동으로 답하지 않도록 한다.
         scope = None
-    source_chunks = chunks[:scope["context_limit"] if scope else int(os.getenv("TOK_TOP", "5"))]
+    from app import heavy as _heavy
+    source_chunks = chunks[:scope["context_limit"] if scope else (int(os.getenv("HEAVY_CTX", "40")) if _heavy.enabled() else int(os.getenv("TOK_TOP", "5")))]
     if source_chunks and source_chunks[0].get("package_contents") and not scope and not service:
         # 포장 상태는 개봉 전 구성품 목록으로 판단한다. 교체·사용 단계는 다른 시점의 근거다.
         source_chunks = source_chunks[:1]
@@ -468,6 +469,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         instructions += ("\n답이 여러 발췌문의 사실을 이어야 나오는 질문(조건에 따른 판단, 단계 연결, 비교, 값 계산)은 "
                          "각 전제가 발췌문에 있으면 그 전제들로 결론을 내린다. 결론과 사용한 전제(값·조건)를 함께 쓰고 "
                          "refs에는 전제가 실린 발췌문을 모두 넣는다. 전제 중 발췌문에 없는 것이 있으면 그 부분만 확인할 수 없다고 밝힌다.")
+    if _heavy.enabled():
+        instructions += _heavy.REASON_RULES
     if os.getenv("TOK_CONCL") == "1" and len(products or []) > 1:
         instructions += ("\n여러 모델을 비교하거나 예·아니요 판단을 묻는 질문이면 모델별 part에 더해 model을 빈 문자열로 둔 "
                          "결론 part 하나를 만들어 비교·판단 결과를 한 문장으로 쓰고, refs에는 그 결론의 근거 발췌문을 모두 넣는다.")
@@ -627,7 +630,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
         conclusion = (os.getenv("TOK_CONCL") == "1" and product == "" and len(products or []) > 1)
-        if (product not in (remaining or [""]) and not conclusion) or not answer or not refs:
+        # 정확도 우선: 질문에 모델명이 없고 '대상 10종 중 어느 모델'을 물으면 생성이 찾은 모델 이름의 part를 살린다
+        named = _heavy.enabled() and bool(product) and product not in (products or []) and product in _heavy.TARGETS
+        if (product not in (remaining or [""]) and not conclusion and not named) or not answer or not refs:
             continue
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
@@ -638,12 +643,12 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             # PDF 줄바꿈은 허용하지만 원문에 없는 정책이나 부정 표현은 반환하지 않는다.
             if len(sources) != 1 or _quote_key(answer) not in _quote_key(excerpts[refs[0] - 1]["text"]):
                 continue
-        if product and any(product not in c["applicable_models"] for c in sources):
+        if product and not _heavy.enabled() and any(product not in c["applicable_models"] for c in sources):
             continue
         if conclusion:
             answers.insert(0, answer)
         else:
-            answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
+            answers.append(f"{product}: {answer}" if len(products) > 1 or (named and not answer.startswith(product)) else answer)
         for source in sources:
             if "footnote_for" in source:
                 used_footnotes.add((source["chunk_id"], source["pdf_page"]))
@@ -657,8 +662,19 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     checked = check_citations(products, cited, retrieved_ids=ids, exclusions=negative_refs,
                               used_footnotes=used_footnotes)
     if checked.evidence:
-        answers.extend(f"{p}에 대해서는 설명서에서 근거를 찾지 못했습니다."
-                       for p in products if p not in supported)
-        response.update(answer="\n".join(answers), abstained=False, evidence=checked.evidence)
+        if not _heavy.enabled():
+            answers.extend(f"{p}에 대해서는 설명서에서 근거를 찾지 못했습니다."
+                           for p in products if p not in supported)
+        final = "\n".join(answers)
+        result["_excerpts"] = excerpts
+        if review and _heavy.enabled() and os.getenv("HEAVY_REVIEW", "1") == "1":
+            # 정확도 우선: 초안을 발췌와 대조해 빠진 항목·회피·오적용을 고친다 (LLM 1회 추가)
+            try:
+                reviewed = _heavy.review(question, products, excerpts, final, calls=calls,
+                                         timeout=max(5, min(25, timeout - (monotonic() - started))))
+            except Exception:
+                reviewed = final
+            final = reviewed or final   # 검토 결과가 비면 초안을 쓴다 (검토 단계에서는 거부하지 않는다)
+        response.update(answer=final, abstained=False, evidence=checked.evidence)
         result["status"] = "OK"
     return result
