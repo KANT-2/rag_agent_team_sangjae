@@ -1,4 +1,5 @@
 import os
+# 배포 식별: D4-1126 (V12/V8 + NF 거부 규칙 기본 켬, TOK_REASON·TOK_CONCL 기본 끔)
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
 import re
 from time import monotonic
@@ -214,6 +215,22 @@ def _clause_rows(question, products, source_chunks, cap=3):
             break
     return extra
 
+# 11/26 실험(TOK_NF_ABSTAIN=1): 모든 part가 '발췌에 없다'는 문장으로 시작하면 답이 아니라 거부다.
+# 생성은 그대로 두고 abstained 표시만 답 내용과 맞춘다(추가 호출·토큰 없음).
+_NF_STRONG = re.compile(r"(?:명시|언급|기재|설명|안내|제시|기술)(?:되어|돼)\s*있지\s*않|나와\s*있지\s*않")
+_NF_WEAK = re.compile(r"(?:확인할|찾을)\s*수\s*없(?!으)|(?:수치|값|내용|정보|언급|설명)(?:가|이|은|는)?\s*없|에(?:는|도)?\s*없(?:습니다|으며|고|어)")
+_NF_SRC = re.compile(r"발췌|설명서|원문|자료|제공된|문서")
+def _not_found(answer):
+    first = re.split(r"(?<=[다요오])\.\s|\n", (answer or "").strip(), maxsplit=1)[0]
+    if re.search(r"지만|으나|다만|따라서|므로|그러나|하지만|대신", first):   # '명시는 없지만 …이므로' 같은 추론 답은 거부가 아니다
+        return False
+    m = _NF_STRONG.search(first) or (_NF_SRC.search(first) and _NF_WEAK.search(first))
+    if not m:
+        return False
+    # '허용 범위는 2~4단계이고 기본값은 명시돼 있지 않다'처럼 앞에서 이미 답한 문장은 거부가 아니다.
+    return not re.search(r"[가-힣](?:고|며)[,\s]", first[:m.start()])
+
+
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
     if model != "gpt-6-luna":
@@ -287,6 +304,13 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                 for i, c in enumerate(context, 1)]
     inputs = {"question": question, "models": products, "excerpts": excerpts}
     instructions = PROMPT
+    if os.getenv("TOK_REASON") == "1":   # 11/26 Day-4 REASONING 대비 (일반 지시, 평가 문항과 무관)
+        instructions += ("\n답이 여러 발췌문의 사실을 이어야 나오는 질문(조건에 따른 판단, 단계 연결, 비교, 값 계산)은 "
+                         "각 전제가 발췌문에 있으면 그 전제들로 결론을 내린다. 결론과 사용한 전제(값·조건)를 함께 쓰고 "
+                         "refs에는 전제가 실린 발췌문을 모두 넣는다. 전제 중 발췌문에 없는 것이 있으면 그 부분만 확인할 수 없다고 밝힌다.")
+    if os.getenv("TOK_CONCL") == "1" and len(products or []) > 1:
+        instructions += ("\n여러 모델을 비교하거나 예·아니요 판단을 묻는 질문이면 모델별 part에 더해 model을 빈 문자열로 둔 "
+                         "결론 part 하나를 만들어 비교·판단 결과를 한 문장으로 쓰고, refs에는 그 결론의 근거 발췌문을 모두 넣는다.")
     if os.getenv("TOK_G1", "1") == "1":
         instructions += ("\n질문이 여러 항목(값·단위·조건·모델별 값·위치·메뉴 경로·절차·선택지)을 물으면 답하기 전에 항목을 빠짐없이 정하고, "
                          "발췌에 근거가 있는 항목은 하나도 빠뜨리지 않고 각각 답한다. 여러 절차나 여러 설정 위치를 함께 물으면 모두 안내한다. "
@@ -424,13 +448,16 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                                  calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
     if DIRECT_SUPPORT:
         parts = [part for part in parts if part["support"] == "direct"]
+    if os.getenv("TOK_NF_ABSTAIN", "1") == "1" and parts and all(_not_found(part["answer"]) for part in parts):
+        parts = []
     if verify_specs and not service and not (scope and scope.get("procedure")) and os.getenv("TOK_NO_SPEC") != "1":
         parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
-        if product not in (remaining or [""]) or not answer or not refs:
+        conclusion = (os.getenv("TOK_CONCL") == "1" and product == "" and len(products or []) > 1)
+        if (product not in (remaining or [""]) and not conclusion) or not answer or not refs:
             continue
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
@@ -443,7 +470,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                 continue
         if product and any(product not in c["applicable_models"] for c in sources):
             continue
-        answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
+        if conclusion:
+            answers.insert(0, answer)
+        else:
+            answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
         for source in sources:
             if "footnote_for" in source:
                 used_footnotes.add((source["chunk_id"], source["pdf_page"]))
