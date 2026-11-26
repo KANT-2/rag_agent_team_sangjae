@@ -120,15 +120,21 @@ a.linkbtn { display:inline-block; margin-top:10px; padding:4px 10px; border:1px 
 .fold:not([open]) .tg .o { display:none; }
 .fold:not([open]) .tg .x { display:inline; }
 /* 세트 카드: 체크하면 청록 테두리 */
-[class*="st-key-card-"] { position:relative; min-height:86px; gap:2px !important; }
+[class*="st-key-card-"] { position:relative; height:104px; min-height:0; gap:0 !important; overflow:hidden; }
 [class*="st-key-card-"]:has(input:checked) { border-color:#2E7F8C !important; background:rgba(103,232,249,0.05); }
 [class*="st-key-card-"] [data-testid="stElementContainer"]:has([data-testid="stCheckbox"]) {
   position:absolute; top:10px; right:6px; width:auto !important; z-index:2; }
-.card .s { font-family:'Geist Mono',monospace; font-size:11px; color:#6B7194; }
-.card .badge { margin-left:6px; padding:0 5px; border:1px solid #3A2440; border-radius:4px; color:#F472B6;
+[class*="st-key-card-"] .stMarkdown p, [class*="st-key-card-"] .stMarkdown { margin:0; }
+.card { line-height:1.3; }
+.card .s { display:flex; align-items:center; gap:6px; padding-right:24px; white-space:nowrap;
+  font-family:'Geist Mono',monospace; font-size:11px; color:#6B7194; }
+.card .s .id { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.card .badge { flex:none; padding:0 5px; border:1px solid #3A2440; border-radius:4px; color:#F472B6;
   font-family:'Geist',sans-serif; font-size:10.5px; }
-.card .t { font-weight:600; font-size:14px; margin:3px 0 4px; }
-.card .n { font-family:'Geist Mono',monospace; font-size:17px; font-weight:500; }
+.card .t { font-weight:600; font-size:14px; margin:4px 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card .n { display:flex; align-items:baseline; }
+.card .n b { font-family:'Geist Mono',monospace; font-size:17px; font-weight:500; letter-spacing:-0.02em; }
+.card .n .u { font-size:13px; color:#9097B6; margin-left:1px; }
 .st-key-ctrlbar { padding:6px 14px !important; }
 .st-key-ctrlbar .lab { color:#6B7194; font-size:12.5px; padding-top:9px; text-align:right; }
 .st-key-ctrlbar .est { color:#9097B6; font-size:13px; padding-top:9px; }
