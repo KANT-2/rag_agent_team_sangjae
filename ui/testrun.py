@@ -28,13 +28,13 @@ REPEATS = {1: "1회", 3: "3회 다수결"}
 CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_1123": "11/23 공식 1·2차 (#8·#17)",
          "official_30": "11/24 공식 1차 (#30)", "official_39": "11/24 공식 2차 (#39)",
          "official_44": "11/25 공식 1차 (#44)", "official_2200": "11/25 공식 2차 (22:00)",
-         **results.REASONING_SETS}
+         "official_64": "11/26 공식 1차 (#64)", **results.REASONING_SETS}
 # 정답표가 없는 회차는 서버가 받은 질문 원문(수신 순서)만 있다. 실행·답변 확인은 되고 점수 분모에서는 빠진다.
 QUESTION_ONLY = {"official_1123": ("day1_submission_1_questions.txt", "D1-S08"),
                  "official_30": ("day2_submission_1_questions.txt", "D2-S30")}
 # 답지가 있는 회차는 답지를 쓴다 (같은 ID). #30: 11/24 상재님 PDF 대조, 11/23: 11/25 PDF 재대조
 ROUND_GOLD = {"official_1123": "official1123_gold.jsonl", "official_30": "official30_gold.jsonl",
-              "official_2200": "official2200_gold.jsonl"}
+              "official_2200": "official2200_gold.jsonl", "official_64": "official64_gold.jsonl"}
 UNSCORED = "unscored"
 
 

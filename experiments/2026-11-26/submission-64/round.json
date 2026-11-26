@@ -1,0 +1,18 @@
+{
+  "label": "Day 4 · 1차 #64",
+  "date": "2026-11-26 19:33",
+  "commit": "6f846cf",
+  "index_version": "v5.4-openai-1024",
+  "chunk_count": 1614,
+  "metrics": {
+    "Composite": 80.57,
+    "Answer": 77.2,
+    "Evidence": 92.3,
+    "Hit@5": 100.0,
+    "Abstention": 96.7,
+    "False Answer": 0.0,
+    "P95_ms": 6500,
+    "tokens": 97309
+  },
+  "note": "서버 수신 순서 1~30은 1회차, 31~60은 2회차입니다. 포털 표시 토큰은 97,309이며 두 회차 서버 응답 합계는 193,511입니다."
+}
