@@ -1,5 +1,5 @@
 import os
-# 배포 식별: D4-1126 (V12/V8 + NF 거부 규칙 기본 켬, TOK_REASON·TOK_CONCL 기본 끔)
+# 배포 식별: D4-1126r2 (V12/V8 + NF 거부 규칙 기본 켬, TOK_REASON·TOK_CONCL 기본 끔)
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
 import re
 from time import monotonic
@@ -222,10 +222,11 @@ _NF_WEAK = re.compile(r"(?:확인할|찾을)\s*수\s*없(?!으)|(?:수치|값|�
 _NF_SRC = re.compile(r"발췌|설명서|원문|자료|제공된|문서")
 def _not_found(answer):
     first = re.split(r"(?<=[다요오])\.\s|\n", (answer or "").strip(), maxsplit=1)[0]
-    if re.search(r"지만|으나|다만|따라서|므로|그러나|하지만|대신", first):   # '명시는 없지만 …이므로' 같은 추론 답은 거부가 아니다
-        return False
     m = _NF_STRONG.search(first) or (_NF_SRC.search(first) and _NF_WEAK.search(first))
     if not m:
+        return False
+    # '명시는 없지만 …이므로 가능'처럼 '없다' 뒤에 대조·추론이 이어지면 추론 답이다(주절이 뒤에 있다).
+    if re.search(r"지만|으나|다만|따라서|므로|그러나|하지만|대신", first[m.end():]):
         return False
     # '허용 범위는 2~4단계이고 기본값은 명시돼 있지 않다'처럼 앞에서 이미 답한 문장은 거부가 아니다.
     return not re.search(r"[가-힣](?:고|며)[,\s]", first[:m.start()])
