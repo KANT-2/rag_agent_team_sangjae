@@ -1,4 +1,4 @@
-Day-4 reasoning 50 v3 — 2026-11-26 독립 검수 반영
+희주님-*reasoning 50문항 · v3 검수 및 채점 가이드
 
 정답형45 / 근거 없음5. 요청 JSON과 gold의 질문은 50/50 같은 순서로 유지한다.
 정답형은 reviewed_semantics 방식이다. reference_answer도 미리 승인된 답이 아니므로
@@ -18,8 +18,8 @@ v2 보정: 13문항에서 질문이 요구하지 않은 중간 수치·계산식
 5. 답변이나 질문·루브릭이 바뀌면 기존 검토 기록은 재사용할 수 없다.
 
 실행 예 (서버가 준비된 경우에만; 이 보정 작업에서는 API를 호출하지 않았다)
-.venv\Scripts\python.exe eval/run_eval.py --questions eval/day4_heeju_reasoning_50_v3_gold.jsonl --mode hybrid --run-id day4-reasoning-run1 --no-score-log
-.venv\Scripts\python.exe eval/metrics.py --gold eval/day4_heeju_reasoning_50_v3_gold.jsonl --run runs/day4-reasoning-run1.jsonl --manual runs/day4-reasoning-run1-manual.json --out runs/day4-reasoning-run1.report.md
+.venv\Scripts\python.exe eval/run_eval.py --questions "eval/희주님-reasoning 50문항-정답과채점기준.jsonl" --mode hybrid --run-id day4-reasoning-run1 --no-score-log
+.venv\Scripts\python.exe eval/metrics.py --gold "eval/희주님-reasoning 50문항-정답과채점기준.jsonl" --run runs/day4-reasoning-run1.jsonl --manual runs/day4-reasoning-run1-manual.json --out runs/day4-reasoning-run1.report.md
 
 --mode는 평가 기록용 표시다. 서버 실제 모델·색인·ANSWER_CACHE는 별도로 고정한다.
 compare_runs.py는 현재 --manual 인자가 없으므로 의미 검토 점수를 자동으로 가져온다고 가정하지 않는다.

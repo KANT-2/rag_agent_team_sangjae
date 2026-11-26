@@ -9,7 +9,7 @@ from eval.metrics import grade_one
 from eval.semantic_review import review_item
 
 ROOT = Path(__file__).resolve().parents[1]
-GOLD = [json.loads(s) for s in (ROOT / 'eval/day4_heeju_reasoning_50_v3_gold.jsonl').read_text(encoding='utf8').splitlines()]
+GOLD = [json.loads(s) for s in (ROOT / 'eval/희주님-reasoning 50문항-정답과채점기준.jsonl').read_text(encoding='utf8').splitlines()]
 BY_ID = {g['question_id']: g for g in GOLD}
 BAD = [
     ('R4-01', '표준 용지함 적재 불가, 자동 양면 인쇄 가능, 페이스업 사용.', 'F1'),
@@ -44,7 +44,7 @@ def decision(g, answer, failed=None):
 
 
 def test_requests_match_and_only_use_request_schema():
-    requests = json.loads((ROOT / 'eval/day4_heeju_reasoning_50_v3_requests.json').read_text(encoding='utf8'))
+    requests = json.loads((ROOT / 'eval/희주님-reasoning 50문항-질문.json').read_text(encoding='utf8'))
     assert len(requests) == len(GOLD) == len(BY_ID) == 50
     assert len({r['request_id'] for r in requests}) == 50
     assert all(set(r) == {'question', 'request_id'} for r in requests)

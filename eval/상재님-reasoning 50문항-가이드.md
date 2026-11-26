@@ -1,7 +1,7 @@
-# Day-4 REASONING 모의고사 50문항 & PDF 검증 답지
+# 상재님-\*reasoning 50문항 · 정답 및 채점 가이드
 
-- **질문 파일 (`requests`):** `eval/day4_antigravity_reasoning_50_requests.json` (50문항, `table_figure_50_requests.json` 동일 규격)
-- **정답·근거 파일 (`gold`):** `eval/day4_antigravity_reasoning_50_gold.jsonl` (정답형 45 + 거부형 5, 원문 PDF 4종 직접 검증 완료)
+- **질문 파일 (`requests`):** `eval/상재님-reasoning 50문항-질문.json` (50문항, `table_figure_50_requests.json` 동일 규격)
+- **정답·근거 파일 (`gold`):** `eval/상재님-reasoning 50문항-정답과채점기준.jsonl` (정답형 45 + 거부형 5, 원문 PDF 4종 직접 검증 완료)
 - **참고 기준:** 기존 공식 제출 150문항(`Day-1 #8/#17`, `Day-2 #30/#39`, `Day-3 #44/#55`) 비중복 + 공지 `#731` Day-4 `REASONING` 방향 반영
 - **대상 자료:** `BROTHER10-PUBLIC-v2` 공식 PDF 4종 (`MAN-INKJET-CVT830`, `MAN-LASER-CVL2508`, `QSG-INKJET-CVT830`, `QSG-LASER-CVL2480`)
 
@@ -12,7 +12,7 @@
 저장소 루트에서 실행 로그를 아래 채점기에 전달한다. 답을 루브릭으로 판정한 점수가 있으면 `--manual`에 문항 ID별 점수 JSON 파일을 지정한다.
 
 ```powershell
-python eval/metrics.py --gold eval/day4_antigravity_reasoning_50_gold.jsonl --run "runs/실행로그.jsonl"
+python eval/metrics.py --gold "eval/상재님-reasoning 50문항-정답과채점기준.jsonl" --run "runs/실행로그.jsonl"
 ```
 
 ## A. 조건 기반 가부 판정 및 제약 추론 (10문항)

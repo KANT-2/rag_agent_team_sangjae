@@ -18,8 +18,12 @@ GOLD_DIR = ROOT / "eval"
 # 팀 회귀 기준 세트 (11/25 상재님): 문항 테스트에서 맨 앞에 두고 기본으로 고른다
 BASELINE = ("contest284_gold", "table_figure_50_paraphrase_gold")
 REASONING_SETS = {
-    "day4_antigravity_reasoning_50_gold": "Day-4 추론 · 상재팀 Antigravity 50",
-    "day4_heeju_reasoning_50_v3_gold": "Day-4 추론 · 희주 v3 50",
+    "day4_antigravity_reasoning_50_gold": "상재님-*reasoning 50문항",
+    "day4_heeju_reasoning_50_v3_gold": "희주님-*reasoning 50문항",
+}
+REASONING_GOLD_FILES = {
+    "day4_antigravity_reasoning_50_gold": "상재님-reasoning 50문항-정답과채점기준.jsonl",
+    "day4_heeju_reasoning_50_v3_gold": "희주님-reasoning 50문항-정답과채점기준.jsonl",
 }
 GOLD_NAMES = {
     **REASONING_SETS,
@@ -43,7 +47,7 @@ GOLD_NAMES = {
 def load_golds(gold_dir: Path = GOLD_DIR) -> dict[str, list[dict]]:
     out = {}
     for stem in GOLD_NAMES:
-        p = gold_dir / f"{stem}.jsonl"
+        p = gold_dir / REASONING_GOLD_FILES.get(stem, f"{stem}.jsonl")
         if p.exists():
             out[stem] = metrics.load_jsonl(p)
     return out
