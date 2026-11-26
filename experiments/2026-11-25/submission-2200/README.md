@@ -49,7 +49,7 @@
 
 ### 04. DCP-T830DW와 MFC-T930DW를 무선으로 잘 쓰다가 갑자기 인쇄나 스캔이 멈췄습니다. 설명서 문제 해결 표에서 안내하는 무선 LAN 복구 메뉴 항목은 각 모델에서 무엇인가요?
 
-**정답**: DCP-T830DW: Wi-Fi 버튼 → [Recover WLAN (WLAN 복구)]. MFC-T930DW: Wi-Fi 아이콘 → [WLAN 복구].  
+**정답**: DCP-T830DW: Wi-Fi 버튼 → ▲/▼로 [Recover WLAN (WLAN 복구)] 선택 → OK. MFC-T930DW: ▼(Wi-Fi) → ▶ → ▲/▼로 [WLAN 복구] 선택 → OK.\
 **근거**: [잉크젯 설명서 360쪽](https://support.brother.com/g/s/id/htmldoc/mfc/cv_dcpt830dw/kor/PDF/PDF.pdf#page=360)  
 **재현 응답**: 1회 정답 · 2회 정답  
 **주의**: DCP는 영문(한글) 표기, MFC는 한글만.
