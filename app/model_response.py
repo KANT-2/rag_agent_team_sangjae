@@ -12,7 +12,7 @@ def structured_response(model, instructions, inputs, schema, *, kind, calls, tim
         "https://api.openai.com/v1/responses",
         headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
         json={"model": model, "store": False, "instructions": instructions,
-              "input": json.dumps(inputs, ensure_ascii=False), "text": {"format": schema}},
+              "input": json.dumps(inputs, ensure_ascii=False, separators=(",", ":")), "text": {"format": schema}},
         timeout=timeout,
     )
     response.raise_for_status()
