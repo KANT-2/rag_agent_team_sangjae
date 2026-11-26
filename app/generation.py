@@ -291,7 +291,8 @@ def _compact_inputs(inputs):
             e.pop("title", None)
         if os.getenv("TOK_TEXT_CLEAN") == "1":
             e["text"] = _clean_text(e["text"])
-        if os.getenv("TOK_LINE_FILTER") == "1" and e["ref"] >= 3 and len(e["text"]) > 500:
+        if (os.getenv("TOK_LINE_FILTER") == "1" and e["ref"] >= int(os.getenv("TOK_LINE_FILTER_FROM", "3"))
+                and len(e["text"]) > int(os.getenv("TOK_LINE_FILTER_MIN", "500"))):
             e["text"] = _filter_lines(e["text"], inputs["question"])
         excerpts.append(e)
     if os.getenv("TOK_TEXT_EXCERPTS") == "1":
@@ -400,7 +401,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if q and not any(c.get("document_type") == "quick_setup_guide" for c in source_chunks):
             source_chunks = [q] + source_chunks
     if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope:
-        _cl = _clause_rows(question, products, source_chunks)
+        _cl = _clause_rows(question, products, source_chunks, cap=int(os.getenv("TOK_CLAUSE_CAP", "3")))
         source_chunks = source_chunks + _cl
         if _cl:   # 이번 요청에서 검색한 청크이므로 인용 허용 목록에 넣는다 (20개 유지, 상위 5는 그대로)
             new_ids = [c["chunk_id"] for c in _cl if c["chunk_id"] not in ids]
