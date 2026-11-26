@@ -8,6 +8,7 @@ from app.generation import _not_found
     "제공된 설명서에는 MFC-T930DW의 페이지당 팩스 전송 시간이 나와 있지 않습니다.",
     "발췌문에는 전원 코드 길이가 명시되어 있지 않습니다.",
     "설명서에서 해당 수치를 확인할 수 없습니다.",
+    "다만 제공된 발췌문에는 해당 모델의 예열 시간이 나와 있지 않습니다.",  # r2: 대조 표현이 앞에만 있으면 거부
 ])
 def test_not_found_sentences_become_refusal(answer):
     assert _not_found(answer)
