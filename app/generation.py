@@ -406,6 +406,17 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if _cl:   # 이번 요청에서 검색한 청크이므로 인용 허용 목록에 넣는다 (20개 유지, 상위 5는 그대로)
             new_ids = [c["chunk_id"] for c in _cl if c["chunk_id"] not in ids]
             ids[:] = ids[:20 - len(new_ids)] + new_ids
+    if os.getenv("TOK_ITEM_DIR") and not service and not scope:
+        # 11/26 항목 빈칸 채우기(상재님 인계): 색인 시점 답 항목 색인으로 질문 조각 × 모델의 빈칸만 짧은 인용으로 더한다(LLM 없음).
+        from app import item_select as _isel
+        _rows = _siblings_index()
+        _picked = _isel.select(question, products, [c["chunk_id"] for c in source_chunks],
+                               directory=_isel.items_dir(), cap=int(os.getenv("TOK_ITEM_CAP", "4")))
+        _add = [dict(_rows[cid], quote_text=_t, item_excerpt=True, footnote_pages=[]) for _iid, cid, _t in _picked if cid in _rows]
+        source_chunks = source_chunks + _add
+        _new = [c["chunk_id"] for c in _add if c["chunk_id"] not in ids]
+        if _new:
+            ids[:] = ids[:20 - len(_new)] + _new
     if os.getenv("TOK_MODEL_BLOCK", "1") == "1" and not service:
         source_chunks = source_chunks + _model_blocks(products, source_chunks)
     if os.getenv("TOK_MODEL_BAL") == "1" and len(products or []) > 1 and not service:
