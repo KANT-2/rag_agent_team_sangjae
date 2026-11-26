@@ -112,7 +112,7 @@ def test_day4_reasoning_sets_in_full_mock():
     from ui import results, testrun
     cards = testrun.card_sets(results.load_golds())
     mock = cards["mock344"]
-    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 554
+    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 604
     assert [g["question_id"] for g in cards["official_64"]] == [f"D4-S64-{i:02d}" for i in range(1, 31)]
     for key in results.REASONING_SETS:
         assert len(cards[key]) == 50
@@ -124,6 +124,29 @@ def test_day4_reasoning_sets_in_full_mock():
     assert summary["answer"] == summary["answerable_n"] == 1
     assert summary["evidence_n"] == 0
     assert summary["separate_evidence"] == {"R-45": (5, 6)}
+
+
+def test_sangjae_v3_requests_and_evidence_match_grader():
+    import json
+    from ui import results
+
+    rows = results.load_golds()["day4_sangjae_reasoning_v3_50_gold"]
+    requests_file = ROOT / "eval" / "상재님-reasoning_v3_50문항_requests.json"
+    requests = json.loads(requests_file.read_text(encoding="utf-8"))
+    assert requests == [{k: row[k] for k in ("request_id", "question")} for row in rows]
+    assert [row["question_id"] for row in rows] == [f"R5-{i:02d}" for i in range(1, 51)]
+    assert sum(row["type"] == "answerable" for row in rows) == 45
+    for row in rows:
+        if row["type"] == "no_evidence":
+            assert row["gold"] == row["evidence_sets"] == []
+            record = {"status": "NO_EVIDENCE", "response": {"abstained": True, "evidence": []}}
+            assert results.metrics.grade_one(row, record, {}, {})["abstention_ok"]
+            continue
+        assert row["evidence_sets"] and row["rubric"]["facts"]
+        for evidence in row["evidence_sets"]:
+            assert 1 <= len(evidence) <= 5
+            record = {"status": "OK", "response": {"answer": row["reference_answer"], "evidence": evidence}}
+            assert results.metrics.grade_one(row, record, {}, {})["evidence"] == 1
 
 
 def test_unscored_question_is_not_a_miss_and_not_in_denominator():
