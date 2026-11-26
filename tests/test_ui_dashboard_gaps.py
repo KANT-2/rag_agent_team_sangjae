@@ -99,7 +99,7 @@ def test_card_sets_split_rounds_in_submission_order(tmp_path):
     (tmp_path / "day1_submission_1_questions.txt").write_text("첫 질문\n\n둘째 질문\n", encoding="utf-8")
     (tmp_path / "day2_submission_1_questions.txt").write_text("셋째\n", encoding="utf-8")
     sets = testrun.card_sets({"contest284_gold": team + s39 + s44}, tmp_path)
-    assert list(sets) == [k for k in testrun.CARDS if k != "official_2200" and k not in testrun.results.REASONING_SETS]  # 답지 파일이 없는 회차는 빠진다
+    assert list(sets) == ["mock344", "team224", "official_1123", "official_30", "official_39", "official_44"]
     assert [g["question_id"] for g in sets["team224"]] == ["B4-0", "B4-1", "B4-2"]
     assert [g["question"] for g in sets["official_1123"]] == ["첫 질문", "둘째 질문"]
     assert sets["official_1123"][0]["question_id"] == "D1-S08-01"
@@ -112,7 +112,8 @@ def test_day4_reasoning_sets_in_full_mock():
     from ui import results, testrun
     cards = testrun.card_sets(results.load_golds())
     mock = cards["mock344"]
-    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 524
+    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 554
+    assert [g["question_id"] for g in cards["official_64"]] == [f"D4-S64-{i:02d}" for i in range(1, 31)]
     for key in results.REASONING_SETS:
         assert len(cards[key]) == 50
         assert all(q in mock for q in cards[key])
