@@ -17,7 +17,16 @@ RUNS_DIR = ROOT / "runs"
 GOLD_DIR = ROOT / "eval"
 # 팀 회귀 기준 세트 (11/25 상재님): 문항 테스트에서 맨 앞에 두고 기본으로 고른다
 BASELINE = ("contest284_gold", "table_figure_50_paraphrase_gold")
+REASONING_SETS = {
+    "day4_antigravity_reasoning_50_gold": "상재님-*reasoning 50문항",
+    "day4_heeju_reasoning_50_v3_gold": "희주님-*reasoning 50문항",
+}
+REASONING_GOLD_FILES = {
+    "day4_antigravity_reasoning_50_gold": "상재님-reasoning 50문항-정답과채점기준.jsonl",
+    "day4_heeju_reasoning_50_v3_gold": "희주님-reasoning 50문항-정답과채점기준.jsonl",
+}
 GOLD_NAMES = {
+    **REASONING_SETS,
     "dev_gold": "공개 DEV 10",
     "holdout_gold": "확인용 H 14",
     "practice_gold": "연습 P 20",
@@ -38,7 +47,7 @@ GOLD_NAMES = {
 def load_golds(gold_dir: Path = GOLD_DIR) -> dict[str, list[dict]]:
     out = {}
     for stem in GOLD_NAMES:
-        p = gold_dir / f"{stem}.jsonl"
+        p = gold_dir / REASONING_GOLD_FILES.get(stem, f"{stem}.jsonl")
         if p.exists():
             out[stem] = metrics.load_jsonl(p)
     return out
@@ -91,7 +100,7 @@ def summary_cards(s: dict) -> list[tuple[str, str]]:
     ms = lambda v: "-" if v is None else f"{v / 1000:.1f}초"
     return [
         ("Hit@5", frac(s["hit5"], s["answerable_n"])),
-        ("Evidence", frac(s["evidence"], s["answerable_n"])),
+        ("Evidence", frac(s["evidence"], s.get("evidence_n", s["answerable_n"]))),
         ("Answer", frac(s["answer"], s["answer_graded_n"])),
         ("올바른 거부", frac(s["abstention"], s["negative_n"])),
         ("P50 / P95", f"{ms(s['p50_ms'])} / {ms(s['p95_ms'])}"),

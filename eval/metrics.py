@@ -15,6 +15,7 @@
             (eval/grade_qsg_selfcheck.py judge()와 같은 규칙)
             숫자로 시작하는 key는 앞에 숫자·소수점이 붙으면 다른 수로 본다 ('20매'는 '120매'에서, '30'은 'T530DW'에서 불일치, key_in)
 - Evidence  evidence_sets가 있으면 묶음 하나의 쪽을 모두 인용해야 1 (예: 627+628쪽), 없으면 value 쪽 하나와 겹치면 1.
+- evidence_scoring이 separate_reference_coverage이면 일반 Evidence에서 빼고 앞 5개 인용과 참조 쪽의 일치 수를 별도 집계한다.
 - Abstention 근거 없음·범위 밖 문항만 분모. abstained=true일 때만 올바른 거부 (Day-2 공지).
 - 제외      정답표에 exclude_reason이 있는 문항은 문항별 표에만 남기고 모든 분모에서 뺀다 (예: H14 3D 프린팅 —
             사양으로 부분 답이 가능해 거절만 정답으로 보기 애매함).
@@ -176,7 +177,11 @@ def grade_one(gold: dict, rec: dict | None, meta: dict, manual: dict) -> dict:
     sets = gold.get("evidence_sets")
     text = answer_body(gold, resp.get("answer") or "")
     paths = answer_paths_verdict(gold, text, cited)
-    if paths is not None:  # 답 경로별 근거 짝 (answer_paths)
+    if gold.get("evidence_scoring") == "separate_reference_coverage":
+        reference = {(p["document_id"], p["pdf_page"]) for p in gold["gold"]}
+        row["reference_pages_matched"] = len(reference.intersection(cited))
+        row["reference_pages_total"] = len(reference)
+    elif paths is not None:  # 답 경로별 근거 짝 (answer_paths)
         row["evidence"] = int(paths[1])
     elif sets:  # 묶음 하나의 쪽을 모두 인용해야 통과 (값과 조건이 다른 쪽에 나뉜 경우)
         row["evidence"] = int(any({(x["document_id"], x["pdf_page"]) for x in s} <= set(cited) for s in sets))
@@ -236,6 +241,7 @@ def summarize(rows: list[dict], price_in: float | None = None, price_out: float 
     ans = [r for r in rows if r["answerable"] and not r["excluded"]]
     neg = [r for r in rows if not r["answerable"] and not r["excluded"]]
     graded = [r for r in ans if r["answer"] is not None]
+    evidence_scores = [r["evidence"] for r in ans if r["evidence"] is not None]
     done = [r["latency_ms"] for r in rows if r["status"] in ("OK", "NO_EVIDENCE") and r["latency_ms"] is not None]
     by_status: dict[str, int] = {}
     for r in rows:
@@ -251,7 +257,12 @@ def summarize(rows: list[dict], price_in: float | None = None, price_out: float 
     return {
         "n": len(rows), "answerable_n": len(ans), "negative_n": len(neg), "by_status": by_status,
         "excluded_n": sum(1 for r in rows if r["excluded"]),
-        "hit5": sum(r["hit5"] for r in ans), "evidence": sum(r["evidence"] for r in ans),
+        "hit5": sum(r["hit5"] for r in ans), "evidence": sum(evidence_scores),
+        "evidence_n": len(evidence_scores),
+        "separate_evidence": {
+            r["question_id"]: (r["reference_pages_matched"], r["reference_pages_total"])
+            for r in ans if "reference_pages_total" in r
+        },
         "answer": sum(r["answer"] for r in graded), "answer_graded_n": len(graded),
         "answer_ungraded_n": len(ans) - len(graded),
         "false_abstention": sum(1 for r in ans if r["refused"]),
@@ -287,6 +298,7 @@ def match_record(gold: dict, records: list[dict]) -> dict | None:
                          ("question" not in r or r["question"] == gold["question"]))
                      or (not r.get("question_id") and r.get("question") == gold["question"])), None)
     for test in (lambda r: r.get("question_id") == qid,
+                 lambda r: gold.get("request_id") and r.get("request_id") == gold["request_id"],
                  lambda r: (r.get("request_id") or "") == qid or (r.get("request_id") or "").endswith("-" + qid),
                  lambda r: r.get("question") == gold.get("question")):
         hits = [r for r in records if test(r)]
@@ -356,7 +368,9 @@ def render_markdown(title: str, s: dict, rows: list[dict]) -> str:
     out = [f"# 지표 리포트 · {title}", "",
            "| 지표 | 값 | 분모 |", "|---|---|---|",
            f"| Hit@5 | {frac(s['hit5'], s['answerable_n'])} | 정답형 |",
-           f"| Evidence | {frac(s['evidence'], s['answerable_n'])} | 정답형 |",
+           f"| Evidence | {frac(s['evidence'], s['evidence_n'])} | 근거 채점 대상 정답형 |",
+           *(f"| 별도 근거 · {qid} | {found}/{total}쪽 | 앞 5개 인용 중 일치한 참조 쪽 |"
+             for qid, (found, total) in s["separate_evidence"].items()),
            f"| Answer | {frac(s['answer'], s['answer_graded_n'])} | 채점된 정답형 (미채점 {s['answer_ungraded_n']}) |",
            f"| 정답형인데 거부 | {s['false_abstention']}/{s['answerable_n']} | 정답형 |",
            f"| Abstention | {frac(s['abstention'], s['negative_n'])} | 근거 없음·범위 밖 |",
