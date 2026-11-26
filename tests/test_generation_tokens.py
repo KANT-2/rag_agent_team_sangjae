@@ -34,3 +34,18 @@ def test_compact_inputs_without_question_models_keeps_lists(monkeypatch):
     assert generation._compact_inputs(inputs)["excerpts"][0]["models"] == ["A", "B"]
     monkeypatch.setenv("TOK_COMPACT", "0")
     assert generation._compact_inputs(inputs) is inputs
+
+
+def test_experiment_switch_helpers():
+    # 꺼진 상태(PR #169)와 같은 지시문 순서를 유지한다
+    assert generation.PROMPT_SHORT_ALL.count("사양:") == 1 and "사양:" not in generation.PROMPT_SHORT
+    assert len(generation.PROMPT_MIN) < len(generation.PROMPT_SHORT)
+    # G: 정책 질문만 거부 대상
+    assert generation._POLICY.search("DCP-T830DW 정가가 얼마예요?")
+    assert not generation._POLICY.search("MFC-L2805DW 토너 교체는 어떻게 하나요?")
+    # C: 끊긴 줄 잇기, 그림 번호 줄 제거, 목록·표 행은 유지
+    assert generation._clean_text("2. [초기 설정]를\n표시한 다음 OK\n1 2 3\n항목: 메모리\n값: 256 MB") == \
+        "2. [초기 설정]를 표시한 다음 OK\n항목: 메모리\n값: 256 MB"
+    # B: 텍스트 형식
+    assert generation._excerpt_block({"ref": 2, "models": ["A"], "title": "T", "text": "x", "footnote_for": 1}) == \
+        "[2] models=A footnote_for=1 | T\nx"
