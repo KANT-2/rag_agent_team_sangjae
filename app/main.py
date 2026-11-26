@@ -17,7 +17,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from app import config, pipeline
+from app import config, pipeline, run_store
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("agent")
@@ -211,7 +211,7 @@ async def invoke(request: Request) -> JSONResponse:
     stage_latency = info.get("latency_ms") or {}
     for stage in info.get("stages", []):
         write_run_log({"request_id": request_id, **stage}, ".retrieval")
-    write_run_log({
+    record = {
         "request_id": request_id,
         "question_id": None,  # 공식 Runner는 문항 번호를 보내지 않는다. DEV 평가기가 따로 기록한다.
         "question": question,
@@ -232,5 +232,12 @@ async def invoke(request: Request) -> JSONResponse:
         "cache_hit": info.get("cache_hit"),  # 캐시 미사용이면 None (interfaces.md 4절)
         "rewrite": info.get("rewrite"),
         "usage_warnings": usage_warnings or None,
-    })
+    }
+    write_run_log(record)
+    if run_store.ENABLED:  # 공식 평가 응답 보관 (Vercel /tmp·500자 로그로는 답변이 안 남는다). 실패해도 응답은 그대로.
+        try:
+            await asyncio.wait_for(run_in_threadpool(run_store.save, record, info.get("stages")),
+                                   timeout=run_store.TIMEOUT_S + 1)
+        except Exception as e:  # noqa: BLE001
+            log.warning("run_store 대기 실패: %s", type(e).__name__)
     return JSONResponse(status_code=200, content=response)

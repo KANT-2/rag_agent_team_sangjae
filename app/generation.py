@@ -1,4 +1,5 @@
 import os
+# 배포 식별: D4-1126r2 (V12/V8 + NF 거부 규칙 기본 켬, TOK_REASON·TOK_CONCL 기본 끔)
 """상위 근거 원문으로 답변을 만들고 인용을 검색 결과와 대조한다."""
 import re
 from time import monotonic
@@ -231,6 +232,7 @@ _MODEL_MENTION = re.compile(r"(?<![A-Z0-9])(?:(?:DCP|MFC|HL)\s*-?\s*)?[LT]\s*-?\
                             r"(?:\s*(?:/|,)\s*(?:(?:DCP|MFC|HL)\s*-?\s*)?[LT]?\s*-?\s*\d{3,4}\s*(?:DWXL|DW|D)?(?![A-Z0-9]))*"
                             r"(?:\s*(?:각\s*)?(?:계열|모델|기종))?", re.I)
 _MULTI_ITEM = re.compile(r"와\s|과\s|및|,|그리고|각각|모두|함께|차이|비교|별로|이랑|하고\s")
+_COMPARE = re.compile(r"차이|비교|더\s*(?:많|적|큰|작|빠르|느리|길|짧|무거|가벼)|각각|모두|둘\s*다|합(?:계|치)|총")
 _POLICY = re.compile(r"정가|가격|최저가|얼마에\s*(?:사|팔)|어디서\s*(?:사|구입|구매)|판매처|중고|출시(?:일|된|했|\s*시기)|언제\s*출시|"
                      r"보증\s*기간|무상\s*보증|서비스\s*센터.{0,10}(?:운영|시간|몇\s*시)|어느\s*나라|제조국|원산지|할인|쿠폰")
 _CLAUSE_SPLIT = re.compile(r"\s*(?:그리고|또한|및|,|와\s|과\s|하고\s|이랑\s|랑\s|\?)\s*")
@@ -338,6 +340,22 @@ def _clean_text(text):
             out.append(line)
     return "\n".join(out)
 
+# 11/26 실험(TOK_NF_ABSTAIN=1): 모든 part가 '발췌에 없다'는 문장으로 시작하면 답이 아니라 거부다.
+# 생성은 그대로 두고 abstained 표시만 답 내용과 맞춘다(추가 호출·토큰 없음).
+_NF_STRONG = re.compile(r"(?:명시|언급|기재|설명|안내|제시|기술)(?:되어|돼)\s*있지\s*않|나와\s*있지\s*않")
+_NF_WEAK = re.compile(r"(?:확인할|찾을)\s*수\s*없(?!으)|(?:수치|값|내용|정보|언급|설명)(?:가|이|은|는)?\s*없|에(?:는|도)?\s*없(?:습니다|으며|고|어)")
+_NF_SRC = re.compile(r"발췌|설명서|원문|자료|제공된|문서")
+def _not_found(answer):
+    first = re.split(r"(?<=[다요오])\.\s|\n", (answer or "").strip(), maxsplit=1)[0]
+    m = _NF_STRONG.search(first) or (_NF_SRC.search(first) and _NF_WEAK.search(first))
+    if not m:
+        return False
+    # '명시는 없지만 …이므로 가능'처럼 '없다' 뒤에 대조·추론이 이어지면 추론 답이다(주절이 뒤에 있다).
+    if re.search(r"지만|으나|다만|따라서|므로|그러나|하지만|대신", first[m.end():]):
+        return False
+    # '허용 범위는 2~4단계이고 기본값은 명시돼 있지 않다'처럼 앞에서 이미 답한 문장은 거부가 아니다.
+    return not re.search(r"[가-힣](?:고|며)[,\s]", first[:m.start()])
+
 
 def generate(question, products, chunks, model, *, calls=None, timeout=35, scope=None, verify_specs=False):
     started = monotonic()
@@ -400,6 +418,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if os.getenv("TOK_SIBLING", "1") == "1" and not service and not (scope and scope.get("procedure")):
         _sib = {k: int(os.environ[v]) for k, v in (("per_anchor_spec", "TOK_SIB_PER"), ("cap", "TOK_SIB_CAP"),
                                                     ("char_cap", "TOK_SIB_CHARS")) if os.getenv(v)}
+        if _sib and os.getenv("TOK_SIB_MULTI_FULL", "1") == "1" and (len(products or []) > 1 or _COMPARE.search(question)):
+            # 두 모델 비교·계산은 두 번째 모델의 사양 행이 잘리면 '근거 없음'으로 거부한다 (상재님 11/26 추론 세트) → 기본값
+            _sib = {}
         source_chunks = source_chunks + _sibling_rows(question, products, source_chunks, **_sib)
     if os.getenv("TOK_CTX_K") and not scope and not service:
         source_chunks = source_chunks[:int(os.environ["TOK_CTX_K"])]
@@ -431,6 +452,13 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     elif short and os.getenv("TOK_RULES_COND") == "1":
         # 사양 규칙은 발췌에 사양 표 행이 있거나 사양 범위(scope)가 있을 때만 넣는다
         instructions = PROMPT_SHORT + (SPEC_RULES if scope or any(_is_spec(c) for c in context) else "")
+    if os.getenv("TOK_REASON") == "1":   # 11/26 Day-4 REASONING 대비 (일반 지시, 평가 문항과 무관)
+        instructions += ("\n답이 여러 발췌문의 사실을 이어야 나오는 질문(조건에 따른 판단, 단계 연결, 비교, 값 계산)은 "
+                         "각 전제가 발췌문에 있으면 그 전제들로 결론을 내린다. 결론과 사용한 전제(값·조건)를 함께 쓰고 "
+                         "refs에는 전제가 실린 발췌문을 모두 넣는다. 전제 중 발췌문에 없는 것이 있으면 그 부분만 확인할 수 없다고 밝힌다.")
+    if os.getenv("TOK_CONCL") == "1" and len(products or []) > 1:
+        instructions += ("\n여러 모델을 비교하거나 예·아니요 판단을 묻는 질문이면 모델별 part에 더해 model을 빈 문자열로 둔 "
+                         "결론 part 하나를 만들어 비교·판단 결과를 한 문장으로 쓰고, refs에는 그 결론의 근거 발췌문을 모두 넣는다.")
     if os.getenv("TOK_G1", "1") == "1" and (os.getenv("TOK_G1_COND") != "1" or _MULTI_ITEM.search(question)
                                             or len(products or []) > 1):
         # TOK_G1_COND=1: '여러 항목을 빠짐없이' 규칙은 여러 항목·모델을 묻는 질문에만
@@ -578,13 +606,16 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                                      calls=calls, timeout=max(0.1, timeout - (monotonic() - started)))["parts"] if remaining or not products else [])
     if DIRECT_SUPPORT:
         parts = [part for part in parts if part["support"] == "direct"]
+    if os.getenv("TOK_NF_ABSTAIN", "1") == "1" and parts and all(_not_found(part["answer"]) for part in parts):
+        parts = []
     if verify_specs and not service and not (scope and scope.get("procedure")) and os.getenv("TOK_NO_SPEC") != "1":
         parts = review_specs(parts, context, question, model, products=products, calls=calls,
                              timeout=timeout - (monotonic() - started))
     used_footnotes = set()
     for part in parts:
         product, answer, refs = part["model"], part["answer"].strip(), part["refs"]
-        if product not in (remaining or [""]) or not answer or not refs:
+        conclusion = (os.getenv("TOK_CONCL") == "1" and product == "" and len(products or []) > 1)
+        if (product not in (remaining or [""]) and not conclusion) or not answer or not refs:
             continue
         if any(type(i) is not int or not 1 <= i <= len(context) for i in refs):
             continue
@@ -597,7 +628,10 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                 continue
         if product and any(product not in c["applicable_models"] for c in sources):
             continue
-        answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
+        if conclusion:
+            answers.insert(0, answer)
+        else:
+            answers.append(f"{product}: {answer}" if len(products) > 1 else answer)
         for source in sources:
             if "footnote_for" in source:
                 used_footnotes.add((source["chunk_id"], source["pdf_page"]))

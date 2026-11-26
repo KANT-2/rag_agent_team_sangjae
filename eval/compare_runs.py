@@ -61,7 +61,9 @@ def render(title: str, sb: dict, sa: dict, changes: list[dict]) -> str:
 
     rows = [
         ("Hit@5", frac(sb, "hit5", n), frac(sa, "hit5", n)),
-        ("Evidence", frac(sb, "evidence", n), frac(sa, "evidence", n)),
+        ("Evidence", frac(sb, "evidence", sb["evidence_n"]), frac(sa, "evidence", sa["evidence_n"])),
+        *((f"별도 근거 · {qid}", "{}/{}쪽".format(*sb["separate_evidence"][qid]), f"{found}/{total}쪽")
+          for qid, (found, total) in sa["separate_evidence"].items()),
         ("Answer", frac(sb, "answer", n, True), frac(sa, "answer", n, True)),
         ("정답형인데 거부", f"{sb['false_abstention']}/{n}", f"{sa['false_abstention']}/{n}"),
         ("Abstention", frac(sb, "abstention", neg), frac(sa, "abstention", neg)),

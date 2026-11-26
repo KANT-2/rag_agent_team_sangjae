@@ -66,3 +66,37 @@ def test_root_vercel_config_matches_entrypoint():
             (ROOT / "deploy/vercel/requirements.txt").read_text(encoding="utf-8").splitlines()
             if line.strip() and not line.startswith("#")}
     assert {"fastapi", "psycopg", "kiwipiepy"} <= slim and not {"streamlit", "pdfplumber"} & slim
+
+
+def test_concurrent_cold_start_downloads_once(tmp_path, monkeypatch):
+    """11/26: 콜드 스타트 직후 동시 요청이 같은 .part 파일을 쓰다 RetrievalError가 났다. 동시에 불러도 한 번만 받고 모두 성공한다."""
+    import threading
+    import time
+    blob = pickle.dumps(tiny_index())
+    calls = []
+
+    def slow_fetch(v):
+        calls.append(v)
+        time.sleep(0.2)  # 다른 요청이 그 사이에 들어오게
+        return blob
+
+    monkeypatch.setattr(bm25_store, "fetch", slow_fetch)
+    monkeypatch.setattr(bm25_store, "_cache_path", lambda: tmp_path / "cache.pkl")
+    missing = tmp_path / "none.pkl"
+    results, errors = [], []
+
+    def worker():
+        try:
+            results.append(bm25_store.load_index(missing).ids)
+        except Exception as e:  # noqa: BLE001
+            errors.append(e)
+
+    threads = [threading.Thread(target=worker) for _ in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == []
+    assert results == [["c0", "c1", "c2"]] * 8
+    assert len(calls) == 1
+    assert not list(tmp_path.glob("*.part"))

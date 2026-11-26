@@ -286,7 +286,7 @@ def main(argv=None) -> int:
             review_path = Path(a.runs_dir) / f"{run_id}.review.json"
             review_path.write_text(json.dumps(pending, ensure_ascii=False, indent=2), encoding='utf-8')
             print(f"의미 검토 대기 {len(pending)}건: {review_path}")
-        print(f"Hit@5 {hit5}  Evidence {m['evidence']}/{m['answerable_n']}  Answer {answer}  "
+        print(f"Hit@5 {hit5}  Evidence {m['evidence']}/{m['evidence_n']}  Answer {answer}  "
               f"Abstention {m['abstention']}/{m['negative_n']}  → {report}")
     if not a.no_score_log:
         append_score_log(Path(a.score_log), run_id, commit, a.mode, a.note, s, hit5, answer)
