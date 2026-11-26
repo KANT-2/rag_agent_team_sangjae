@@ -112,7 +112,7 @@ def test_day4_reasoning_sets_in_full_mock():
     from ui import results, testrun
     cards = testrun.card_sets(results.load_golds())
     mock = cards["mock344"]
-    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 474
+    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 524
     for key in results.REASONING_SETS:
         assert len(cards[key]) == 50
         assert all(q in mock for q in cards[key])
