@@ -22,12 +22,14 @@ REASONING_SETS = {
     "day4_heeju_reasoning_50_v3_gold": "희주님-*reasoning 50문항",
     "day4_sangjae_reasoning_v2_50_gold": "상재님-reasoning_v2_50문항",
     "day4_sangjae_reasoning_v3_50_gold": "상재님-reasoning_v3_50문항",
+    "day5_sangjae_reasoning_v4_100_gold": "상재님-reasoning_v4_100문항",
 }
 REASONING_GOLD_FILES = {
     "day4_antigravity_reasoning_50_gold": "상재님-reasoning 50문항-정답과채점기준.jsonl",
     "day4_heeju_reasoning_50_v3_gold": "희주님-reasoning 50문항-정답과채점기준.jsonl",
     "day4_sangjae_reasoning_v2_50_gold": "상재님-reasoning_v2_50문항_gold.jsonl",
     "day4_sangjae_reasoning_v3_50_gold": "상재님-reasoning_v3_50문항_gold.jsonl",
+    "day5_sangjae_reasoning_v4_100_gold": "상재님-reasoning_v4_100문항_gold.jsonl",
 }
 GOLD_NAMES = {
     **REASONING_SETS,
