@@ -258,10 +258,20 @@ def test_no_leftover_icon_gaps_or_trailing_items(chunks):
     bad = []
     for c in chunks:
         t = c["text"]
+        # 설명서 각주는 숫자, 브로슈어 표 각주는 로마 숫자다. 브로슈어의 단위 없는 정수는 실제 사양값일 수 있다.
+        marker = r"(?:\([ivx]+\)|[ivx]+)" if c["document_type"] == "brochure" else r"\d{1,2}"
         if (re.search(r"다\.\[[^\]\n]{1,30}\]$", t, re.M) or re.search(r"^(?:\d{1,2}\.|•) (?:, |또는 [^\[▲▼◀▶])", t, re.M)
-                or re.search(r"(?:에서|화면에)\n?[를을가] (?:누릅니다|나타납니다)", t) or re.search(r"^값: \d{1,2}$", t, re.M)):
+                or re.search(r"(?:에서|화면에)\n?[를을가] (?:누릅니다|나타납니다)", t) or re.search(rf"^값: {marker}$", t, re.M)):
             bad.append(c["chunk_id"])
     assert not bad, bad
+
+
+def test_brochure_numeric_cell(chunks):
+    brochures = [c for c in chunks if c["document_id"] == "BRO-INKJET-T830"]
+    if not brochures:
+        pytest.skip("브로슈어 이전 색인")
+    assert any(c["pdf_page"] == 7 and c["applicable_models"] == ["MFC-T930DW"]
+               and c["quote_text"] == "항목: 팩스 기능 / 스피드 다이얼\n값: 40" for c in brochures)
 
 
 def test_v5_full_audit_fixes(chunks):

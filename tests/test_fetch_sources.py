@@ -4,17 +4,21 @@ from scripts import fetch_sources as fs
 
 
 def test_sources_csv_lists_all_official_documents():
-    # BROTHER10-PUBLIC-v2 (Day-2 공지): 설명서 2 + 빠른 설정 가이드 2
+    # BROTHER10-PUBLIC-v3 includes two brochures.
     rows = fs.load_sources()
     assert [r["document_id"] for r in rows] == ["MAN-INKJET-CVT830", "MAN-LASER-CVL2508",
-                                                "QSG-INKJET-CVT830", "QSG-LASER-CVL2480"]
+                                                "QSG-INKJET-CVT830", "QSG-LASER-CVL2480",
+                                                "BRO-INKJET-T830", "BRO-LASER-L2805"]
     assert {r["sha256"] for r in rows} == {
         "8887de50224f50958ce4652873feb1761904176854e3f70517e6710a9d401287",
         "b53fe97856ebb4cf5c7c1a1f0c21893452bd70337363a4e16e4f5b64e0992280",
         "9c48b9b77861f38384c260dc3156bbc616ab35d113d21de8aad74b7b90891c10",
         "46ae3f930e39901434c11ebaf7dd18d31102f2bff567b783cf2aa074eb1ee43b",
+        "9e91abc9a92ca6fa0e7ff5178b2228d5fa931732b4cde043a616051524f7adad",
+        "74f6a2f8f628ae346593f52b6d330a0cba95e2f8f9f4edc53d5f2c27e9988949",
     }
-    assert all(r["source_url"].startswith(("https://support.brother.com/", "https://download.brother.com/"))
+    assert all(r["source_url"].startswith(("https://support.brother.com/", "https://download.brother.com/",
+                                           "https://www.brother-korea.com/"))
                for r in rows)
 
 
