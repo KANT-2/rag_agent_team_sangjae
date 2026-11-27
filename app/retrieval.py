@@ -180,7 +180,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
             scope = {kind: True, "context_limit": 5} if kind in ("first_setup", "setup_method") else None
             return ordered, scope
     facets = requested_rows(question, single_model=len(products) == 1) if products else []
-    if not facets:
+    _smode = os.getenv("TOK_SCOPE_MODE", "")   # 11/27 시험: nofacet = 사양 행 보충 끔(설치·절차 분기는 유지), pad = 대표 행만 앞에 두고 원래 후보로 채움
+    if not facets or _smode == "nofacet":
         return chunks, None
     started = monotonic()
     needs = [(p, label, pattern) for label, pattern in facets for p in products]
@@ -303,8 +304,13 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
             remaining_matches.setdefault(c["chunk_id"], c)
             if len(facets) > 1 and c.get("content_type") == "spec_row":
                 row_conditions.setdefault(c["chunk_id"], set()).add(label)
+    reps = dict(selected)
     selected.update(remaining_matches)
     ordered = {**selected}
+    if _smode == "pad":
+        ordered = {**reps}
+        for c in list(chunks) + list(remaining_matches.values()):
+            ordered.setdefault(c["chunk_id"], c)
     for c in chunks:
         ordered.setdefault(c["chunk_id"], c)
     stages.append({"stage": "scope", "products": products,
@@ -318,6 +324,8 @@ def complete_scope(question, products, chunks, stages, *, seconds_left):
         return chunks, None
     # 기존 후보도 유지해 복합 질문의 다른 사실·조건을 설명할 수 있게 한다.
     limit = min(config.MAX_RETRIEVED_IDS, max(5, len(selected)))
+    if _smode == "pad":
+        limit = min(config.MAX_RETRIEVED_IDS, max(int(os.getenv("TOK_TOP", "5")), len(reps)))
     if not selected and len(source_rows) == len(needs):
         limit = 0
     return list(ordered.values())[:config.MAX_RETRIEVED_IDS], {
