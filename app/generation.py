@@ -459,7 +459,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         # 모델 제외나 표 행이 서비스 제공 여부까지 자동으로 답하지 않도록 한다.
         scope = None
     from app import heavy as _heavy
-    source_chunks = chunks[:scope["context_limit"] if scope else (int(os.getenv("HEAVY_CTX", "40")) if _heavy.enabled() else int(os.getenv("TOK_TOP", "5")))]
+    # TOK_ROUTE_SHORT=N: N자 미만·모델 1개 이하·단일 요구 질문은 상위 TOK_ROUTE_TOP(5)만, 질문 조각·형제 행 보강 없음
+    # (11/27 희주: 공식 150 2회 모두 112/117로 기준 111과 같거나 낫고 토큰 -13%, 브로슈어 15·20 vs 기준 16·17)
+    _short = (bool(os.getenv("TOK_ROUTE_SHORT")) and not service and not scope and not _heavy.enabled()
+              and len(question) < int(os.environ["TOK_ROUTE_SHORT"]) and len(products or []) <= 1 and not _MULTI_ITEM.search(question))
+    source_chunks = chunks[:scope["context_limit"] if scope else (int(os.getenv("HEAVY_CTX", "40")) if _heavy.enabled() else int(os.getenv("TOK_ROUTE_TOP", "5")) if _short else int(os.getenv("TOK_TOP", "5")))]
     if source_chunks and source_chunks[0].get("package_contents") and not scope and not service:
         # 포장 상태는 개봉 전 구성품 목록으로 판단한다. 교체·사용 단계는 다른 시점의 근거다.
         source_chunks = source_chunks[:1]
@@ -494,7 +498,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                   and (not products or set(products) & set(c["applicable_models"]))), None)
         if q and not any(c.get("document_type") == "quick_setup_guide" for c in source_chunks):
             source_chunks = [q] + source_chunks
-    if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope:
+    if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope and not _short:
         _long = os.getenv("TOK_CLAUSE_LONG") and len(question) >= int(os.environ["TOK_CLAUSE_LONG"])
         _cl = _clause_rows(question, products, source_chunks, cap=int(os.getenv("TOK_CLAUSE_LONG_CAP", "6")) if _long else int(os.getenv("TOK_CLAUSE_CAP", "3")), long=_long)
         source_chunks = source_chunks + _cl
@@ -523,7 +527,7 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                 if best:
                     source_chunks = source_chunks + [best]; have.add(best["chunk_id"])
     # TOK_SIB_BRO=1: 형제 행 보강은 근거에 브로슈어 청크가 있을 때만 (11/27 희주: 공식 150은 끄면 정답 같고 토큰 −6.4%, 브로슈어 57은 끄면 16·17→10·12)
-    _sib_ok = os.getenv("TOK_SIB_BRO") != "1" or any(str(c.get("document_id", "")).startswith("BRO-") for c in source_chunks)
+    _sib_ok = not _short and (os.getenv("TOK_SIB_BRO") != "1" or any(str(c.get("document_id", "")).startswith("BRO-") for c in source_chunks))
     if os.getenv("TOK_SIBLING", "1") == "1" and _sib_ok and not service and not (scope and scope.get("procedure")):
         _sib = {k: int(os.environ[v]) for k, v in (("per_anchor_spec", "TOK_SIB_PER"), ("cap", "TOK_SIB_CAP"),
                                                     ("char_cap", "TOK_SIB_CHARS")) if os.getenv(v)}
