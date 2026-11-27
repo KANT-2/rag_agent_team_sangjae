@@ -8,6 +8,9 @@ import httpx
 def structured_response(model, instructions, inputs, schema, *, kind, calls, timeout):
     if model != "gpt-6-luna":
         raise ValueError("공식 생성 모델은 gpt-6-luna만 사용할 수 있습니다")
+    # TOK_INSTR_DENSE=1 등: 공통 지시문 앞부분만 압축 (11/27, 꺼지면 원래 그대로)
+    from app.token_transforms import transform, restore
+    instructions, inputs, schema, decode = transform(instructions, inputs, schema)
     response = httpx.post(
         "https://api.openai.com/v1/responses",
         headers={"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"},
@@ -25,4 +28,4 @@ def structured_response(model, instructions, inputs, schema, *, kind, calls, tim
         raise ValueError("모델 응답이 완료되지 않았습니다")
     text = "".join(part["text"] for msg in body["output"] if msg["type"] == "message"
                    for part in msg["content"] if part["type"] == "output_text")
-    return json.loads(text)
+    return restore(json.loads(text), decode)
