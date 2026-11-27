@@ -126,7 +126,7 @@ if others:
         cards(others)
 sel = [s for s in stems if st.session_state.get(f"pick-{s}")]
 if "mock344" in sel and len(set(sel) & set(testrun.CARDS)) > 1:
-    theme.muted("전체 모의고사에는 회차 카드와 Day-4 추론 카드의 문항이 모두 들어 있어요. 같이 고르면 같은 질문을 두 번 보내요.")
+    theme.muted("전체 모의고사에는 회차 카드와 Day-4·Day-5 추론 카드의 문항이 모두 들어 있어요. 같이 고르면 같은 질문을 두 번 보내요.")
 
 # ── 고른 세트의 질문 원문 (서버 실행 전에도 볼 수 있다) ───────────────────────
 if sel:

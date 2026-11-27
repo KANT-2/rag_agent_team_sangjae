@@ -1,6 +1,8 @@
 """대시보드 시안 보완: 팀 PDF 검토 판정·정답 쪽 순위·반복 다수결 (python -m pytest -q)"""
 from pathlib import Path
 
+import pytest
+
 from ui import audit, dash, testrun
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,7 +101,7 @@ def test_card_sets_split_rounds_in_submission_order(tmp_path):
     (tmp_path / "day1_submission_1_questions.txt").write_text("첫 질문\n\n둘째 질문\n", encoding="utf-8")
     (tmp_path / "day2_submission_1_questions.txt").write_text("셋째\n", encoding="utf-8")
     sets = testrun.card_sets({"contest284_gold": team + s39 + s44}, tmp_path)
-    assert list(sets) == [k for k in testrun.CARDS if k != "official_2200" and k not in testrun.results.REASONING_SETS]  # 답지 파일이 없는 회차는 빠진다
+    assert list(sets) == ["mock344", "team224", "official_1123", "official_30", "official_39", "official_44"]
     assert [g["question_id"] for g in sets["team224"]] == ["B4-0", "B4-1", "B4-2"]
     assert [g["question"] for g in sets["official_1123"]] == ["첫 질문", "둘째 질문"]
     assert sets["official_1123"][0]["question_id"] == "D1-S08-01"
@@ -108,13 +110,14 @@ def test_card_sets_split_rounds_in_submission_order(tmp_path):
     assert sets["mock344"][3]["question_id"] == "D1-S08-01"  # 팀 합성 뒤에 회차 순서
 
 
-def test_day4_reasoning_sets_in_full_mock():
+def test_reasoning_sets_in_full_mock():
     from ui import results, testrun
     cards = testrun.card_sets(results.load_golds())
     mock = cards["mock344"]
-    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 524
+    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 704
+    assert [g["question_id"] for g in cards["official_64"]] == [f"D4-S64-{i:02d}" for i in range(1, 31)]
     for key in results.REASONING_SETS:
-        assert len(cards[key]) == 50
+        assert len(cards[key]) == (100 if key == "day5_sangjae_reasoning_v4_100_gold" else 50)
         assert all(q in mock for q in cards[key])
     gold = next(q for q in mock if q["question_id"] == "R-45")
     rec = {"question_id": "R-45", "status": "OK", "response": {
@@ -123,6 +126,33 @@ def test_day4_reasoning_sets_in_full_mock():
     assert summary["answer"] == summary["answerable_n"] == 1
     assert summary["evidence_n"] == 0
     assert summary["separate_evidence"] == {"R-45": (5, 6)}
+
+
+@pytest.mark.parametrize("set_key, stem, prefix, count, answerable", [
+    ("day4_sangjae_reasoning_v3_50_gold", "상재님-reasoning_v3_50문항", "R5", 50, 45),
+    ("day5_sangjae_reasoning_v4_100_gold", "상재님-reasoning_v4_100문항", "D5", 100, 88),
+])
+def test_sangjae_requests_and_evidence_match_grader(set_key, stem, prefix, count, answerable):
+    import json
+    from ui import results
+
+    rows = results.load_golds()[set_key]
+    requests_file = ROOT / "eval" / f"{stem}_requests.json"
+    requests = json.loads(requests_file.read_text(encoding="utf-8"))
+    assert requests == [{k: row[k] for k in ("request_id", "question")} for row in rows]
+    assert [row["question_id"] for row in rows] == [f"{prefix}-{i:02d}" for i in range(1, count + 1)]
+    assert sum(row["type"] == "answerable" for row in rows) == answerable
+    for row in rows:
+        if row["type"] == "no_evidence":
+            assert row["gold"] == row["evidence_sets"] == []
+            record = {"status": "NO_EVIDENCE", "response": {"abstained": True, "evidence": []}}
+            assert results.metrics.grade_one(row, record, {}, {})["abstention_ok"]
+            continue
+        assert row["evidence_sets"] and row["rubric"]["facts"]
+        for evidence in row["evidence_sets"]:
+            assert 1 <= len(evidence) <= 5
+            record = {"status": "OK", "response": {"answer": row["reference_answer"], "evidence": evidence}}
+            assert results.metrics.grade_one(row, record, {}, {})["evidence"] == 1
 
 
 def test_unscored_question_is_not_a_miss_and_not_in_denominator():

@@ -7,7 +7,7 @@ Brother 프린터·복합기 10개 모델의 기술지원 질문에, 한국어 �
 
 검색 실험과 비교할 대회 채점 코드·팀별 실험 기록은 [Upstage 경진대회 참고자료](docs/upstage-competition-references.md)에 정리했습니다.
 
-문항 테스트의 **전체 모의고사는 524문항**입니다. 팀 합성 224문항, 공식 제출 5회차 150문항, Day-4 추론 150문항을 포함합니다. 추론 문항은 [상재님-\*reasoning 50문항](<eval/상재님-reasoning 50문항-가이드.md>), [희주님-\*reasoning 50문항](<eval/희주님-reasoning 50문항-가이드.txt>), [상재님-reasoning_v2_50문항](<eval/상재님-reasoning_v2_50문항_guide.md>)으로 나눠 실행할 수도 있습니다.
+문항 테스트의 **전체 모의고사는 704문항**입니다. 팀 합성 224문항, 공식 기출 180문항, Day-4 추론 200문항, Day-5 혼합 추론 100문항을 포함합니다. 추론 문항은 [상재님-\*reasoning 50문항](<eval/상재님-reasoning 50문항-가이드.md>), [희주님-\*reasoning 50문항](<eval/희주님-reasoning 50문항-가이드.txt>), [상재님-reasoning_v2_50문항](<eval/상재님-reasoning_v2_50문항_guide.md>), [상재님-reasoning_v3_50문항](<eval/상재님-reasoning_v3_50문항_guide.md>), [상재님-reasoning_v4_100문항](<eval/상재님-reasoning_v4_100문항_guide.md>)으로 나눠 실행할 수도 있습니다.
 
 11/25 팀 모의고사는 **284문항**입니다. 기존 254문항과 공식 제출 #44의 PDF 검수 문항 30개를 함께 실행합니다. 표·그림은 Claude 사용자형 50문항을 기준으로 별도 채점하고, 원문형은 비교에 씁니다. [284문항 답지·실행 방법](eval/contest284_gold.md) · [이전 v5 · 1,614청크 회귀 기록](experiments/2026-11-25/v5-mock/README.md) · [표·그림 50문항 채점 지침](docs/table_figure_50_grading.md)
 
