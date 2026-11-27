@@ -323,10 +323,20 @@ def _clause_parts(question):
     parts = [_MODEL_MENTION.sub(" ", x).strip(" /,·의와과및") for x in _CLAUSE_SPLIT.split(question) if x]
     return [x for x in parts if len(x) >= 4]
 
-def _clause_rows(question, products, source_chunks, cap=3):
-    """여러 사실을 묻는 질문: 하위 질문마다 BM25 1위 중 문맥에 없는 청크를 하나씩 더한다 (LLM 없음)."""
+_SENT_SPLIT = re.compile(r"(?<=[다요까])[.?]\s*|\n|[①②③④⑤⑥]|\s또(?:한)?\s|\s그리고\s")
+
+def _clause_rows(question, products, source_chunks, cap=3, long=False):
+    """여러 사실을 묻는 질문: 하위 질문마다 BM25 1위 중 문맥에 없는 청크를 하나씩 더한다 (LLM 없음).
+    long(TOK_CLAUSE_LONG): 긴 다요구 질문은 문장 단위로 나눠 요구마다 한 자리씩 (11/27 희주: 브로슈어 57 기준 16·17 -> 18·19, 공식 150은 해당 질문 0)."""
     from app import retrieval
-    parts = _clause_parts(question)
+    if long:
+        sents = [s.strip() for s in _SENT_SPLIT.split(question) if s and len(s.strip()) >= 8]
+        parts = [_MODEL_MENTION.sub(" ", s).strip(" /,·의와과및") for s in sents]
+        parts = [x for x in parts if len(x) >= 6]
+        if len(parts) < 2:
+            parts = _clause_parts(question)
+    else:
+        parts = _clause_parts(question)
     if len(parts) < 2:
         return []
     idx, rows = retrieval._bm25(), _siblings_index()
@@ -485,7 +495,8 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
         if q and not any(c.get("document_type") == "quick_setup_guide" for c in source_chunks):
             source_chunks = [q] + source_chunks
     if os.getenv("TOK_CLAUSE", "1") == "1" and not service and not scope:
-        _cl = _clause_rows(question, products, source_chunks, cap=int(os.getenv("TOK_CLAUSE_CAP", "3")))
+        _long = os.getenv("TOK_CLAUSE_LONG") and len(question) >= int(os.environ["TOK_CLAUSE_LONG"])
+        _cl = _clause_rows(question, products, source_chunks, cap=int(os.getenv("TOK_CLAUSE_LONG_CAP", "6")) if _long else int(os.getenv("TOK_CLAUSE_CAP", "3")), long=_long)
         source_chunks = source_chunks + _cl
         if _cl:   # 이번 요청에서 검색한 청크이므로 인용 허용 목록에 넣는다 (20개 유지, 상위 5는 그대로)
             new_ids = [c["chunk_id"] for c in _cl if c["chunk_id"] not in ids]
