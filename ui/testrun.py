@@ -25,7 +25,8 @@ SCOPES = {"all": "전체", "rand": "무작위 10", "miss": "지난번 틀린 것
 REPEATS = {1: "1회", 3: "3회 다수결"}
 
 # 문항 테스트 카드 (11/25 상재님): 팀 합성 문항과 공식 기출을 회차별로 나눈다. 이 순서대로 카드를 보여 준다.
-CARDS = {"mock344": "전체 모의고사", "team224": "팀 합성", "official_1123": "11/23 공식 1·2차 (#8·#17)",
+DAY5 = "day5_734_gold"
+CARDS = {DAY5: "Day-5 전체 734문항 (PDF 6종)", "mock344": "전체 모의고사", "team224": "팀 합성", "official_1123": "11/23 공식 1·2차 (#8·#17)",
          "official_30": "11/24 공식 1차 (#30)", "official_39": "11/24 공식 2차 (#39)",
          "official_44": "11/25 공식 1차 (#44)", "official_2200": "11/25 공식 2차 (22:00)",
          "official_64": "11/26 공식 1차 (#64)", **results.REASONING_SETS}
@@ -59,9 +60,14 @@ def card_sets(golds: dict, gold_dir: Path = results.GOLD_DIR) -> dict[str, list[
             **{k: round_gold(gold_dir, k) for k in ROUND_GOLD if k not in QUESTION_ONLY}}
     sets.update({k: golds[k] for k in results.REASONING_SETS if k in golds})
     sets = {k: v for k, v in sets.items() if v}
-    if not sets:
-        return {}
-    return {"mock344": [g for k in CARDS if k in sets for g in sets[k]], **{k: sets[k] for k in CARDS if k in sets}}
+    cards = {}
+    if sets:
+        cards["mock344"] = [g for k in CARDS if k in sets for g in sets[k]]
+        cards.update({k: sets[k] for k in CARDS if k in sets})
+    day5_path = gold_dir / f"{DAY5}.jsonl"
+    if day5_path.is_file():
+        cards[DAY5] = results.metrics.load_jsonl(day5_path)
+    return cards
 
 
 def plan(golds: dict, stems: list[str], scope: str, missed: dict[str, set] | None = None) -> dict[str, list[dict]]:

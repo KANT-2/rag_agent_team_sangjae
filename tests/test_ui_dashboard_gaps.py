@@ -128,6 +128,28 @@ def test_reasoning_sets_in_full_mock():
     assert summary["separate_evidence"] == {"R-45": (5, 6)}
 
 
+def test_day5_mock_uses_six_documents_without_changing_historical_grades():
+    from collections import Counter
+    from ui import results, testrun
+
+    cards = testrun.card_sets(results.load_golds())
+    rows = cards[testrun.DAY5]
+    current = {r["question_id"]: r for r in rows}
+    historical = {r["question_id"]: r for r in cards["mock344"]}
+    assert len(current) == len(rows) == len({r["question"] for r in rows}) == 734
+    assert Counter(r["type"] for r in rows) == {"answerable": 656, "no_evidence": 62, "out_of_scope": 16}
+    assert {k for k in current if k not in historical} == {f"HEAVY-{n:02d}" for n in range(1, 31)}
+    assert {k for k in historical if historical[k]["type"] != current[k]["type"]} == {"D1-S08-03", "D1-S08-18"}
+    for qid, page in [("D1-S08-03", 7), ("D1-S08-18", 6), ("HEAVY-27", 6)]:
+        gold = current[qid]
+        evidence = [{"document_id": "BRO-INKJET-T830", "pdf_page": page}]
+        record = {"response": {"answer": gold["reference_answer"], "evidence": evidence}}
+        score = results.metrics.grade_one(gold, record, {}, {})
+        assert score["answer"] == score["evidence"] == 1
+    assert current["R3-50"]["type"] == "no_evidence"
+    assert current["R3-50"]["gold"] == []
+
+
 @pytest.mark.parametrize("set_key, stem, prefix, count, answerable", [
     ("day4_sangjae_reasoning_v3_50_gold", "상재님-reasoning_v3_50문항", "R5", 50, 45),
     ("day5_sangjae_reasoning_v4_100_gold", "상재님-reasoning_v4_100문항", "D5", 100, 88),
