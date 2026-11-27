@@ -1,0 +1,20 @@
+{
+  "label": "Day 5 · 1차 #79",
+  "date": "2026-11-27 17:43",
+  "commit": "9378c74",
+  "index_version": "v55b-openai-1024",
+  "metrics": {
+    "Composite": 89.02,
+    "Answer": 87.4,
+    "Evidence": 96.2,
+    "Hit@5": 96.2,
+    "Abstention": 96.7,
+    "False Answer": 0.0,
+    "P95_ms": 9781,
+    "tokens": 123641,
+    "token_adjustment": 0.33,
+    "final_score": 89.35,
+    "rank": 1
+  },
+  "note": "17:52 KST 리더보드 기준. 응답은 첨부된 공식 Runner 첫 회차 30건이다."
+}
