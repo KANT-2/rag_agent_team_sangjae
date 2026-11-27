@@ -1,6 +1,8 @@
 """대시보드 시안 보완: 팀 PDF 검토 판정·정답 쪽 순위·반복 다수결 (python -m pytest -q)"""
 from pathlib import Path
 
+import pytest
+
 from ui import audit, dash, testrun
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -108,14 +110,14 @@ def test_card_sets_split_rounds_in_submission_order(tmp_path):
     assert sets["mock344"][3]["question_id"] == "D1-S08-01"  # 팀 합성 뒤에 회차 순서
 
 
-def test_day4_reasoning_sets_in_full_mock():
+def test_reasoning_sets_in_full_mock():
     from ui import results, testrun
     cards = testrun.card_sets(results.load_golds())
     mock = cards["mock344"]
-    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 604
+    assert len(mock) == len({q["question_id"] for q in mock}) == len({q["question"] for q in mock}) == 704
     assert [g["question_id"] for g in cards["official_64"]] == [f"D4-S64-{i:02d}" for i in range(1, 31)]
     for key in results.REASONING_SETS:
-        assert len(cards[key]) == 50
+        assert len(cards[key]) == (100 if key == "day5_sangjae_reasoning_v4_100_gold" else 50)
         assert all(q in mock for q in cards[key])
     gold = next(q for q in mock if q["question_id"] == "R-45")
     rec = {"question_id": "R-45", "status": "OK", "response": {
@@ -126,16 +128,20 @@ def test_day4_reasoning_sets_in_full_mock():
     assert summary["separate_evidence"] == {"R-45": (5, 6)}
 
 
-def test_sangjae_v3_requests_and_evidence_match_grader():
+@pytest.mark.parametrize("set_key, stem, prefix, count, answerable", [
+    ("day4_sangjae_reasoning_v3_50_gold", "상재님-reasoning_v3_50문항", "R5", 50, 45),
+    ("day5_sangjae_reasoning_v4_100_gold", "상재님-reasoning_v4_100문항", "D5", 100, 88),
+])
+def test_sangjae_requests_and_evidence_match_grader(set_key, stem, prefix, count, answerable):
     import json
     from ui import results
 
-    rows = results.load_golds()["day4_sangjae_reasoning_v3_50_gold"]
-    requests_file = ROOT / "eval" / "상재님-reasoning_v3_50문항_requests.json"
+    rows = results.load_golds()[set_key]
+    requests_file = ROOT / "eval" / f"{stem}_requests.json"
     requests = json.loads(requests_file.read_text(encoding="utf-8"))
     assert requests == [{k: row[k] for k in ("request_id", "question")} for row in rows]
-    assert [row["question_id"] for row in rows] == [f"R5-{i:02d}" for i in range(1, 51)]
-    assert sum(row["type"] == "answerable" for row in rows) == 45
+    assert [row["question_id"] for row in rows] == [f"{prefix}-{i:02d}" for i in range(1, count + 1)]
+    assert sum(row["type"] == "answerable" for row in rows) == answerable
     for row in rows:
         if row["type"] == "no_evidence":
             assert row["gold"] == row["evidence_sets"] == []
