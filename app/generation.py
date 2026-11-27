@@ -518,6 +518,43 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
             # 두 모델 비교·계산은 두 번째 모델의 사양 행이 잘리면 '근거 없음'으로 거부한다 (상재님 11/26 추론 세트) → 기본값
             _sib = {}
         source_chunks = source_chunks + _sibling_rows(question, products, source_chunks, **_sib)
+    if os.getenv("TOK_LINK_FOLLOW") and not service and not _heavy.enabled():
+        # 11/27 Day-5 1차(#79) 검수: 문제 해결 표의 '→ 관련 정보: <절 제목>'이 가리키는 절차 절을 못 가져와 '발췌에 없음'으로 답함(평압 청소·자동 축소).
+        # 상위 발췌의 표 행 중 '문제' 부분이 질문과 낱말이 가장 많이 겹치는 행(최고점 3 이상, 최고점−1 이상)의 링크 제목으로
+        # 같은 제목의 절을 찾아 질문 모델에 적용되는 가장 좁은 절 1개씩, 최대 N개 붙인다(LLM 없음).
+        from app.bm25 import tokenize as _tok
+        _cap, _qt, _add = int(os.environ["TOK_LINK_FOLLOW"]), set(_tok(question)), []
+        _have = {c["chunk_id"] for c in source_chunks}
+        _rows = []
+        for _c in source_chunks[:int(os.getenv("TOK_TOP", "5"))]:
+            _t = _c.get("quote_text") or _c.get("text") or ""
+            if "관련 정보:" not in _t:
+                continue
+            for _row in re.split(r"\n(?=■ )", _t):
+                _links = [x.strip() for x in re.findall(r"→\s*관련 정보:\s*([^→■\n]+)", _row)]
+                if _links:
+                    _rows.append((len(set(_tok(_row.split("제안:")[0])) & _qt), _links))
+        _best = max((sc for sc, _ in _rows), default=0)
+        if _best >= 3:
+            _tidx = {}
+            for _r in _siblings_index().values():
+                _tidx.setdefault(re.sub(r"\s+", "", _r.get("title") or ""), []).append(_r)
+            for _sc, _links in sorted(_rows, key=lambda x: -x[0]):
+                if _sc < _best - 1 or len(_add) >= _cap:
+                    break
+                for _title in _links:
+                    _cands = [r for r in _tidx.get(re.sub(r"\s+", "", _title), []) if r["chunk_id"] not in _have
+                              and (not products or set(products) & set(r.get("applicable_models") or []))]
+                    _cands.sort(key=lambda r: (len(r.get("applicable_models") or []) or 99, r["chunk_id"]))
+                    if _cands:
+                        _add.append(_cands[0]); _have.add(_cands[0]["chunk_id"])
+                    if len(_add) >= _cap:
+                        break
+        if _add:
+            source_chunks = source_chunks + _add
+            _new = [c["chunk_id"] for c in _add if c["chunk_id"] not in ids]
+            if _new:
+                ids[:] = ids[:20 - len(_new)] + _new
     if os.getenv("TOK_CTX_K") and not scope and not service:
         source_chunks = source_chunks[:int(os.environ["TOK_CTX_K"])]
     if os.getenv("TOK_BUDGET") and not service:
