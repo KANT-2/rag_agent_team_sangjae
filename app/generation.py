@@ -511,7 +511,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
                 best = next((c for c in chunks if p in c["applicable_models"] and c["chunk_id"] not in have), None)
                 if best:
                     source_chunks = source_chunks + [best]; have.add(best["chunk_id"])
-    if os.getenv("TOK_SIBLING", "1") == "1" and not service and not (scope and scope.get("procedure")):
+    # TOK_SIB_BRO=1: 형제 행 보강은 근거에 브로슈어 청크가 있을 때만 (11/27 희주: 공식 150은 끄면 정답 같고 토큰 −6.4%, 브로슈어 57은 끄면 16·17→10·12)
+    _sib_ok = os.getenv("TOK_SIB_BRO") != "1" or any(str(c.get("document_id", "")).startswith("BRO-") for c in source_chunks)
+    if os.getenv("TOK_SIBLING", "1") == "1" and _sib_ok and not service and not (scope and scope.get("procedure")):
         _sib = {k: int(os.environ[v]) for k, v in (("per_anchor_spec", "TOK_SIB_PER"), ("cap", "TOK_SIB_CAP"),
                                                     ("char_cap", "TOK_SIB_CHARS")) if os.getenv(v)}
         if _sib and os.getenv("TOK_SIB_MULTI_FULL", "1") == "1" and (len(products or []) > 1 or _COMPARE.search(question)):
