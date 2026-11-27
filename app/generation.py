@@ -235,6 +235,59 @@ _MULTI_ITEM = re.compile(r"와\s|과\s|및|,|그리고|각각|모두|함께|차�
 _COMPARE = re.compile(r"차이|비교|더\s*(?:많|적|큰|작|빠르|느리|길|짧|무거|가벼)|각각|모두|둘\s*다|합(?:계|치)|총")
 _POLICY = re.compile(r"정가|가격|최저가|얼마에\s*(?:사|팔)|어디서\s*(?:사|구입|구매)|판매처|중고|출시(?:일|된|했|\s*시기)|언제\s*출시|"
                      r"보증\s*기간|무상\s*보증|서비스\s*센터.{0,10}(?:운영|시간|몇\s*시)|어느\s*나라|제조국|원산지|할인|쿠폰")
+_WARRANTY = re.compile(r"보증\s*기간|무상\s*보증")
+_REPAIR = re.compile(r"교체|수리")
+_QUANTITY = re.compile(r"얼마|몇\s*(?:년|달|개월|일|주|원)|며칠|언제|기한|만료|견적|금액|요금|공임|비용|"
+                       r"\d+\s*(?:년|개월|일|원)|기간(?:은|이)?\s*(?:어떻게|알려|궁금)")
+_COVERAGE = re.compile(r"(?:보증\s*(?:대상|범위)(?:에(?:서)?|으로|이)?\s*(?:포함|제외)(?:되|된|됩|됨)|"
+                       r"보증(?:이|을)?\s*적용(?:되|된|됩|됨)|무상\s*(?:교체|수리)(?:가|는)?\s*(?:가능|불가))")
+_CONTACT = re.compile(r"(?:고객\s*서비스|서비스\s*센터|대리점)[^.■\n]{0,50}문의")
+
+
+def _warranty_excerpts(question, products, chunks):
+    """Open the policy gate only for a named repair with matching manual text."""
+    if (not products or not _REPAIR.search(question) or _QUANTITY.search(question)
+            or _POLICY.search(_WARRANTY.sub("", question))):
+        return []
+    # A bare warranty term can be asking for the length of the warranty.
+    if re.search(r"보증\s*기간(?!\s*(?:내|이내|안|중|동안|이라|이어|인데|이\s*남))", question):
+        return []
+    def compact(s):
+        return "".join(s.casefold().split())
+    wants_contact = re.search(r"어디|문의처|연락처", question) and not re.search(r"무상|무료|유상|보증\s*대상", question)
+    excerpts = []
+    for chunk in chunks:
+        if not set(products).intersection(chunk["applicable_models"]):
+            continue
+        raw = chunk.get("quote_text") or chunk["text"]
+        # A table row may contain several sentences. In prose keep one sentence so
+        # warranty language from a neighbouring component cannot open this gate.
+        units = re.split(r"(?=■)|\n\s*\n", raw)
+        matched = []
+        for unit in units:
+            unit = unit.strip()
+            spans = [unit] if unit.startswith("■") else re.split(r"(?<=[.!?])\s+", unit)
+            for span in spans:
+                flat = " ".join(span.split())
+                if not (_CONTACT if wants_contact else _COVERAGE).search(flat):
+                    continue
+                header = flat.partition(" / ")[0]
+                labels = re.findall(r"\[([^\]]+)\]", header)
+                # Also accept a component named immediately before its repair.
+                # Start at a field/sentence boundary so a generic final noun
+                # (e.g. '상자') can't stand in for a different component.
+                parts = re.findall(r"(?:^|[:.]\s*)((?:[\w-]+\s+){0,2}[\w-]+(?:\s+또는\s+(?:[\w-]+\s+){0,2}[\w-]+)?)\s+(?:교체|수리)", flat)
+                for part in parts:
+                    labels.extend(re.sub(r"[을를의]$", "", x) for x in part.split(" 또는 "))
+                names = [v for label in labels for v in re.split(r"[()]", label) if len(compact(v)) >= 2]
+                if any(re.search(r"(?<!\w)" + r"\s*".join(map(re.escape, v.split())) +
+                                 r"(?=$|\W|[은는이가을를의에와과도])", question, re.I)
+                       for v in names if v not in {"무상", "유상", "직접", "부품", "제품"}):
+                    matched.append(span)
+        if matched:
+            excerpts.append(dict(chunk, quote_text="\n".join(matched), footnote_pages=[]))
+    return excerpts
+
 _CLAUSE_SPLIT = re.compile(r"\s*(?:그리고|또한|및|,|와\s|과\s|하고\s|이랑\s|랑\s|\?)\s*")
 
 def _clause_parts(question):
@@ -378,8 +431,11 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if not source_chunks:
         return result
     if os.getenv("TOK_RULE_REFUSE") == "1" and _POLICY.search(question):
-        # 가격·출시·보증·판매처·제조국 등 설명서가 다루지 않는 정책 질문 (실험)
-        return result
+        source_chunks = _warranty_excerpts(question, products, source_chunks)
+        if not source_chunks:
+            return result
+        # Reuse service-mode verbatim quote validation and its model/citation checks.
+        service, scope = True, None
     flow = []
     firmware_notice = False
     first = source_chunks[0]
