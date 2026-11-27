@@ -243,6 +243,31 @@ _COVERAGE = re.compile(r"(?:보증\s*(?:대상|범위)(?:에(?:서)?|으로|이)
                        r"보증(?:이|을)?\s*적용(?:되|된|됩|됨)|무상\s*(?:교체|수리)(?:가|는)?\s*(?:가능|불가))")
 _CONTACT = re.compile(r"(?:고객\s*서비스|서비스\s*센터|대리점)[^.■\n]{0,50}문의")
 
+_SUPPLY_FAILURE = re.compile(r"비정품\s*(?:소모품|토너|잉크|카트리지)(?:을|를)?\s*"
+                             r"(?:사용으로\s*인한|사용해서|사용해|써서|때문에?|으로|로)\s*"
+                             r"(?:(?:제품|장비|기기|프린터)(?:이|가)?\s*)?(?:고장|손상)")
+_FEE_QUESTION = re.compile(r"비용(?:이|을|도|은)?\s*(?:청구|발생|부과|부담|내야)|유상\s*(?:수리|인가)|무상\s*수리")
+_FEE_NOTICE = re.compile(r"무상\s*보증\s*기간이\s*남아\s*있어도\s*서비스\s*비용이\s*청구될\s*수\s*있")
+
+
+def _brochure_fee_excerpts(question, products, chunks):
+    """Use a conditional fee notice only for a matching supply-related failure."""
+    if (not products or not _SUPPLY_FAILURE.search(question) or not _FEE_QUESTION.search(question)
+            or _POLICY.search(_WARRANTY.sub("", question))
+            or _QUANTITY.search(question.replace("비용", ""))
+            or re.search(r"보증\s*기간(?!\s*(?:내|이내|안|중|동안|이라|이어|인데|이\s*남))", question)):
+        return []
+    matches = []
+    for chunk in chunks:
+        if chunk.get("document_type") != "brochure" or not set(products).issubset(chunk["applicable_models"]):
+            continue
+        for span in re.split(r"(?<=[.!?])\s+", chunk.get("quote_text") or chunk["text"]):
+            flat = " ".join(span.split())
+            if _SUPPLY_FAILURE.search(flat) and _FEE_NOTICE.search(flat):
+                matches.append(dict(chunk, quote_text=span.strip(), footnote_pages=[]))
+                break
+    return matches
+
 
 def _warranty_excerpts(question, products, chunks):
     """Open the policy gate only for a named repair with matching manual text."""
@@ -431,7 +456,9 @@ def generate(question, products, chunks, model, *, calls=None, timeout=35, scope
     if not source_chunks:
         return result
     if os.getenv("TOK_RULE_REFUSE") == "1" and _POLICY.search(question):
-        source_chunks = _warranty_excerpts(question, products, source_chunks)
+        manuals = [c for c in source_chunks if c.get("document_type") != "brochure"]
+        source_chunks = (_warranty_excerpts(question, products, manuals)
+                         or _brochure_fee_excerpts(question, products, source_chunks))
         if not source_chunks:
             return result
         # Reuse service-mode verbatim quote validation and its model/citation checks.
