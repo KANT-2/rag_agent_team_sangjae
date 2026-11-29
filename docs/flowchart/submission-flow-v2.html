@@ -145,7 +145,7 @@ const DETAIL={
  refusal:s=>['거부 → 즉시 응답','생성만 건너뜀 (검색·임베딩은 이미 실행됨, LLM 호출 0회)',['answer: "제공된 설명서에서 확인하지 못했습니다…"','evidence 없음, abstained: true','LLM 호출 0회 → 토큰 0'],on(s.state.diet,'#64')]
 };
 const FEAT={
- '사양 검토 (spec_review)':s=>['사양 검토 (spec_review)','숫자 사양 답을 같은 모델의 원문과 다시 대조합니다.',['#30~#44는 사양 검토 추가 호출 포함','#55부터 TOK_NO_SPEC=1로 숫자 사양 검토(luna 추가 호출) 끔'],s.state.review?'켜짐':s.state.noSpec?'꺼짐(TOK_NO_SPEC=1로 끔)':'아직 없음'],
+ '사양 검토':s=>['사양 검토 (spec_review)','숫자 사양 답을 같은 모델의 원문과 다시 대조합니다.',['#30~#44는 사양 검토 추가 호출 포함','#55부터 TOK_NO_SPEC=1로 숫자 사양 검토(luna 추가 호출) 끔'],s.state.review?'켜짐':s.state.noSpec?'꺼짐(TOK_NO_SPEC=1로 끔)':'아직 없음'],
  '보충 발췌':s=>['보충 발췌 (supplement)','전 제출 꺼짐(코드 기본값 0)',['SELECTIVE_SUPPLEMENT=0','#44~#86 vercel.env에 켜는 줄 없음','#39 이전은 설정 파일 없어 확인 불가; 코드 기본값 꺼짐'],'꺼짐(코드 기본값 0)'],
 
  '형제 모델·모델 균형':s=>['형제 모델 · 모델 균형','같은 표의 다른 모델 행과, 여러 모델 질문에서 모델별 발췌 수를 맞춥니다.',['TOK_SIB_PER=2 · CAP=4 · 800자','TOK_MODEL_BAL · 결론 우선 TOK_CONCL'],on(s.state.diet,'#64')],
@@ -201,8 +201,8 @@ function renderFlow(){
  node('response',10,1,'응답',x.diet?'usage 전달 · 로그 DB':'answer · evidence · usage','gift',{...stages[7],route:'우리 서버 → 채점 러너'},{num:'10',changed:s.id===64});
  node('portal',11,1,'포털 채점','30문항 total_tokens 합 = T','star',portal,{num:'11',portal:true});
  node('refusal',7,5,'거부 → 즉시 응답','생성·인용 검사 우회 · 토큰 0','sword',stages[2],{absent:!x.diet,changed:s.id===64});
- const features=[['review','사양 검토 (spec_review)',2,2],['supplement','보충 발췌',3,2],['diet','형제 모델·모델 균형',4,2],['diet','항목 색인 db',2,3],['link','관련 정보 링크',3,3],['clause',x.diet?'조항 정리':'조항 행',4,3]];
- features.forEach(([key,name,c,r],i)=>{const absent=key==='clause'?false:!x[key],changed=key==='clause'?s.id===64:!!x[key]&&!prev?.state[key];node('feature'+i,c,r,name,'',null,{route:name+(key==='review'?' → luna 생성':' → 문맥 조립'),data:()=> (key==='clause'?'TOK_CLAUSE: 조항 행 도입 시점 미확인.\n#64부터 TOK_CLAUSE_CLEAN 조항 정리.\n':'')+contextNotes(s),note:absent?(key==='supplement'?'꺼짐(코드 기본값 0)':key==='review'&&x.noSpec?'TOK_NO_SPEC=1로 사양 검토 끔':'이 제출에는 아직 없습니다.'):'문맥에 반영되는 보충 설정입니다. 생성할 때 입력 토큰에 포함됩니다.'},{feature:true,absent,changed,change:key==='review'&&s.id===55,off:key==='review'&&x.noSpec,status:key==='supplement'?'꺼짐(코드 기본값 0)':key==='review'&&x.noSpec?'끔(TOK_NO_SPEC=1)':'',unknown:key==='clause'&&!x.diet});});
+ const features=[['review','사양 검토',2,2],['supplement','보충 발췌',3,2],['diet','형제 모델·모델 균형',4,2],['diet','항목 색인 db',2,3],['link','관련 정보 링크',3,3],['clause',x.diet?'조항 정리':'조항 행',4,3]];
+ features.forEach(([key,name,c,r],i)=>{const absent=key==='clause'?false:!x[key],changed=key==='clause'?s.id===64:!!x[key]&&!prev?.state[key];node('feature'+i,c,r,name,'',null,{route:name+(key==='review'?' → luna 생성':' → 문맥 조립'),data:()=> (key==='clause'?'TOK_CLAUSE: 조항 행 도입 시점 미확인.\n#64부터 TOK_CLAUSE_CLEAN 조항 정리.\n':'')+contextNotes(s),note:absent?(key==='supplement'?'꺼짐(코드 기본값 0)':key==='review'&&x.noSpec?'TOK_NO_SPEC=1로 사양 검토 끔':'이 제출에는 아직 없습니다.'):'문맥에 반영되는 보충 설정입니다. 생성할 때 입력 토큰에 포함됩니다.'},{feature:true,absent,changed,change:key==='review'&&s.id===55,off:key==='review'&&x.noSpec,status:key==='supplement'?'꺼짐(코드 기본값 0)':key==='review'&&x.noSpec?'끔':'',unknown:key==='clause'&&!x.diet});});
  direct('request','products',arrows[0]);direct('products','rewrite',arrows[1]);
  const fork=R('rewrite'),emb=L('embedding'),bm=L('bm25'),fx=fork[0]+11;
  edge('rewrite-embedding',[fork,[fx,fork[1]],[fx,emb[1]],emb],{...arrows[3],name:'검색 분기 → 임베딩'},'', [fx,emb[1]+35]);
