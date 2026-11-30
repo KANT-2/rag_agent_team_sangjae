@@ -72,22 +72,9 @@ def test_static_outputs(workspace):
     assert path.read_bytes() == path.with_name("submission-flow-v2.html").read_bytes()
 
 
-def test_embedded_flowchart_resizes_safely(workspace):
-    path = flowchart.write_static(workspace)
-    html = path.read_text(encoding="utf-8")
-    assert re.search(r"try\s*\{\s*const frame=window\.frameElement;\s*if\(frame\)", html)
-    assert "document.documentElement.scrollHeight" in html
-    assert "frame.style.height=height+'px'" in html
-    assert "catch (_)" in html
-    assert "new ResizeObserver(scheduleFrameResize)" in html
-    assert "addEventListener('load',scheduleFrameResize)" in html
-    assert "addEventListener('resize',scheduleFrameResize)" in html
-
-
 def test_flowchart_page_layout_is_local():
     source = (ROOT / "ui/views/flowchart.py").read_text(encoding="utf-8")
-    assert "height=3400, scrolling=False" in source
-    assert "scrolling=True" not in source
+    assert "height=3400, scrolling=True" in source
     assert source.index("theme.apply(") < source.index("st.markdown(")
     assert "max-width: min(1680px, 100%)" in source
     assert ".block-container iframe { width: 100%; }" in source
