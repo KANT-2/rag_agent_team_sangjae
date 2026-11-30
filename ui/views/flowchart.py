@@ -11,5 +11,5 @@ from ui import theme
 from ui.flowchart import render_html
 
 theme.apply("제출 흐름 순서도")
-st.caption("11/23~11/27 공식 제출 10회")
+st.caption("11/23~11/30 공식 제출 11회(일자별 10 + FINAL 1)")
 components.html(render_html(ROOT), height=2600, scrolling=True)

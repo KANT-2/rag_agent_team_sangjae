@@ -251,6 +251,34 @@
         "link": true,
         "top": 9
       }
+    },
+    {
+      "id": 93,
+      "date": "11/30",
+      "time": "12:41",
+      "commit": "04e4ef2",
+      "index": "v55b",
+      "score": null,
+      "tokens": 2055227,
+      "owner": "우섭 · 상재",
+      "metrics": null,
+      "p95": null,
+      "status": "자동 평가 완료 · 운영진 검토 대기",
+      "changes": [
+        "HEAVY 다시 켬 + p9 동시 실행(hvP, TOK_HV_P9=1)",
+        "관련 정보 링크 끔(TOK_LINK_FOLLOW 제거)",
+        "FINAL: 토큰 가감점 없음 · 2회 평가 중 낮은 점수 + 재현성"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": true,
+        "hvp": true,
+        "pad": true,
+        "link": false,
+        "top": 9
+      }
     }
   ],
   "indexHistory": {
