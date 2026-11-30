@@ -360,34 +360,6 @@ $('next').addEventListener('click',()=>selectSubmission(Math.min(submissions.len
 $('g-prev').addEventListener('click',()=>selectSubmission(Math.max(0,selected-1)));
 $('g-next').addEventListener('click',()=>selectSubmission(Math.min(submissions.length-1,selected+1)));
 buildSelector();buildTimeline();if(submissions.length)selectSubmission(submissions.length-1);
-// Standalone HTML and inaccessible parent frames need no embedding changes.
-try {
- const frame=window.frameElement;
- if(frame){
-  let pending=false;
-  function resizeFrame(){
-   pending=false;
-   try {
-    // Release the viewport-height floor so the iframe can also shrink.
-    const contentHeight=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height);
-    if(parseFloat(frame.style.height)!==contentHeight)frame.style.height=contentHeight+'px';
-    const height=document.documentElement.scrollHeight;
-    if(parseFloat(frame.style.height)!==height)frame.style.height=height+'px';
-   } catch (_) { /* Keep the dashboard's fallback height when access is blocked. */ }
-  }
-  function scheduleFrameResize(){
-   if(!pending){pending=true;requestAnimationFrame(resizeFrame);}
-  }
-  const observer=new ResizeObserver(scheduleFrameResize);
-  observer.observe(document.body);
-  observer.observe(document.querySelector('.wrap'));
-  observer.observe(tip);
-  observer.observe($('graph-tip'));
-  addEventListener('load',scheduleFrameResize);
-  addEventListener('resize',scheduleFrameResize);
-  scheduleFrameResize();
- }
-} catch (_) { /* Cross-origin or sandboxed embedding: retain the fallback. */ }
 })();
 
 </script>
