@@ -44,7 +44,7 @@ def _chunks_label(index_version: str | None, n_chunks: int | None = None) -> str
 
 
 # ── 공식 제출 ────────────────────────────────────────────────────────────────
-def list_rounds(root: Path = ROOT) -> list[dict]:
+def list_rounds(root: Path = ROOT, *, metadata_only: bool = False) -> list[dict]:
     """submission-*/round.json(포털 공식 지표)과 runs/official-*.jsonl(응답 원문)이 있는 폴더를 회차로 본다."""
     out = []
     for d in root.glob(SUBMISSION_GLOB):
@@ -54,7 +54,8 @@ def list_rounds(root: Path = ROOT) -> list[dict]:
                 meta = json.loads((d / "round.json").read_text(encoding="utf-8"))
             except ValueError:
                 meta = {}
-        logs = _official_logs(d)
+        # Flowchart callers must never inspect response logs.
+        logs = [] if metadata_only else _official_logs(d)
         if not meta and not logs:
             continue
         first = (_jsonl(logs[0])[:1] or [{}])[0] if logs else {}

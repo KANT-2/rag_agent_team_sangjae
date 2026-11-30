@@ -16,7 +16,8 @@ st.logo(str(HERE / "brand.svg"), size="large")
 nav = st.navigation({
     "": [st.Page(HERE / "views/official.py", title="공식 제출", url_path="official", default=True),
          st.Page(HERE / "views/tests.py", title="문항 테스트", url_path="tests")],
-    "더보기": [st.Page(HERE / "views/results_page.py", title="평가 결과 · 로그 비교", url_path="results"),
+    "더보기": [st.Page(HERE / "views/flowchart.py", title="제출 흐름 순서도", url_path="flow"),
+              st.Page(HERE / "views/results_page.py", title="평가 결과 · 로그 비교", url_path="results"),
               st.Page(HERE / "views/demo.py", title="한 문항 시연", url_path="demo")],
 }, position="top")
 nav.run()

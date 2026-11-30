@@ -1,0 +1,298 @@
+{
+  "submissions": [
+    {
+      "id": 8,
+      "date": "11/23",
+      "time": "16:36",
+      "commit": "d8285f6",
+      "index": "v4.4",
+      "score": 91.26,
+      "tokens": 46382,
+      "owner": "희주 · 상재",
+      "metrics": "88.3 / 98.1 / 96.2 / 100 / 0",
+      "p95": "4.5s",
+      "changes": [
+        "청크 v4.4, 하이브리드 검색(BM25 + 임베딩 RRF) 첫 제출"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": false,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 17,
+      "date": "11/23",
+      "time": "19:40",
+      "commit": "49d3e58",
+      "index": "v4.7",
+      "score": 100,
+      "tokens": 54205,
+      "owner": "희주",
+      "metrics": "100 / 100 / 100 / 100 / 0",
+      "p95": "4.6s",
+      "representative": true,
+      "changes": [
+        "청크 v4.7로 변경. 흐름은 동일"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": false,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 30,
+      "date": "11/24",
+      "time": "18:26",
+      "commit": "0da3b11",
+      "index": "v4.10",
+      "score": 79.29,
+      "tokens": 90157,
+      "owner": "희주 · 상재",
+      "metrics": "73.3 / 93.2 / 80.8 / 83.3 / 25",
+      "p95": "11.5s",
+      "changes": [
+        "청크 v4.10, 괄호 뒤 각주 등 보완 · Day-2 문서 추가",
+        "사양 검토(spec_review) 추가"
+      ],
+      "state": {
+        "review": true,
+        "noSpec": false,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 39,
+      "date": "11/24",
+      "time": "21:50",
+      "commit": "1d6ae3e",
+      "index": "v4.13",
+      "score": 95.9,
+      "tokens": 174419,
+      "owner": "희주 · 상재",
+      "metrics": "95.0 / 98.0 / 84.6 / 96.7 / 0",
+      "p95": "9.0s",
+      "representative": true,
+      "changes": [
+        "청크 v4.13 · 빠른 설정 가이드(QSG) 2종"
+      ],
+      "state": {
+        "review": true,
+        "noSpec": false,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 44,
+      "date": "11/25",
+      "time": "18:17",
+      "commit": "9155196",
+      "index": "v5.2",
+      "score": 84.07,
+      "tokens": 197042,
+      "owner": "희주 · 우섭",
+      "metrics": "80.0 / 96.3 / 92.6 / 96.7 / 0",
+      "p95": "8.3s",
+      "changes": [
+        "색인 v5.2 · Vercel 배포로 이전(BM25는 Supabase), 흐름 동일",
+        "Day-3: 이날부터 토큰 점수 반영"
+      ],
+      "state": {
+        "review": true,
+        "noSpec": false,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 55,
+      "date": "11/25",
+      "time": "21:52",
+      "commit": "7154f9c",
+      "index": "v5.4",
+      "score": 86.12,
+      "tokens": 96933,
+      "owner": "상재 · 우섭",
+      "metrics": "81.7 / 100 / 96.3 / 96.7 / 33.3",
+      "p95": "4.3s",
+      "representative": true,
+      "changes": [
+        "색인 v5.4 · TOK_NO_SPEC=1: 숫자 사양 검토(luna 추가 호출) 끔 → 토큰 197,042 → 96,933"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": false,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": null
+      }
+    },
+    {
+      "id": 64,
+      "date": "11/26",
+      "time": "19:33",
+      "commit": "6f846cf",
+      "index": "v5.4",
+      "score": 82.31,
+      "tokens": 97309,
+      "owner": "상재 · 우섭",
+      "metrics": "79.4 / 92.3 / 100 / 96.7 / 0",
+      "p95": "6.5s",
+      "changes": [
+        "토큰 다이어트 첫 적용: 짧은 프롬프트·문맥 압축·본문 발췌 정리(TOK_PROMPT_SHORT/MIN, TOK_COMPACT, TOK_RULES_COND, TOK_TEXT_EXCERPTS, TOK_TEXT_CLEAN, TOK_MODEL_BLOCK=0), 정책 검사 신설, TOK_TOP=7",
+        "형제 모델(TOK_SIB_*)·결론 우선(TOK_CONCL)·모델 균형(TOK_MODEL_BAL)·조항 정리(TOK_CLAUSE_CLEAN)",
+        "항목 색인(TOK_ITEM_DIR=db) · 응답 로그 DB(RUN_LOG_DB)"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": false,
+        "pad": false,
+        "link": false,
+        "top": 7
+      }
+    },
+    {
+      "id": 70,
+      "date": "11/26",
+      "time": "21:49",
+      "commit": "86e2e0f",
+      "index": "v5.4",
+      "score": 91.75,
+      "adjusted": 81.75,
+      "tokens": 2477674,
+      "owner": "우섭",
+      "metrics": "90.0 / 98.1 / 88.5 / 93.3 / 50",
+      "p95": "23.3s",
+      "representative": true,
+      "changes": [
+        "HEAVY=1: 재검색 질문 16개 × 10건, 문맥 60, 초안 5개, 병합 문맥 30",
+        "시간 예산 47초 · luna 다회 호출 · 토큰 2,477,674"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": true,
+        "pad": false,
+        "link": false,
+        "top": 7
+      }
+    },
+    {
+      "id": 79,
+      "date": "11/27",
+      "time": "17:41",
+      "commit": "9378c74",
+      "index": "v55b",
+      "score": 89.02,
+      "tokens": 123641,
+      "owner": "희주 · 상재 · 우섭",
+      "metrics": "87.4 / 96.2 / 96.2 / 96.7 / 0",
+      "p95": "9.8s",
+      "representative": true,
+      "changes": [
+        "HEAVY 끔 · 보증 기간 패턴을 좁혀 설명서로 답할 수 있는 질문을 거부하지 않게",
+        "브로슈어 2종 색인 v55b · p9: TOK_TOP=9 + 범위 보충(TOK_SCOPE_MODE=pad)"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": false,
+        "pad": true,
+        "link": false,
+        "top": 9
+      }
+    },
+    {
+      "id": 86,
+      "date": "11/27",
+      "time": "19:51",
+      "commit": "bd2be69",
+      "index": "v55b",
+      "score": 86.88,
+      "tokens": 129545,
+      "owner": "상재 · 우섭",
+      "metrics": "85.1 / 96.2 / 96.2 / 93.3 / 25",
+      "p95": "9.0s",
+      "changes": [
+        "pL = p9 + 관련 정보 링크 따라가기(TOK_LINK_FOLLOW=3)"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": false,
+        "pad": true,
+        "link": true,
+        "top": 9
+      }
+    },
+    {
+      "id": 93,
+      "date": "11/30",
+      "time": "12:41",
+      "commit": "04e4ef2",
+      "index": "v55b",
+      "score": null,
+      "tokens": 2055227,
+      "owner": "우섭 · 상재",
+      "metrics": null,
+      "p95": null,
+      "status": "자동 평가 완료 · 운영진 검토 대기",
+      "changes": [
+        "HEAVY 다시 켬 + p9 동시 실행(hvP, TOK_HV_P9=1)",
+        "관련 정보 링크 끔(TOK_LINK_FOLLOW 제거)",
+        "FINAL: 토큰 가감점 없음 · 2회 평가 중 낮은 점수 + 재현성"
+      ],
+      "state": {
+        "review": false,
+        "noSpec": true,
+        "diet": true,
+        "heavy": true,
+        "hvp": true,
+        "pad": true,
+        "link": false,
+        "top": 9
+      }
+    }
+  ],
+  "indexHistory": {
+    "v4.4": "1,528청크: 설명서 2종, 사양표 행 214, 각주 52",
+    "v4.7": "1,528청크: 본문 207개 수정([전원] 버튼명, 각주 문장), not_applicable_models 추가",
+    "v4.10": "1,575청크: QSG 38 + 레이저 9 추가, 본문 350개 기호 복원(a/b/c → ▲▼▶)",
+    "v4.13": "1,601청크: +38/−12, 메뉴 표 행에 \"상위 메뉴 / 레벨\" 경로",
+    "v5.2": "1,614청크: +13, 검색어 동의어 search_text 854개",
+    "v5.4": "1,614청크: search_text 대신 luna가 색인 때 만든 청크별 예상 질문·키워드를 BM25에만 추가(벡터는 v5 그대로). 색인 시점 생성은 대회 토큰 집계 밖",
+    "v55b": "1,761청크: 브로슈어 147(사양표 행 135)"
+  },
+  "indexExtra": {
+    "v5.2": "검색어 동의어 search_text 854개를 BM25에 붙임 (희주)",
+    "v5.4": "search_text 대신 luna가 색인 때 만든 청크별 예상 질문·키워드를 BM25에만 붙임, 벡터는 v5 그대로 (색인 시점 생성, 대회 토큰 집계 밖)",
+    "v55b": "브로슈어 2종 사양표 전사 청크 추가 (희주)"
+  }
+}
