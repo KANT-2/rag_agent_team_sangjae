@@ -137,7 +137,8 @@
       "p95": "4.3s",
       "representative": true,
       "changes": [
-        "색인 v5.4 · TOK_NO_SPEC=1: 숫자 사양 검토(luna 추가 호출) 끔 → 토큰 197,042 → 96,933"
+        "색인 v5.4 · TOK_NO_SPEC=1: 숫자 사양 검토(luna 추가 호출) 끔 → 토큰 197,042 → 96,933",
+        "하위 질문별 근거 보강 첫 적용(TOK_CLAUSE)"
       ],
       "state": {
         "review": false,
@@ -162,8 +163,8 @@
       "p95": "6.5s",
       "changes": [
         "토큰 다이어트 첫 적용: 짧은 프롬프트·문맥 압축·본문 발췌 정리(TOK_PROMPT_SHORT/MIN, TOK_COMPACT, TOK_RULES_COND, TOK_TEXT_EXCERPTS, TOK_TEXT_CLEAN, TOK_MODEL_BLOCK=0), 정책 검사 신설, TOK_TOP=7",
-        "형제 모델(TOK_SIB_*)·결론 우선(TOK_CONCL)·모델 균형(TOK_MODEL_BAL)·조항 정리(TOK_CLAUSE_CLEAN)",
-        "항목 색인(TOK_ITEM_DIR=db) · 응답 로그 DB(RUN_LOG_DB)"
+        "형제 모델(TOK_SIB_*)·결론 우선(TOK_CONCL)·모델 균형(TOK_MODEL_BAL)·하위 질문 검색 전 중복 표현 정리(TOK_CLAUSE_CLEAN)",
+        "항목 색인 8,192개(TOK_ITEM_DIR=db) · 응답 로그 DB(RUN_LOG_DB)"
       ],
       "state": {
         "review": false,
@@ -288,7 +289,7 @@
     "v4.13": "1,601청크: +38/−12, 메뉴 표 행에 \"상위 메뉴 / 레벨\" 경로",
     "v5.2": "1,614청크: +13, 검색어 동의어 search_text 854개",
     "v5.4": "1,614청크: search_text 대신 luna가 색인 때 만든 청크별 예상 질문·키워드를 BM25에만 추가(벡터는 v5 그대로). 색인 시점 생성은 대회 토큰 집계 밖",
-    "v55b": "1,761청크: 브로슈어 147(사양표 행 135)"
+    "v55b": "1,761청크 · 8,463항목: 브로슈어 147청크 추가(사양표 행 135)"
   },
   "indexExtra": {
     "v5.2": "검색어 동의어 search_text 854개를 BM25에 붙임 (희주)",
