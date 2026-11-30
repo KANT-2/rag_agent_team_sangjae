@@ -11,5 +11,17 @@ from ui import theme
 from ui.flowchart import render_html
 
 theme.apply("제출 흐름 순서도")
+st.markdown("""
+<style>
+.block-container {
+    max-width: min(1680px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+.block-container iframe { width: 100%; }
+</style>
+""", unsafe_allow_html=True)
 st.caption("11/23~11/30 공식 제출 11회(일자별 10 + FINAL 1)")
-components.html(render_html(ROOT), height=2600, scrolling=True)
+components.html(render_html(ROOT), height=3400, scrolling=False)
