@@ -24,4 +24,4 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 st.caption("11/23~11/30 공식 제출 11회(일자별 10 + FINAL 1)")
-components.html(render_html(ROOT), height=3400, scrolling=True)
+components.html(render_html(ROOT), height=3400, scrolling=False)
