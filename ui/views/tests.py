@@ -130,33 +130,43 @@ if "mock344" in sel and len(set(sel) & set(testrun.CARDS)) > 1:
 
 # ── 고른 세트의 질문 원문 (서버 실행 전에도 볼 수 있다) ───────────────────────
 if sel:
-    folds = []
+    set_rows = []
     for s in sel:
-        rows = [{"cells": [f'<span class="num">{i}</span>', f'<span class="m">{escape(g["question_id"])}</span>',
-                           f'<span class="muted">{kind_of(g)}</span>', f'<span class="q">{escape(g["question"])}</span>']}
-                for i, g in enumerate(G[s], 1)]
-        note = "제출 당시 수신 순서" if s.startswith("official_") else stem_name(s)
-        folds.append(theme.fold(f"질문 원문 · {title(s)}", note, f"{len(rows)}문항",
-                                theme.table("44px 120px 90px minmax(0,1fr)", ["#", "ID", "유형", "질문"], rows),
-                                open=len(sel) == 1))
-    theme.html("".join(folds) + '<div style="height:10px"></div>')
+        qs = [{"cells": [f'<span class="num">{i}</span>', f'<span class="m">{escape(g["question_id"])}</span>',
+                         f'<span class="muted">{kind_of(g)}</span>', f'<span class="q">{escape(g["question"])}</span>']}
+              for i, g in enumerate(G[s], 1)]
+        kinds = [kind_of(g) for g in G[s]]
+        note = " · 제출 당시 수신 순서" if s.startswith("official_") else ""
+        set_rows.append({"cells": [f'<span class="q">{escape(title(s))}</span> '
+                                   f'<span class="muted mono">{escape(stem_name(s))}{note}</span>',
+                                   f'<span class="num">{kinds.count("정답형")}</span>',
+                                   f'<span class="num">{kinds.count("거부형")}</span>',
+                                   f'<span class="num">{len(qs)}</span>'],
+                         "body": theme.table("48px 150px 84px minmax(0,1fr)", ["#", "ID", "유형", "질문"], qs, cls="wrap"),
+                         "open": len(sel) == 1})
+    total = sum(len(G[s]) for s in sel)
+    theme.html(theme.fold("질문 원문", "고른 세트의 질문 · 세트를 누르면 펼쳐져요", f"{len(sel)}개 세트 · {total}문항",
+                          theme.table("minmax(0,1fr) 80px 80px 80px", ["세트", "정답형", "거부형", "문항"], set_rows,
+                                      right=frozenset({1, 2, 3})), open=False)
+               + '<div style="height:14px"></div>')
     if any(g.get("type") == testrun.UNSCORED for x in sel for g in G[x]):
         theme.muted("정답표가 없는 문항은 질문 원문만 있어요. 실행하면 답변은 보이고, 점수 분모에서는 빠져요(채점 안 함).")
 
 # ── 범위·반복·실행 ──────────────────────────────────────────────────────────
 with st.container(border=True, key="ctrlbar"):
-    l1, c1, l2, c2, est, go_col = st.columns([0.4, 2.6, 0.4, 1.8, 3.2, 0.9], vertical_alignment="center")
-    l1.markdown('<div class="lab">범위</div>', unsafe_allow_html=True)
+    c1, c2, est, go_col = st.columns([3, 2.2, 3.2, 1.1], vertical_alignment="bottom", gap="large")
+    c1.markdown('<div class="lab">범위<span>어떤 문항을 보낼지</span></div>', unsafe_allow_html=True)
     scope = c1.segmented_control("범위", list(testrun.SCOPES), default="all", format_func=testrun.SCOPES.get,
                                  label_visibility="collapsed") or "all"
-    l2.markdown('<div class="lab">반복</div>', unsafe_allow_html=True)
+    c2.markdown('<div class="lab">반복<span>문항당 몇 번</span></div>', unsafe_allow_html=True)
     repeat = c2.segmented_control("반복", list(testrun.REPEATS), default=1, format_func=testrun.REPEATS.get,
                                   label_visibility="collapsed") or 1
     missed = testrun.missed_latest(runs, G) if scope == "miss" else {}
     todo = testrun.plan(G, sel, scope, missed)
     n = sum(len(v) for v in todo.values())
-    est.markdown(f'<div class="est">{len(todo)}개 세트 · {n}문항 × {repeat}회 · 요청 {n * repeat}건 · '
-                 f'약 {max(1, round(n * repeat * 4.2 / 4 / 60))}분</div>', unsafe_allow_html=True)
+    est.markdown(f'<div class="lab">보낼 양</div><div class="est"><b>{n}</b>문항 × <b>{repeat}</b>회 = 요청 <b>{n * repeat}</b>건'
+                 f'<span class="muted">{len(todo)}개 세트 · 약 {max(1, round(n * repeat * 4.2 / 4 / 60))}분</span></div>',
+                 unsafe_allow_html=True)
     go = go_col.button("실행", type="primary", disabled=not (n and ok), use_container_width=True)
 if scope == "miss" and sel and not n:
     theme.muted("고른 세트의 최근 실행에서 틀린 문항이 없어요.")
