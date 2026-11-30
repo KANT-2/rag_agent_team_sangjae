@@ -1,0 +1,17 @@
+{
+  "label": "Day 5 · 2차 #86",
+  "date": "2026-11-27 20:02",
+  "commit": "bd2be69",
+  "index_version": "v55b-openai-1024",
+  "metrics": {
+    "Composite": 86.88,
+    "Answer": 85.1,
+    "Evidence": 96.2,
+    "Hit@5": 96.2,
+    "Abstention": 93.3,
+    "False Answer": 25.0,
+    "P95_ms": 9000,
+    "tokens": 129545
+  },
+  "note": "11/27 공식 2차 제출 지표. 일일 대표는 #79. 응답은 팀이 저장한 두 회차의 질문·답변 원문에서 옮겼다."
+}
