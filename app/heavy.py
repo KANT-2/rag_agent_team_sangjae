@@ -65,8 +65,12 @@ TARGETS = {"DCP-T530DW", "DCP-T730DW", "DCP-T830DW", "DCP-T835DW", "MFC-T930DW",
            "HL-L2464DW", "DCP-L2605DW", "DCP-L2640DW", "MFC-L2805DW", "MFC-L2885DW"}
 
 
+import contextvars as _cvh
+_OFF = _cvh.ContextVar("heavy_off", default=False)   # TOK_HV_P9: 같은 요청 안에서 p9 경로를 돌릴 때만 True
+
+
 def enabled() -> bool:
-    return os.getenv("HEAVY") == "1"
+    return os.getenv("HEAVY") == "1" and not _OFF.get()
 
 
 def plan(question, products, *, calls, timeout=12):
@@ -188,6 +192,7 @@ def multi_draft(generate, question, products, chunks, model, *, calls, timeout, 
     for sc in subcalls:
         calls.extend(sc)
     ok = [r for r in results if r and r.get("status") == "OK"]
+    n_refused = sum(1 for r in results if r and r.get("status") != "OK")
     if not ok:   # 모두 거부·실패 → 첫 결과(거부) 그대로
         base = next((r for r in results if r), None)
         if base is None:
@@ -222,6 +227,7 @@ def multi_draft(generate, question, products, chunks, model, *, calls, timeout, 
     if text:
         base["response"]["answer"] = text
     base["calls"] = calls   # 계획·초안 전부·합치기 호출을 모두 보고한다 (토큰 과소 보고 방지)
+    base["_hv_nref"] = n_refused   # TOK_HV_P9: 거부한 초안 수 (pipeline에서 꺼내 쓰고 지움)
     return base
 
 
