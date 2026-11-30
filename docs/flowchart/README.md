@@ -1,6 +1,6 @@
 # 제출 흐름 순서도
 
-**최신: [submission-flow-v2.html](submission-flow-v2.html)** (11/30 팀원 검토 반영) · 이전: [submission-flow-v1.html](submission-flow-v1.html)
+**최신: [submission-flow.html](submission-flow.html)** (11/30 팀원 검토 반영) · 이전: [submission-flow-v1.html](submission-flow-v1.html)
 
 11/23~11/27 공식 제출 10회(#8~#86)를 스테이지로 골라, 질문 하나가 처리되는 흐름을 왼쪽→오른쪽 가지 그래프로 본다.
 
@@ -18,3 +18,24 @@
 - #64 설정 목록 보강, 담당 표기 수정(#55·#64·#86 상재 · 우섭), 제출에 들어가지 않은 청크 작업은 “제출 미반영”.
 
 출처: 포털 제출 이력(번호·커밋·점수·토큰), `deploy/vercel/vercel.env`의 제출 커밋별 설정, 운영 코드, 저장소 실험기록. 11/23~24 제출은 설정 파일 이전이라 코드 기본값 기준. 데이터 창의 문서·쪽·청크 값은 자리표시이며 설명서 원문·평가 문항은 담지 않았다.
+
+## 대시보드와 자동 추가
+
+대시보드 **더보기 → 제출 흐름 순서도** (`/flow`)에서 볼 수 있습니다.
+`experiments/<날짜>/submission-<번호>/round.json`을 추가하면 페이지 재실행 시 반영됩니다.
+응답 로그는 읽지 않습니다. 기존 10회 정보는 `flow_states.json`이 우선하며 빈 지표만 보완합니다.
+날짜·시간·숫자 번호로 정렬하며 최신 제출을 기본 선택합니다. 2026-11-30은 FINAL / WORLD F입니다.
+
+상태는 커밋의 `deploy/vercel/vercel.env`를 조회하며 실패하면 작업 트리 파일을 사용합니다.
+TOK_*, HEAVY*, INDEX_VERSION, PIPELINE_MODE, RUN_LOG_DB만 파싱하고 비밀 키 이름은 제외합니다.
+Git 실패 시 과거와 현재 모두 작업 트리 설정을 사용하므로 설정 차이를 복원하지 못할 수 있습니다.
+원시 env는 저장하지 않습니다. 알려지지 않은 색인은 버전 문자열로 표시합니다.
+
+독립 HTML 갱신:
+
+```sh
+python -m ui.flowchart
+```
+
+`flowchart_template.html`과 JSON으로 `submission-flow.html` 및 `submission-flow-v2.html`을 함께 갱신합니다.
+HTML은 직접 열 수 있습니다. PDF·청크·평가 문항 원문은 포함하지 않습니다.
