@@ -1,6 +1,6 @@
 # 제출 흐름 순서도
 
-**최신: [submission-flow.html](submission-flow.html)** (11/30 팀원 검토 반영) · 이전: [submission-flow-v1.html](submission-flow-v1.html)
+**[최종 제출 흐름도 v2](submission-flow-v2.html)** · GitHub 파일 화면 오른쪽 위의 **Download raw file**을 눌러 받은 HTML을 브라우저로 여세요.
 
 11/23~11/30 공식 제출 11회(일자별 10 + FINAL 1)(#8~#93)를 스테이지로 골라, 질문 하나가 처리되는 흐름을 왼쪽→오른쪽 가지 그래프로 본다.
 
