@@ -21,7 +21,7 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
+        "top": 5
       }
     },
     {
@@ -32,12 +32,13 @@
       "index": "v4.7",
       "score": 100,
       "tokens": 54205,
-      "owner": "희주",
+      "owner": "희주 · 상재",
       "metrics": "100 / 100 / 100 / 100 / 0",
       "p95": "4.6s",
       "representative": true,
       "changes": [
-        "청크 v4.7로 변경. 흐름은 동일"
+        "v4.7에서 버튼명과 각주를 복원하고 모델 적용 범위를 표시",
+        "질문 조건을 사양표의 행과 연결해 용지 용량과 평량을 함께 답하도록 보완"
       ],
       "state": {
         "review": false,
@@ -46,7 +47,7 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
+        "top": 5
       }
     },
     {
@@ -61,7 +62,7 @@
       "metrics": "73.3 / 93.2 / 80.8 / 83.3 / 25",
       "p95": "11.5s",
       "changes": [
-        "청크 v4.10, 괄호 뒤 각주 등 보완 · Day-2 문서 추가",
+        "빠른 설정 가이드(QSG) 2종 추가 · v4.10에서 각주와 조작 기호 복원",
         "사양 검토(spec_review) 추가"
       ],
       "state": {
@@ -71,7 +72,7 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
+        "top": 5
       }
     },
     {
@@ -87,7 +88,8 @@
       "p95": "9.0s",
       "representative": true,
       "changes": [
-        "청크 v4.13 · 빠른 설정 가이드(QSG) 2종"
+        "v4.13에서 표의 메뉴 경로 복원",
+        "복합 질문의 누락 근거를 보완하고 비교 답변의 모델별 수치와 인용을 검증"
       ],
       "state": {
         "review": true,
@@ -96,7 +98,7 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
+        "top": 5
       }
     },
     {
@@ -111,7 +113,7 @@
       "metrics": "80.0 / 96.3 / 92.6 / 96.7 / 0",
       "p95": "8.3s",
       "changes": [
-        "색인 v5.2 · Vercel 배포로 이전(BM25는 Supabase), 흐름 동일",
+        "v5.2 색인 · Vercel 배포 및 Supabase BM25 · BM25 1위가 통합 상위 5개 밖이면 5위로 올림",
         "Day-3: 이날부터 토큰 점수 반영"
       ],
       "state": {
@@ -121,7 +123,7 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
+        "top": 5
       }
     },
     {
@@ -138,7 +140,8 @@
       "representative": true,
       "changes": [
         "색인 v5.4 · TOK_NO_SPEC=1: 숫자 사양 검토(luna 추가 호출) 끔 → 토큰 197,042 → 96,933",
-        "하위 질문별 근거 보강 첫 적용(TOK_CLAUSE)"
+        "하위 질문별 근거 보강 첫 적용(TOK_CLAUSE)",
+        "같은 표의 다른 모델 행을 보충하기 시작"
       ],
       "state": {
         "review": false,
@@ -147,8 +150,9 @@
         "heavy": false,
         "pad": false,
         "link": false,
-        "top": null
-      }
+        "top": 5
+      },
+      "dailyTokens": 193260
     },
     {
       "id": 64,
@@ -163,7 +167,7 @@
       "p95": "6.5s",
       "changes": [
         "토큰 다이어트 첫 적용: 짧은 프롬프트·문맥 압축·본문 발췌 정리(TOK_PROMPT_SHORT/MIN, TOK_COMPACT, TOK_RULES_COND, TOK_TEXT_EXCERPTS, TOK_TEXT_CLEAN, TOK_MODEL_BLOCK=0), 정책 검사 신설, TOK_TOP=7",
-        "형제 모델(TOK_SIB_*)·결론 우선(TOK_CONCL)·모델 균형(TOK_MODEL_BAL)·하위 질문 검색 전 중복 표현 정리(TOK_CLAUSE_CLEAN)",
+        "형제 행 보충량 조정 · 모델별 발췌 수 균형(TOK_MODEL_BAL) · 결론 우선 · 하위 질문의 중복 표현 정리",
         "항목 색인 8,192개(TOK_ITEM_DIR=db) · 응답 로그 DB(RUN_LOG_DB)"
       ],
       "state": {
@@ -190,7 +194,7 @@
       "p95": "23.3s",
       "representative": true,
       "changes": [
-        "HEAVY=1: 재검색 질문 16개 × 10건, 문맥 60, 초안 5개, 병합 문맥 30",
+        "HEAVY가 Luna로 하위 검색어를 최대 16개 만들고 다시 검색 · 문맥 60개, 초안 5개, 병합 문맥 30개",
         "시간 예산 47초 · luna 다회 호출 · 토큰 2,477,674"
       ],
       "state": {
@@ -201,7 +205,8 @@
         "pad": false,
         "link": false,
         "top": 7
-      }
+      },
+      "dailyTokens": 4936292
     },
     {
       "id": 79,
@@ -227,7 +232,8 @@
         "pad": true,
         "link": false,
         "top": 9
-      }
+      },
+      "dailyTokens": 246422
     },
     {
       "id": 86,
@@ -259,16 +265,17 @@
       "time": "12:41",
       "commit": "04e4ef2",
       "index": "v55b",
-      "score": null,
+      "score": 95.49,
       "tokens": 2055227,
       "owner": "우섭 · 상재",
-      "metrics": null,
-      "p95": null,
-      "status": "자동 평가 완료 · 운영진 검토 대기",
+      "metrics": "95.56 / 96.15 / 96.15 / 96.67 / 0",
+      "p95": "20.859s",
+      "status": "확정 · 종합 1위",
       "changes": [
         "HEAVY 다시 켬 + p9 동시 실행(hvP, TOK_HV_P9=1)",
         "관련 정보 링크 끔(TOK_LINK_FOLLOW 제거)",
-        "FINAL: 토큰 가감점 없음 · 2회 평가 중 낮은 점수 + 재현성"
+        "FINAL: 토큰 가감점 없음 · 2회 평가 중 낮은 점수 + 재현성",
+        "FINAL 95.49점 · 발표 19.5/20점 · 종합 93.13점으로 1위"
       ],
       "state": {
         "review": false,

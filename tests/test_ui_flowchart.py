@@ -44,7 +44,7 @@ def test_unregistered_round_is_ignored(workspace, monkeypatch):
     assert len(submissions) == 11
     assert submissions == original
     html = flowchart.render_html(workspace)
-    assert "FINAL" in html and "검토 대기" in html
+    assert "FINAL" in html and "95.49" in html
     assert "점수 반영 없음" in html
     assert 99 not in [s["id"] for s in submissions]
     assert "/*__FLOW_DATA__*/" not in html
@@ -97,9 +97,10 @@ def test_flowchart_page_layout_is_local():
 def test_final_curated_submission(workspace):
     final = flowchart.load_submissions(workspace)[-1]
     assert (final["id"], final["commit"], final["date"], final["time"]) == (93, "04e4ef2", "11/30", "12:41")
-    assert final["score"] is None and final["metrics"] is None and final["p95"] is None
+    assert final["score"] == 95.49 and final["p95"] == "20.859s"
+    assert final["metrics"] == "95.56 / 96.15 / 96.15 / 96.67 / 0"
     assert final["tokens"] == 2055227 and final["index"] == "v55b"
-    assert final["status"] == "자동 평가 완료 · 운영진 검토 대기"
+    assert final["status"] == "확정 · 종합 1위"
     assert final["state"] == dict(review=False, noSpec=True, diet=True, heavy=True, hvp=True, pad=True, link=False, top=9)
     assert final["owner"] == "우섭 · 상재"
 
